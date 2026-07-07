@@ -39,10 +39,11 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 .score-num{font-size:1.1rem;color:var(--amber);font-weight:700}
 
 /* ── LAYOUT ── */
-.app{position:relative;z-index:1;display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 61px)}
+.app{position:relative;z-index:1;display:flex;min-height:calc(100vh - 61px)}
 
 /* ── SIDEBAR ── */
-.sidebar{border-right:1px solid var(--border);background:rgba(10,22,40,.6);overflow-y:auto;max-height:calc(100vh - 61px)}
+.sidebar{width:270px;min-width:270px;border-right:1px solid var(--border);background:#0c1a2e;overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 61px);transition:width .32s cubic-bezier(.4,0,.2,1),min-width .32s cubic-bezier(.4,0,.2,1),opacity .25s ease;white-space:nowrap}
+.sidebar.collapsed{width:0;min-width:0;border-right:none;opacity:0;pointer-events:none}
 .sb-label{font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.2em;padding:12px 16px 4px;display:flex;align-items:center;gap:6px;text-transform:uppercase}
 .sb-label::before{content:'//';color:var(--glow2)}
 .sb-divider{height:1px;background:rgba(26,58,92,.5);margin:0 0 4px}
@@ -58,13 +59,23 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 /* 小単元サブメニュー */
 .ubt-nodes{max-height:0;overflow:hidden;transition:max-height .32s ease}
 .ubt-nodes.open{max-height:600px}
-.ubt-node{width:100%;text-align:left;padding:9px 16px 9px 36px;background:rgba(0,0,0,.18);border:none;border-left:2px solid transparent;color:var(--muted);font-family:var(--sans);font-size:.8rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;line-height:1.4}
-.ubt-node:hover{color:var(--white);border-left-color:var(--glow2);background:rgba(0,136,204,.1)}
-.ubt-node.on{color:var(--purple);border-left-color:var(--purple);background:rgba(187,102,255,.1);font-weight:700}
+.ubt-node{width:100%;text-align:left;padding:9px 16px 9px 36px;background:#08121f;border:none;border-left:2px solid transparent;color:var(--muted);font-family:var(--sans);font-size:.8rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;line-height:1.4}
+.ubt-node:hover{color:var(--white);border-left-color:var(--glow2);background:rgba(0,136,204,.15)}
+.ubt-node.on{color:var(--purple);border-left-color:var(--purple);background:rgba(187,102,255,.15);font-weight:700}
 .ubt-node-done{margin-left:auto;font-family:var(--mono);font-size:.6rem;color:var(--green);flex-shrink:0}
 
+/* サイドバー開閉トグルボタン */
+.sidebar-toggle-wrap{position:relative;flex-shrink:0;width:0;z-index:51}
+.sidebar-toggle{position:absolute;top:18px;left:-1px;width:24px;height:48px;background:var(--panel);border:1px solid var(--glow2);border-radius:0 8px 8px 0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--glow);font-size:.75rem;z-index:15;transition:all .2s;box-shadow:2px 0 10px rgba(0,0,0,.35)}
+.sidebar-toggle:hover{background:rgba(0,212,255,.15);box-shadow:0 0 14px rgba(0,212,255,.35),2px 0 10px rgba(0,0,0,.35)}
+.sidebar.collapsed + .sidebar-toggle-wrap .sidebar-toggle{border-radius:8px;left:0}
+
+/* トグルボタン下の縦書きラベル */
+.sidebar-toggle-label{position:absolute;top:74px;left:-1px;writing-mode:vertical-rl;text-orientation:upright;font-family:var(--mono);font-size:.66rem;color:var(--glow2);letter-spacing:.25em;background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:10px 5px;pointer-events:none;white-space:nowrap;box-shadow:2px 2px 8px rgba(0,0,0,.3);transition:left .2s}
+.sidebar.collapsed + .sidebar-toggle-wrap .sidebar-toggle-label{left:0;border-radius:0 0 8px 8px}
+
 /* ── MAIN ── */
-.main{padding:28px;overflow-y:auto;max-height:calc(100vh - 61px)}
+.main{flex:1;min-width:0;padding:28px;overflow-y:auto;max-height:calc(100vh - 61px)}
 
 /* ── WELCOME ── */
 .welcome{max-width:680px;margin:0 auto;text-align:center;padding:40px 0}
@@ -85,13 +96,13 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 .case-screen{max-width:860px}
 .case-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
 .case-badge{background:var(--amber);color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;letter-spacing:.15em;padding:4px 10px;border-radius:2px;flex-shrink:0;margin-top:4px}
-.case-meta h2{font-size:1.6rem;font-weight:900;margin-bottom:5px}
+.case-meta h2{font-size:1.75rem;font-weight:900;margin-bottom:6px}
 .case-sub{font-family:var(--mono);font-size:.75rem;color:var(--glow);letter-spacing:.1em}
 
 /* 難易度バー */
 .diff-bar{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
 .diff-lbl{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.15em}
-.dbt{padding:7px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;font-family:var(--sans);font-size:.88rem;cursor:pointer;transition:all .2s;color:var(--muted)}
+.dbt{padding:8px 20px;border-radius:20px;border:1px solid var(--border);background:transparent;font-family:var(--sans);font-size:.98rem;cursor:pointer;transition:all .2s;color:var(--muted)}
 .dbt.lv1.on{border-color:#00b4ff;color:#00b4ff;background:rgba(0,180,255,.1);box-shadow:0 0 12px rgba(0,180,255,.2)}
 .dbt.lv2.on{border-color:#ff9900;color:#ff9900;background:rgba(255,153,0,.1);box-shadow:0 0 12px rgba(255,153,0,.2)}
 .dbt.lv3.on{border-color:#ff3c3c;color:#ff3c3c;background:rgba(255,60,60,.1);box-shadow:0 0 12px rgba(255,60,60,.2)}
@@ -99,7 +110,7 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 
 /* 小単元タブ */
 .node-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.ntab{padding:7px 16px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--sans);font-size:.86rem;cursor:pointer;border-radius:4px;transition:all .2s}
+.ntab{padding:8px 18px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--sans);font-size:.95rem;cursor:pointer;border-radius:4px;transition:all .2s}
 .ntab.on{border-color:var(--purple);color:var(--purple);background:rgba(187,102,255,.1)}
 
 /* 難易度タグ */
@@ -116,7 +127,7 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 @keyframes pdot{50%{opacity:.3}}
 .ftxt{font-family:var(--mono);font-size:.74rem;color:var(--glow);letter-spacing:.15em}
 .file-body{padding:20px}
-.story{font-size:1.02rem;line-height:1.95;border-left:3px solid var(--amber);padding:16px 16px 16px 20px;background:rgba(255,153,0,.04);border-radius:0 4px 4px 0}
+.story{font-size:1.15rem;line-height:1.95;border-left:3px solid var(--amber);padding:18px 18px 18px 22px;background:rgba(255,153,0,.04);border-radius:0 4px 4px 0}
 
 /* 手がかりグリッド */
 .sec-title{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.2em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -129,9 +140,9 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 .ccard.sel{border-color:var(--glow);background:rgba(0,212,255,.07);box-shadow:0 0 18px rgba(0,212,255,.14)}
 .ccard.sel::before{content:'✓';position:absolute;top:7px;right:7px;color:var(--glow);font-size:.85rem;font-weight:700}
 .ccard.fake.sel{border-color:var(--red);background:rgba(255,60,60,.06);box-shadow:0 0 18px rgba(255,60,60,.14)}
-.cicon{font-size:1.6rem;margin-bottom:7px}
+.cicon{font-size:1.75rem;margin-bottom:8px}
 .clbl{font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.15em;margin-bottom:4px}
-.ctxt{font-size:.9rem;color:var(--white);line-height:1.55}
+.ctxt{font-size:1.02rem;color:var(--white);line-height:1.6}
 
 /* 推理 */
 .hyp-list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
@@ -141,26 +152,26 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 .hradio{width:18px;height:18px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;margin-top:1px;transition:all .2s;position:relative}
 .hbt.sel .hradio{border-color:var(--amber);background:var(--amber)}
 .hbt.sel .hradio::after{content:'';position:absolute;inset:3px;background:#000;border-radius:50%}
-.htxt{font-size:.95rem;color:var(--white);line-height:1.55}
+.htxt{font-size:1.08rem;color:var(--white);line-height:1.6}
 
 /* 根拠リンカー */
 .linker{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:20px}
 .lnk-title{font-family:var(--mono);font-size:.7rem;color:var(--amber);letter-spacing:.15em;margin-bottom:14px;display:flex;align-items:center;gap:5px}
 .lnk-title::before{content:'▶';font-size:.55rem}
 .lnk-row{display:flex;align-items:center;gap:10px}
-.lnk-q{flex:1;padding:11px 13px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:4px;font-size:.88rem;color:var(--glow);line-height:1.55}
+.lnk-q{flex:1;padding:12px 14px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:4px;font-size:1rem;color:var(--glow);line-height:1.6}
 .lnk-arr{font-size:1.1rem;color:var(--amber);flex-shrink:0}
-.lnk-sel{flex:1;padding:11px 13px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--sans);font-size:.88rem;cursor:pointer;appearance:none;outline:none;transition:border-color .2s}
+.lnk-sel{flex:1;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--sans);font-size:1rem;cursor:pointer;appearance:none;outline:none;transition:border-color .2s}
 .lnk-sel:focus{border-color:var(--amber)}
 
 /* ボタン */
 .btn-row{display:flex;align-items:center;gap:12px;margin-top:6px}
-.btn-submit{padding:14px 34px;background:linear-gradient(135deg,#ff9900,#cc5500);color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:all .2s;position:relative;overflow:hidden}
+.btn-submit{padding:15px 36px;background:linear-gradient(135deg,#ff9900,#cc5500);color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:1.1rem;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:all .2s;position:relative;overflow:hidden}
 .btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .4s}
 .btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,153,0,.35)}
 .btn-submit:hover::before{transform:translateX(100%)}
 .btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-.btn-hint{padding:12px 20px;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-family:var(--sans);font-size:.9rem;cursor:pointer;transition:all .2s}
+.btn-hint{padding:13px 22px;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-family:var(--sans);font-size:1rem;cursor:pointer;transition:all .2s}
 .btn-hint:hover{border-color:var(--glow2);color:var(--glow)}
 
 /* 結果パネル */
@@ -173,13 +184,13 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 .result.ng::before{background:linear-gradient(90deg,var(--red),transparent)}
 .res-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .res-ico{font-size:1.8rem}
-.res-ttl{font-size:1.22rem;font-weight:900}
+.res-ttl{font-size:1.35rem;font-weight:900}
 .result.ok .res-ttl{color:var(--green)}
 .result.ng .res-ttl{color:var(--red)}
-.res-exp{font-size:.98rem;line-height:1.85;color:var(--white);margin-bottom:14px}
-.res-logic{background:rgba(0,0,0,.3);border-radius:6px;padding:16px;font-size:.9rem;line-height:1.8;color:var(--white)}
+.res-exp{font-size:1.1rem;line-height:1.9;color:var(--white);margin-bottom:14px}
+.res-logic{background:rgba(0,0,0,.3);border-radius:6px;padding:18px;font-size:1.02rem;line-height:1.85;color:var(--white)}
 .res-logic strong{color:var(--glow)}
-.btn-next{margin-top:18px;padding:12px 30px;background:transparent;border:1px solid var(--glow);color:var(--glow);border-radius:6px;font-family:var(--sans);font-size:.92rem;cursor:pointer;transition:all .2s}
+.btn-next{margin-top:18px;padding:13px 32px;background:transparent;border:1px solid var(--glow);color:var(--glow);border-radius:6px;font-family:var(--sans);font-size:1.02rem;cursor:pointer;transition:all .2s}
 .btn-next:hover{background:rgba(0,212,255,.1);box-shadow:0 0 18px rgba(0,212,255,.2)}
 
 /* モーダル */
@@ -202,8 +213,8 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 ::-webkit-scrollbar-thumb:hover{background:var(--glow2)}
 
 @media(max-width:768px){
-  .app{grid-template-columns:1fr}
-  .sidebar{display:none}
+  .sidebar{position:fixed;top:61px;left:0;bottom:0;z-index:50;width:270px;min-width:270px;box-shadow:4px 0 24px rgba(0,0,0,.5)}
+  .sidebar.collapsed{width:0;min-width:0;box-shadow:none}
   .how-grid{grid-template-columns:1fr}
   .lnk-row{flex-direction:column}
 }
@@ -230,6 +241,10 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
 
 <div class="app">
   <nav class="sidebar" id="sidebar"></nav>
+  <div class="sidebar-toggle-wrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="単元選択の開閉">◀</button>
+    <div class="sidebar-toggle-label">単元を選択</div>
+  </div>
   <main class="main" id="mainContent">
     <div id="welcomeScreen">
       <div class="welcome">
@@ -11257,6 +11272,12 @@ function init(){
   const savedSolved = localStorage.getItem('scidet_solved');
   if(savedSolved){ state.solvedSet = new Set(JSON.parse(savedSolved)); }
   document.getElementById('scoreNum').textContent = state.score;
+  // 画面が狭い場合は初期状態でサイドバーを閉じておく
+  if(window.innerWidth <= 768){
+    sidebarOpen = false;
+    document.getElementById('sidebar').classList.add('collapsed');
+    document.getElementById('sidebarToggle').textContent = '▶';
+  }
   renderSidebar();
   showWelcome();
 }
@@ -11275,6 +11296,16 @@ function setGrade(g){
   });
   renderSidebar();
   showWelcome();
+}
+
+// ════════════════════════════════════════════════════
+//  サイドバー開閉トグル
+// ════════════════════════════════════════════════════
+let sidebarOpen = true;
+function toggleSidebar(){
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('collapsed', !sidebarOpen);
+  document.getElementById('sidebarToggle').textContent = sidebarOpen ? '◀' : '▶';
 }
 
 // ════════════════════════════════════════════════════
