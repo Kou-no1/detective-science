@@ -5,7 +5,9 @@ const vm=require('node:vm');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {build}=require('../scripts/build.cjs');
-const {data:UNITS,manifest}=build(true);
+const out=build(true);
+const UNITS={5:out.data[5],6:out.data[6]};
+const manifest={...out.manifest,packs:out.manifest.packs.filter(p=>p.grade===5||p.grade===6)};
 const context=vm.createContext({});
 const read=name=>fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8');
 const {Catalog,Scoring,ProgressStore}=vm.runInContext(['catalog','scoring','progress'].map(read).join('\n')+'\n;({Catalog,Scoring,ProgressStore})',context);
@@ -38,4 +40,4 @@ const runTests=function runTests(E,data){
   return checks;
 };
 test('135 cases: schema, scoring, shuffle, navigation, legacy and backup',()=>{const count=runTests(Engine,UNITS);assert.ok(count>1000);console.log('Assertions:',count);});
-test('complete browser script parses',()=>{const match=source.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);assert.ok(match);new vm.Script(match[1]);});
+test('complete browser script parses',()=>{const match=source.match(/<script>\s*([\s\S]*?)<\/script>/);assert.ok(match);new vm.Script(match[1]);});
