@@ -218,6 +218,40 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
   .how-grid{grid-template-columns:1fr}
   .lnk-row{flex-direction:column}
 }
+
+/* Phase 1: readable, keyboard-operable investigation UI */
+:root{--muted:#a0b8ce}
+[hidden]{display:none!important}
+button{font-family:var(--sans);touch-action:manipulation}
+button:focus-visible{outline:3px solid #f9d47c;outline-offset:3px}
+button:disabled{cursor:default}
+.gtab,.dbt,.ntab,.ubt,.ubt-node,.btn-hint,.btn-next,.sidebar-toggle{min-height:44px}
+.unit-name{flex:1;white-space:normal;overflow-wrap:anywhere}
+.ubt-node{white-space:normal;justify-content:space-between}
+.ubt-node-done{align-self:center}
+.welcome{max-width:860px;padding:24px 0}
+.welcome .w-sub{margin-bottom:24px}
+.home-heading{text-align:left;margin:24px 0 12px;font-size:1.15rem}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;text-align:left}
+.unit-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid #345675;background:var(--panel);border-radius:12px;color:var(--white);text-align:left;padding:18px;min-height:124px;cursor:pointer}
+.unit-card:hover{border-color:var(--glow);background:#13283c}
+.unit-title{font-size:1.05rem;font-weight:700}
+.unit-detail,.unit-progress{font-size:.82rem;color:var(--muted)}
+.unit-meter{width:100%;height:6px;background:#233b50;border-radius:6px;overflow:hidden}.unit-meter span{display:block;height:100%;background:var(--glow)}
+.home-btn{padding:8px 14px;min-height:44px;background:#13283c;border:1px solid #416482;color:var(--white);border-radius:8px;cursor:pointer;white-space:nowrap}
+.storage-notice{padding:12px 20px;background:#392d19;color:#ffe2a0;font-size:.9rem;line-height:1.65}
+.ccard{text-align:left;color:var(--white);font-family:var(--sans);width:100%;min-height:110px;border-color:#345675}
+.ccard>span{display:block}.clbl{font-size:.82rem;letter-spacing:normal;font-weight:700;color:#9cc8e1}.ccard.sel{border:2px solid var(--glow);padding:13px}
+.hbt{border-color:#345675;min-height:52px}.hbt.sel{border:2px solid var(--amber);padding:14px 17px}
+.sec-title,.lnk-title{font-family:var(--sans);font-size:1.02rem;font-weight:700;letter-spacing:normal;color:var(--white)}
+.choice-help{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 12px}
+.reason-list{display:grid;gap:8px;margin-top:12px}
+.btn-row{flex-wrap:wrap}.btn-submit{min-height:48px;color:#191000;background:#ffb54a}.btn-submit:disabled{opacity:.55}
+.result .res-exp p{margin:.4em 0}.res-logic p{margin-top:12px}.safety-note{padding:12px 16px;border-left:3px solid #ffb54a;color:#ffe2a0;background:#32291c;line-height:1.6;margin-bottom:20px;font-size:.9rem}
+.phase-dialog{margin:auto;width:min(90vw,480px);max-height:85vh;overflow:auto;background:var(--panel);color:var(--white);border:1px solid var(--glow);border-radius:12px;padding:24px}.phase-dialog::backdrop{background:rgba(0,0,0,.75)}.phase-dialog h3{color:var(--glow);margin-bottom:14px}.phase-dialog p{line-height:1.8;margin-bottom:18px}
+@media(max-width:768px){header{flex-wrap:wrap;padding:10px 12px;gap:10px}.hdr-right{width:100%;flex-wrap:wrap;gap:8px;justify-content:space-between}.grade-tabs{gap:2px}.gtab{padding:8px 14px;font-size:.95rem}.sidebar,.sidebar-toggle-wrap{display:none!important}.app{display:block;min-height:0}.main{padding:16px;max-height:none;overflow:visible}.case-screen{max-width:none}.welcome{padding:12px 0}.welcome h2{font-size:1.55rem}.case-hdr{flex-wrap:wrap;gap:8px}.case-meta h2{font-size:1.35rem}.case-sub{line-height:1.6}.diff-bar{gap:6px}.dbt{padding:8px 10px;font-size:.9rem}.clue-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}.file-body,.linker,.result{padding:14px}.story{font-size:1.05rem;padding:12px}.btn-submit{width:100%}.btn-next{margin-top:6px;padding:12px 18px}.how-card{padding:12px}.home-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.unit-card{padding:12px}.score-box{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -232,24 +266,25 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
   </div>
   <div class="hdr-right">
     <div class="grade-tabs">
-      <button class="gtab on" onclick="setGrade(5)">5年生</button>
-      <button class="gtab" onclick="setGrade(6)">6年生</button>
+      <button type="button" class="gtab on" data-action="grade" data-grade="5" aria-pressed="true">5年生</button>
+      <button type="button" class="gtab" data-action="grade" data-grade="6" aria-pressed="false">6年生</button>
     </div>
-    <div class="score-box">解決 <span class="score-num" id="scoreNum">0</span></div>
+    <button type="button" class="home-btn" data-action="home">事件一覧</button><div class="score-box">解決 <span class="score-num" id="scoreNum">0</span></div>
   </div>
 </header>
+<p class="storage-notice" id="storageNotice" role="status" hidden></p>
 
 <div class="app">
   <nav class="sidebar" id="sidebar"></nav>
   <div class="sidebar-toggle-wrap">
-    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="単元選択の開閉">◀</button>
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" data-action="sidebar" aria-label="単元選択の開閉" aria-controls="sidebar" aria-expanded="true">◀</button>
     <div class="sidebar-toggle-label">単元を選択</div>
   </div>
   <main class="main" id="mainContent">
     <div id="welcomeScreen">
       <div class="welcome">
         <div class="w-icon">🕵️</div>
-        <h2>理科の<span>「なぜ？」</span>を<br>推理で解き明かせ！</h2>
+        <h2 id="homeTitle" tabindex="-1">理科の<span>「なぜ？」</span>を<br>推理で解き明かせ！</h2>
         <p class="w-sub">実験結果という「証拠」から、正しい結論を導き出す。<br>それが本物の理科の考察だ。君は名探偵になれるか？</p>
         <div class="how-grid">
           <div class="how-card">
@@ -260,7 +295,7 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
           <div class="how-card">
             <div class="how-n">02</div>
             <h3>🔍 手がかりを集める</h3>
-            <p>実験データの中から「決定的証拠」を選べ。ニセの手がかりに注意！</p>
+            <p>実験データから、結論を支える証拠を選ぼう。</p>
           </div>
           <div class="how-card">
             <div class="how-n">03</div>
@@ -268,25 +303,16 @@ header{position:relative;z-index:10;padding:14px 24px;display:flex;align-items:c
             <p>証拠と結論をつなぐ「根拠」を説明する。これが考察の核心だ！</p>
           </div>
         </div>
-        <div class="blink">▶ 左のメニューから事件を選んでください</div>
+        <h3 class="home-heading">学習する単元を選ぼう</h3><div class="home-grid" id="unitCards"></div>
       </div>
     </div>
-    <div id="caseScreen" style="display:none"></div>
+    <div id="caseScreen" class="case-screen" hidden></div>
   </main>
 </div>
 
-<div class="modal-ov" id="hintModal">
-  <div class="modal">
-    <h3>💡 捜査官からのヒント</h3>
-    <p id="hintText"></p>
-    <button class="modal-close" onclick="closeHint()">わかった！</button>
-  </div>
-</div>
-
+<dialog class="phase-dialog" id="hintModal" aria-labelledby="hintTitle"><h3 id="hintTitle">捜査官からのヒント</h3><p id="hintText"></p><button type="button" class="modal-close" data-action="close-hint">わかった！</button></dialog>
 <script>
-// ════════════════════════════════════════════════════
-// 東京書籍「新編 新しい理科」5・6年 全単元データ
-// ════════════════════════════════════════════════════
+// DATA START
 const UNITS = {
   "5": [
     {
@@ -307,34 +333,34 @@ const UNITS = {
         {
           "nodeId": "n1",
           "diff": 1,
-          "story": "理科室に謎のメモが届いた。「晴れの日と曇りの日、空に何がちがうのか？」——同じ時刻に撮った２枚の空の写真。どちらかは晴れ、どちらかは雨になった。何が天気を決めたのか調査せよ！",
+          "story": "理科室に謎のメモが届いた。２枚の空の写真と、その後の天気の記録から、雲と天気の関係を調べよう。",
           "clues": [
             {
               "id": "c1",
               "icon": "☁️",
               "label": "証拠A",
-              "text": "写真①：空の８割以上が白い雲に覆われていた",
+              "text": "写真①：空の９割以上が厚い雲に覆われ、撮影時には雨が降っていなかった",
               "real": true
             },
             {
               "id": "c2",
               "icon": "🌤️",
               "label": "証拠B",
-              "text": "写真②：雲がほとんどなく、青空が広がっていた",
+              "text": "写真②：雲は空の１割以下で、撮影時には雨が降っていなかった",
               "real": true
             },
             {
               "id": "c3",
               "icon": "🌡️",
-              "label": "証拠C（ニセ）",
+              "label": "証拠C",
               "text": "２枚の写真は気温がほぼ同じ日に撮影された",
-              "real": false
+              "real": true
             },
             {
               "id": "c4",
               "icon": "💧",
               "label": "証拠D",
-              "text": "写真①の２時間後に雨が降りはじめた",
+              "text": "２時間後、写真①の場所では雨が降り、写真②の場所では晴れが続いた",
               "real": true
             }
           ],
@@ -346,7 +372,7 @@ const UNITS = {
             },
             {
               "id": "h2",
-              "text": "天気は雲の量や種類によって変わる",
+              "text": "雲の量や様子は天気を調べる手がかりになるが、雲の量だけで雨は決まらない",
               "correct": true
             },
             {
@@ -358,12 +384,13 @@ const UNITS = {
           "correctClues": [
             "c1",
             "c2",
+            "c3",
             "c4"
           ],
-          "linkerQuestion": "証拠A・Bを比べると、天気と何の関係が分かる？",
+          "linkerQuestion": "証拠A・B・C・Dを比べると、雲と天気について何が言える？",
           "linkerOptions": [
             {
-              "text": "雲が多い（写真①）→雨になった、雲が少ない（写真②）→晴れ。だから雲の量が天気を決める",
+              "text": "気温がほぼ同じでも雲の様子とその後の天気は違った。雲は予想の手がかりだが、量だけで雨は決まらない",
               "correct": true
             },
             {
@@ -375,9 +402,9 @@ const UNITS = {
               "correct": false
             }
           ],
-          "hint": "証拠A（雲が多い）とD（その後雨）、証拠B（雲が少ない）をつなげよう。天気は何で決まるかな？",
-          "explanation": "正解！天気は雲の量によって決まります。雲の量が多いほど曇りや雨になりやすい。これが気象の基本です！",
-          "logic": "【結果】写真①：雲が空の８割→２時間後に雨（A・D）。写真②：雲ほぼなし→晴れ（B）。気温は同じでも天気が違う（C→無関係）。\n→【結論】天気は雲の量や種類によって変わる。"
+          "hint": "雲の量や様子（A・B）、気温（C）、その後の天気（D）を比べよう。雲が多いだけで必ず雨になるかな？",
+          "explanation": "雲の量や様子は天気を考える手がかりになるよ。雨や雪が降っていないとき、雲量が１割以下なら快晴、２〜８割なら晴れ、９割以上なら曇りとする基本的な観測の区分がある。ただし、雲が多くても必ず雨が降るとは限らない。",
+          "logic": "【結果】写真①は厚い雲が多く、その後雨が降った（A・D）。写真②は雲が少なく、その後も晴れた（B・D）。気温がほぼ同じでも結果は違った（C）。\n→【結論】雲の量や様子は天気の手がかりになるが、雲の量だけで雨の有無は決まらない。"
         },
         {
           "nodeId": "n1",
@@ -716,7 +743,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "雲は東から西へ動くことが多い",
               "real": false
             }
@@ -819,7 +846,7 @@ const UNITS = {
             {
               "id": "c5",
               "icon": "🌿",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "土の深さが深いと芽が出にくかった",
               "real": false
             }
@@ -978,7 +1005,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "💧",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水を多く与えると種子のでんぷんは増える",
               "real": false
             }
@@ -1369,7 +1396,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "気温の違いで葉の色が変わった",
               "real": false
             }
@@ -1540,7 +1567,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "💧",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水温が高いほど卵の色が濃くなる",
               "real": false
             }
@@ -1797,7 +1824,7 @@ const UNITS = {
             {
               "id": "c5",
               "icon": "🌡️",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "花びらの色が濃いほど実が大きくなる",
               "real": false
             }
@@ -2106,7 +2133,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "ミツバチは花粉を食べるためだけに花を訪れ、受粉には関係ない",
               "real": false
             }
@@ -2281,7 +2308,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "台風は気温が低い日にしか来ない",
               "real": false
             }
@@ -2589,7 +2616,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "台風の日は外出して写真を撮るのが最も安全な過ごし方だ",
               "real": false
             }
@@ -2772,7 +2799,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "下流ほど気温が高いから石が丸くなる",
               "real": false
             }
@@ -2847,7 +2874,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水温が高いほど砂が多く流された",
               "real": false
             }
@@ -3396,7 +3423,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "雨の水自体が茶色いので川も茶色くなる",
               "real": false
             }
@@ -3554,7 +3581,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "ハザードマップは古い情報なので今はもう役に立たない",
               "real": false
             }
@@ -3725,7 +3752,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水に溶けると食塩の重さが軽くなる",
               "real": false
             }
@@ -3807,7 +3834,7 @@ const UNITS = {
             {
               "id": "c5",
               "icon": "🎨",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "物質Xは白く物質Yは透明な結晶だから外見で分かる",
               "real": false
             }
@@ -4007,7 +4034,7 @@ const UNITS = {
         {
           "nodeId": "n1",
           "diff": 3,
-          "story": "「密閉容器で重さを量ったのに、砂糖水を煮詰めたら重さが減っていた」——生徒からの疑問が寄せられた。密閉と非密閉での実験結果を比較し、この矛盾を解決せよ！",
+          "story": "砂糖水を加熱したときに重さが減ったのはなぜ？加熱していない密閉容器の記録と、先生が行った開いた容器での加熱の記録を比べよう。密閉容器は加熱しないこと。",
           "clues": [
             {
               "id": "c5",
@@ -4041,7 +4068,7 @@ const UNITS = {
               "id": "c3",
               "icon": "💨",
               "label": "証拠C",
-              "text": "加熱中、ビーカーの上に湯気（水蒸気）が発生していた",
+              "text": "加熱中、ビーカーの上に湯気（小さな水滴）が見えた。水が蒸発したことを示す手がかりだ",
               "real": true
             }
           ],
@@ -4084,8 +4111,8 @@ const UNITS = {
             }
           ],
           "hint": "証拠A（密閉・重さ変化なし）が基本原則。では証拠B（非密閉で重さが減った）との違いは何か——「容器が閉じているかどうか」に注目し、証拠C・Dとつなげよう。",
-          "explanation": "見事な質量保存の理解！物が水に溶けても物質自体は消えないが、「加熱で水蒸気が容器の外に逃げる」ことは別の現象。密閉容器なら何も逃げないので重さは変わらないが、開いた容器で加熱すると水蒸気が空気中へ逃げていく分、全体の重さが減る。「溶けること」と「蒸発すること」を混同しないことが重要！",
-          "logic": "【結果】密閉容器：重さ変化なし（A）。非密閉＋加熱：重さ減少（B）。水蒸気（湯気）が発生（C）。水蒸気は気体となって空気中に逃げる性質がある（D）。砂糖消滅説は誤り（E→ニセ）。\n→【結論】溶けた物質自体は消えないが、加熱で水が水蒸気となって容器の外に逃げるため、その分だけ全体の重さが減る。"
+          "explanation": "溶けるだけなら物質は消えない。開いた容器を加熱すると水が水蒸気になって外へ出るため、容器内の物質の重さが減る。湯気は水蒸気が冷えてできた小さな水滴だよ。密閉容器は加熱しない。",
+          "logic": "【結果】密閉容器で加熱せずに食塩を溶かしたときは重さが同じ（A）。開いた容器を加熱すると重さが減り、湯気が見えた（B・C）。水蒸気は外へ出る（D）。砂糖が消滅したというEは誤り。\n→【結論】水が蒸発して容器の外に出た分だけ重さが減った。"
         },
         {
           "nodeId": "n2",
@@ -4274,7 +4301,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "ろ過をすると水に溶けている物質も全て取り除かれる",
               "real": false
             }
@@ -4445,7 +4472,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌟",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "赤ちゃんはお母さんのおなかの中でお母さんの食べ物を直接食べている",
               "real": false
             }
@@ -4695,7 +4722,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "コイルの巻き方の向きは電磁石の強さと関係ない",
               "real": false
             }
@@ -5011,7 +5038,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "コイルの色を変えると電磁石の強さが変わる",
               "real": false
             }
@@ -5189,7 +5216,7 @@ const UNITS = {
             {
               "id": "c5",
               "icon": "🎯",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "おもりの材質が違うと周期も変わる",
               "real": false
             }
@@ -5442,7 +5469,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "瓶の大きさが大きいほど長く燃える",
               "real": false
             }
@@ -5517,7 +5544,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "燃焼すると窒素が増加する",
               "real": false
             }
@@ -5941,7 +5968,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水を入れればでんぷんが消えてなくなる",
               "real": false
             }
@@ -6016,7 +6043,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "体温が高いほど二酸化炭素を多くはく",
               "real": false
             }
@@ -6565,7 +6592,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "血が固まるのは空気に触れて冷えるからだ",
               "real": false
             }
@@ -6723,7 +6750,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "聴診器で聞こえる音は胃の消化音だ",
               "real": false
             }
@@ -6898,7 +6925,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水は茎から直接土に返る",
               "real": false
             }
@@ -6973,7 +7000,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "気温が高いほど葉はでんぷんを多く作る",
               "real": false
             }
@@ -7393,7 +7420,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "生き物はお互い関係なく独立して生きている",
               "real": false
             }
@@ -7543,7 +7570,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "生き物は水を一方的に消費するだけで、返すことはない",
               "real": false
             }
@@ -7784,7 +7811,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水草は水を浄化するだけで酸素とは関係ない",
               "real": false
             }
@@ -8113,7 +8140,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "月は自分で光っているから形が変わる",
               "real": false
             }
@@ -8363,7 +8390,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "地層のしま模様は岩が割れたものだ",
               "real": false
             }
@@ -8679,7 +8706,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "海の土砂は海底火山からできたものだ",
               "real": false
             }
@@ -8854,7 +8881,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "地震が起きると気温が下がるため、大地が変化する",
               "real": false
             }
@@ -9170,7 +9197,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "地震のときはドア付近に立つのが最も安全だ",
               "real": false
             }
@@ -9341,7 +9368,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "棒の太さで手応えが変わる",
               "real": false
             }
@@ -9732,7 +9759,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "バールが軽い力で石を持ち上げられるのは、バール自体が魔法のような特殊な金属でできているからだ",
               "real": false
             }
@@ -9890,7 +9917,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "くぎぬきの色や見た目のデザインが抜けやすさを決める",
               "real": false
             }
@@ -10069,7 +10096,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "電気は外からしか供給できない。自分で作ることは不可能だ",
               "real": false
             }
@@ -10151,7 +10178,7 @@ const UNITS = {
             {
               "id": "c5",
               "icon": "❄️",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "電気は光にしか変換できない",
               "real": false
             }
@@ -10626,7 +10653,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "豆電球は明るさに関係なく、常に同じ量の電気を消費する",
               "real": false
             }
@@ -10767,7 +10794,7 @@ const UNITS = {
         {
           "nodeId": "n1",
           "diff": 1,
-          "story": "理科室に「ラベルが消えた5本の水溶液ボトル」が発見された！酸性・中性・アルカリ性を特定しないと実験が進まない。リトマス紙と指示薬の実験結果から正体を暴け！",
+          "story": "理科室で水溶液の観察記録が見つかった。５本分の記録から、液体①・②・③が酸性・中性・アルカリ性のどれかを特定しよう。④・⑤は参考記録だよ。",
           "clues": [
             {
               "id": "c1",
@@ -10795,12 +10822,12 @@ const UNITS = {
               "icon": "🟡",
               "label": "証拠D",
               "text": "液体④にアルミニウム板を入れると泡が出て溶けた",
-              "real": true
+              "real": false
             },
             {
               "id": "c5",
               "icon": "🔮",
-              "label": "証拠E（ニセ）",
+              "label": "証拠E",
               "text": "液体⑤は透明だから中性のはずだ（色で判断できる）",
               "real": false
             }
@@ -10843,8 +10870,8 @@ const UNITS = {
             }
           ],
           "hint": "リトマス紙の性質：酸性→青を赤に変える。アルカリ性→赤を青に変える。中性→どちらも変えない。BTBは酸性→黄、中性→緑、アルカリ性→青。",
-          "explanation": "正解！①：青→赤（酸性A）。②：赤→青（アルカリ性B）。③：BTB緑（中性C）。「透明＝中性」は間違い（E→ニセ）！",
-          "logic": "【結果】①：青リトマス→赤（酸性の反応A）。②：赤リトマス→青（アルカリ性の反応B）。③：BTB緑のまま（中性の反応C）。透明=中性は誤り（E→ニセ）。\n→【結論】液体①＝酸性、液体②＝アルカリ性、液体③＝中性。色や見た目で性質は判断できない。"
+          "explanation": "①：青リトマスが赤（酸性）。②：赤リトマスが青（アルカリ性）。③：BTB液が緑（中性）。④の反応だけでは液体①〜③の性質は分からない。透明かどうかでも判断できないよ。",
+          "logic": "【結果】①：青リトマスが赤に（A）。②：赤リトマスが青に（B）。③：BTB液が緑（C）。Dは別の液体の反応、Eは見た目による推測。\n→【結論】液体①＝酸性、②＝アルカリ性、③＝中性。指示薬の結果を根拠に判断する。"
         },
         {
           "nodeId": "n2",
@@ -11116,7 +11143,7 @@ const UNITS = {
             {
               "id": "c4",
               "icon": "🌡️",
-              "label": "証拠D（ニセ）",
+              "label": "証拠D",
               "text": "水につけるだけでも酸性の液体と同じ効果が得られる",
               "real": false
             }
@@ -11165,7 +11192,7 @@ const UNITS = {
         {
           "nodeId": "n2",
           "diff": 3,
-          "story": "金属加工工場からの相談——「なぜステンレスは酸性の水溶液に強いのに、アルミニウムはすぐに溶けてしまうのか」複数金属の耐酸性データを比較分析し、材料選定の科学的根拠を示せ！",
+          "story": "金属加工工場からの相談。「なぜステンレスはさびにくいのか？」専門家が用意した２種類の金属の観察記録と、表面の膜についての資料を分析しよう。",
           "clues": [
             {
               "id": "c3",
@@ -11185,38 +11212,38 @@ const UNITS = {
               "id": "c2",
               "icon": "🧪",
               "label": "証拠B",
-              "text": "ステンレス（鉄にクロムなどを混ぜた合金）を同じ塩酸に入れても、ほとんど変化しなかった",
+              "text": "同じ環境・観察時間でステンレスの試料には目立ったさびが見られなかった",
               "real": true
             },
             {
               "id": "c1",
               "icon": "🔩",
               "label": "証拠A",
-              "text": "アルミニウムを塩酸（強い酸性）に入れると、激しく泡が出てすぐに溶け始めた",
+              "text": "専門家の観察記録：湿った空気中で、普通の鉄の試料には赤さびが見られた",
               "real": true
             },
             {
               "id": "c4",
               "icon": "🔬",
               "label": "証拠D",
-              "text": "この酸化被膜は、酸性の液体からステンレス内部の金属を守るバリアの役割を果たす（既知の化学的性質）",
+              "text": "資料：この保護膜は、条件が合えば金属の腐食を抑えるはたらきがある",
               "real": true
             }
           ],
           "hypotheses": [
             {
               "id": "h1",
-              "text": "ステンレスは金属ではなく特殊な素材でできているため酸に強い（証拠Eが正しい）",
+              "text": "ステンレスは金属ではなくプラスチックなのでさびない",
               "correct": false
             },
             {
               "id": "h2",
-              "text": "ステンレス表面にできる酸化被膜が保護層として働き、酸性の液体から内部の金属を守っている",
+              "text": "ステンレス表面のクロムを含む保護膜が、条件が合うと腐食を抑える",
               "correct": true
             },
             {
               "id": "h3",
-              "text": "金属はすべて酸性の液体に同じように反応する",
+              "text": "すべての金属は同じ環境で同じようにさびる",
               "correct": false
             }
           ],
@@ -11226,10 +11253,10 @@ const UNITS = {
             "c3",
             "c4"
           ],
-          "linkerQuestion": "証拠B・C・Dを組み合わせると、ステンレスが酸に強い理由はどう説明できる？",
+          "linkerQuestion": "証拠A・B・C・Dから、ステンレスがさびにくい理由をどう説明できる？",
           "linkerOptions": [
             {
-              "text": "ステンレスは酸にほとんど反応しない（B）が、それは表面にできる酸化被膜（C）が保護層として働き、内部を酸から守っている（D）ためだ",
+              "text": "鉄とステンレスの観察結果（A・B）の違いを、クロムを含む保護膜が腐食を抑える性質（C・D）で説明できる",
               "correct": true
             },
             {
@@ -11237,404 +11264,169 @@ const UNITS = {
               "correct": false
             },
             {
-              "text": "すべての金属は同じ反応をする",
+              "text": "すべての金属は同じようにさびる",
               "correct": false
             }
           ],
-          "hint": "アルミニウム（証拠A）とステンレス（証拠B）の反応の違いを、ステンレス特有の「表面の膜」（証拠C・D）から説明しよう。",
-          "explanation": "見事な金属材料学の推理！ステンレスは鉄にクロムを混ぜた合金で、表面に薄く安定した酸化被膜が自然に形成される。この膜が酸性の液体から内部の金属を保護するバリアとなるため、酸に強い性質を持つ。一方アルミニウムにはこのような強力な保護膜がないため、酸に触れるとすぐに反応してしまう。金属の性質の違いを化学的に理解する高度な推理だ！",
-          "logic": "【結果】アルミニウムは塩酸ですぐ溶けた（A）。ステンレスはほとんど変化しなかった（B）。ステンレス表面には酸化被膜ができる（C）。この被膜が保護バリアとして働く（D）。プラスチック説は誤り（E→ニセ）。\n→【結論】ステンレス表面にできる酸化被膜が保護層として働き、酸性の液体から内部の金属を守っている。"
+          "hint": "同じ環境に置いた鉄（A）とステンレス（B）の違いを、表面の膜（C・D）から説明しよう。",
+          "explanation": "ステンレスに含まれるクロムは表面に薄い保護膜（不動態皮膜）を作り、条件が合えば腐食を抑える。鉄やアルミニウムにも酸化物の膜ができるが、性質は異なる。ステンレスも環境によってさびたり、塩酸などで腐食したりするため、すべての酸に強いわけではないよ。",
+          "logic": "【結果】同じ湿った環境で鉄はさび、ステンレスはほとんど変化しなかった（A・B）。クロムを含む保護膜が腐食を抑える（C・D）。Eは誤った推測。\n→【結論】ステンレスがさびにくい理由の一つは表面の保護膜。ただし環境や種類により腐食する。"
         }
       ]
     }
   ]
 };
-
-// ════════════════════════════════════════════════════
-//  STATE
-// ════════════════════════════════════════════════════
-let state = {
-  grade:5, activeUnit:null, activeNodeId:null,
-  expandedUnit:null, // アコーディオンで開いている単元
-  difficulty:1, selectedClues:new Set(),
-  selectedHyp:null, selectedLinker:null,
-  submitted:false, score:0,
-  solvedSet: new Set(), // "unitId_nodeId_diff" の組み合わせ
-};
-
-// ════════════════════════════════════════════════════
-//  INIT
-// ════════════════════════════════════════════════════
-function init(){
-  // localStorageからスコアを復元
-  const saved = localStorage.getItem('scidet_score');
-  if(saved){ state.score = parseInt(saved)||0; }
-  const savedSolved = localStorage.getItem('scidet_solved');
-  if(savedSolved){ state.solvedSet = new Set(JSON.parse(savedSolved)); }
-  document.getElementById('scoreNum').textContent = state.score;
-  // 画面が狭い場合は初期状態でサイドバーを閉じておく
-  if(window.innerWidth <= 768){
-    sidebarOpen = false;
-    document.getElementById('sidebar').classList.add('collapsed');
-    document.getElementById('sidebarToggle').textContent = '▶';
+// DATA END
+// ENGINE START
+const Engine = (function createEngine(){
+  const key=(u,n,d)=>`${u}_${n}_${d}`;
+  const list=(data,grade)=>Object.entries(data).filter(([g])=>grade==null||String(grade)===g).flatMap(([g,us])=>us.flatMap(u=>u.nodes.flatMap(n=>[1,2,3].flatMap(d=>u.cases.filter(c=>c.nodeId===n.id&&c.diff===d).map(c=>({grade:Number(g),unit:u,node:n,case:c,id:key(u.id,n.id,d)}))))));
+  function validate(data){
+    const errors=[],seen=new Set();
+    for(const [g,us] of Object.entries(data)){
+      const unitIds=new Set();
+      for(const u of us){
+        if(unitIds.has(u.id)||u.grade!==Number(g))errors.push(`unit ${u.id}`);
+        unitIds.add(u.id);
+        const nodes=new Set(u.nodes.map(n=>n.id));
+        if(nodes.size!==u.nodes.length)errors.push(`nodes ${u.id}`);
+        for(const n of u.nodes)for(const d of [1,2,3])if(u.cases.filter(c=>c.nodeId===n.id&&c.diff===d).length!==1)errors.push(`coverage ${key(u.id,n.id,d)}`);
+        for(const c of u.cases){
+          const id=key(u.id,c.nodeId,c.diff);
+          if(seen.has(id)||!nodes.has(c.nodeId)||![1,2,3].includes(c.diff))errors.push(`case ${id}`);
+          seen.add(id);
+          const clues=new Set(c.clues.map(x=>x.id)), hyps=new Set(c.hypotheses.map(x=>x.id));
+          if(clues.size!==c.clues.length||hyps.size!==c.hypotheses.length)errors.push(`duplicate choices ${id}`);
+          if(!c.correctClues.length||new Set(c.correctClues).size!==c.correctClues.length||c.correctClues.some(cid=>!c.clues.some(x=>x.id===cid&&x.real===true))||c.clues.some(x=>x.real===true&&!c.correctClues.includes(x.id)))errors.push(`evidence ${id}`);
+          if(c.hypotheses.filter(x=>x.correct===true).length!==1||c.linkerOptions.filter(x=>x.correct===true).length!==1)errors.push(`answer ${id}`);
+          if(c.clues.some(x=>/ニセ|ダミー|偽|無関係/.test(x.label)))errors.push(`label leak ${id}`);
+          if([c.story,c.hint,c.explanation,c.logic,c.linkerQuestion,...c.clues.map(x=>x.text),...c.hypotheses.map(x=>x.text),...c.linkerOptions.map(x=>x.text)].some(x=>typeof x!=="string"||!x.trim()))errors.push(`empty content ${id}`);
+        }
+      }
+    }
+    return errors;
   }
-  renderSidebar();
-  showWelcome();
-}
-
-function saveProgress(){
-  localStorage.setItem('scidet_score', state.score);
-  localStorage.setItem('scidet_solved', JSON.stringify([...state.solvedSet]));
-}
-
-function setGrade(g){
-  state.grade = g;
-  state.activeUnit = null;
-  state.expandedUnit = null;
-  document.querySelectorAll('.gtab').forEach((t,i)=>{
-    t.classList.toggle('on',(i===0&&g===5)||(i===1&&g===6));
-  });
-  renderSidebar();
-  showWelcome();
-}
-
-// ════════════════════════════════════════════════════
-//  サイドバー開閉トグル
-// ════════════════════════════════════════════════════
-let sidebarOpen = true;
-function toggleSidebar(){
-  sidebarOpen = !sidebarOpen;
-  document.getElementById('sidebar').classList.toggle('collapsed', !sidebarOpen);
-  document.getElementById('sidebarToggle').textContent = sidebarOpen ? '◀' : '▶';
-}
-
-// ════════════════════════════════════════════════════
-//  SIDEBAR（アコーディオン式）
-// ════════════════════════════════════════════════════
-function renderSidebar(){
-  const units = UNITS[state.grade]||[];
-  const sb = document.getElementById('sidebar');
-  const label = state.grade+'年生';
-  let html = `<div class="sb-label">// 事件ファイル — ${label}</div>`;
-  units.forEach(u=>{
-    const isActiveUnit = state.activeUnit===u.id;
-    const isExpanded = state.expandedUnit===u.id;
-    const doneCount = u.cases.filter(c=>{
-      const key = u.id+'_'+c.nodeId+'_'+c.diff;
-      return state.solvedSet.has(key);
-    }).length;
-    const total = u.cases.length;
-
-    const nodesHtml = u.nodes.map(n=>{
-      const isActiveNode = isActiveUnit && state.activeNodeId===n.id;
-      const nodeDone = u.cases.filter(c=>c.nodeId===n.id && state.solvedSet.has(u.id+'_'+c.nodeId+'_'+c.diff)).length;
-      const nodeTotal = u.cases.filter(c=>c.nodeId===n.id).length;
-      return `<button class="ubt-node ${isActiveNode?'on':''}" onclick="selectUnitNode('${u.id}','${n.id}')">
-        <span style="flex:1">${n.label}</span>
-        ${nodeDone>0?`<span class="ubt-node-done">${nodeDone}/${nodeTotal}</span>`:''}
-      </button>`;
-    }).join('');
-
-    html += `<div class="sb-divider"></div>
-      <button class="ubt ${isActiveUnit?'on':''}" onclick="toggleUnitAccordion('${u.id}')">
-        <span class="ubt-chevron ${isExpanded?'open':''}">▸</span>
-        <span style="flex:1">${u.unit}</span>
-        ${doneCount>0?`<span class="ubt-done">${doneCount}/${total}</span>`:''}
-      </button>
-      <div class="ubt-nodes ${isExpanded?'open':''}">${nodesHtml}</div>`;
-  });
-  sb.innerHTML = html;
-}
-
-// ════════════════════════════════════════════════════
-//  UNIT / CASE SELECTION
-// ════════════════════════════════════════════════════
-function toggleUnitAccordion(uid){
-  if(state.activeUnit === uid){
-    // すでに表示中の単元 → 開閉だけ切り替える
-    state.expandedUnit = (state.expandedUnit===uid) ? null : uid;
-    renderSidebar();
-  } else {
-    // 別の単元 → 展開して中身を表示
-    selectUnit(uid);
+  function shuffle(length,rng=Math.random){const result=Array.from({length},(_,i)=>i);for(let i=result.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+  function assess(c,selection){
+    const selected=new Set(selection.clues),required=new Set(c.correctClues),missing=[...required].filter(id=>!selected.has(id)),extra=[...selected].filter(id=>!required.has(id));
+    const hypothesis=c.hypotheses.some(h=>h.id===selection.hypothesis&&h.correct===true);
+    const reasoning=Number.isInteger(selection.reasoning)&&c.linkerOptions[selection.reasoning]?.correct===true;
+    return {missing,extra,hypothesis,reasoning,ok:missing.length===0&&extra.length===0&&hypothesis&&reasoning};
   }
-}
-
-function selectUnit(uid){
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===uid);
-  if(!unit) return;
-  state.activeUnit = uid;
-  state.expandedUnit = uid;
-  state.activeNodeId = unit.nodes[0]?.id||null;
-  state.difficulty = 1;
-  resetCaseState();
-  renderSidebar();
-  showCaseScreen(unit);
-}
-
-function selectUnitNode(uid, nid){
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===uid);
-  if(!unit) return;
-  state.activeUnit = uid;
-  state.expandedUnit = uid;
-  state.activeNodeId = nid;
-  state.difficulty = 1;
-  resetCaseState();
-  renderSidebar();
-  showCaseScreen(unit);
-}
-
-function selectNode(nid){
-  state.activeNodeId = nid;
-  state.difficulty = 1;
-  resetCaseState();
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===state.activeUnit);
-  if(unit) renderCase(unit);
-  renderSidebar();
-}
-
-function setDiff(d){
-  state.difficulty = d;
-  resetCaseState();
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===state.activeUnit);
-  if(unit) renderCase(unit);
-}
-
-function resetCaseState(){
-  state.selectedClues = new Set();
-  state.selectedHyp = null;
-  state.selectedLinker = null;
-  state.submitted = false;
-}
-
-// ════════════════════════════════════════════════════
-//  SCREENS
-// ════════════════════════════════════════════════════
-function showWelcome(){
-  document.getElementById('welcomeScreen').style.display='';
-  document.getElementById('caseScreen').style.display='none';
-}
-
-function showCaseScreen(unit){
-  document.getElementById('welcomeScreen').style.display='none';
-  document.getElementById('caseScreen').style.display='';
-  renderCase(unit);
-}
-
-function renderCase(unit){
-  const nid = state.activeNodeId;
-  const diff = state.difficulty;
-  const cs = unit.cases.find(c=>c.nodeId===nid&&c.diff===diff);
-  const screen = document.getElementById('caseScreen');
-
-  // 難易度バー
-  const diffBar = `
-    <div class="diff-bar">
-      <span class="diff-lbl">DIFFICULTY :</span>
-      ${[1,2,3].map(d=>`<button class="dbt lv${d} ${diff===d?'on':''}" onclick="setDiff(${d})">${['','★ 見習い探偵','★★ 一人前探偵','★★★ 名探偵'][d]}</button>`).join('')}
-    </div>`;
-
-  // 小単元タブ
-  const nodeTabs = `
-    <div class="node-tabs">
-      ${unit.nodes.map(n=>`<button class="ntab ${nid===n.id?'on':''}" onclick="selectNode('${n.id}')">${n.label}</button>`).join('')}
-    </div>`;
-
-  // ケースがない場合
-  if(!cs){
-    screen.innerHTML = `
-      <div class="case-hdr">
-        <div class="case-badge">UNIT</div>
-        <div class="case-meta"><h2>${unit.unit}</h2></div>
-      </div>
-      ${diffBar}${nodeTabs}
-      <div class="no-case">
-        <p>この小単元・難易度の事件は現在準備中です。<br>別の小単元または難易度を選んでみてください。</p>
-      </div>`;
-    return;
+  const primary="scidet_progress_v1",backup="scidet_progress_backup_v1";
+  function load(storage,validKeys){
+    const solved=new Set(),issues=[];
+    const read=k=>{try{return storage.getItem(k);}catch{issues.push("記録を読み込めない場合があります。");return null;}};
+    const parse=(k,legacy=false)=>{const raw=read(k);if(raw===null)return;try{const parsed=JSON.parse(raw),arr=legacy?parsed:parsed?.version===1?parsed.solved:null;if(!Array.isArray(arr)||arr.some(x=>typeof x!=="string"))throw Error();for(const id of arr){if(validKeys.has(id))solved.add(id);else issues.push("現在の教材にない記録は元の保存データに残しています。");}}catch{issues.push("一部の記録を読み込めませんでした。元の記録は削除していません。");}};
+    parse(primary);parse(backup);parse("scidet_solved",true);
+    const oldScore=read("scidet_score");
+    if(oldScore!==null&&Number.isFinite(Number(oldScore))&&Number(oldScore)>solved.size)issues.push("旧版の得点と事件記録が一致しません。事件IDを確認できた分のみ表示します。旧得点は残しています。");
+    return {solved,issues:[...new Set(issues)]};
   }
-
-  const key = unit.id+'_'+nid+'_'+diff;
-  const diffLabels=['','★ 見習い探偵','★★ 一人前探偵','★★★ 名探偵'];
-  const node = unit.nodes.find(n=>n.id===nid);
-
-  screen.innerHTML = `
-    <div class="case-hdr">
-      <div class="case-badge">CASE FILE</div>
-      <div class="case-meta">
-        <h2>${unit.unit}</h2>
-        <div class="case-sub">${node?.label||''} &nbsp;|&nbsp; <span class="dtag lv${diff}">${diffLabels[diff]}</span></div>
-      </div>
-    </div>
-    ${diffBar}${nodeTabs}
-
-    <div class="inc-file">
-      <div class="file-tab">
-        <div class="ftdot"></div>
-        <span class="ftxt">INCIDENT REPORT — 事件の概要</span>
-      </div>
-      <div class="file-body">
-        <div class="story">${cs.story}</div>
-      </div>
-    </div>
-
-    <div class="sec-title">// EVIDENCE — 手がかりを選べ（複数選択可）</div>
-    <div class="clue-grid" id="clueGrid">
-      ${cs.clues.map(cl=>`
-        <div class="ccard" id="cl_${cl.id}" onclick="toggleClue('${cl.id}')">
-          <div class="cicon">${cl.icon}</div>
-          <div class="clbl">${cl.label}</div>
-          <div class="ctxt">${cl.text}</div>
-        </div>`).join('')}
-    </div>
-
-    <div class="sec-title">// THEORY — 推理を選べ</div>
-    <div class="hyp-list" id="hypList">
-      ${cs.hypotheses.map(h=>`
-        <button class="hbt" id="hy_${h.id}" onclick="selectHyp('${h.id}')">
-          <div class="hradio"></div>
-          <div class="htxt">${h.text}</div>
-        </button>`).join('')}
-    </div>
-
-    <div class="linker">
-      <div class="lnk-title">根拠をつなごう</div>
-      <div class="lnk-row">
-        <div class="lnk-q">${cs.linkerQuestion}</div>
-        <div class="lnk-arr">→</div>
-        <select class="lnk-sel" id="linkerSel" onchange="selectLinker(this.value)">
-          <option value="">── 答えを選ぶ ──</option>
-          ${cs.linkerOptions.map((o,i)=>`<option value="${i}">${o.text}</option>`).join('')}
-        </select>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn-submit" id="submitBtn" onclick="submitAnswer()" disabled>🔍 推理を提出する</button>
-      <button class="btn-hint" onclick="showHint()">💡 ヒント</button>
-    </div>
-    <div id="resultArea"></div>
-  `;
-  checkReady();
-}
-
-// ════════════════════════════════════════════════════
-//  INTERACTIONS
-// ════════════════════════════════════════════════════
-function toggleClue(id){
-  if(state.submitted) return;
-  const el = document.getElementById('cl_'+id);
-  if(state.selectedClues.has(id)){
-    state.selectedClues.delete(id);
-    el?.classList.remove('sel');
-  } else {
-    state.selectedClues.add(id);
-    el?.classList.add('sel');
+  function save(storage,solved){const value=JSON.stringify({version:1,solved:[...solved].sort()});let saved=false,backedUp=false;try{storage.setItem(primary,value);saved=true;}catch{}try{storage.setItem(backup,value);backedUp=true;}catch{}return {saved:saved||backedUp,backedUp:saved&&backedUp};}
+  function next(data,current){const cases=list(data,current.grade),i=cases.findIndex(c=>c.id===current.id);return i>=0?cases[i+1]||null:null;}
+  return {key,list,validate,shuffle,assess,load,save,next,primary,backup};
+})();
+// ENGINE END
+(function app(UNITS,E){
+  const el=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
+  const $all=()=>E.list(UNITS),keys=new Set($all().map(x=>x.id));
+  const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
+  const progress=E.load(storage,keys),state={grade:5,current:null,expanded:null,clues:new Set(),hypothesis:null,reasoning:null,ho:[],ro:[],locked:false,revealed:false,sidebar:true};
+  const difficulty=["","★ 見習い探偵","★★ 一人前探偵","★★★ 名探偵"];
+  const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
+  const score=()=>{el("scoreNum").textContent=progress.solved.size;};
+  function renderSidebar(){
+    const us=UNITS[state.grade]||[];
+    el("sidebar").innerHTML=`<div class="sb-label">事件ファイル — ${state.grade}年生</div>`+us.map(u=>{
+      const expanded=state.expanded===u.id,active=state.current?.unit.id===u.id,done=u.cases.filter(c=>progress.solved.has(E.key(u.id,c.nodeId,c.diff))).length;
+      return `<div class="sb-divider"></div><button type="button" class="ubt ${active?"on":""}" data-action="expand" data-unit="${esc(u.id)}" aria-expanded="${expanded}"><span class="ubt-chevron ${expanded?"open":""}">▸</span><span class="unit-name">${esc(u.unit)}</span><span class="ubt-done">${done}/${u.cases.length}</span></button><div ${expanded?"":"hidden"} class="node-list">${u.nodes.map(n=>`<button type="button" class="ubt-node ${active&&state.current.node.id===n.id?"on":""}" data-action="node" data-unit="${esc(u.id)}" data-node="${esc(n.id)}"><span>${esc(n.label)}</span><span class="ubt-node-done">${u.cases.filter(c=>c.nodeId===n.id&&progress.solved.has(E.key(u.id,c.nodeId,c.diff))).length}/3</span></button>`).join("")}</div>`;
+    }).join("");
   }
-  checkReady();
-}
-
-function selectHyp(id){
-  if(state.submitted) return;
-  document.querySelectorAll('.hbt').forEach(b=>b.classList.remove('sel'));
-  document.getElementById('hy_'+id)?.classList.add('sel');
-  state.selectedHyp = id;
-  checkReady();
-}
-
-function selectLinker(val){
-  if(state.submitted) return;
-  state.selectedLinker = val;
-  checkReady();
-}
-
-function checkReady(){
-  const ok = state.selectedClues.size>0 && state.selectedHyp && state.selectedLinker!==null && state.selectedLinker!=='';
-  const btn = document.getElementById('submitBtn');
-  if(btn) btn.disabled=!ok;
-}
-
-// ════════════════════════════════════════════════════
-//  SUBMIT
-// ════════════════════════════════════════════════════
-function submitAnswer(){
-  if(state.submitted) return;
-  state.submitted = true;
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===state.activeUnit);
-  const cs = unit?.cases.find(c=>c.nodeId===state.activeNodeId&&c.diff===state.difficulty);
-  if(!cs) return;
-
-  const key = unit.id+'_'+state.activeNodeId+'_'+state.difficulty;
-  const correctHyp = cs.hypotheses.find(h=>h.correct);
-  const isHypOk = state.selectedHyp===correctHyp?.id;
-  const linkerIdx = parseInt(state.selectedLinker);
-  const isLinkerOk = cs.linkerOptions[linkerIdx]?.correct===true;
-  const fakeIds = cs.clues.filter(c=>!c.real).map(c=>c.id);
-  const badClues = [...state.selectedClues].filter(id=>fakeIds.includes(id));
-  const isFullOk = isHypOk && isLinkerOk && badClues.length===0;
-
-  // ニセ手がかりを視覚的に示す
-  badClues.forEach(id=>{
-    document.getElementById('cl_'+id)?.classList.add('fake');
-  });
-
-  if(isFullOk && !state.solvedSet.has(key)){
-    state.score++;
-    state.solvedSet.add(key);
-    document.getElementById('scoreNum').textContent=state.score;
-    saveProgress();
-    renderSidebar();
+  function home(focus=false){
+    state.current=null;state.expanded=null;
+    el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;
+    el("caseScreen").innerHTML="";
+    el("unitCards").innerHTML=(UNITS[state.grade]||[]).map(u=>{
+      const done=u.cases.filter(c=>progress.solved.has(E.key(u.id,c.nodeId,c.diff))).length;
+      return `<button type="button" class="unit-card" data-action="unit" data-unit="${esc(u.id)}"><span class="unit-title">${esc(u.unit)}</span><span class="unit-detail">${u.nodes.length}小単元・${u.cases.length}事件</span><span class="unit-progress">${done}/${u.cases.length} 解決</span><span class="unit-meter" aria-hidden="true"><span style="width:${done/u.cases.length*100}%"></span></span></button>`;
+    }).join("");
+    renderSidebar();if(focus)el("homeTitle").focus();
   }
-
-  const resultArea = document.getElementById('resultArea');
-  let wrongMsg='';
-  if(!isHypOk) wrongMsg+=`<p>⚠️ <strong>結論の選択が違います。</strong>正しい結論は「${cs.hypotheses.find(h=>h.correct)?.text}」です。</p>`;
-  if(!isLinkerOk) wrongMsg+=`<p>⚠️ <strong>根拠のつなぎ方に問題があります。</strong>正しい根拠を確認しよう。</p>`;
-  if(badClues.length>0) wrongMsg+=`<p>⚠️ <strong>ニセの手がかり（赤枠）を選んでしまいました。</strong>結論に本当に関係するか確かめよう。</p>`;
-
-  resultArea.innerHTML=`
-    <div class="result ${isFullOk?'ok':'ng'}">
-      <div class="res-hdr">
-        <div class="res-ico">${isFullOk?'✅':'❌'}</div>
-        <div class="res-ttl">${isFullOk?'事件解決！ 完璧な推理だ！':'推理ミス…もう一度考えよう'}</div>
-      </div>
-      <div class="res-exp">${isFullOk?cs.explanation:wrongMsg}</div>
-      <div class="res-logic"><strong>// 正しい推理の流れ：</strong><br><br>${cs.logic.replace(/\n/g,'<br>')}</div>
-      <button class="btn-next" onclick="nextAction(${isFullOk},${state.difficulty})">${isFullOk&&state.difficulty<3?'▶ 次の難易度に挑戦':'▶ もう一度挑戦する'}</button>
-    </div>`;
-
-  document.getElementById('submitBtn').disabled=true;
-  resultArea.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function nextAction(wasOk, prevDiff){
-  if(wasOk && prevDiff<3){
-    setDiff(prevDiff+1);
-  } else {
-    setDiff(prevDiff);
+  function pick(unit,node,diff=1){
+    const item=E.list(UNITS,state.grade).find(x=>x.unit.id===unit&&(!node||x.node.id===node)&&x.case.diff===diff);
+    if(!item)return;
+    state.current=item;state.expanded=unit;state.clues=new Set();state.hypothesis=null;state.reasoning=null;
+    state.ho=E.shuffle(item.case.hypotheses.length);state.ro=E.shuffle(item.case.linkerOptions.length);
+    state.locked=false;state.revealed=false;
+    el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;
+    renderCase();renderSidebar();
+    el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
   }
-}
-
-// ════════════════════════════════════════════════════
-//  HINT
-// ════════════════════════════════════════════════════
-function showHint(){
-  const units = UNITS[state.grade]||[];
-  const unit = units.find(u=>u.id===state.activeUnit);
-  const cs = unit?.cases.find(c=>c.nodeId===state.activeNodeId&&c.diff===state.difficulty);
-  if(!cs) return;
-  document.getElementById('hintText').textContent=cs.hint;
-  document.getElementById('hintModal').classList.add('open');
-}
-function closeHint(){ document.getElementById('hintModal').classList.remove('open'); }
-document.getElementById('hintModal').addEventListener('click',function(e){if(e.target===this)closeHint();});
-
-init();
+  function choiceButton(kind,id,content,selected=false){return `<button type="button" class="hbt ${selected?"sel":""}" data-action="${kind}" data-choice="${esc(id)}" aria-pressed="${selected}"><span class="hradio" aria-hidden="true"></span><span class="htxt">${esc(content)}</span></button>`;}
+  function renderCase(){
+    const item=state.current,c=item.case,u=item.unit,n=item.node,d=c.diff;
+    el("caseScreen").innerHTML=`<div class="case-hdr"><div class="case-badge">CASE FILE</div><div class="case-meta"><h2 id="caseTitle" tabindex="-1">${esc(u.unit)}</h2><div class="case-sub">${esc(n.label)} ・ ${esc(difficulty[d])}${progress.solved.has(item.id)?" ・ 解決済み":""}</div></div></div>
+    <div class="diff-bar" aria-label="難易度">${[1,2,3].map(i=>`<button type="button" class="dbt lv${i} ${i===d?"on":""}" data-action="difficulty" data-diff="${i}" aria-pressed="${i===d}">${esc(difficulty[i])}</button>`).join("")}</div>
+    <div class="node-tabs" aria-label="小単元">${u.nodes.map(x=>`<button type="button" class="ntab ${x.id===n.id?"on":""}" data-action="node" data-unit="${esc(u.id)}" data-node="${esc(x.id)}" aria-pressed="${x.id===n.id}">${esc(x.label)}</button>`).join("")}</div>
+    <section class="inc-file"><div class="file-tab"><span class="ftdot"></span><h3 class="ftxt">事件の概要</h3></div><div class="file-body"><div class="story">${esc(c.story)}</div></div></section>
+    ${item.grade===6&&u.id==="g6_10"?'<p class="safety-note">この事件は観察・実験の記録を読む学習です。薬品や正体の分からない液体を自分で触ったり、混ぜたり、加熱したりしないでください。学校での実験は先生の指示に従おう。</p>':""}
+    <h3 class="sec-title">1. 手がかりを選ぼう（複数選択）</h3><p class="choice-help">結論を説明するために必要な証拠をすべて選ぼう。事実でも、今回の結論に関係しないことがあるよ。</p><div class="clue-grid">${c.clues.map(cl=>`<button type="button" class="ccard" data-action="clue" data-choice="${esc(cl.id)}" aria-pressed="false"><span class="cicon" aria-hidden="true">${esc(cl.icon)}</span><span class="clbl">${esc(cl.label)}</span><span class="ctxt">${esc(cl.text)}</span></button>`).join("")}</div>
+    <h3 class="sec-title">2. 結論を選ぼう</h3><div class="hyp-list">${state.ho.map(i=>choiceButton("hyp",c.hypotheses[i].id,c.hypotheses[i].text)).join("")}</div>
+    <section class="linker"><h3 class="lnk-title">3. 根拠をつなごう</h3><p class="lnk-q">${esc(c.linkerQuestion)}</p><div class="reason-list">${state.ro.map(i=>choiceButton("reason",i,c.linkerOptions[i].text)).join("")}</div></section>
+    <p class="choice-help" id="selectionStatus" aria-live="polite"></p><div class="btn-row"><button type="button" class="btn-submit" id="submitBtn" data-action="submit" disabled>推理を提出する</button><button type="button" class="btn-hint" data-action="hint">ヒント</button></div><div id="resultArea"></div>`;
+    sync();
+  }
+  function sync(){
+    if(!state.current)return;
+    document.querySelectorAll("#caseScreen [data-choice]").forEach(btn=>{
+      const a=btn.dataset.action,v=btn.dataset.choice;
+      const selected=a==="clue"?state.clues.has(v):a==="hyp"?state.hypothesis===v:state.reasoning===Number(v);
+      btn.classList.toggle("sel",selected);btn.setAttribute("aria-pressed",String(selected));btn.disabled=state.locked;
+    });
+    const ready=state.clues.size>0&&state.hypothesis!==null&&state.reasoning!==null;
+    el("selectionStatus").textContent=`証拠 ${state.clues.size}枚・結論 ${state.hypothesis!==null?"選択済み":"未選択"}・根拠 ${state.reasoning!==null?"選択済み":"未選択"}`;
+    el("submitBtn").disabled=state.locked||!ready;
+  }
+  function showResult(html){el("resultArea").innerHTML=html;el("resultTitle").focus({preventScroll:true});el("resultArea").scrollIntoView({block:"nearest"});}
+  function reviewHTML(c){return `<div class="res-exp">${esc(c.explanation)}</div><div class="res-logic"><strong>正しい推理の流れ</strong><p>${esc(c.logic).replace(/\n/g,"<br>")}</p></div>`;}
+  function submit(){
+    if(state.locked||el("submitBtn").disabled)return;
+    const item=state.current,c=item.case,r=E.assess(c,{clues:state.clues,hypothesis:state.hypothesis,reasoning:state.reasoning});
+    state.locked=true;sync();
+    if(r.ok){
+      if(!progress.solved.has(item.id)){progress.solved.add(item.id);const saved=E.save(storage,progress.solved);if(!saved.saved)notice("記録を保存できませんでした。この画面では解決件数を確認できます。");else if(!saved.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");score();renderSidebar();}
+      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${reviewHTML(c)}<div class="btn-row"><button type="button" class="btn-next" data-action="next">${E.next(UNITS,item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
+    }else{
+      const messages=[r.missing.length?"結論を支えるために、まだ必要な証拠があるよ。":"",r.extra.length?"今回の結論には必要ない証拠が含まれているよ。":"",!r.hypothesis?"選んだ結論と証拠の関係を見直そう。":"",!r.reasoning?"証拠から結論へ、理由のつなぎ方を見直そう。":""].filter(Boolean);
+      showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
+    }
+  }
+  function selectGrade(g){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(true);}
+  function handle(e){
+    const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
+    const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="grade"){selectGrade(Number(d.grade));return;}
+    if(a==="home"){home(true);return;}
+    if(a==="sidebar"){state.sidebar=!state.sidebar;el("sidebar").classList.toggle("collapsed",!state.sidebar);el("sidebar").inert=!state.sidebar;btn.setAttribute("aria-expanded",String(state.sidebar));btn.textContent=state.sidebar?"◀":"▶";return;}
+    if(a==="expand"){state.expanded=state.expanded===d.unit?null:d.unit;renderSidebar();const replacement=[...el("sidebar").querySelectorAll("[data-action=expand]")].find(x=>x.dataset.unit===d.unit);replacement?.focus();return;}
+    if(a==="unit"||a==="node"){pick(d.unit,d.node);return;}
+    if(!item)return;
+    if(a==="difficulty"){pick(item.unit.id,item.node.id,Number(d.diff));return;}
+    if(a==="hint"){el("hintText").textContent=item.case.hint;el("hintModal").showModal();return;}
+    if(a==="close-hint"){el("hintModal").close();return;}
+    if(a==="next"){const n=E.next(UNITS,item);if(n)pick(n.unit.id,n.node.id,n.case.diff);else home(true);return;}
+    if(a==="retry"){state.locked=false;el("resultArea").innerHTML="";sync();el("submitBtn").focus();return;}
+    if(a==="review"){state.revealed=true;showResult(`<section class="result"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件の解説</h3>${reviewHTML(item.case)}<button type="button" class="btn-next" data-action="restart">最初から挑戦</button></section>`);return;}
+    if(a==="restart"){pick(item.unit.id,item.node.id,item.case.diff);return;}
+    if(state.locked)return;
+    if(a==="clue"){if(state.clues.has(d.choice))state.clues.delete(d.choice);else state.clues.add(d.choice);sync();}
+    else if(a==="hyp"){state.hypothesis=d.choice;sync();}
+    else if(a==="reason"){state.reasoning=Number(d.choice);sync();}
+    else if(a==="submit")submit();
+  }
+  document.addEventListener("click",handle);score();home();if(progress.issues.length)notice(progress.issues.join(" "));
+})(UNITS,Engine);
 </script>
 </body>
 </html>
