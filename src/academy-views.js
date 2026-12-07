@@ -3,7 +3,7 @@ const AcademyViews=(function makeAcademyViews(){
  const btn=(action,content,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${content}</button>`;
  const section=(title,sub,body)=>`<section class="academy-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE DETECTIVE ACADEMY</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(sub)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function rankCard(s){return `<div class="rank-card"><div class="rank-emblem" aria-hidden="true">S<span>DA</span></div><div class="rank-info"><span class="eyebrow">CURRENT RANK</span><strong>${esc(s.rank.current.name)}</strong><p>${s.rank.next?`次の階級「${esc(s.rank.next.name)}」まであと${s.rank.next.at-s.solved}件`:"最高階級に到達！"}</p><div class="rank-meter"><span style="width:${s.rank.percent}%"></span></div></div><div class="rank-count"><b>${s.solved}</b><span> / ${s.total} 事件</span></div></div>`;}
- function dashboard(s,collection,simulationCount=0){return rankCard(s)+`<div class="academy-modes">${[
+ function dashboard(s,collection,simulationCount=0,fieldCount=0){return rankCard(s)+`<div class="academy-modes">${[
  ["standard","01","事件捜査",`小3〜6の${s.total}事件`,`${s.solved}/${s.total}`],
  ["missions","02","特別捜査","複数の証拠をつなぐ長編事件",`${s.mission}/${Academy.data.missions.length}`],
  ["labs","03","科学鑑定室","条件を変え、結果を比較する",`${s.lab}/${Academy.data.labs.length}`],
@@ -11,7 +11,8 @@ const AcademyViews=(function makeAcademyViews(){
  ["teacher","05","授業・教材","事件を共有・印刷して話し合う","教師向け"],
  ["collection","06","科学捜査図鑑","知識・器具・特別事件を集める",collection?`${collection.done}/${collection.total}`:"図鑑"],
  ["simulations","07","体験型科学鑑定","条件を操作して結果を記録する",`${simulationCount}/4`],
- ["settings","08","表示設定","大きな文字・高コントラスト","表示調整"]
+ ["field-list","08","現場捜査","場所を調べて証拠を発見する",`${fieldCount}/5`],
+ ["settings","09","表示設定","大きな文字・高コントラスト","表示調整"]
  ].map(([id,n,title,sub,stat])=>`<button type="button" class="mode-card" data-action="mode" data-mode="${id}"><span class="mode-number">${n}</span><span class="mode-title">${title}</span><span class="mode-sub">${sub}</span><span class="mode-foot">${stat}<span aria-hidden="true">→</span></span></button>`).join("")}</div>`;}
  function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
