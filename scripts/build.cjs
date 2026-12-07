@@ -4,7 +4,7 @@ const compile=function compile(read){
   if(manifest.schemaVersion!==1||!Array.isArray(manifest.packs)||!manifest.packs.length)throw Error("Unsupported pack schema");
   for(const pack of manifest.packs){if(pack.access!=="free")throw Error("Non-free content cannot be included in a public bundle: "+pack.id);if(!/^data\/[a-z0-9_-]+\.json$/.test(pack.path))throw Error("Invalid pack path");if(Object.hasOwn(data,pack.grade))throw Error("Duplicate grade: "+pack.grade);data[pack.grade]=JSON.parse(read(pack.path));}
   const academy=JSON.parse(read("data/academy.json"));
-  const modules=["catalog","scoring","progress","session","routes","views","academy","academy-views","app","pwa"].map(x=>read("src/"+x+".js").trim());
+  const modules=["catalog","scoring","progress","session","routes","views","academy","drafts","academy-views","app","pwa"].map(x=>read("src/"+x+".js").trim());
   const safe=value=>JSON.stringify(value).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const js="(function(){\n\"use strict\";\nconst PACKS = "+safe(manifest)+";\nconst UNITS = "+safe(data)+";\nconst ACADEMY = "+safe(academy)+";\n"+modules.join("\n\n")+"\n})();";
   if(/<\/script/i.test(js))throw Error("Unsafe closing script tag");

@@ -4,11 +4,11 @@
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false;
-  const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");};
+  const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
-    if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy);
+    if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
@@ -37,7 +37,7 @@
   }
   function openCase(item,writeRoute=true){
     if(!item||item.access!=="free")return;
-    Investigation.start(state,item);mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
+    Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
     el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
     el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
   }
@@ -76,21 +76,23 @@
     if(a==="mode"){openMode(d.mode);return;}
     if(a==="open-case"){openCase(catalog.get(d.id));return;}
     if(a==="setting"){if(!Object.hasOwn(academy.settings,d.id))return;academy.settings[d.id]=!academy.settings[d.id];saveAcademy();applySettings();renderMode();return;}
-    if(a==="mission-start"){missionState=Academy.startMission(d.id);if(missionState)openMode("mission");return;}
-    if(a==="lab-start"){labState=Academy.startLab(d.id);if(labState)openMode("lab");return;}
+    if(a==="mission-start"||a==="mission-reset"){missionState=a==="mission-reset"?Academy.startMission(d.id):Drafts.mission(storage,d.id);if(missionState){if(a==="mission-reset"&&!Drafts.missionClear(storage,missionState))notice("途中記録を更新できませんでした。");openMode("mission");}return;}
+    if(a==="lab-start"||a==="lab-reset"){labState=a==="lab-reset"?Academy.startLab(d.id):Drafts.lab(storage,d.id);if(labState){if(a==="lab-reset"&&!Drafts.labClear(storage,labState))notice("途中記録を更新できませんでした。");openMode("lab");}return;}
     if(mode==="mission"&&missionState&&a.startsWith("mission-")){
       const m=missionState,stage=m.mission.stages[m.index];if(m.done)return;
       if(a==="mission-evidence"&&!m.passed&&stage.records.some(x=>x.id===d.id)){if(m.selected.has(d.id))m.selected.delete(d.id);else m.selected.add(d.id);m.message="";}
       else if(a==="mission-answer"&&!m.passed&&stage.options.some(x=>x.id===d.id)){m.answer=d.id;m.message="";}
       else if(a==="mission-submit"&&!m.passed&&m.selected.size&&m.answer){const r=Academy.evaluate(stage,m.selected,m.answer);m.passed=r.ok;m.message=r.ok?"この段階の推理に成功！":[r.missing?"必要な証拠がまだあるよ。":"",r.extra?"今回の問いに関係しない証拠を見直そう。":"",!r.answerOk?"結論をもう一度考えよう。":""].filter(Boolean).join(" ");}
-      else if(a==="mission-next"&&Academy.nextStage(m)&&m.done){if(!academy.missions.includes(m.mission.id))academy.missions.push(m.mission.id);saveAcademy();}
+      else if(a==="mission-next"&&Academy.nextStage(m)&&m.done){if(!academy.missions.includes(m.mission.id))academy.missions.push(m.mission.id);if(saveAcademy()){if(!Drafts.missionClear(storage,m))notice("完了しましたが、途中記録を整理できませんでした。");}else Drafts.missionSave(storage,m);}
+      if(!m.done&&!Drafts.missionSave(storage,m))notice("途中の捜査を保存できませんでした。");
       renderMode();return;
     }
     if(mode==="lab"&&labState&&a.startsWith("lab-")){
       const l=labState;if(l.passed)return;
       if(a==="lab-observe"&&l.lab.runs.some(x=>x.id===d.id)){l.observed.add(d.id);l.message="";}
       else if(a==="lab-answer"&&/^\d+$/.test(d.id)&&l.lab.options[Number(d.id)]){l.choice=Number(d.id);l.message="";}
-      else if(a==="lab-submit"&&l.choice!==null){l.passed=Academy.evaluateLab(l);l.message=l.passed?"鑑定完了！":!l.lab.required.every(x=>l.observed.has(x))?"比較するための観察記録が足りないよ。":"観察した条件と結果をもう一度比べよう。";if(l.passed){if(!academy.labs.includes(l.lab.id))academy.labs.push(l.lab.id);saveAcademy();}}
+      else if(a==="lab-submit"&&l.choice!==null){l.passed=Academy.evaluateLab(l);l.message=l.passed?"鑑定完了！":!l.lab.required.every(x=>l.observed.has(x))?"比較するための観察記録が足りないよ。":"観察した条件と結果をもう一度比べよう。";if(l.passed){if(!academy.labs.includes(l.lab.id))academy.labs.push(l.lab.id);if(saveAcademy()){if(!Drafts.labClear(storage,l))notice("完了しましたが、途中記録を整理できませんでした。");}else Drafts.labSave(storage,l);}}
+      if(!l.passed&&!Drafts.labSave(storage,l))notice("途中の鑑定を保存できませんでした。");
       renderMode();return;
     }
     if(a==="sidebar"){state.sidebar=!state.sidebar;el("sidebar").classList.toggle("collapsed",!state.sidebar);el("sidebar").inert=!state.sidebar;btn.setAttribute("aria-expanded",String(state.sidebar));btn.textContent=state.sidebar?"◀":"▶";return;}
@@ -100,6 +102,7 @@
     if(a==="close-share"){el("shareModal").close();return;}
     if(a==="copy-link"){const input=el("shareUrl");input.focus();input.select();const status=el("copyStatus");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(input.value).then(()=>{status.textContent="コピーしました。";}).catch(()=>{status.textContent="選択されたURLをコピーしてください。";});}else{status.textContent="選択されたURLをコピーしてください。";}return;}
     if(!item)return;
+    if(a==="board-up"||a==="board-down"||a==="board-remove"){const draft=state.boardDraft;const changed=a==="board-remove"?(!state.locked&&state.clues.has(d.id)&&Investigation.choose(state,"clue",d.id)):Drafts.move(draft,state.clues,d.id,a==="board-up"?-1:1);if(changed){if(!Drafts.boardSave(storage,item,draft))notice("推理ボードを保存できませんでした。");sync();const replacement=[...document.querySelectorAll("#boardSummary button[data-action]")].find(b=>b.dataset.action===a&&b.dataset.id===d.id&&!b.disabled);replacement?.focus({preventScroll:true});}return;}
     if(a==="worksheet"){answers=false;el("printSheet").innerHTML=AcademyViews.worksheet(item,false);el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("worksheetModal").showModal();return;}
     if(a==="worksheet-answers"){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
@@ -115,7 +118,9 @@
     if(state.locked)return;
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
-  document.addEventListener("click",handle);applySettings();if(loaded.warning)notice(loaded.warning);score();
+  document.addEventListener("click",handle);
+  document.addEventListener("input",e=>{const target=e.target;if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
+  applySettings();if(loaded.warning)notice(loaded.warning);score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats());el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));}});
