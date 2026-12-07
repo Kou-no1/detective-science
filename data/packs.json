@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "id": "elementary-grade5",
+      "grade": 5,
+      "title": "小学5年",
+      "access": "free",
+      "path": "data/grade5.json"
+    },
+    {
+      "id": "elementary-grade6",
+      "grade": 6,
+      "title": "小学6年",
+      "access": "free",
+      "path": "data/grade6.json"
+    }
+  ]
+}

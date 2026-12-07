@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理科捜査局 | Science Detective Academy</title>
+<style>
+<!-- STYLES -->
+</style>
+<meta name="theme-color" content="#080c14">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-hex">🔬</div>
+    <div class="logo-text">
+      <h1>理科捜査局</h1>
+      <p>SCIENCE DETECTIVE ACADEMY</p>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="grade-tabs" id="gradeTabs" aria-label="学年"></div>
+    <button type="button" class="home-btn" data-action="home">事件一覧</button><div class="score-box">解決 <span class="score-num" id="scoreNum">0</span></div>
+  </div>
+</header>
+<p class="storage-notice" id="storageNotice" role="status" hidden></p>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="sidebar-toggle-wrap">
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" data-action="sidebar" aria-label="単元選択の開閉" aria-controls="sidebar" aria-expanded="true">◀</button>
+    <div class="sidebar-toggle-label">単元を選択</div>
+  </div>
+  <main class="main" id="mainContent">
+    <div id="welcomeScreen">
+      <div class="welcome">
+        <div class="w-icon">🕵️</div>
+        <h2 id="homeTitle" tabindex="-1">理科の<span>「なぜ？」</span>を<br>推理で解き明かせ！</h2>
+        <p class="w-sub">実験結果という「証拠」から、正しい結論を導き出す。<br>それが本物の理科の考察だ。君は名探偵になれるか？</p>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-n">01</div>
+            <h3>🗂️ 事件ファイルを読む</h3>
+            <p>理科の実験で「謎の現象」が起きた。ストーリーで何が起きたのか確認しよう。</p>
+          </div>
+          <div class="how-card">
+            <div class="how-n">02</div>
+            <h3>🔍 手がかりを集める</h3>
+            <p>実験データから、結論を支える証拠を選ぼう。</p>
+          </div>
+          <div class="how-card">
+            <div class="how-n">03</div>
+            <h3>⚖️ 推理で結論を出す</h3>
+            <p>証拠と結論をつなぐ「根拠」を説明する。これが考察の核心だ！</p>
+          </div>
+        </div>
+        <div id="resumeCard" class="resume-card" hidden></div>
+        <h3 class="home-heading">学習する単元を選ぼう</h3><div class="home-grid" id="unitCards"></div>
+      </div>
+    </div>
+    <p id="appStatus" class="app-status" role="status"></p>
+    <div id="caseScreen" class="case-screen" hidden></div>
+  </main>
+</div>
+
+<dialog class="phase-dialog" id="hintModal" aria-labelledby="hintTitle"><h3 id="hintTitle">捜査官からのヒント</h3><p id="hintText"></p><button type="button" class="modal-close" data-action="close-hint">わかった！</button></dialog>
+<dialog class="phase-dialog" id="shareModal" aria-labelledby="shareTitle"><h3 id="shareTitle">事件へのリンク</h3><p>このURLを共有すると同じ事件を開けます。個人の学習記録は含まれません。</p><input id="shareUrl" class="share-field" aria-label="事件URL" readonly><div class="btn-row"><button type="button" class="modal-close" data-action="copy-link">コピー</button><button type="button" class="btn-hint" data-action="close-share">閉じる</button></div><p id="copyStatus" role="status"></p></dialog>
+<script>
+<!-- SCRIPTS -->
+</script>
+</body>
+</html>

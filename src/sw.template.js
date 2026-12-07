@@ -1,0 +1,13 @@
+// Generated release: __CACHE_VERSION__
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"__CACHE_VERSION__";
+const shell=new URL("./index.html",scope).href;
+const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"].map(p=>new URL(p,scope).href);
+const isShell=url=>url.origin===scope.origin&&(url.pathname===scope.pathname||url.pathname===new URL(shell).pathname);
+self.addEventListener("install",event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([shell,...assets].map(url=>new Request(url,{cache:"reload"})));})());});
+self.addEventListener("activate",event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});
+self.addEventListener("fetch",event=>{
+  if(event.request.method!=="GET")return;const url=new URL(event.request.url);
+  if(event.request.mode==="navigate"&&isShell(url)){
+    event.respondWith((async()=>{try{const response=await fetch(event.request);if(response.ok){try{const cache=await caches.open(CACHE);await cache.put(shell,response.clone());}catch{}}return response;}catch{const cached=await caches.match(shell,{cacheName:CACHE});return cached||new Response("オフラインの準備ができていません。最初はオンラインで開いてください。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});}})());
+  }else if(assets.includes(url.href)){event.respondWith((async()=>{const cached=await caches.match(event.request,{cacheName:CACHE});return cached||fetch(event.request);})());}
+});

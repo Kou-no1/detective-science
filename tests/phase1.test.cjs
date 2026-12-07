@@ -4,10 +4,13 @@ const path=require('node:path');
 const vm=require('node:vm');
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const extract=(name)=>{const match=source.match(new RegExp('// '+name+' START\\n([\\s\\S]*?)\\n// '+name+' END'));assert.ok(match,name+' marker');return match[1];};
+const {build}=require('../scripts/build.cjs');
+const {data:UNITS,manifest}=build(true);
 const context=vm.createContext({});
-const {UNITS,Engine}=vm.runInContext(extract('DATA')+'\\n'+extract('ENGINE')+'\\n;({UNITS,Engine})',context);
+const read=name=>fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8');
+const {Catalog,Scoring,ProgressStore}=vm.runInContext(['catalog','scoring','progress'].map(read).join('\n')+'\n;({Catalog,Scoring,ProgressStore})',context);
+const Engine={...Catalog,...Scoring,...ProgressStore,next:(data,current)=>Catalog.create(data,manifest).next(current)};
+const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const runTests=function runTests(E,data){
   let checks=0;function check(value,msg){checks++;if(!value)throw Error(msg);}
   const all=E.list(data),valid=new Set(all.map(x=>x.id));
