@@ -89,7 +89,7 @@
     if(a==="grade"){selectGrade(Number(d.grade));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
-    if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.create(d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.done&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
+    if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
     if(mode==="field"&&fieldState&&["field-find","field-select","field-answer","field-loss","field-measure","field-submit","field-next"].includes(a)){
       const s=fieldState;if(a==="field-find")Field.find(s,d.id);else if(a==="field-select")Field.choose(s,d.id);else if(a==="field-answer")Field.answer(s,d.id);else if(a==="field-loss")Field.selectLoss(s,Number(d.id));else if(a==="field-measure")Field.measure(s);else if(a==="field-submit")Field.submit(s);else if(a==="field-next"){if(Field.advance(s)&&s.done&&!academy.missions.includes(s.mission.id)){academy.missions.push(s.mission.id);saveAcademy();}}
       if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;
