@@ -4,7 +4,7 @@ const AcademyViews=(function makeAcademyViews(){
  const section=(title,sub,body)=>`<section class="academy-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE DETECTIVE ACADEMY</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(sub)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function rankCard(s){return `<div class="rank-card"><div class="rank-emblem" aria-hidden="true">S<span>DA</span></div><div class="rank-info"><span class="eyebrow">CURRENT RANK</span><strong>${esc(s.rank.current.name)}</strong><p>${s.rank.next?`次の階級「${esc(s.rank.next.name)}」まであと${s.rank.next.at-s.solved}件`:"最高階級に到達！"}</p><div class="rank-meter"><span style="width:${s.rank.percent}%"></span></div></div><div class="rank-count"><b>${s.solved}</b><span> / ${s.total} 事件</span></div></div>`;}
  function dashboard(s){return rankCard(s)+`<div class="academy-modes">${[
- ["standard","01","事件捜査",`教科書に沿った${s.total}事件`,`${s.solved}/${s.total}`],
+ ["standard","01","事件捜査",`小3〜6の${s.total}事件`,`${s.solved}/${s.total}`],
  ["missions","02","特別捜査","複数の証拠をつなぐ長編事件",`${s.mission}/${Academy.data.missions.length}`],
  ["labs","03","科学鑑定室","条件を変え、結果を比較する",`${s.lab}/${Academy.data.labs.length}`],
  ["records","04","捜査記録・勲章","進み具合・復習・獲得した勲章",`${s.badges.filter(b=>b.earned).length}/${s.badges.length}`],
