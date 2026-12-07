@@ -1,0 +1,772 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "knowledge-g3_01",
+      "kind": "knowledge",
+      "ref": "g3_01",
+      "category": "physics",
+      "title": "じしゃくの力",
+      "summary": "磁石は鉄などを引きつける。異なる極は引き合い、同じ極はしりぞけ合う。",
+      "observe": "材質の違う物を比べる。磁石を口に入れない。",
+      "keywords": [
+        "磁石",
+        "N極",
+        "S極"
+      ]
+    },
+    {
+      "id": "knowledge-g3_02",
+      "kind": "knowledge",
+      "ref": "g3_02",
+      "category": "physics",
+      "title": "光の道すじとかげ",
+      "summary": "同じ空気中で光はおおむね直進する。物が光をさえぎると反対側にかげができる。",
+      "observe": "光源の向きとかげの向きを比べる。太陽を直接見ない。",
+      "keywords": [
+        "光",
+        "直進",
+        "影"
+      ]
+    },
+    {
+      "id": "knowledge-g3_03",
+      "kind": "knowledge",
+      "ref": "g3_03",
+      "category": "physics",
+      "title": "音を生むふるえ",
+      "summary": "音は物のふるえが空気などを通して伝わる現象。同じ物ではふるえの大きさと音の大きさに関係がある。",
+      "observe": "音を出す前後のゴムひもを観察する。耳の近くで大きな音を出さない。",
+      "keywords": [
+        "音",
+        "振動",
+        "ふるえ"
+      ]
+    },
+    {
+      "id": "knowledge-g3_04",
+      "kind": "knowledge",
+      "ref": "g3_04",
+      "category": "physics",
+      "title": "風とゴムの力",
+      "summary": "風には物を動かす働きがあり、のばしたゴムには元に戻ろうとする働きがある。",
+      "observe": "同じ模型車と床で、調べる条件を一つだけ変える。",
+      "keywords": [
+        "風",
+        "ゴム",
+        "力"
+      ]
+    },
+    {
+      "id": "knowledge-g3_05",
+      "kind": "knowledge",
+      "ref": "g3_05",
+      "category": "life",
+      "title": "こん虫の体と成長",
+      "summary": "成虫の体は頭・むね・はらに分かれ、むねに6本のあしがある。成長にはさなぎになる種類とならない種類がいる。",
+      "observe": "チョウとバッタの体や成長記録を比べる。生き物を傷つけない。",
+      "keywords": [
+        "昆虫",
+        "幼虫",
+        "さなぎ",
+        "成虫"
+      ]
+    },
+    {
+      "id": "knowledge-g3_06",
+      "kind": "knowledge",
+      "ref": "g3_06",
+      "category": "life",
+      "title": "植物の育ち方",
+      "summary": "ホウセンカなどは種から芽を出し、根・くき・葉をもつ。花がさいた後、実や次の種ができる。",
+      "observe": "同じ株の長さや葉の数を日を変えて記録する。",
+      "keywords": [
+        "種",
+        "根",
+        "茎",
+        "葉",
+        "花"
+      ]
+    },
+    {
+      "id": "knowledge-g3_07",
+      "kind": "knowledge",
+      "ref": "g3_07",
+      "category": "life",
+      "title": "生き物とすみか",
+      "summary": "生き物は食べ物、水、光、温度など周囲の環境と関わっている。",
+      "observe": "花だんや落ち葉の周りを同じ時間・広さで観察する。一度の結果で断定しない。",
+      "keywords": [
+        "環境",
+        "すみか",
+        "観察"
+      ]
+    },
+    {
+      "id": "knowledge-g3_08",
+      "kind": "knowledge",
+      "ref": "g3_08",
+      "category": "matter",
+      "title": "形・体積・重さ",
+      "summary": "物の量が変わらなければ形を変えても質量は変わらない。同じ体積でも材質によって質量は異なることがある。",
+      "observe": "ねん土の形を変える前後や、同じ体積の別の材質を比べる。",
+      "keywords": [
+        "質量",
+        "重さ",
+        "体積",
+        "材質"
+      ]
+    },
+    {
+      "id": "knowledge-g3_09",
+      "kind": "knowledge",
+      "ref": "g3_09",
+      "category": "physics",
+      "title": "電気の通り道",
+      "summary": "回路がつながると電流が流れ、豆電球が点く。鉄などは電気を通す。",
+      "observe": "先生と教材用回路を使う。乾電池の両端を直接つながない。",
+      "keywords": [
+        "回路",
+        "乾電池",
+        "豆電球"
+      ]
+    },
+    {
+      "id": "knowledge-g3_10",
+      "kind": "knowledge",
+      "ref": "g3_10",
+      "category": "earth",
+      "title": "日なたと日かげ",
+      "summary": "日光が地面を温める。日なたと日かげでは温度や湿り気に違いが生じることがある。",
+      "observe": "同じ時刻、同じ種類の地面で温度を比べる。太陽を直接見ない。",
+      "keywords": [
+        "太陽",
+        "地面",
+        "日なた",
+        "かげ"
+      ]
+    },
+    {
+      "id": "knowledge-g4_01",
+      "kind": "knowledge",
+      "ref": "g4_01",
+      "category": "matter",
+      "title": "空気と水の圧縮",
+      "summary": "閉じ込めた空気は圧縮しやすい。水は空気に比べ非常に圧縮しにくい。",
+      "observe": "先生の用意した専用器具で体積を比較する。密閉容器を無理に押さない。",
+      "keywords": [
+        "空気",
+        "水",
+        "圧縮",
+        "体積"
+      ]
+    },
+    {
+      "id": "knowledge-g4_02",
+      "kind": "knowledge",
+      "ref": "g4_02",
+      "category": "matter",
+      "title": "温度と体積",
+      "summary": "多くの物質は温度によって体積が変わる。外圧がほぼ一定なら空気を温めると膨張する。水には温度範囲による例外もある。",
+      "observe": "先生の実験記録で温める前後を比べる。硬い密閉容器を加熱しない。",
+      "keywords": [
+        "温度",
+        "体積",
+        "熱膨張"
+      ]
+    },
+    {
+      "id": "knowledge-g4_03",
+      "kind": "knowledge",
+      "ref": "g4_03",
+      "category": "physics",
+      "title": "電流とモーター",
+      "summary": "教材用の直流モーターでは電池の向きを逆にすると電流と回転の向きが変わる。",
+      "observe": "先生と規格に合った器具で比較する。電池の両端を直接つながない。",
+      "keywords": [
+        "電流",
+        "モーター",
+        "回路"
+      ]
+    },
+    {
+      "id": "knowledge-g4_04",
+      "kind": "knowledge",
+      "ref": "g4_04",
+      "category": "matter",
+      "title": "水の三つのすがた",
+      "summary": "水は固体（氷）、液体、気体（水蒸気）に状態変化する。湯気は水蒸気が冷えてできた小さな水滴。",
+      "observe": "冷たい容器の外の水滴を観察し、空気中の水蒸気との関係を考える。",
+      "keywords": [
+        "蒸発",
+        "凝結",
+        "氷",
+        "水蒸気"
+      ]
+    },
+    {
+      "id": "knowledge-g4_05",
+      "kind": "knowledge",
+      "ref": "g4_05",
+      "category": "life",
+      "title": "骨・関節・筋肉",
+      "summary": "骨は体を支え、関節は骨どうしをつなぐ。筋肉が縮んで骨を引くことなどにより体が動く。",
+      "observe": "腕の模型や自然な曲げ伸ばしを観察する。無理に関節を動かさない。",
+      "keywords": [
+        "骨格",
+        "関節",
+        "筋肉"
+      ]
+    },
+    {
+      "id": "knowledge-g4_06",
+      "kind": "knowledge",
+      "ref": "g4_06",
+      "category": "life",
+      "title": "季節と生き物",
+      "summary": "植物の成長や動物の活動は季節や気温によって変化する。冬を越す姿は種類によって異なる。",
+      "observe": "同じ植物や場所を季節ごとに観察し、気温と一緒に記録する。",
+      "keywords": [
+        "春夏秋冬",
+        "冬芽",
+        "成長"
+      ]
+    },
+    {
+      "id": "knowledge-g4_07",
+      "kind": "knowledge",
+      "ref": "g4_07",
+      "category": "earth",
+      "title": "雨水の行方",
+      "summary": "雨水は地面の傾きに沿って低い場所へ集まり、一部はしみ込む。土の粒やすき間などでしみ込みやすさが変わる。",
+      "observe": "安全な場所で高低と土を観察する。増水した川や水路に近づかない。",
+      "keywords": [
+        "雨水",
+        "地面",
+        "浸透"
+      ]
+    },
+    {
+      "id": "knowledge-g4_08",
+      "kind": "knowledge",
+      "ref": "g4_08",
+      "category": "earth",
+      "title": "一日の気温",
+      "summary": "気温は空気の温度で、時刻や天気によって変化する。晴れた日には昼過ぎに高くなることが多い。",
+      "observe": "直射日光を避け風通しのよい場所で、同じ高さ・方法で記録する。",
+      "keywords": [
+        "温度計",
+        "気温",
+        "晴れ"
+      ]
+    },
+    {
+      "id": "knowledge-g4_09",
+      "kind": "knowledge",
+      "ref": "g4_09",
+      "category": "earth",
+      "title": "月と星の観察",
+      "summary": "月や星の見える位置は時間とともに変わる。星には見かけの色や明るさの違いがある。星座の並びは短時間ではほぼ同じ。",
+      "observe": "同じ場所から時刻と方角を記録する。夜は大人と安全に観察する。",
+      "keywords": [
+        "月",
+        "星",
+        "星座",
+        "方角"
+      ]
+    },
+    {
+      "id": "knowledge-g4_10",
+      "kind": "knowledge",
+      "ref": "g4_10",
+      "category": "matter",
+      "title": "熱の伝わり方",
+      "summary": "金属では熱が高温の部分から低温の部分へ伝わる。水や空気では温度差による流れが熱を運ぶこともある。",
+      "observe": "先生の観察記録で温まった順番や水・空気の動きを比べる。熱い器具に触れない。",
+      "keywords": [
+        "熱",
+        "伝導",
+        "対流"
+      ]
+    },
+    {
+      "id": "knowledge-g5_01",
+      "kind": "knowledge",
+      "ref": "g5_01",
+      "category": "earth",
+      "title": "雲の動きと天気",
+      "summary": "雲の量や種類、動きは天気を予想する手がかり。日本付近では雲が西から東に移動することが多いが例外もある。",
+      "observe": "時刻の異なる気象衛星画像を比較する。雲量だけで雨を断定しない。",
+      "keywords": [
+        "雲",
+        "気象",
+        "天気",
+        "衛星"
+      ]
+    },
+    {
+      "id": "knowledge-g5_02",
+      "kind": "knowledge",
+      "ref": "g5_02",
+      "category": "life",
+      "title": "発芽と植物の成長",
+      "summary": "種子の発芽には一般に水・適した温度・空気（酸素）が必要。光の条件は種類によって異なる。成長には日光、水、養分などが関わる。",
+      "observe": "同じ種類の種子で一つの条件を変え、ほかをそろえる。",
+      "keywords": [
+        "発芽",
+        "種子",
+        "条件制御",
+        "養分"
+      ]
+    },
+    {
+      "id": "knowledge-g5_03",
+      "kind": "knowledge",
+      "ref": "g5_03",
+      "category": "life",
+      "title": "メダカの卵",
+      "summary": "メダカは受精卵の中で体のつくりが発達し、やがてふ化する。発達の速さは温度などで変わる。",
+      "observe": "先生と顕微鏡などで観察し、日ごとの変化を記録する。",
+      "keywords": [
+        "メダカ",
+        "卵",
+        "受精",
+        "ふ化"
+      ]
+    },
+    {
+      "id": "knowledge-g5_04",
+      "kind": "knowledge",
+      "ref": "g5_04",
+      "category": "life",
+      "title": "花粉と実・種",
+      "summary": "被子植物の花粉がめしべの柱頭につくことを受粉という。受精などを経て種子や果実ができる。花のつくりは種類によって異なる。",
+      "observe": "花の各部分と受粉後の変化を観察する。",
+      "keywords": [
+        "受粉",
+        "花粉",
+        "おしべ",
+        "めしべ"
+      ]
+    },
+    {
+      "id": "knowledge-g5_05",
+      "kind": "knowledge",
+      "ref": "g5_05",
+      "category": "earth",
+      "title": "台風と防災",
+      "summary": "台風は強い風や大雨などをもたらす。進路や周囲の条件によって影響が異なる。",
+      "observe": "進路予報・雨量・自治体の避難情報を確認する。危険な場所へ行かない。",
+      "keywords": [
+        "台風",
+        "雨",
+        "風",
+        "防災"
+      ]
+    },
+    {
+      "id": "knowledge-g5_06",
+      "kind": "knowledge",
+      "ref": "g5_06",
+      "category": "earth",
+      "title": "流れる水の三つの働き",
+      "summary": "流れる水には侵食、運搬、堆積の働きがある。水量や地形などによって働きが変わる。",
+      "observe": "安全な模型や記録で流れと土砂の移動を比較する。",
+      "keywords": [
+        "侵食",
+        "運搬",
+        "堆積",
+        "川"
+      ]
+    },
+    {
+      "id": "knowledge-g5_07",
+      "kind": "knowledge",
+      "ref": "g5_07",
+      "category": "matter",
+      "title": "物が水に溶ける",
+      "summary": "物が水に溶けても、外に物質が出入りしなければ全体の質量は変わらない。溶ける量は物質、水量、温度などで変わる。",
+      "observe": "溶かす前後の質量や溶け残りを比べる。密閉容器を加熱しない。",
+      "keywords": [
+        "溶解",
+        "水溶液",
+        "質量保存",
+        "溶解度"
+      ]
+    },
+    {
+      "id": "knowledge-g5_08",
+      "kind": "knowledge",
+      "ref": "g5_08",
+      "category": "life",
+      "title": "人の生命の誕生",
+      "summary": "受精卵は母体内で発達する。胎盤を介して酸素や養分などがやりとりされ、へその緒は胎児と胎盤をつなぐ。",
+      "observe": "模型や資料で発達の様子と胎盤・へその緒の働きを調べる。",
+      "keywords": [
+        "胎児",
+        "胎盤",
+        "へその緒",
+        "受精卵"
+      ]
+    },
+    {
+      "id": "knowledge-g5_09",
+      "kind": "knowledge",
+      "ref": "g5_09",
+      "category": "physics",
+      "title": "電磁石の働き",
+      "summary": "コイルに電流を流すと磁界が生じる。鉄心、電流の大きさ、巻き数などが電磁石の強さに関係する。",
+      "observe": "先生の指示のもとで規格に合う器具を使い、条件を一つ変えて比べる。発熱に注意。",
+      "keywords": [
+        "電磁石",
+        "コイル",
+        "鉄心",
+        "電流"
+      ]
+    },
+    {
+      "id": "knowledge-g5_10",
+      "kind": "knowledge",
+      "ref": "g5_10",
+      "category": "physics",
+      "title": "ふりこの周期",
+      "summary": "振れ幅が小さい理想的なふりこでは長さが長いほど周期が長い。重力加速度が同じなら周期は長さの平方根に比例する。",
+      "observe": "同じおもりと小さな振れ幅で、長さを変え数往復の時間を測る。",
+      "keywords": [
+        "振り子",
+        "周期",
+        "長さ"
+      ]
+    },
+    {
+      "id": "knowledge-g6_01",
+      "kind": "knowledge",
+      "ref": "g6_01",
+      "category": "matter",
+      "title": "燃焼と酸素",
+      "summary": "物が燃えるとき酸素が使われることが多い。例えばろうそくが燃えると二酸化炭素や水が生じる。",
+      "observe": "先生が行う燃焼実験の前後の記録を比べる。火を自分だけで扱わない。",
+      "keywords": [
+        "燃焼",
+        "酸素",
+        "二酸化炭素"
+      ]
+    },
+    {
+      "id": "knowledge-g6_02",
+      "kind": "knowledge",
+      "ref": "g6_02",
+      "category": "life",
+      "title": "消化・呼吸・血液",
+      "summary": "食べ物は消化・吸収され、呼吸で取り入れた酸素などとともに血液の流れで体の各部へ運ばれる。",
+      "observe": "人体模型などで臓器どうしのつながりを考える。",
+      "keywords": [
+        "消化",
+        "呼吸",
+        "循環",
+        "臓器"
+      ]
+    },
+    {
+      "id": "knowledge-g6_03",
+      "kind": "knowledge",
+      "ref": "g6_03",
+      "category": "life",
+      "title": "植物の水と光",
+      "summary": "根から吸収した水は茎などを通って運ばれる。葉などから水蒸気が出る蒸散や、光を利用して糖などを作る光合成が行われる。",
+      "observe": "水の移動や日光の条件を変えた実験記録を比較する。",
+      "keywords": [
+        "蒸散",
+        "光合成",
+        "根",
+        "葉"
+      ]
+    },
+    {
+      "id": "knowledge-g6_04",
+      "kind": "knowledge",
+      "ref": "g6_04",
+      "category": "life",
+      "title": "生態系のつながり",
+      "summary": "生き物は食べる・食べられる関係や空気・水などを通してつながる。実際の食物関係は網のように複雑。",
+      "observe": "身近な生き物の食べ物やすみかを調べ、複数のつながりを考える。",
+      "keywords": [
+        "食物連鎖",
+        "食物網",
+        "生態系"
+      ]
+    },
+    {
+      "id": "knowledge-g6_05",
+      "kind": "knowledge",
+      "ref": "g6_05",
+      "category": "earth",
+      "title": "月の満ち欠け",
+      "summary": "月は太陽の光を反射して見える。照らされた部分のうち地球から見える割合が変わることで満ち欠けが起きる。月食とは別の現象。",
+      "observe": "月の形と太陽との位置関係を模型や記録で考える。太陽は直接見ない。",
+      "keywords": [
+        "月相",
+        "太陽",
+        "地球",
+        "月食"
+      ]
+    },
+    {
+      "id": "knowledge-g6_06",
+      "kind": "knowledge",
+      "ref": "g6_06",
+      "category": "earth",
+      "title": "地層と化石",
+      "summary": "土砂の堆積や火山活動などで地層ができる。粒や化石は過去の環境を推定する手がかり。",
+      "observe": "写真や標本を観察する。逆転していない堆積層では下の層が先にできたと考えられる。",
+      "keywords": [
+        "地層",
+        "堆積",
+        "化石",
+        "火山灰"
+      ]
+    },
+    {
+      "id": "knowledge-g6_07",
+      "kind": "knowledge",
+      "ref": "g6_07",
+      "category": "earth",
+      "title": "変わり続ける大地",
+      "summary": "地震や火山活動などは地表を変化させる。断層のずれ、隆起・沈降、火山による堆積などがある。",
+      "observe": "過去の地形記録や公的な観測資料を比較する。危険な場所へ近づかない。",
+      "keywords": [
+        "地震",
+        "火山",
+        "断層",
+        "隆起",
+        "防災"
+      ]
+    },
+    {
+      "id": "knowledge-g6_08",
+      "kind": "knowledge",
+      "ref": "g6_08",
+      "category": "physics",
+      "title": "てこのつり合い",
+      "summary": "水平な理想的なてこでは左右の力と支点からの垂直距離の積が等しいとつり合う。",
+      "observe": "先生と安全な実験器でおもりの位置と重さを比べる。指はさみ・落下に注意。",
+      "keywords": [
+        "てこ",
+        "支点",
+        "力点",
+        "作用点"
+      ]
+    },
+    {
+      "id": "knowledge-g6_09",
+      "kind": "knowledge",
+      "ref": "g6_09",
+      "category": "physics",
+      "title": "電気をつくる・使う",
+      "summary": "運動や光などを電気エネルギーに変換できる。電気は光、音、熱、運動などへ変換して利用される。",
+      "observe": "教材用機器の働きを同じ条件で比較する。家庭用コンセントを実験に使わない。",
+      "keywords": [
+        "発電",
+        "蓄電",
+        "エネルギー",
+        "省エネ"
+      ]
+    },
+    {
+      "id": "knowledge-g6_10",
+      "kind": "knowledge",
+      "ref": "g6_10",
+      "category": "matter",
+      "title": "水溶液の性質",
+      "summary": "水溶液には酸性・中性・アルカリ性などの性質がある。指示薬で調べられるが透明かどうかだけでは判断できない。",
+      "observe": "先生の用意した試料の観察記録を比べる。正体不明の液体を触る、混ぜる、口に入れるなどはしない。",
+      "keywords": [
+        "酸性",
+        "中性",
+        "アルカリ性",
+        "リトマス紙"
+      ]
+    },
+    {
+      "id": "tool-lab-mass",
+      "kind": "instrument",
+      "ref": "lab-mass",
+      "category": "matter",
+      "title": "電子てんびん",
+      "summary": "物の質量を量る器具。容器の質量を除いて量る機能がある機種もある。",
+      "observe": "平らな場所に置き、単位を確認する。",
+      "keywords": [
+        "質量",
+        "電子てんびん",
+        "測定"
+      ]
+    },
+    {
+      "id": "tool-lab-pendulum",
+      "kind": "instrument",
+      "ref": "lab-pendulum",
+      "category": "physics",
+      "title": "ふりこ実験器",
+      "summary": "おもりをつるして往復する時間を測り、長さや周期を比較する。",
+      "observe": "先生の指示のもと小さな振れ幅で測る。落下に注意。",
+      "keywords": [
+        "ふりこ",
+        "周期"
+      ]
+    },
+    {
+      "id": "tool-lab-germination",
+      "kind": "instrument",
+      "ref": "lab-germination",
+      "category": "life",
+      "title": "発芽観察セット",
+      "summary": "同じ種類の種子と容器を使って発芽の条件を比較する。",
+      "observe": "種類、個数、温度などを記録する。",
+      "keywords": [
+        "種子",
+        "発芽",
+        "条件制御"
+      ]
+    },
+    {
+      "id": "tool-lab-litmus",
+      "kind": "instrument",
+      "ref": "lab-litmus",
+      "category": "matter",
+      "title": "リトマス紙",
+      "summary": "酸性では青色リトマス紙が赤に、アルカリ性では赤色が青になる。変色しない場合も指示薬の範囲に注意する。",
+      "observe": "先生の指示と保護具のもとで、用意された試料だけを扱う。",
+      "keywords": [
+        "指示薬",
+        "酸性",
+        "アルカリ性"
+      ]
+    },
+    {
+      "id": "tool-lab-lever",
+      "kind": "instrument",
+      "ref": "lab-lever",
+      "category": "physics",
+      "title": "てこ実験器",
+      "summary": "支点の両側のおもりで力と距離の関係を調べる。",
+      "observe": "軽い教材用のおもりで落下や指はさみに注意。",
+      "keywords": [
+        "てこ",
+        "支点",
+        "つり合い"
+      ]
+    },
+    {
+      "id": "tool-lab-magnet",
+      "kind": "instrument",
+      "ref": "lab-magnet",
+      "category": "physics",
+      "title": "教材用じしゃく",
+      "summary": "鉄などへの引きつけや、極どうしの関係を観察する。",
+      "observe": "小さな教材用磁石を使い、口に入れない。",
+      "keywords": [
+        "磁石",
+        "磁力",
+        "極"
+      ]
+    },
+    {
+      "id": "tool-lab-sound",
+      "kind": "instrument",
+      "ref": "lab-sound",
+      "category": "physics",
+      "title": "音の観察器具",
+      "summary": "ゴムひもや膜などのふるえと音との関係を調べる。",
+      "observe": "耳の近くで鳴らさず、大きな音を出さない。",
+      "keywords": [
+        "音",
+        "振動",
+        "膜"
+      ]
+    },
+    {
+      "id": "tool-lab-air",
+      "kind": "instrument",
+      "ref": "lab-air",
+      "category": "matter",
+      "title": "空気と水の実験器",
+      "summary": "閉じ込めた空気や水の体積の変化を比べる専用教材。",
+      "observe": "先生の器具を使う。密閉容器を無理に押したり加熱したりしない。",
+      "keywords": [
+        "空気",
+        "水",
+        "圧縮"
+      ]
+    },
+    {
+      "id": "archive-mission-liquid",
+      "kind": "archive",
+      "ref": "mission-liquid",
+      "category": "matter",
+      "title": "水溶液捜査ファイル",
+      "summary": "指示薬と質量の観察記録を使って液体の性質を推理する。",
+      "observe": "見た目だけで判断しない。実際の試料は先生の指示に従う。",
+      "keywords": [
+        "水溶液",
+        "指示薬",
+        "質量"
+      ]
+    },
+    {
+      "id": "archive-mission-pond",
+      "kind": "archive",
+      "ref": "mission-pond",
+      "category": "life",
+      "title": "池の環境捜査ファイル",
+      "summary": "水中の酸素の記録を読み、生き物と環境の関係を考える。",
+      "observe": "観察事実と原因の推測を分け、追加調査の必要性を考える。",
+      "keywords": [
+        "生態系",
+        "溶存酸素",
+        "水温"
+      ]
+    },
+    {
+      "id": "archive-mission-river",
+      "kind": "archive",
+      "ref": "mission-river",
+      "category": "earth",
+      "title": "河川・防災捜査ファイル",
+      "summary": "上流の雨と下流の水位の時系列を比較する。",
+      "observe": "実際の危険時は自治体の情報に従い、川に近づかない。",
+      "keywords": [
+        "水位",
+        "雨量",
+        "防災"
+      ]
+    },
+    {
+      "id": "archive-mission-fossil",
+      "kind": "archive",
+      "ref": "mission-fossil",
+      "category": "earth",
+      "title": "地層と化石の捜査ファイル",
+      "summary": "化石と地層から過去の環境を推定し、大地の変化を考える。",
+      "observe": "観察からどこまで推定できるかを区別する。",
+      "keywords": [
+        "地層",
+        "化石",
+        "隆起"
+      ]
+    },
+    {
+      "id": "archive-mission-moon",
+      "kind": "archive",
+      "ref": "mission-moon",
+      "category": "earth",
+      "title": "月の観測捜査ファイル",
+      "summary": "月の形と太陽光の関係を調べる。",
+      "observe": "太陽を直接見ず、夜は大人と安全に観察する。",
+      "keywords": [
+        "月",
+        "太陽",
+        "月相"
+      ]
+    }
+  ]
+}

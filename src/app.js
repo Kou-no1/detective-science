@@ -6,6 +6,14 @@
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
+  const collectionStatus=()=>Collection.stats(progress,academy,catalog);
+  const collectionLoaded=Collection.load(storage);let favorites=collectionLoaded.favorites,collectionId=null;
+  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",query:""});let collectionFilter=defaultFilter();
+  function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
+  function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
+  function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
+  function refreshCollection(){if(mode==="collection"){collectionResults();}else if(mode==="collection-detail")collectionDetail();}
+  function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
@@ -14,11 +22,13 @@
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
+    else if(mode==="collection")collectionPage();
+    else if(mode==="collection-detail")collectionDetail();
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings"].includes(next))return;
+    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -29,7 +39,7 @@
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
   function home(focus=false,writeRoute=true){
-    Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats());
+    Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus());
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
     const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;
@@ -60,8 +70,9 @@
     if(state.locked||el("submitBtn").disabled)return;
     const item=state.current,c=item.case,r=Investigation.submit(state);if(!r)return;runAttempts++;const prior=academy.records[item.id];const independent=r.ok&&!progress.solved.has(item.id)&&runAttempts===1&&runHints===0&&!runReviewed&&!prior?.attempts&&!prior?.hints&&!prior?.reviewed;Academy.record(academy,item.id,r.ok?"attempt":"wrong",independent);saveAcademy();sync();
     if(r.ok){
+      const newlyCollected=!catalog.all().some(x=>x.unit.id===item.unit.id&&progress.solved.has(x.id));
       if(!progress.solved.has(item.id)){progress.solved.add(item.id);persist(item.id);score();renderSidebar();}
-      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${reviewHTML(c)}<div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
+      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${reviewHTML(c)}<div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
     }else{
       const messages=[r.missing.length?"結論を支えるために、まだ必要な証拠があるよ。":"",r.extra.length?"今回の結論には必要ない証拠が含まれているよ。":"",!r.hypothesis?"選んだ結論と証拠の関係を見直そう。":"",!r.reasoning?"証拠から結論へ、理由のつなぎ方を見直そう。":""].filter(Boolean);
       showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
@@ -74,6 +85,13 @@
     if(a==="grade"){selectGrade(Number(d.grade));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
+    if(a==="collection-back"){openMode("collection");return;}
+    if(a==="collection-favorite"){updateFavorite(d.id);return;}
+    if(a==="collection-keyword"){collectionFilter={...defaultFilter(),query:d.id};openMode("collection");return;}
+    if(a==="collection-filter"&&mode==="collection"){const g=d.group,allowed={kind:["all",...Object.keys(Collection.labels)],state:["all","collected","new","favorite"],category:["all",...Object.keys(Collection.categories)],grade:["all","3","4","5","6"]};if(!Object.hasOwn(allowed,g)||!allowed[g].includes(d.id))return;collectionFilter[g]=d.id;if(g==="grade"&&d.id!=="all"&&["instrument","archive"].includes(collectionFilter.kind))collectionFilter.kind="all";if(g==="kind"&&["instrument","archive"].includes(d.id))collectionFilter.grade="all";el("collectionFilters").innerHTML=CollectionViews.filters(collectionFilter);collectionResults();const button=[...document.querySelectorAll('[data-action="collection-filter"]')].find(b=>b.dataset.group===g&&b.dataset.id===d.id);button?.focus({preventScroll:true});return;}
+    if(a==="collection-clear"&&mode==="collection"){collectionFilter.query="";el("collectionSearch").value="";collectionResults();el("collectionSearch").focus();return;}
+    if(a==="collection-reset"&&mode==="collection"){collectionFilter=defaultFilter();collectionPage();el("collectionSearch").focus();return;}
     if(a==="open-case"){openCase(catalog.get(d.id));return;}
     if(a==="setting"){if(!Object.hasOwn(academy.settings,d.id))return;academy.settings[d.id]=!academy.settings[d.id];saveAcademy();applySettings();renderMode();return;}
     if(a==="mission-start"||a==="mission-reset"){missionState=a==="mission-reset"?Academy.startMission(d.id):Drafts.mission(storage,d.id);if(missionState){if(a==="mission-reset"&&!Drafts.missionClear(storage,missionState))notice("途中記録を更新できませんでした。");openMode("mission");}return;}
@@ -119,11 +137,12 @@
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
   document.addEventListener("click",handle);
-  document.addEventListener("input",e=>{const target=e.target;if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
-  applySettings();if(loaded.warning)notice(loaded.warning);score();
+  document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
+  applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
-  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats());el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));}});
-  window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats());else if(mode==="records"||mode==="settings")renderMode();}});
+  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus());el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
+  window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus());else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
+  window.addEventListener("storage",e=>{if(e.key===Collection.key||e.key===Collection.backup){favorites=Collection.load(storage).favorites;refreshCollection();}});
   if(progress.issues.length)notice(progress.issues.join(" "));restoreRoute();
 })(UNITS,PACKS);
