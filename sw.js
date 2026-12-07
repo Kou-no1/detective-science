@@ -1,5 +1,5 @@
-// Generated release: f10632be
-const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"f10632be";
+// Generated release: cf35d4ae
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"cf35d4ae";
 const shell=new URL("./index.html",scope).href;
 const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"].map(p=>new URL(p,scope).href);
 const isShell=url=>url.origin===scope.origin&&(url.pathname===scope.pathname||url.pathname===new URL(shell).pathname);
