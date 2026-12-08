@@ -448,3 +448,12 @@ body.large-text .wave-labels{font-size:.9rem}
 .learn-unit-text{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1;width:100%;min-width:0}.learn-unit-goal{font-size:.92rem;line-height:1.5;color:#f3f8fd}.learn-unit-topics{font-size:.83rem;line-height:1.55;color:#c4d5e4;overflow-wrap:anywhere}.learn-unit-cta{font-weight:700;color:#ffe0a3;font-size:.88rem;line-height:1.5;padding-top:8px;margin-top:auto;border-top:1px solid #7891a6}
 body.large-text .learn-grade strong,body.large-text .learn-free{font-size:1.15rem}body.large-text .learn-grade small,body.large-text .learn-unit-goal,body.large-text .learn-unit-topics{font-size:1rem}
 @media(max-width:520px){.learn-nav{padding:10px}.learn-grade-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-grade-group:nth-of-type(2) .learn-grade-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.learn-grade{padding:8px;min-height:76px}.learn-grade[aria-pressed=true]{padding:7px}.learn-grade small{font-size:.72rem}.learn-grade strong{font-size:.98rem}.learn-unit-text{padding:10px}.learn-unit-visual img{height:88px}}
+
+/* v0.17: earned achievements, no interruption or new persistent state. */
+.achievement-banner{padding:14px;margin:0 0 14px;background:#223447;border:2px solid #f0c477;border-radius:12px;animation:achievement-enter .28s ease-out}
+@keyframes achievement-enter{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.achievement-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.achievement-seal{display:grid;place-items:center;min-width:54px;height:54px;border:2px solid #ffe0a3;background:#4a3b21;color:#ffe0a3;border-radius:12px;font-weight:800}
+.achievement-head h4{font-size:1.08rem;margin:3px 0 0;color:#f9faff}
+.achievement-item{display:grid;gap:4px;padding:10px 12px;background:#102238;border:1px solid #9b8660;border-radius:8px;margin-bottom:8px}.achievement-item>span{font-size:.8rem;color:#cbdbe8}.achievement-item strong{font-size:1.12rem;color:#ffe0a3}.achievement-item p,.achievement-note{font-size:.86rem;color:#d6e4f0;line-height:1.6}.achievement-note{margin:10px 0}
+@media(prefers-reduced-motion:reduce){.achievement-banner{animation:none}}body.reduce-motion .achievement-banner{animation:none}
