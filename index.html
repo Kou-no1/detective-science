@@ -435,6 +435,27 @@ body.large-text .wave-labels{font-size:.9rem}
 .report-disclaimer{font-size:.78rem;color:#344252}
 @media(max-width:480px){.report-callout .home-btn{width:100%}.report-sheet-heading{flex-wrap:wrap}.worksheet{padding:12px}}
 @media print{body.printing .report-sheet-heading{background:white;color:black;border-color:black;break-inside:avoid}body.printing .report-stamp{color:black;border-color:black}body.printing .report-links li{break-inside:avoid}body.printing .report-note{border-color:#777}body.printing .report-disclaimer{font-size:9pt;color:black}}
+
+/* v0.17: grade-first navigation, independent of the saved case records. */
+.learn-nav{border:1px solid #8b9fac;border-top:3px solid #f0c477;border-radius:12px;background:#102238;padding:14px;margin:0 0 14px}
+.learn-nav h3{font-size:1.2rem;margin:0 0 6px;color:#f8fbff}
+.learn-nav>p{font-size:.9rem;line-height:1.6;color:#d6e4f0;margin-bottom:10px}
+.learn-grade-group{margin:10px 0}.learn-grade-group h4{font-size:.84rem;color:#d5e5f1;margin:0 0 7px}
+.learn-grade-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.learn-grade-group:nth-of-type(2) .learn-grade-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.learn-grade{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;padding:10px;border:1px solid #91a8b9;background:#1b3549;color:#f7fbff;border-radius:9px;min-height:80px;min-width:0;text-align:left;cursor:pointer}
+.learn-grade strong{font-size:1rem;line-height:1.3}.learn-grade small{font-size:.77rem;color:#d6e4f0;line-height:1.4;overflow-wrap:anywhere}.learn-grade>span{font-size:.75rem;color:#ffe0a3}
+.learn-grade[aria-pressed=true]{border:2px solid #f0c477;padding:9px;background:#354354}.learn-grade[aria-pressed=true] strong::before{content:"✓ "}
+.learn-grade:hover,.learn-free:hover{background:#29455a}
+.learn-free{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #8ca3b5;background:#0e1c2d;color:#f7fbff;border-radius:8px;padding:8px 12px;font-size:1rem;text-align:left;cursor:pointer;margin-top:10px}
+.learn-nav .learn-scope{font-size:.74rem;margin:8px 0 0;color:#bfd0de}
+.learn-recommend{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1b3044;border:1px solid #d9b975;border-radius:10px;padding:14px;margin:0 0 14px;flex-wrap:wrap}
+.learn-recommend h4{font-size:1.1rem;margin:4px 0}.learn-recommend p{font-size:.9rem;line-height:1.5;color:#d6e4f0}.learn-recommend small{font-size:.78rem;color:#c4d5e4}
+.learn-unit{padding:0;overflow:hidden;min-width:0;gap:0;border-color:#7891a6}
+.learn-unit-visual{width:100%;display:block;background:#0d1d2d}.learn-unit-visual img{width:100%;height:100px;object-fit:cover;display:block}.learn-unit-visual small{font-size:.7rem;color:#cbdbe8;display:block;padding:4px 8px}
+.learn-unit-text{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1;width:100%;min-width:0}.learn-unit-goal{font-size:.92rem;line-height:1.5;color:#f3f8fd}.learn-unit-topics{font-size:.83rem;line-height:1.55;color:#c4d5e4;overflow-wrap:anywhere}.learn-unit-cta{font-weight:700;color:#ffe0a3;font-size:.88rem;line-height:1.5;padding-top:8px;margin-top:auto;border-top:1px solid #7891a6}
+body.large-text .learn-grade strong,body.large-text .learn-free{font-size:1.15rem}body.large-text .learn-grade small,body.large-text .learn-unit-goal,body.large-text .learn-unit-topics{font-size:1rem}
+@media(max-width:520px){.learn-nav{padding:10px}.learn-grade-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-grade-group:nth-of-type(2) .learn-grade-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.learn-grade{padding:8px;min-height:76px}.learn-grade[aria-pressed=true]{padding:7px}.learn-grade small{font-size:.72rem}.learn-grade strong{font-size:.98rem}.learn-unit-text{padding:10px}.learn-unit-visual img{height:88px}}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -469,8 +490,9 @@ body.large-text .wave-labels{font-size:.9rem}
       <div class="welcome">
         <section class="academy-hero"><div class="hero-content"><span class="eyebrow">科学捜査アカデミー</span><h2 id="homeTitle" tabindex="-1">科学の力で事件を解決しよう！</h2><p>観察する。比べる。根拠をつなぐ。</p></div><div class="hero-seal" aria-hidden="true">SDA<span>科学捜査局</span></div></section>
         <div id="resumeCard" class="resume-card" hidden></div>
+        <div id="learningNavigator"></div>
         <div id="academyDashboard"></div>
-        <section class="standard-picker" aria-labelledby="standardTitle"><h3 class="home-heading" id="standardTitle" tabindex="-1">事件捜査｜学年と単元を選ぼう</h3><div class="grade-tabs standard-grade-tabs" id="standardGradeTabs" aria-label="事件の学年"></div><div class="home-grid" id="unitCards"></div></section>
+        <section class="standard-picker" aria-labelledby="standardTitle"><h3 class="home-heading" id="standardTitle" tabindex="-1">事件捜査｜学年と単元を選ぼう</h3><div class="grade-tabs standard-grade-tabs" id="standardGradeTabs" aria-label="事件の学年"></div><div id="gradeRecommendation"></div><div class="home-grid" id="unitCards"></div></section>
       </div>
     </div>
     <p id="appStatus" class="app-status" role="status"></p>
@@ -580,7 +602,11 @@ const ProgressStore=(function(){
     let saved=false,backedUp=false;try{storage.setItem(primary,value);saved=true;}catch{}try{storage.setItem(backup,value);backedUp=true;}catch{}
     return {saved:saved||backedUp,backedUp:saved&&backedUp,locked:false};
   }
-  return {load,save,primary,backup};
+  // An optional grade preference, independent of all existing progress keys.
+  const navKey="scidet_learning_nav_v1";
+  function loadNav(storage,grades){try{const raw=storage.getItem(navKey);if(raw===null)return {grade:null,locked:false};const p=JSON.parse(raw);if(p?.version>1)return {grade:null,locked:true};return {grade:p?.version===1&&Number.isInteger(p.grade)&&grades.includes(p.grade)?p.grade:null,locked:false};}catch{return {grade:null,locked:false};}}
+  function saveNav(storage,grades,grade){if(!grades.includes(grade)||loadNav(storage,grades).locked)return false;try{storage.setItem(navKey,JSON.stringify({version:1,grade}));return true;}catch{return false;}}
+  return {load,save,primary,backup,navKey,loadNav,saveNav};
 })();
 
 // Independent investigation state; no DOM/storage dependency.
@@ -618,10 +644,16 @@ const Views=(function(){
       return `<div class="sb-divider"></div><button type="button" class="ubt ${active?"on":""}" data-action="expand" data-unit="${esc(u.id)}" aria-expanded="${expanded}"><span class="ubt-chevron ${expanded?"open":""}">▸</span><span class="unit-name">${esc(u.unit)}</span><span class="ubt-done">${done}/${u.cases.length}</span></button><div ${expanded?"":"hidden"} class="node-list">${u.nodes.map(n=>`<button type="button" class="ubt-node ${active&&state.current.node.id===n.id?"on":""}" data-action="node" data-unit="${esc(u.id)}" data-node="${esc(n.id)}"><span>${esc(n.label)}</span><span class="ubt-node-done">${u.cases.filter(c=>c.nodeId===n.id&&progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff))).length}/3</span></button>`).join("")}</div>`;
     }).join("");
   }
+  const gradeTopics={3:"じしゃく・光・生き物",4:"空気・水・月と星",5:"天気・発芽・ふりこ",6:"燃焼・人体・てこ",7:"光・音・物質・地層",8:"電流・化学変化・気象",9:"運動・イオン・地球"};
+  function gradeNavigator(packs,data,selected){const group=(list,label)=>`<div class="learn-grade-group"><h4>${label}</h4><div class="learn-grade-cards">${list.map(p=>`<button type="button" class="learn-grade" data-action="nav-grade" data-grade="${p.grade}" aria-pressed="${selected===p.grade}"><strong>${esc(gradeLabel(p.grade))}</strong><small>${esc(gradeTopics[p.grade]||"科学事件")}</small><span>${(data[p.grade]||[]).length}単元 →</span></button>`).join("")}</div></div>`;return `<section class="learn-nav" aria-labelledby="learnNavTitle"><h3 id="learnNavTitle">なんねんせい？</h3><p>自分の学年で学ぶ事件を見つけよう。前の学年や発展にも自由に挑戦できるよ。</p>${group(packs.packs.filter(p=>p.grade<=6),"小学校")}${group(packs.packs.filter(p=>p.grade>=7),"中学校") }<button type="button" class="learn-free" data-action="nav-free">学年をえらばず自由に捜査する <span aria-hidden="true">→</span></button><p class="learn-scope">収録済み：小3〜中3。単元は本アプリの収録範囲で、教科書の順番や全範囲を保証するものではありません。</p></section>`;}
+  function recommendedCase(catalog,grade,progress){const cases=catalog.list(grade).filter(c=>c.access==="free");if(!cases.length)return null;const last=catalog.get(progress.lastCase);if(last?.grade===grade&&!progress.solved.has(last.id))return {item:last,reason:"前回の未解決事件",review:false};const available=cases.filter(c=>!progress.solved.has(c.id));if(available.length){const same=last?.grade===grade?available.find(c=>c.unit.id===last.unit.id):null;const item=same||available.find(c=>c.case.diff===1)||available[0];return {item,reason:same?"前回と同じ単元":"未解決の入門事件",review:false};}return {item:cases[0],reason:"全事件解決・復習",review:true};}
+  function recommendation(catalog,grade,progress){const r=recommendedCase(catalog,grade,progress);if(!r)return "";const {item,reason,review}=r;return `<div class="learn-recommend"><div><span class="eyebrow">おすすめの捜査</span><h4>${esc(item.unit.unit)}</h4><p>${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p><small>${esc(reason)}。いつでも別の単元を選べるよ。</small></div><button type="button" class="btn-submit" data-action="open-case" data-id="${esc(item.id)}">${review?"もう一度考える":"この事件を調べる"}</button></div>`;}
   function unitCards(UNITS,state,progress){
     return (UNITS[state.grade]||[]).map(u=>{
-      const done=u.cases.filter(c=>progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff))).length;
-      return `<button type="button" class="unit-card" data-action="unit" data-unit="${esc(u.id)}"><span class="unit-title">${esc(u.unit)}</span><span class="unit-detail">${u.nodes.length}小単元・${u.cases.length}事件</span><span class="unit-progress">${done}/${u.cases.length} 解決</span><span class="unit-meter" aria-hidden="true"><span style="width:${done/u.cases.length*100}%"></span></span></button>`;
+      const done=u.cases.filter(c=>progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff))).length,card=typeof Collection!=="undefined"?Collection.get("knowledge-"+u.id):null,art=typeof CollectionArt!=="undefined"?CollectionArt.get("knowledge-"+u.id):null;
+      const sorted=u.nodes.flatMap(n=>[1,2,3].map(d=>u.cases.find(c=>c.nodeId===n.id&&c.diff===d)).filter(Boolean)),next=sorted.find(c=>!progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff)))||sorted[0];
+      const id=next?Catalog.key(u.id,next.nodeId,next.diff):"",topics=u.nodes.map(n=>n.label.replace(/^[①②③④⑤⑥⑦⑧⑨⑩\s]+/,""));
+      return `<button type="button" class="unit-card learn-unit" data-action="unit" data-unit="${esc(u.id)}" data-id="${esc(id)}">${art?`<span class="learn-unit-visual"><img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" loading="lazy" decoding="async"><small>関連する器具のイメージ</small></span>`:""}<span class="learn-unit-text"><span class="unit-title">${esc(u.unit)}</span><span class="learn-unit-goal">${esc(card?card.title+"を観察記録から考えよう。":"観察記録をくらべて謎を解こう。")}</span><span class="learn-unit-topics">${esc(topics.join(" ／ "))}</span><span class="unit-detail">${u.nodes.length}小単元・${u.cases.length}事件</span><span class="unit-progress">${done}/${u.cases.length} 解決</span><span class="unit-meter" aria-hidden="true"><span style="width:${done/u.cases.length*100}%"></span></span><span class="learn-unit-cta">${done===u.cases.length?"もう一度考える":done?"つづきの事件を調べる":"この単元の事件を調べる"} →</span></span></button>`;
     }).join("");
   }
   function choiceButton(kind,id,content,selected=false){return `<button type="button" class="hbt ${selected?"sel":""}" data-action="${kind}" data-choice="${esc(id)}" aria-pressed="${selected}"><span class="hradio" aria-hidden="true"></span><span class="htxt">${esc(content)}</span></button>`;}
@@ -640,7 +672,7 @@ const Views=(function(){
 
   function resume(item){return item?`<div><strong>前回の事件から再開</strong><p>${esc(item.unit.unit)} ・ ${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p></div><button type="button" class="home-btn" data-action="resume">つづきから</button>`:"";}
   function gradeTabs(packs,grade){const group=(list,label)=>list.length?`<div class="grade-group" role="group" aria-label="${label}"><span class="grade-group-label">${label}</span><div class="grade-group-buttons">${list.map(p=>`<button type="button" class="gtab ${p.grade===grade?"on":""}" data-action="grade" data-grade="${p.grade}" aria-pressed="${p.grade===grade}">${esc(p.grade<=6?"小"+p.grade:"中"+(p.grade-6))}</button>`).join("")}</div></div>`:"";return group(packs.packs.filter(p=>p.grade<=6),"小学校")+group(packs.packs.filter(p=>p.grade>=7),"中学校・探究");}
-  return {esc,gradeLabel,difficulty,sidebar,unitCards,casePage,resume,gradeTabs};
+  return {esc,gradeLabel,difficulty,sidebar,gradeNavigator,recommendedCase,recommendation,unitCards,casePage,resume,gradeTabs};
 })();
 
 const Academy=(function makeAcademy(data){
@@ -733,7 +765,7 @@ const AcademyViews=(function makeAcademyViews(){
  ];
  const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot">${esc(stat)}<span aria-hidden="true">→</span></span></span></button>`;
  const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length}/${s.badges.length} 勲章`],["teacher","授業で使う","ワークシート・事件共有"],["settings","読みやすく調整する","文字・色・動き"]];
- return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle">どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+ return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle" tabindex="-1">自由に捜査する｜どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
  }
  function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
@@ -1248,7 +1280,7 @@ const FieldViews=(function makeViews(){
   const el=id=>document.getElementById(id),esc=Views.esc;
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
-  const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
+  const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
@@ -1285,19 +1317,20 @@ const FieldViews=(function makeViews(){
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
 
   function renderSidebar(){el("sidebar").innerHTML=Views.sidebar(UNITS,state,progress);}
+  function renderLearning(){el("learningNavigator").innerHTML=Views.gradeNavigator(PACKS,UNITS,navGrade);el("gradeRecommendation").innerHTML=Views.recommendation(catalog,state.grade,progress);el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);el("standardTitle").textContent=Views.gradeLabel(state.grade)+"｜学ぶ単元を選ぼう";}
   function renderGrade(){const markup=Views.gradeTabs(PACKS,state.grade);el("gradeTabs").innerHTML=markup;const local=el("standardGradeTabs");if(local)local.innerHTML=markup;}
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
   function home(focus=false,writeRoute=true){
     Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
-    el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
+    renderLearning();
     const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;
     renderGrade();renderSidebar();if(focus)el("homeTitle").focus();
   }
   function openCase(item,writeRoute=true){
     if(!item||item.access!=="free")return;
-    Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
+    Investigation.start(state,item);navGrade=item.grade;state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
     el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
     el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
   }
@@ -1328,10 +1361,12 @@ const FieldViews=(function makeViews(){
       showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
     }
   }
-  function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
+  function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;navGrade=g;if(!ProgressStore.saveNav(storage,catalog.grades,g))notice("学年の設定を保存できませんでした。この画面では選択できます。");document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
   function handle(e){
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
+    if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
@@ -1375,7 +1410,7 @@ const FieldViews=(function makeViews(){
     }
     if(a==="sidebar"){state.sidebar=!state.sidebar;el("sidebar").classList.toggle("collapsed",!state.sidebar);el("sidebar").inert=!state.sidebar;btn.setAttribute("aria-expanded",String(state.sidebar));btn.textContent=state.sidebar?"◀":"▶";return;}
     if(a==="expand"){state.expanded=state.expanded===d.unit?null:d.unit;renderSidebar();const replacement=[...el("sidebar").querySelectorAll("[data-action=expand]")].find(x=>x.dataset.unit===d.unit);replacement?.focus();return;}
-    if(a==="unit"||a==="node"){pick(d.unit,d.node);return;}
+    if(a==="unit"||a==="node"){const recommended=a==="unit"&&d.id?catalog.get(d.id):null;if(recommended&&recommended.grade===state.grade&&recommended.unit.id===d.unit)openCase(recommended);else pick(d.unit,d.node);return;}
     if(a==="resume"){openCase(catalog.get(progress.lastCase));return;}
     if(a==="close-share"){el("shareModal").close();return;}
     if(a==="copy-link"){const input=el("shareUrl");input.focus();input.select();const status=el("copyStatus");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(input.value).then(()=>{status.textContent="コピーしました。";}).catch(()=>{status.textContent="選択されたURLをコピーしてください。";});}else{status.textContent="選択されたURLをコピーしてください。";}return;}
@@ -1418,7 +1453,7 @@ const FieldViews=(function makeViews(){
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
-  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
+  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));renderLearning();const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Collection.key||e.key===Collection.backup){favorites=Collection.load(storage).favorites;refreshCollection();}});
   if(progress.issues.length)notice(progress.issues.join(" "));restoreRoute();
