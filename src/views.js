@@ -1,10 +1,11 @@
 // Pure presentation; escape all content.
 const Views=(function(){
   const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
+  const gradeLabel=g=>Number(g)>=7?`中学${Number(g)-6}年`:`小学${g}年`;
   const difficulty=["","★ 見習い探偵","★★ 一人前探偵","★★★ 名探偵"];
   function sidebar(UNITS,state,progress){
     const us=UNITS[state.grade]||[];
-    return `<div class="sb-label">事件ファイル — ${state.grade}年生</div>`+us.map(u=>{
+    return `<div class="sb-label">事件ファイル — ${gradeLabel(state.grade)}</div>`+us.map(u=>{
       const expanded=state.expanded===u.id,active=state.current?.unit.id===u.id,done=u.cases.filter(c=>progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff))).length;
       return `<div class="sb-divider"></div><button type="button" class="ubt ${active?"on":""}" data-action="expand" data-unit="${esc(u.id)}" aria-expanded="${expanded}"><span class="ubt-chevron ${expanded?"open":""}">▸</span><span class="unit-name">${esc(u.unit)}</span><span class="ubt-done">${done}/${u.cases.length}</span></button><div ${expanded?"":"hidden"} class="node-list">${u.nodes.map(n=>`<button type="button" class="ubt-node ${active&&state.current.node.id===n.id?"on":""}" data-action="node" data-unit="${esc(u.id)}" data-node="${esc(n.id)}"><span>${esc(n.label)}</span><span class="ubt-node-done">${u.cases.filter(c=>c.nodeId===n.id&&progress.solved.has(Catalog.key(u.id,c.nodeId,c.diff))).length}/3</span></button>`).join("")}</div>`;
     }).join("");
@@ -30,6 +31,6 @@ const Views=(function(){
   }
 
   function resume(item){return item?`<div><strong>前回の事件から再開</strong><p>${esc(item.unit.unit)} ・ ${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p></div><button type="button" class="home-btn" data-action="resume">つづきから</button>`:"";}
-  function gradeTabs(packs,grade){return packs.packs.map(p=>`<button type="button" class="gtab ${p.grade===grade?"on":""}" data-action="grade" data-grade="${p.grade}" aria-pressed="${p.grade===grade}">${esc(p.title)}</button>`).join("");}
-  return {esc,difficulty,sidebar,unitCards,casePage,resume,gradeTabs};
+  function gradeTabs(packs,grade){const group=(list,label)=>list.length?`<div class="grade-group" role="group" aria-label="${label}"><span class="grade-group-label">${label}</span><div class="grade-group-buttons">${list.map(p=>`<button type="button" class="gtab ${p.grade===grade?"on":""}" data-action="grade" data-grade="${p.grade}" aria-pressed="${p.grade===grade}">${esc(p.grade<=6?"小"+p.grade:"中"+(p.grade-6))}</button>`).join("")}</div></div>`:"";return group(packs.packs.filter(p=>p.grade<=6),"小学校")+group(packs.packs.filter(p=>p.grade>=7),"中学校・入門");}
+  return {esc,gradeLabel,difficulty,sidebar,unitCards,casePage,resume,gradeTabs};
 })();

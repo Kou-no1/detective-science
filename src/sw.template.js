@@ -1,7 +1,7 @@
 // Generated release: __CACHE_VERSION__
 const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"__CACHE_VERSION__";
 const shell=new URL("./index.html",scope).href;
-const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"].map(p=>new URL(p,scope).href);
+const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34"].map(p=>new URL(p,scope).href);
 const isShell=url=>url.origin===scope.origin&&(url.pathname===scope.pathname||url.pathname===new URL(shell).pathname);
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([shell,...assets].map(url=>new Request(url,{cache:"reload"})));})());});
 self.addEventListener("activate",event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});

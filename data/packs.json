@@ -28,6 +28,27 @@
       "title": "小学6年",
       "access": "free",
       "path": "data/grade6.json"
+    },
+    {
+      "id": "junior-high-grade1",
+      "grade": 7,
+      "title": "中学1年",
+      "access": "free",
+      "path": "data/grade7.json"
+    },
+    {
+      "id": "junior-high-grade2",
+      "grade": 8,
+      "title": "中学2年",
+      "access": "free",
+      "path": "data/grade8.json"
+    },
+    {
+      "id": "junior-high-grade3",
+      "grade": 9,
+      "title": "中学3年",
+      "access": "free",
+      "path": "data/grade9.json"
     }
   ]
 }
