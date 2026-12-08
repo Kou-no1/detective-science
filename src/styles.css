@@ -415,3 +415,15 @@ body.high-contrast .map-grid,body.high-contrast .map-tile,body.high-contrast .ma
 .sim-buttons{gap:8px}.sim-option{min-height:56px}
 body.high-contrast .wave-plot,body.high-contrast .sim-meter{border-color:#fff}
 body.large-text .wave-labels{font-size:.9rem}
+
+/* v0.16: completed case report, print/PDF through the existing local dialog. */
+.report-callout{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;margin-top:16px;border:1px solid #d9b975;border-radius:10px;background:#1a3045}
+.report-callout strong{font-size:1.06rem;color:#ffe2a2}.report-callout p{font-size:.88rem;line-height:1.6;color:#d6e4f0;margin-top:5px}
+.report-callout .home-btn{min-height:56px;background:#f0c477;border:1px solid #f8dc9e;color:#142338;font-weight:800}
+#answerToggle[hidden]{display:none!important}
+.investigation-report{overflow-wrap:anywhere}.report-sheet-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;color:#17212c;border:0;border-bottom:2px solid #17212c;padding:0 0 12px;backdrop-filter:none}
+.report-sheet-heading>div{min-width:0}.report-stamp{border:2px solid #17212c;color:#17212c;border-radius:5px;padding:8px;flex-shrink:0;font-size:.92rem}
+.report-links{margin:8px 0 10px 22px}.report-note{white-space:pre-wrap;border:1px solid #9aa9b2;padding:8px;border-radius:4px}
+.report-disclaimer{font-size:.78rem;color:#344252}
+@media(max-width:480px){.report-callout .home-btn{width:100%}.report-sheet-heading{flex-wrap:wrap}.worksheet{padding:12px}}
+@media print{body.printing .report-sheet-heading{background:white;color:black;border-color:black;break-inside:avoid}body.printing .report-stamp{color:black;border-color:black}body.printing .report-links li{break-inside:avoid}body.printing .report-note{border-color:#777}body.printing .report-disclaimer{font-size:9pt;color:black}}
