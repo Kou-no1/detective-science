@@ -31,6 +31,6 @@ const Views=(function(){
   }
 
   function resume(item){return item?`<div><strong>前回の事件から再開</strong><p>${esc(item.unit.unit)} ・ ${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p></div><button type="button" class="home-btn" data-action="resume">つづきから</button>`:"";}
-  function gradeTabs(packs,grade){const group=(list,label)=>list.length?`<div class="grade-group" role="group" aria-label="${label}"><span class="grade-group-label">${label}</span><div class="grade-group-buttons">${list.map(p=>`<button type="button" class="gtab ${p.grade===grade?"on":""}" data-action="grade" data-grade="${p.grade}" aria-pressed="${p.grade===grade}">${esc(p.grade<=6?"小"+p.grade:"中"+(p.grade-6))}</button>`).join("")}</div></div>`:"";return group(packs.packs.filter(p=>p.grade<=6),"小学校")+group(packs.packs.filter(p=>p.grade>=7),"中学校・入門");}
+  function gradeTabs(packs,grade){const group=(list,label)=>list.length?`<div class="grade-group" role="group" aria-label="${label}"><span class="grade-group-label">${label}</span><div class="grade-group-buttons">${list.map(p=>`<button type="button" class="gtab ${p.grade===grade?"on":""}" data-action="grade" data-grade="${p.grade}" aria-pressed="${p.grade===grade}">${esc(p.grade<=6?"小"+p.grade:"中"+(p.grade-6))}</button>`).join("")}</div></div>`:"";return group(packs.packs.filter(p=>p.grade<=6),"小学校")+group(packs.packs.filter(p=>p.grade>=7),"中学校・探究");}
   return {esc,gradeLabel,difficulty,sidebar,unitCards,casePage,resume,gradeTabs};
 })();
