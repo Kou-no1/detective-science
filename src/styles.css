@@ -400,3 +400,18 @@ body.large-text .map-detail p,body.large-text .map-hint,body.large-text .map-not
 body.high-contrast .map-grid,body.high-contrast .map-tile,body.high-contrast .map-detail{border-color:#e4edf6}
 @media(max-width:1050px){.map-layout{grid-template-columns:1fr}.map-grid{margin-inline:auto}}
 @media(max-width:420px){.evidence-map{padding:9px}.map-tile{margin:4px}.map-option{padding-inline:8px;font-size:.86rem}.map-tile small{font-size:.6rem}.map-tile-no{font-size:.58rem}}
+
+/* v0.15: data-driven scientific plots; these are not generated illustrations. */
+.wave-plot{position:relative;height:150px;overflow:hidden;border:1px solid #7891a6;border-radius:8px;background:repeating-linear-gradient(0deg,#37506866 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,#37506866 0 1px,transparent 1px 10%),#0c1928}
+.wave-axis{position:absolute;left:0;right:0;top:50%;border-top:1px dashed #c6d8e5}
+.wave-point{position:absolute;width:4px;height:4px;border-radius:50%;background:#f0c477;transform:translate(-50%,-50%)}
+.wave-labels{display:flex;justify-content:space-between;gap:8px;color:#d6e4f0;font:700 .75rem var(--mono);margin:5px 0 12px}
+.sim-compare-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sim-compare-values>div{display:grid;gap:6px;background:#17283b;border:1px solid #7891a6;border-radius:8px;padding:10px;min-width:0}
+.sim-compare-values small{color:#d6e4f0}.sim-compare-values strong{font-size:1.15rem}
+.sim-meter{height:28px;border:1px solid #7891a6;background:#283e53;border-radius:6px;overflow:hidden;margin:5px 0 12px}
+.sim-meter span{display:block;height:100%;background:#91d3e1}
+.force-compare .sim-meter:last-child span{background:#f0c477}
+.sim-buttons{gap:8px}.sim-option{min-height:56px}
+body.high-contrast .wave-plot,body.high-contrast .sim-meter{border-color:#fff}
+body.large-text .wave-labels{font-size:.9rem}
