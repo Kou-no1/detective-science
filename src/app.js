@@ -90,9 +90,10 @@
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
+    if(mode==="field"&&fieldState&&a==="field-zoom"){fieldState.artZoom=!fieldState.artZoom;renderMode();return;}
     if(mode==="field"&&fieldState&&["field-find","field-select","field-answer","field-loss","field-measure","field-submit","field-next"].includes(a)){
-      const s=fieldState;if(a==="field-find")Field.find(s,d.id);else if(a==="field-select")Field.choose(s,d.id);else if(a==="field-answer")Field.answer(s,d.id);else if(a==="field-loss")Field.selectLoss(s,Number(d.id));else if(a==="field-measure")Field.measure(s);else if(a==="field-submit")Field.submit(s);else if(a==="field-next"){if(Field.advance(s)&&s.done&&!academy.missions.includes(s.mission.id)){academy.missions.push(s.mission.id);saveAcademy();}}
-      if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;
+      const s=fieldState,viewport=a==="field-find"?document.querySelector?.(".field-photo-viewport"):null,pos=viewport?{left:viewport.scrollLeft,top:viewport.scrollTop}:null;if(a==="field-find")Field.find(s,d.id);else if(a==="field-select")Field.choose(s,d.id);else if(a==="field-answer")Field.answer(s,d.id);else if(a==="field-loss")Field.selectLoss(s,Number(d.id));else if(a==="field-measure")Field.measure(s);else if(a==="field-submit")Field.submit(s);else if(a==="field-next"){if(Field.advance(s)&&s.done&&!academy.missions.includes(s.mission.id)){academy.missions.push(s.mission.id);saveAcademy();}}
+      if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();if(pos){const next=document.querySelector?.(".field-photo-viewport");if(next){next.scrollLeft=pos.left;next.scrollTop=pos.top;}}return;
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
@@ -148,7 +149,7 @@
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
   document.addEventListener("click",handle);
-  document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}},true);
+  document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}},true);
   document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}

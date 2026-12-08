@@ -1,6 +1,291 @@
-const FieldArt=(function makeFieldArt(){
- const scenes={"mission-liquid":{path:"./assets/field/mission-liquid.webp?v=910c61fbee34",gitSha:"910c61fbee3433784570fbb4d1a33ba697d5ce4f",width:1536,height:1024,alt:"科学資料室のイメージ。標本棚、試験管、観察票、電子てんびんが並ぶ。数値は画像ではなく観察記録に表示する。",hotspots:[[[34,76],[54,77],[14,40]],[[34,76],[54,77],[17,65]],[[34,76],[87,67],[70,78],[16,64]]] }};
- function validate(){const errors=[];for(const [id,a] of Object.entries(scenes)){const m=Field.get(id);if(!m||a.hotspots.length!==m.stages.length||!/^\.\/assets\/field\/[a-z0-9-]+\.webp\?v=[a-f0-9]+$/.test(a.path)||a.width/a.height!==1.5)errors.push(id);else for(let i=0;i<m.stages.length;i++){const hs=a.hotspots[i];if(hs.length!==m.stages[i].records.length||hs.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||v<9||v>91)))errors.push(id+":"+i);}}return errors;}
- function render(s){const a=scenes[s.mission.id];if(!a)return "";const st=Field.stage(s),w=Field.work(s),esc=Views.esc;return `<section class="field-art" aria-label="画像で資料を調べる"><div class="field-art-header"><strong>現場イメージ</strong><span>GPT Images制作・架空の資料室</span></div><div class="field-photo"><img src="${esc(a.path)}" width="${a.width}" height="${a.height}" alt="${esc(a.alt)}" data-field-image="true" decoding="async">${st.records.map((r,i)=>{const [x,y]=a.hotspots[s.index][i];return `<button type="button" class="field-hotspot ${w.visited.has(r.id)?"found":""}" style="left:${x}%;top:${y}%" data-action="field-find" data-id="${esc(r.id)}" aria-label="${esc(s.scene.zones[s.index][i])}${w.visited.has(r.id)?" 発見済み":""}" ${w.passed?"disabled":""}>${w.visited.has(r.id)?"✓":i+1}</button>`;}).join("")}</div><p class="choice-help">番号を押して資料を発見しよう。下の調査カードからも同じ資料を確認できるよ。</p></section>`;}
- return {scenes,validate,render};
-})();
+const FieldArt=(function makeFieldArt(scenes){
+ const esc=()=>Views.esc;
+ function validate(){const errors=[];for(const id of Field.ids)if(!Object.hasOwn(scenes,id))errors.push("missing scene "+id);for(const [id,a] of Object.entries(scenes)){const m=Field.get(id);if(!m||a.hotspots.length!==m.stages.length||!/^\.\/assets\/field\/[a-z0-9-]+\.webp\?v=[a-f0-9]{12}$/.test(a.path)||!a.path.endsWith(a.gitSha.slice(0,12))||a.width/a.height!==1.5||!a.alt)errors.push(id);else for(let i=0;i<m.stages.length;i++){const hs=a.hotspots[i];if(hs.length!==m.stages[i].records.length||hs.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||v<9||v>91)))errors.push(id+":"+i);for(let j=0;j<hs.length;j++)for(let k=j+1;k<hs.length;k++)if(Math.hypot(hs[j][0]-hs[k][0],(hs[j][1]-hs[k][1])*2/3)<12)errors.push(id+":"+i+": close hotspots");}}return errors;}
+ function preview(id,variant=""){const a=scenes[id];if(!a)return "";const e=esc(),mode=variant==="detail"?" art-preview-detail":"";return `<figure class="art-preview${mode}" data-art-preview="true"><img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true"><figcaption>GPT Images制作・架空の現場イメージ</figcaption></figure>`;}
+ function render(s){const a=scenes[s.mission.id];if(!a)return "";const st=Field.stage(s),w=Field.work(s),e=esc();return `<section class="field-art" aria-label="画像で資料を調べる"><div class="field-art-header"><div><strong>現場イメージ</strong><span>GPT Images制作・架空の資料室</span></div><button type="button" class="home-btn field-zoom" data-action="field-zoom" data-id="zoom" aria-pressed="${s.artZoom===true}">${s.artZoom?"全体を表示":"拡大して調べる"}</button></div><div class="field-photo-viewport" tabindex="${s.artZoom?0:-1}" aria-label="現場画像。拡大時はスクロールできます。"><div class="field-photo ${s.artZoom?"zoomed":""}"><img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" data-field-image="true" decoding="async">${st.records.map((r,i)=>{const [x,y]=a.hotspots[s.index][i];return `<button type="button" class="field-hotspot ${w.visited.has(r.id)?"found":""}" style="left:${x}%;top:${y}%" data-action="field-find" data-id="${e(r.id)}" aria-label="${e(s.scene.zones[s.index][i])}${w.visited.has(r.id)?" 発見済み":""}" ${w.passed?"disabled":""}>${w.visited.has(r.id)?"✓":i+1}</button>`;}).join("")}</div></div><p class="choice-help">番号の位置にある資料を調べよう。画像は架空の背景で、証拠の測定値は発見後の観察記録に表示されるよ。下の調査カードでも操作できる。</p></section>`;}
+ return {scenes,validate,render,preview};
+})({
+  "mission-liquid": {
+    "path": "./assets/field/mission-liquid.webp?v=910c61fbee34",
+    "gitSha": "910c61fbee3433784570fbb4d1a33ba697d5ce4f",
+    "width": 1536,
+    "height": 1024,
+    "alt": "科学資料室のイメージ。標本棚、試験管、観察票、電子てんびんが並ぶ。数値は画像ではなく観察記録に表示する。",
+    "hotspots": [
+      [
+        [
+          34,
+          76
+        ],
+        [
+          54,
+          77
+        ],
+        [
+          14,
+          40
+        ]
+      ],
+      [
+        [
+          34,
+          76
+        ],
+        [
+          54,
+          77
+        ],
+        [
+          17,
+          65
+        ]
+      ],
+      [
+        [
+          34,
+          76
+        ],
+        [
+          87,
+          67
+        ],
+        [
+          70,
+          78
+        ],
+        [
+          16,
+          64
+        ]
+      ]
+    ]
+  },
+  "mission-pond": {
+    "path": "./assets/field/mission-pond.webp?v=62de68126c6b",
+    "gitSha": "62de68126c6b2ee41b0e74a8429f77c80443de0b",
+    "width": 768,
+    "height": 512,
+    "alt": "池を見渡せる観察資料室。水槽、顕微鏡、採水容器、観察ノートがある架空の施設。",
+    "hotspots": [
+      [
+        [
+          17,
+          86
+        ],
+        [
+          76,
+          88
+        ],
+        [
+          12,
+          24
+        ]
+      ],
+      [
+        [
+          48,
+          72
+        ],
+        [
+          65,
+          71
+        ],
+        [
+          24,
+          55
+        ]
+      ],
+      [
+        [
+          84,
+          62
+        ],
+        [
+          48,
+          72
+        ],
+        [
+          73,
+          88
+        ],
+        [
+          35,
+          29
+        ]
+      ]
+    ]
+  },
+  "mission-river": {
+    "path": "./assets/field/mission-river.webp?v=9ac4165e407c",
+    "gitSha": "9ac4165e407c3a31dbf7aeef088e028908fbdf42",
+    "width": 768,
+    "height": 512,
+    "alt": "河川観測センターの架空のイメージ。地図やグラフのモニター、観測機器が並ぶ。画面のデータは実測値ではない。",
+    "hotspots": [
+      [
+        [
+          62,
+          55
+        ],
+        [
+          88,
+          60
+        ],
+        [
+          32,
+          59
+        ],
+        [
+          18,
+          78
+        ]
+      ],
+      [
+        [
+          62,
+          55
+        ],
+        [
+          87,
+          60
+        ],
+        [
+          37,
+          61
+        ]
+      ],
+      [
+        [
+          86,
+          60
+        ],
+        [
+          63,
+          55
+        ],
+        [
+          34,
+          60
+        ],
+        [
+          17,
+          78
+        ]
+      ]
+    ]
+  },
+  "mission-fossil": {
+    "path": "./assets/field/mission-fossil.webp?v=17798707ec9d",
+    "gitSha": "17798707ec9dfdf275978e60aab9562db5cea4ba",
+    "width": 768,
+    "height": 512,
+    "alt": "地質調査資料室のイメージ。アンモナイトや貝殻、岩石標本、地層の写真、観察ノートが並ぶ。標本は事件の実物ではない。",
+    "hotspots": [
+      [
+        [
+          43,
+          70
+        ],
+        [
+          80,
+          61
+        ],
+        [
+          83,
+          22
+        ]
+      ],
+      [
+        [
+          82,
+          58
+        ],
+        [
+          84,
+          32
+        ],
+        [
+          56,
+          42
+        ]
+      ],
+      [
+        [
+          18,
+          52
+        ],
+        [
+          83,
+          20
+        ],
+        [
+          79,
+          60
+        ],
+        [
+          43,
+          87
+        ]
+      ]
+    ]
+  },
+  "mission-moon": {
+    "path": "./assets/field/mission-moon.webp?v=c9a0bc144062",
+    "gitSha": "c9a0bc144062b82b246f700690cc7c71cab376fe",
+    "width": 768,
+    "height": 512,
+    "alt": "月明かりの天体観測資料室。望遠鏡、地球儀、天体模型、観察ノートが並ぶ架空の施設。模型の配置は科学的な測定値を表さない。",
+    "hotspots": [
+      [
+        [
+          71,
+          14
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          47,
+          87
+        ]
+      ],
+      [
+        [
+          13,
+          70
+        ],
+        [
+          71,
+          65
+        ],
+        [
+          71,
+          14
+        ],
+        [
+          89,
+          82
+        ]
+      ],
+      [
+        [
+          47,
+          87
+        ],
+        [
+          70,
+          65
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          89,
+          82
+        ]
+      ]
+    ]
+  }
+});

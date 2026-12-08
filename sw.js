@@ -1,7 +1,7 @@
-// Generated release: 489bc41e
-const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"489bc41e";
+// Generated release: 6d422b3a
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"6d422b3a";
 const shell=new URL("./index.html",scope).href;
-const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34"].map(p=>new URL(p,scope).href);
+const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34","./assets/field/mission-pond.webp?v=62de68126c6b","./assets/field/mission-river.webp?v=9ac4165e407c","./assets/field/mission-fossil.webp?v=17798707ec9d","./assets/field/mission-moon.webp?v=c9a0bc144062"].map(p=>new URL(p,scope).href);
 const isShell=url=>url.origin===scope.origin&&(url.pathname===scope.pathname||url.pathname===new URL(shell).pathname);
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([shell,...assets].map(url=>new Request(url,{cache:"reload"})));})());});
 self.addEventListener("activate",event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});

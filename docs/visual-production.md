@@ -20,3 +20,14 @@
 
 - assets/field/mission-liquid.webp：GPT Images専用背景、1536×1024、166948 bytes、生成ID ed2a502a-a82e-47a7-9c48-7340e09d06fb。Git blob 910c61fbee3433784570fbb4d1a33ba697d5ce4f。画像は架空の現場イメージ。
 - src/field-art.js の各段階の座標は観察記録と対応。番号や正解を画像に焼き付けずHTMLボタンで提供。画像の表示に失敗しても調査カードを使える。追加素材は実物ファイル・寸法・座標・altを確認した上で登録する。
+
+## v0.10 画像登録
+
+4場面を含むGPT Images原版（1536×1024、生成ID 89228df3-771b-4c5d-a0ee-6e41910e2142）から各768×512に分割。実測資料ではなく架空の背景。各画像のSHA-256はテストにも記載。
+
+- assets/field/mission-pond.webp: 155156 bytes / SHA-256 cff3ec3d7117c85e555d4b78604d9b539131241b8f14fe2df195e4ba3d4c3775 / Git blob 62de68126c6b2ee41b0e74a8429f77c80443de0b
+- assets/field/mission-river.webp: 139064 bytes / SHA-256 d274b230e85cdc5fb9bcaf142e9e8f2f126251cd3edcd1d699d6c416d4c5a834 / Git blob 9ac4165e407c3a31dbf7aeef088e028908fbdf42
+- assets/field/mission-fossil.webp: 159526 bytes / SHA-256 b6de6603d9a4e02175c2c1cf22effc663926c6486ca819753206da32e12731d3 / Git blob 17798707ec9dfdf275978e60aab9562db5cea4ba
+- assets/field/mission-moon.webp: 136438 bytes / SHA-256 387b37009fed42b4d83f6a709b36c7c29829e78fb807308bd7b6fe0a434b490a / Git blob c9a0bc144062b82b246f700690cc7c71cab376fe
+
+現場・図鑑の共通参照は src/field-art.js に集約。画像探索は全5現場。通常知識カードと鑑定器具カードの専用画像は今後制作。
