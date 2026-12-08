@@ -11,7 +11,7 @@ const AcademyViews=(function makeAcademyViews(){
   ["field-list","02","現場で証拠をさがす","写真のような現場イメージから手がかりを発見",`${fieldCount}/5 現場`,"現場調査",fieldArt("mission-liquid")],
   ["missions","03","難事件を解き明かす","複数の証拠をつないで長編の特別捜査へ",`${s.mission}/${Academy.data.missions.length} 解決`,"特別捜査",fieldArt("mission-moon")],
   ["labs","04","証拠を科学で鑑定する","実験の記録を観察して結果を比べる",`${s.lab}/${Academy.data.labs.length} 鑑定`,"科学鑑定室",toolArt("tool-lab-mass")],
-  ["simulations","05","実験の条件を変える","自分で条件を操作し、モデルの結果を記録",`${simulationCount}/4 研究`,"体験型科学鑑定",toolArt("tool-lab-pendulum")],
+  ["simulations","05","実験の条件を変える","自分で条件を操作し、モデルの結果を記録",`${simulationCount}/${typeof Simulations!=="undefined"?Simulations.definitions.length:4} 研究`,"体験型科学鑑定",toolArt("tool-lab-pendulum")],
   ["collection","06","科学図鑑をひらく","科学の知識・実験器具・捜査記録を調べる",collection?`${collection.done}/${collection.total} 収集`:"図鑑を見る","科学捜査図鑑",fieldArt("mission-fossil")]
  ];
  const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot">${esc(stat)}<span aria-hidden="true">→</span></span></span></button>`;
