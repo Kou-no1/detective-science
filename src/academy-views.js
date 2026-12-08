@@ -3,17 +3,21 @@ const AcademyViews=(function makeAcademyViews(){
  const btn=(action,content,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${content}</button>`;
  const section=(title,sub,body)=>`<section class="academy-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE DETECTIVE ACADEMY</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(sub)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function rankCard(s){return `<div class="rank-card"><div class="rank-emblem" aria-hidden="true">S<span>DA</span></div><div class="rank-info"><span class="eyebrow">CURRENT RANK</span><strong>${esc(s.rank.current.name)}</strong><p>${s.rank.next?`次の階級「${esc(s.rank.next.name)}」まであと${s.rank.next.at-s.solved}件`:"最高階級に到達！"}</p><div class="rank-meter"><span style="width:${s.rank.percent}%"></span></div></div><div class="rank-count"><b>${s.solved}</b><span> / ${s.total} 事件</span></div></div>`;}
- function dashboard(s,collection,simulationCount=0,fieldCount=0){return rankCard(s)+`<div class="academy-modes">${[
- ["standard","01","事件捜査",`小3〜中3の${s.total}事件`,`${s.solved}/${s.total}`],
- ["missions","02","特別捜査","複数の証拠をつなぐ長編事件",`${s.mission}/${Academy.data.missions.length}`],
- ["labs","03","科学鑑定室","条件を変え、結果を比較する",`${s.lab}/${Academy.data.labs.length}`],
- ["records","04","捜査記録・勲章","進み具合・復習・獲得した勲章",`${s.badges.filter(b=>b.earned).length}/${s.badges.length}`],
- ["teacher","05","授業・教材","事件を共有・印刷して話し合う","教師向け"],
- ["collection","06","科学捜査図鑑","知識・器具・特別事件を集める",collection?`${collection.done}/${collection.total}`:"図鑑"],
- ["simulations","07","体験型科学鑑定","条件を操作して結果を記録する",`${simulationCount}/4`],
- ["field-list","08","現場捜査","場所を調べて証拠を発見する",`${fieldCount}/5`],
- ["settings","09","表示設定","大きな文字・高コントラスト","表示調整"]
- ].map(([id,n,title,sub,stat])=>`<button type="button" class="mode-card" data-action="mode" data-mode="${id}"><span class="mode-number">${n}</span><span class="mode-title">${title}</span><span class="mode-sub">${sub}</span><span class="mode-foot">${stat}<span aria-hidden="true">→</span></span></button>`).join("")}</div>`;}
+ function dashboard(s,collection,simulationCount=0,fieldCount=0){
+ const fieldArt=id=>typeof FieldArt!=="undefined"?FieldArt.scenes[id]:null;
+ const toolArt=id=>typeof CollectionArt!=="undefined"?CollectionArt.get(id):null;
+ const modes=[
+  ["standard","01","事件を捜査する",`学年と単元を選んで、${s.total}件の科学事件に挑戦`,`${s.solved}/${s.total} 解決`,"捜査ファイル",fieldArt("mission-pond")],
+  ["field-list","02","現場で証拠をさがす","写真のような現場イメージから手がかりを発見",`${fieldCount}/5 現場`,"現場調査",fieldArt("mission-liquid")],
+  ["missions","03","難事件を解き明かす","複数の証拠をつないで長編の特別捜査へ",`${s.mission}/${Academy.data.missions.length} 解決`,"特別捜査",fieldArt("mission-moon")],
+  ["labs","04","証拠を科学で鑑定する","実験の記録を観察して結果を比べる",`${s.lab}/${Academy.data.labs.length} 鑑定`,"科学鑑定室",toolArt("tool-lab-mass")],
+  ["simulations","05","実験の条件を変える","自分で条件を操作し、モデルの結果を記録",`${simulationCount}/4 研究`,"体験型科学鑑定",toolArt("tool-lab-pendulum")],
+  ["collection","06","科学図鑑をひらく","科学の知識・実験器具・捜査記録を調べる",collection?`${collection.done}/${collection.total} 収集`:"図鑑を見る","科学捜査図鑑",fieldArt("mission-fossil")]
+ ];
+ const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot">${esc(stat)}<span aria-hidden="true">→</span></span></span></button>`;
+ const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length}/${s.badges.length} 勲章`],["teacher","授業で使う","ワークシート・事件共有"],["settings","読みやすく調整する","文字・色・動き"]];
+ return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle">どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+ }
  function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
  function mission(s){const m=s.mission,stage=m.stages[s.index];if(s.done)return section(m.title,"特別事件 解決",`<div class="result ok"><h3>捜査報告を提出しました！</h3><p>すべての段階を解決。捜査記録に登録されたよ。</p><div class="collection-unlock"><strong>特別捜査記録カード</strong>${btn("collection-open","図鑑で見る",`data-id="archive-${esc(m.id)}"`)}</div>${btn("mode","特別捜査一覧へ",'data-mode="missions"')}</div>`);
