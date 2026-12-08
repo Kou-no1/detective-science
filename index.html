@@ -308,6 +308,133 @@ body.large-text .collection-card-open>span:last-child,body.large-text .collectio
 /* v0.12 collection art: no generated measurement labels, text always available. */
 .collection-card-open .collection-image{display:block;margin:0 0 4px}.collection-image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.art-caption{display:block;text-align:left;padding:5px 8px;color:var(--muted);font-size:.7rem;line-height:1.45}.collection-art-progress{color:#d9bd87!important;font-weight:700;font-size:.9rem}.art-enlarge{display:block;margin:8px 8px 10px;min-height:44px}.art-modal{width:min(96vw,1000px);max-width:1000px;max-height:92vh;overflow:auto}.art-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.art-modal-heading .home-btn{min-height:44px;flex-shrink:0}.art-modal-viewport{max-height:min(65vh,620px);overflow:auto;overscroll-behavior:contain;background:#0b1725;border-radius:8px}.art-modal-viewport img{display:block;width:auto;max-width:none;height:auto;min-width:100%;object-fit:contain}.art-modal-viewport img[hidden]{display:none}.art-modal-viewport:focus-visible{outline:2px solid #f0c477;outline-offset:3px}.art-modal p{font-size:.85rem;line-height:1.65;color:var(--muted);margin-top:8px}
 @media(max-width:480px){.art-modal{padding:12px}.art-modal-heading h3{font-size:1.05rem}.art-modal-viewport{max-height:58vh}.art-caption{font-size:.68rem}}
+
+/* v0.13: concept-linked action cards, v2.3 master */
+.welcome{max-width:1100px;text-align:left;padding-top:10px}
+.academy-hero{min-height:0;gap:12px;padding:clamp(12px,2.1vw,22px);margin-bottom:14px}
+.academy-hero h2{font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.4;margin:5px 0}
+.academy-hero p{font-size:.92rem;line-height:1.55;margin:0;color:#d6e4f0}
+.academy-hero .hero-seal{width:66px;height:66px;font-size:1.1rem;flex-shrink:0}
+.academy-hero .hero-seal span{font-size:.48rem}
+.hq-entry h3,.hq-utility h3{font-size:1.08rem;color:var(--white);margin:12px 0 10px}
+.hq-modes{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.hq-mode{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;min-height:56px;padding:0;gap:0;overflow:hidden;background:#142538;border:1px solid #7891a6;text-align:left;color:#f2f6fa;transition:border-color .15s,background .15s}
+.hq-mode.hq-primary{border:2px solid #f0c477;background:#1b3044;box-shadow:0 0 0 1px #f0c47740}
+.hq-mode:focus-visible,.hq-tool:focus-visible{outline:3px solid #f9d47c;outline-offset:3px}
+.hq-mode:active,.hq-tool:active{background:#304963}
+.hq-visual{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#23435d,#112238);border-bottom:1px solid #7891a6}
+.hq-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.hq-file-tag{position:absolute;left:8px;bottom:8px;border:1px solid #e3c27e;border-radius:4px;padding:4px 6px;font:700 .68rem var(--mono);background:#0d1a29;color:#ffe3a8}
+.hq-card-body{display:flex;flex:1;flex-direction:column;gap:5px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.hq-kicker{font-size:.72rem;font-weight:700;color:#b7d5e7;line-height:1.4}
+.hq-mode .mode-title{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.4;font-weight:800;color:#f7fbff}
+.hq-mode .mode-sub{font-size:.84rem;line-height:1.55;color:#d6e4f0;flex:1}
+.hq-mode .mode-foot{align-items:center;gap:4px;min-height:31px;margin-top:4px;padding:6px 0 0;border-top:1px solid #668198;font-size:.78rem;color:#c1eaf1}
+.hq-primary .mode-foot{color:#fce0a5}
+.hq-image-note{font-size:.75rem;color:var(--muted);margin:9px 0 16px;line-height:1.55}
+.hq-utility{margin:16px 0 20px}
+.hq-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hq-tool{min-width:0;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid #7891a6;border-radius:9px;background:#112338;color:var(--white);text-align:left;cursor:pointer}
+.hq-tool:hover{background:#20384e;border-color:#d6e4f0}
+.hq-tool strong,.hq-tool small{display:block;overflow-wrap:anywhere;line-height:1.5}
+.hq-tool small{font-size:.8rem;color:#c3d5e6;margin-top:3px}
+.standard-picker{margin:20px 0 0;padding-top:2px;border-top:1px solid #668198}
+.standard-grade-tabs{margin-bottom:14px;padding:8px;gap:12px;width:100%}
+.standard-grade-tabs .grade-group-buttons{gap:8px}
+.grade-group-buttons .gtab,.home-btn,.dbt,.ntab,.btn-hint,.btn-next,.modal-close,.art-enlarge{min-height:48px}
+.standard-grade-tabs .gtab,.btn-submit,.academy-choice,.unit-card{min-height:56px}
+.standard-grade-tabs .gtab{min-width:48px}
+.btn-submit{background:#f0c477;color:#142338;font-weight:800;border:1px solid #f8dc9e}
+.btn-submit:disabled{background:#35495a;color:#d3e0ea;opacity:1;border-color:#6f879a}
+.btn-submit:hover:not(:disabled){background:#ffda91}
+.resume-card{margin:0 0 12px}
+.resume-card .home-btn{min-height:56px;background:#f0c477;color:#142338;font-weight:800;border-color:#f8dc9e}
+body.high-contrast .hq-mode,body.high-contrast .hq-tool{border-color:#e4edf6}
+body.high-contrast .hq-primary{outline:2px solid #ffdd8e;outline-offset:1px}
+body.large-text .hq-mode .mode-title{font-size:1.22rem}
+body.large-text .hq-mode .mode-sub,body.large-text .hq-tool small{font-size:1rem}
+@media(max-width:768px){
+ .welcome{padding:4px 0}
+ .academy-hero{padding:12px;margin-bottom:9px}
+ .academy-hero .hero-seal{display:none}
+ .hq-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hq-mode{min-height:56px;padding:0}
+ .hq-card-body{padding:9px}
+ .hq-mode .mode-title{font-size:1rem}
+ .hq-mode .mode-sub{font-size:.8rem}
+ .hq-tools{grid-template-columns:1fr}
+ .standard-grade-tabs{display:flex;flex-direction:column;align-items:stretch}
+ .standard-grade-tabs .grade-group-buttons{display:grid;grid-auto-columns:minmax(0,1fr)}
+ .grade-group-buttons .gtab{min-height:48px}
+}
+@media(max-width:360px){.main{padding:12px}.hq-modes{gap:8px}.hq-card-body{padding:8px}.hq-mode .mode-foot{font-size:.72rem}.hq-kicker{font-size:.68rem}.resume-card{align-items:stretch;flex-direction:column}}
+
+/* v0.14: nine-slot visual evidence map; all controls work without dragging. */
+.evidence-map{margin:20px 0 10px;padding:clamp(12px,2vw,18px);border:1px solid #7891a6;border-top:3px solid #f0c477;border-radius:12px;background:#112338}
+.map-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:12px}
+.map-heading h4{font-size:1.16rem;margin:3px 0 6px;color:#fff}
+.map-heading p,.map-note,.map-status,.map-hint{font-size:.88rem;color:#d6e4f0;line-height:1.65;overflow-wrap:anywhere}
+.map-mode-row,.map-relations{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.map-mode-row .map-option{flex:1 1 108px;min-height:56px;font-size:1rem;font-weight:800}
+.map-option,.map-links button{min-height:48px;padding:7px 12px;background:#142d42;color:#f2f6fa;border:1px solid #86a1b7;border-radius:8px;cursor:pointer;font:inherit}
+.map-option[aria-pressed=true]{background:#f0c477;color:#142338;border:2px solid #ffe4a8;font-weight:800}
+.map-option[aria-pressed=true]::before{content:"✓ "}
+.map-hint{min-height:30px;padding:8px 0;color:#ffe0a3;font-weight:700}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.map-grid{position:relative;isolation:isolate;width:100%;max-width:420px;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));background:repeating-linear-gradient(0deg,#34536a55 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,#34536a55 0 1px,transparent 1px 18px),#0a1727;border:1px solid #7891a6;border-radius:10px}
+.map-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.map-line{position:absolute;height:3px;background:#92c8dd;transform-origin:left center;opacity:.72}
+.map-line.highlight{height:5px;background:#f0c477;opacity:1}
+.map-tile{position:relative;z-index:1;margin:6px;min-width:0;min-height:0;padding:7px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:2px solid #8bcbd7;border-radius:8px;background:#19384c;color:#f5fbff;cursor:pointer;font:inherit;text-align:center}
+.map-tile strong{font-size:clamp(.8rem,1.35vw,1rem);line-height:1.3;overflow-wrap:anywhere}
+.map-tile small{font-size:.65rem;color:#d2e5ef;line-height:1.4}
+.map-tile-no{position:absolute;left:5px;top:3px;font:700 .62rem var(--mono);color:#c2d3e2}
+.map-tile.map-reason{background:#51426b;border-color:#cbb6f2}
+.map-tile.map-conclusion{background:#694c20;border-color:#f0c477}
+.map-tile.map-empty{background:#0e2239a0;border:2px dashed #849aae;color:#bfd0e0}
+.map-tile.map-empty:disabled{opacity:.65;cursor:default}
+.map-tile[aria-pressed=true]{outline:3px solid #ffdc8d;outline-offset:1px;box-shadow:inset 0 0 0 2px #ffdc8d}
+.map-tile[aria-pressed=true]::after{content:"✓";position:absolute;right:5px;top:3px;font-weight:800;color:#fff1c0}
+.map-tile:focus-visible,.map-option:focus-visible,.map-links button:focus-visible{outline:3px solid #f9d47c;outline-offset:2px}
+.map-detail{min-height:94px;padding:12px;background:#0a1829;border:1px solid #7891a6;border-radius:8px;margin-bottom:12px}
+.map-detail strong{color:#bce6f0;display:block;margin-bottom:6px}.map-detail p{font-size:.91rem;line-height:1.7;overflow-wrap:anywhere}
+.map-inspector h5{font-size:.96rem;margin:8px 0}
+.map-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.map-links li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#0b1929;border:1px solid #7891a6;border-radius:8px}
+.map-links li>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere;font-size:.83rem}
+.map-relation-label{color:#ffe0a3;font-size:.79rem}.map-links button{flex-shrink:0;padding:6px 8px}
+.map-status{margin-top:10px;font-weight:700}.map-note{font-size:.78rem;margin-top:6px;color:#b9d0e0}
+body.large-text .map-detail p,body.large-text .map-hint,body.large-text .map-note{font-size:1.02rem}
+body.high-contrast .map-grid,body.high-contrast .map-tile,body.high-contrast .map-detail{border-color:#e4edf6}
+@media(max-width:1050px){.map-layout{grid-template-columns:1fr}.map-grid{margin-inline:auto}}
+@media(max-width:420px){.evidence-map{padding:9px}.map-tile{margin:4px}.map-option{padding-inline:8px;font-size:.86rem}.map-tile small{font-size:.6rem}.map-tile-no{font-size:.58rem}}
+
+/* v0.15: data-driven scientific plots; these are not generated illustrations. */
+.wave-plot{position:relative;height:150px;overflow:hidden;border:1px solid #7891a6;border-radius:8px;background:repeating-linear-gradient(0deg,#37506866 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,#37506866 0 1px,transparent 1px 10%),#0c1928}
+.wave-axis{position:absolute;left:0;right:0;top:50%;border-top:1px dashed #c6d8e5}
+.wave-point{position:absolute;width:4px;height:4px;border-radius:50%;background:#f0c477;transform:translate(-50%,-50%)}
+.wave-labels{display:flex;justify-content:space-between;gap:8px;color:#d6e4f0;font:700 .75rem var(--mono);margin:5px 0 12px}
+.sim-compare-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sim-compare-values>div{display:grid;gap:6px;background:#17283b;border:1px solid #7891a6;border-radius:8px;padding:10px;min-width:0}
+.sim-compare-values small{color:#d6e4f0}.sim-compare-values strong{font-size:1.15rem}
+.sim-meter{height:28px;border:1px solid #7891a6;background:#283e53;border-radius:6px;overflow:hidden;margin:5px 0 12px}
+.sim-meter span{display:block;height:100%;background:#91d3e1}
+.force-compare .sim-meter:last-child span{background:#f0c477}
+.sim-buttons{gap:8px}.sim-option{min-height:56px}
+body.high-contrast .wave-plot,body.high-contrast .sim-meter{border-color:#fff}
+body.large-text .wave-labels{font-size:.9rem}
+
+/* v0.16: completed case report, print/PDF through the existing local dialog. */
+.report-callout{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;margin-top:16px;border:1px solid #d9b975;border-radius:10px;background:#1a3045}
+.report-callout strong{font-size:1.06rem;color:#ffe2a2}.report-callout p{font-size:.88rem;line-height:1.6;color:#d6e4f0;margin-top:5px}
+.report-callout .home-btn{min-height:56px;background:#f0c477;border:1px solid #f8dc9e;color:#142338;font-weight:800}
+#answerToggle[hidden]{display:none!important}
+.investigation-report{overflow-wrap:anywhere}.report-sheet-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;color:#17212c;border:0;border-bottom:2px solid #17212c;padding:0 0 12px;backdrop-filter:none}
+.report-sheet-heading>div{min-width:0}.report-stamp{border:2px solid #17212c;color:#17212c;border-radius:5px;padding:8px;flex-shrink:0;font-size:.92rem}
+.report-links{margin:8px 0 10px 22px}.report-note{white-space:pre-wrap;border:1px solid #9aa9b2;padding:8px;border-radius:4px}
+.report-disclaimer{font-size:.78rem;color:#344252}
+@media(max-width:480px){.report-callout .home-btn{width:100%}.report-sheet-heading{flex-wrap:wrap}.worksheet{padding:12px}}
+@media print{body.printing .report-sheet-heading{background:white;color:black;border-color:black;break-inside:avoid}body.printing .report-stamp{color:black;border-color:black}body.printing .report-links li{break-inside:avoid}body.printing .report-note{border-color:#777}body.printing .report-disclaimer{font-size:9pt;color:black}}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -340,10 +467,10 @@ body.large-text .collection-card-open>span:last-child,body.large-text .collectio
   <main class="main" id="mainContent">
     <div id="welcomeScreen">
       <div class="welcome">
-        <section class="academy-hero"><div class="hero-content"><span class="eyebrow">MANABITANE / SCIENCE DETECTIVE ACADEMY</span><h2 id="homeTitle" tabindex="-1">科学の力で、<br>世界の謎を解き明かせ。</h2><p>観察する。比べる。根拠をつなぐ。<br>君の科学捜査が始まる。</p></div><div class="hero-seal" aria-hidden="true">SDA<span>科学捜査局</span></div></section>
-        <div id="academyDashboard"></div>
+        <section class="academy-hero"><div class="hero-content"><span class="eyebrow">科学捜査アカデミー</span><h2 id="homeTitle" tabindex="-1">科学の力で事件を解決しよう！</h2><p>観察する。比べる。根拠をつなぐ。</p></div><div class="hero-seal" aria-hidden="true">SDA<span>科学捜査局</span></div></section>
         <div id="resumeCard" class="resume-card" hidden></div>
-        <h3 class="home-heading" id="standardTitle" tabindex="-1">事件捜査｜学習する単元を選ぼう</h3><div class="home-grid" id="unitCards"></div>
+        <div id="academyDashboard"></div>
+        <section class="standard-picker" aria-labelledby="standardTitle"><h3 class="home-heading" id="standardTitle" tabindex="-1">事件捜査｜学年と単元を選ぼう</h3><div class="grade-tabs standard-grade-tabs" id="standardGradeTabs" aria-label="事件の学年"></div><div class="home-grid" id="unitCards"></div></section>
       </div>
     </div>
     <p id="appStatus" class="app-status" role="status"></p>
@@ -557,13 +684,27 @@ const Academy=(function makeAcademy(data){
 
 const Drafts=(function createDraftStore(){
  const prefix="scidet_draft_v1:",key=(kind,id)=>prefix+kind+":"+id;
- const valid=(kind,id)=>["board","mission","lab"].includes(kind)&&typeof id==="string"&&/^[a-z0-9_-]{1,100}$/.test(id);
+ const valid=(kind,id)=>["board","mission","lab","map"].includes(kind)&&typeof id==="string"&&/^[a-z0-9_-]{1,100}$/.test(id);
  function fingerprint(value){let hash=2166136261;for(const ch of JSON.stringify(value)){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619);}return (hash>>>0).toString(16);}
  function read(storage,kind,id,source){if(!valid(kind,id))return {value:null,locked:true};try{const raw=storage.getItem(key(kind,id));if(raw===null)return {value:null,locked:false};const p=JSON.parse(raw);if(p?.version>1)return {value:null,locked:true};if(p?.version!==1||p.id!==id||p.kind!==kind||p.fingerprint!==fingerprint(source)||p.empty)return {value:null,locked:false};return {value:p.value,locked:false};}catch{return {value:null,locked:false};}}
  function write(storage,kind,id,source,value){if(!valid(kind,id)||read(storage,kind,id,source).locked)return false;try{storage.setItem(key(kind,id),JSON.stringify({version:1,kind,id,fingerprint:fingerprint(source),empty:value===null,value}));return true;}catch{return false;}}
  function board(storage,item){const c=item.case,raw=read(storage,"board",item.id,c).value,ids=c.clues.map(x=>x.id),saved=Array.isArray(raw?.order)?raw.order.filter(x=>ids.includes(x)):[];return {order:[...new Set([...saved,...ids])],note:typeof raw?.note==="string"?raw.note.slice(0,800):""};}
  function boardSave(storage,item,draft){return write(storage,"board",item.id,item.case,{order:draft.order,note:String(draft.note||"").slice(0,800)});}
  function move(draft,selected,id,delta){if(![-1,1].includes(delta)||!selected.has(id))return false;const order=draft.order.filter(x=>selected.has(x)),i=order.indexOf(id),j=i+delta;if(i<0||j<0||j>=order.length)return false;const a=draft.order.indexOf(order[i]),b=draft.order.indexOf(order[j]);[draft.order[a],draft.order[b]]=[draft.order[b],draft.order[a]];return true;}
+ // Independent evidence map: never changes submitted evidence, answer or scoring.
+ const mapRelations=Object.freeze({compare:"くらべる",support:"根拠になる",question:"見直す・疑問"});
+ function mapNodes(c){return [...c.clues.map(x=>({id:"e-"+x.id,label:x.label,text:x.text,kind:"evidence"})),{id:"reason",label:"根拠",text:"どんな事実からそう考えた？",kind:"reason"},{id:"conclusion",label:"結論",text:"どんな答えを導ける？",kind:"conclusion"}];}
+ function normalizeMap(c,raw){const ids=mapNodes(c).map(n=>n.id),seen=new Set(),slots=Array(9).fill(null);
+  if(Array.isArray(raw?.slots)){for(let i=0;i<9;i++){const id=raw.slots[i];if(ids.includes(id)&&!seen.has(id)){slots[i]=id;seen.add(id);}}}
+  else {c.clues.forEach((x,i)=>{if(i<7){slots[i]="e-"+x.id;seen.add(slots[i]);}});slots[7]="reason";slots[8]="conclusion";seen.add("reason");seen.add("conclusion");}
+  for(const id of ids){if(!seen.has(id)){const i=slots.indexOf(null);if(i>=0){slots[i]=id;seen.add(id);}}}
+  const links=[],pairs=new Set();if(Array.isArray(raw?.links)){for(const l of raw.links.slice(0,100)){if(!l||!seen.has(l.from)||!seen.has(l.to)||l.from===l.to||!Object.hasOwn(mapRelations,l.relation))continue;const k=[l.from,l.to].sort().join("|");if(pairs.has(k))continue;pairs.add(k);links.push({from:l.from,to:l.to,relation:l.relation});}}
+  return {slots,links};}
+ function mapLoad(storage,item){const r=read(storage,"map",item.id,item.case);return normalizeMap(item.case,r.value);}
+ function mapSave(storage,item,draft){return write(storage,"map",item.id,item.case,normalizeMap(item.case,draft));}
+ function mapMove(draft,from,to){const i=draft.slots.indexOf(from);if(i<0||from===null||!Number.isInteger(to)||to<0||to>=draft.slots.length||i===to)return false;[draft.slots[i],draft.slots[to]]=[draft.slots[to],draft.slots[i]];return true;}
+ function mapConnect(draft,from,to,relation){if(!from||!to||from===to||!draft.slots.includes(from)||!draft.slots.includes(to)||!Object.hasOwn(mapRelations,relation))return false;const i=draft.links.findIndex(l=>(l.from===from&&l.to===to)||(l.from===to&&l.to===from));if(i>=0){const old=draft.links[i];if(old.from===from&&old.to===to&&old.relation===relation)return false;draft.links[i]={from,to,relation};}else draft.links.push({from,to,relation});return true;}
+ function mapRemove(draft,from,to){const i=draft.links.findIndex(l=>l.from===from&&l.to===to);if(i<0)return false;draft.links.splice(i,1);return true;}
  function mission(storage,id){const s=Academy.startMission(id);if(!s)return null;const raw=read(storage,"mission",id,s.mission).value;if(!raw||!Number.isInteger(raw.index)||raw.index<0||raw.index>=s.mission.stages.length)return s;const stage=s.mission.stages[raw.index];s.index=raw.index;s.selected=new Set(Array.isArray(raw.selected)?raw.selected.filter(id=>stage.records.some(x=>x.id===id)):[]);s.answer=stage.options.some(x=>x.id===raw.answer)?raw.answer:null;s.passed=raw.passed===true&&Academy.evaluate(stage,s.selected,s.answer).ok;s.optionOrder=Scoring.shuffle(stage.options.length);s.message=s.passed?"この段階の推理に成功！":"";return s;}
  function missionSave(storage,s){return write(storage,"mission",s.mission.id,s.mission,{index:s.index,selected:[...s.selected],answer:s.answer,passed:s.passed});}
  function missionClear(storage,s){return write(storage,"mission",s.mission.id,s.mission,null);}
@@ -571,7 +712,7 @@ const Drafts=(function createDraftStore(){
  function labSave(storage,s){return write(storage,"lab",s.lab.id,s.lab,{observed:[...s.observed],choice:s.choice});}
  function labClear(storage,s){return write(storage,"lab",s.lab.id,s.lab,null);}
  function labels(storage,kind){const list=kind==="missions"?Academy.data.missions:Academy.data.labs,result={};for(const item of list){const type=kind==="missions"?"mission":"lab";const raw=read(storage,type,item.id,item).value;if(!raw)continue;if(type==="mission"){const s=mission(storage,item.id);if(s.index>0||s.selected.size||s.answer!==null||s.passed)result[item.id]=`第${s.index+1}/${item.stages.length}段階${s.passed?"（解決済み）":""}`;}else{const s=lab(storage,item.id);if(s.observed.size||s.choice!==null)result[item.id]=`観察 ${s.observed.size}/${item.runs.length}`;}}return result;}
- return {key,read,write,board,boardSave,move,mission,missionSave,missionClear,lab,labSave,labClear,labels};
+ return {key,read,write,board,boardSave,move,mapRelations,mapNodes,normalizeMap,mapLoad,mapSave,mapMove,mapConnect,mapRemove,mission,missionSave,missionClear,lab,labSave,labClear,labels};
 })();
 
 const AcademyViews=(function makeAcademyViews(){
@@ -579,17 +720,21 @@ const AcademyViews=(function makeAcademyViews(){
  const btn=(action,content,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${content}</button>`;
  const section=(title,sub,body)=>`<section class="academy-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE DETECTIVE ACADEMY</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(sub)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function rankCard(s){return `<div class="rank-card"><div class="rank-emblem" aria-hidden="true">S<span>DA</span></div><div class="rank-info"><span class="eyebrow">CURRENT RANK</span><strong>${esc(s.rank.current.name)}</strong><p>${s.rank.next?`次の階級「${esc(s.rank.next.name)}」まであと${s.rank.next.at-s.solved}件`:"最高階級に到達！"}</p><div class="rank-meter"><span style="width:${s.rank.percent}%"></span></div></div><div class="rank-count"><b>${s.solved}</b><span> / ${s.total} 事件</span></div></div>`;}
- function dashboard(s,collection,simulationCount=0,fieldCount=0){return rankCard(s)+`<div class="academy-modes">${[
- ["standard","01","事件捜査",`小3〜中3の${s.total}事件`,`${s.solved}/${s.total}`],
- ["missions","02","特別捜査","複数の証拠をつなぐ長編事件",`${s.mission}/${Academy.data.missions.length}`],
- ["labs","03","科学鑑定室","条件を変え、結果を比較する",`${s.lab}/${Academy.data.labs.length}`],
- ["records","04","捜査記録・勲章","進み具合・復習・獲得した勲章",`${s.badges.filter(b=>b.earned).length}/${s.badges.length}`],
- ["teacher","05","授業・教材","事件を共有・印刷して話し合う","教師向け"],
- ["collection","06","科学捜査図鑑","知識・器具・特別事件を集める",collection?`${collection.done}/${collection.total}`:"図鑑"],
- ["simulations","07","体験型科学鑑定","条件を操作して結果を記録する",`${simulationCount}/4`],
- ["field-list","08","現場捜査","場所を調べて証拠を発見する",`${fieldCount}/5`],
- ["settings","09","表示設定","大きな文字・高コントラスト","表示調整"]
- ].map(([id,n,title,sub,stat])=>`<button type="button" class="mode-card" data-action="mode" data-mode="${id}"><span class="mode-number">${n}</span><span class="mode-title">${title}</span><span class="mode-sub">${sub}</span><span class="mode-foot">${stat}<span aria-hidden="true">→</span></span></button>`).join("")}</div>`;}
+ function dashboard(s,collection,simulationCount=0,fieldCount=0){
+ const fieldArt=id=>typeof FieldArt!=="undefined"?FieldArt.scenes[id]:null;
+ const toolArt=id=>typeof CollectionArt!=="undefined"?CollectionArt.get(id):null;
+ const modes=[
+  ["standard","01","事件を捜査する",`学年と単元を選んで、${s.total}件の科学事件に挑戦`,`${s.solved}/${s.total} 解決`,"捜査ファイル",fieldArt("mission-pond")],
+  ["field-list","02","現場で証拠をさがす","写真のような現場イメージから手がかりを発見",`${fieldCount}/5 現場`,"現場調査",fieldArt("mission-liquid")],
+  ["missions","03","難事件を解き明かす","複数の証拠をつないで長編の特別捜査へ",`${s.mission}/${Academy.data.missions.length} 解決`,"特別捜査",fieldArt("mission-moon")],
+  ["labs","04","証拠を科学で鑑定する","実験の記録を観察して結果を比べる",`${s.lab}/${Academy.data.labs.length} 鑑定`,"科学鑑定室",toolArt("tool-lab-mass")],
+  ["simulations","05","実験の条件を変える","自分で条件を操作し、モデルの結果を記録",`${simulationCount}/${typeof Simulations!=="undefined"?Simulations.definitions.length:4} 研究`,"体験型科学鑑定",toolArt("tool-lab-pendulum")],
+  ["collection","06","科学図鑑をひらく","科学の知識・実験器具・捜査記録を調べる",collection?`${collection.done}/${collection.total} 収集`:"図鑑を見る","科学捜査図鑑",fieldArt("mission-fossil")]
+ ];
+ const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot">${esc(stat)}<span aria-hidden="true">→</span></span></span></button>`;
+ const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length}/${s.badges.length} 勲章`],["teacher","授業で使う","ワークシート・事件共有"],["settings","読みやすく調整する","文字・色・動き"]];
+ return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle">どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+ }
  function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
  function mission(s){const m=s.mission,stage=m.stages[s.index];if(s.done)return section(m.title,"特別事件 解決",`<div class="result ok"><h3>捜査報告を提出しました！</h3><p>すべての段階を解決。捜査記録に登録されたよ。</p><div class="collection-unlock"><strong>特別捜査記録カード</strong>${btn("collection-open","図鑑で見る",`data-id="archive-${esc(m.id)}"`)}</div>${btn("mode","特別捜査一覧へ",'data-mode="missions"')}</div>`);
@@ -599,14 +744,29 @@ const AcademyViews=(function makeAcademyViews(){
  function teacher(catalog,grade){return section("授業・教材","事件を授業の導入、話し合い、考察、振り返りに活用しよう。",`<div class="academy-file"><h3>授業の進め方</h3><ol class="lesson-steps"><li>事件を提示して、予想と根拠を話し合う。</li><li>安全に実施できる実験・観察で必要な証拠を集める。</li><li>アプリで推理を比較し、追加で調べたいことを考える。</li></ol><p>各事件の「ワークシート」で印刷・PDF保存が可能。解答は教師用の切り替えで表示する。</p></div><h3 class="home-heading">学年の事件（${Views.gradeLabel(grade)}）</h3><div class="teacher-grid">${catalog.list(grade).map(c=>btn("open-case",`${esc(c.unit.unit)}<br>${esc(c.node.label)} ・ ${c.case.diff}`,`data-id="${esc(c.id)}"`,"teacher-case")).join("")}</div>`);}
  function settings(x){return section("表示設定","読みやすさや操作のしやすさに合わせよう。",`<div class="academy-file settings-list">${[["contrast","高コントラスト","色の違いだけに頼らず、境界線を強調する。"],["large","文字を大きく","本文や選択肢の文字サイズを拡大。"],["motion","動きを減らす","画面の装飾アニメーションを停止。"]].map(([id,label,desc])=>`<button type="button" class="setting-toggle" data-action="setting" data-id="${id}" aria-pressed="${x.settings[id]}"><span><strong>${label}</strong><small>${desc}</small></span><b>${x.settings[id]?"オン":"オフ"}</b></button>`).join("")}<p>設定はこのブラウザに保存される。ルビは教材データの整備後に追加予定。</p></div>`);}
  function worksheet(item,answers){const c=item.case;return `<article class="worksheet"><p class="sheet-label">理科捜査局　科学捜査ワークシート${answers?"　教師用解答":""}</p><h1>${esc(item.unit.unit)}　${esc(item.node.label)}</h1><p>名前：　　　　　　　　　　　　　日付：　　　　　　　　</p><h2>1　事件の概要</h2><p>${esc(c.story)}</p><h2>2　証拠を調べる</h2>${c.clues.map(v=>`<p class="sheet-clue">□ ${esc(v.label)}　${esc(v.text)}</p>`).join("")}<h2>3　結論と根拠</h2><p>結論：</p><div class="writing-lines"></div><p>根拠（どの証拠からそう考えたか）：</p><div class="writing-lines"></div><h2>4　追加で調べたいこと・振り返り</h2><div class="writing-lines"></div>${answers?`<section class="teacher-answer"><h2>解答と解説</h2><p>必要な証拠：${esc(c.clues.filter(v=>c.correctClues.includes(v.id)).map(v=>v.label).join("・"))}</p><p>${esc(c.hypotheses.find(h=>h.correct)?.text)}</p><p>${esc(c.explanation)}</p><p>${esc(c.logic)}</p></section>`:""}</article>`;}
+ function report(state){
+  const item=state.current,c=item?.case;if(!c||!state.locked||!Scoring.assess(c,state).ok)return "";
+  const order=state.boardDraft?.order||c.clues.map(v=>v.id),cards=order.filter(id=>state.clues.has(id)).map(id=>c.clues.find(v=>v.id===id)).filter(Boolean),reason=c.linkerOptions[state.reasoning]?.text,hyp=c.hypotheses.find(h=>h.id===state.hypothesis)?.text;
+  const nodeIds=new Map(Drafts.mapNodes(c).map(n=>[n.id,n.label])),links=(state.mapDraft?.links||[]).filter(l=>nodeIds.has(l.from)&&nodeIds.has(l.to)&&Object.hasOwn(Drafts.mapRelations,l.relation)),note=String(state.boardDraft?.note||"").slice(0,800);
+  return `<article class="worksheet investigation-report"><header class="report-sheet-heading"><div><p class="sheet-label">まなびたね　理科捜査局</p><h1>科学捜査報告書</h1><p>事件ID：${esc(item.id)} ｜ ${esc(Views.gradeLabel(item.grade))}</p></div><strong class="report-stamp">事件解決</strong></header><h2>${esc(item.unit.unit)}　${esc(item.node.label)}</h2><p>名前：　　　　　　　　　　日付：　　　　　　　　</p><h2>1　事件の概要</h2><p>${esc(c.story)}</p><h2>2　提出した証拠</h2>${cards.map(v=>`<p class="sheet-clue"><strong>${esc(v.label)}</strong>　${esc(v.text)}</p>`).join("")}<h2>3　根拠と結論</h2><p><strong>根拠：</strong>${esc(reason)}</p><p><strong>結論：</strong>${esc(hyp)}</p><h2>4　自分の推理メモ（採点対象外）</h2>${links.length?`<ul class="report-links">${links.map(l=>`<li>${esc(nodeIds.get(l.from))} → ${esc(nodeIds.get(l.to))}：${esc(Drafts.mapRelations[l.relation])}</li>`).join("")}</ul>`:"<p>登録したつながりはありません。</p>"}${note?`<p class="report-note">${esc(note)}</p>`:"<p>追加で考えたこと：</p><div class=\"writing-lines\"></div>"}<p class="report-disclaimer">推理メモの線は正解を保証しません。観察値・場面は学習用の記録です。氏名などは必要に応じて印刷後に記入してください。</p></article>`;
+ }
+ function evidenceMap(state){
+  const c=state.current?.case,draft=state.mapDraft;if(!c||!draft)return "";
+  const nodes=Drafts.mapNodes(c),byId=id=>nodes.find(n=>n.id===id),active=byId(state.mapFocus),moving=state.mapMode==="move",relation=state.mapRelation||"compare";
+  const detail=active?(active.kind==="reason"&&state.reasoning!==null?c.linkerOptions[state.reasoning]?.text:active.kind==="conclusion"&&state.hypothesis!==null?c.hypotheses.find(h=>h.id===state.hypothesis)?.text:active.text)||active.text:"カードを選ぶと、その内容がここに表示されるよ。";
+  const lines=draft.links.map(l=>{const i=draft.slots.indexOf(l.from),j=draft.slots.indexOf(l.to);if(i<0||j<0||i===j)return "";const x=i%3,y=Math.floor(i/3),dx=j%3-x,dy=Math.floor(j/3)-y;return `<span class="map-line ${active&&(l.from===active.id||l.to===active.id)?"highlight":""}" style="left:${((x+.5)/3*100).toFixed(4)}%;top:${((y+.5)/3*100).toFixed(4)}%;width:${(Math.hypot(dx,dy)/3*100).toFixed(4)}%;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(4)}deg)"></span>`;}).join("");
+  const button=(action,id,label,pressed,cls="map-option")=>`<button type="button" class="${cls}" data-action="${action}" data-id="${esc(id)}" aria-pressed="${pressed}">${esc(label)}</button>`;
+  const hint=moving?(active?`${active.label}を置く場所を選ぼう。カードがある場所なら入れ替えるよ。`:"移動するカードを選ぼう。"):(active?`${active.label}とつなぐカードを選ぼう。`:"つながりを作る最初のカードを選ぼう。");
+  return `<section class="evidence-map" aria-labelledby="mapTitle"><div class="map-heading"><div><span class="eyebrow">EVIDENCE MAP</span><h4 id="mapTitle" tabindex="-1">証拠をつなぐ推理マップ</h4><p>証拠・根拠・結論を自由に並べて、考えた関係を線でつなごう。</p></div><span class="board-count">${draft.links.length} 本</span></div><div class="map-mode-row" role="group" aria-label="マップの操作">${button("map-mode","connect","↔ つなぐ",!moving)}${button("map-mode","move","↕ 動かす",moving)}</div>${!moving?`<div class="map-relations" role="group" aria-label="つながりの種類">${Object.entries(Drafts.mapRelations).map(([id,label])=>button("map-relation",id,label,relation===id)).join("")}</div>`:""}<p class="map-hint">${esc(hint)}</p><div class="map-layout"><div class="map-grid" role="group" aria-label="9マスの推理マップ"><div class="map-lines" aria-hidden="true">${lines}</div>${draft.slots.map((id,i)=>{const n=byId(id);return `<button type="button" class="map-tile ${n?`map-${n.kind}`:"map-empty"}" data-action="map-slot" data-id="${i}" ${!n&&(!moving||!active)?"disabled":""} aria-pressed="${Boolean(n&&active?.id===id)}" aria-label="${i+1}番の位置：${n?esc(n.label+"："+n.text):"空きマス"}"><span class="map-tile-no">${i+1}</span><strong>${n?esc(n.label):"＋"}</strong>${n?`<small>${n.kind==="evidence"?"観察記録":n.kind==="reason"?"理由":"答え"}</small>`:`<small>空き</small>`}</button>`;}).join("")}</div><div class="map-inspector"><div class="map-detail"><strong>${active?esc(active.label):"選んだカード"}</strong><p>${esc(detail)}</p></div><h5>つながり一覧</h5>${draft.links.length?`<ul class="map-links">${draft.links.map(l=>`<li><span><b>${esc(byId(l.from)?.label)}</b><span class="map-relation-label">${esc(Drafts.mapRelations[l.relation])} →</span><b>${esc(byId(l.to)?.label)}</b></span><button type="button" data-action="map-remove" data-id="${esc(l.from)}" data-to="${esc(l.to)}" aria-label="${esc(byId(l.from)?.label+"と"+byId(l.to)?.label+"のつながりを外す")}">外す</button></li>`).join("")}</ul>`:`<p class="board-empty">まだ線はないよ。2つのカードを選んでみよう。</p>`}</div></div><p class="map-status" role="status">${esc(state.mapMessage||"配置とつながりはこの端末に保存されるよ。")}</p><p class="map-note">線は自分の考えを整理するためのメモ。正しい関係を示すものではなく、提出する証拠・根拠・結論の採点とは別だよ。根拠・結論のカードには今回選択中の内容が表示されるよ。</p></section>`;
+ }
  function board(state){
  const c=state.current?.case;if(!c)return "";
  const esc=Views.esc,draft=state.boardDraft||{order:c.clues.map(x=>x.id),note:""};
  const cards=draft.order.filter(id=>state.clues.has(id)).map(id=>c.clues.find(x=>x.id===id)).filter(Boolean);
  const reason=state.reasoning===null?null:c.linkerOptions[state.reasoning]?.text,hyp=state.hypothesis===null?null:c.hypotheses.find(x=>x.id===state.hypothesis)?.text;
- return `<section class="reason-board" aria-labelledby="boardTitle"><div class="board-heading"><div><span class="eyebrow">REASONING BOARD</span><h3 id="boardTitle">推理ボード</h3><p>選んだ証拠を並べ、根拠と結論のつながりを見よう。</p></div><span class="board-count">${cards.length} 枚</span></div><div class="board-columns"><section class="board-lane"><h4><span>01</span> 証拠</h4>${cards.length?cards.map((v,i)=>`<article class="board-evidence"><strong>${esc(v.label)}</strong><p>${esc(v.text)}</p><div class="board-tools"><button type="button" data-action="board-up" data-id="${esc(v.id)}" ${i===0?"disabled":""} aria-label="${esc(v.label)}を前へ">↑ 前へ</button><button type="button" data-action="board-down" data-id="${esc(v.id)}" ${i===cards.length-1?"disabled":""} aria-label="${esc(v.label)}を後ろへ">↓ 後ろへ</button>${!state.locked?`<button type="button" data-action="board-remove" data-id="${esc(v.id)}" aria-label="${esc(v.label)}を外す">外す</button>`:""}</div></article>`).join(""):`<p class="board-empty">上の証拠カードから選ぼう。</p>`}</section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>02</span> 根拠</h4><p class="${reason?"board-text":"board-empty"}">${reason?esc(reason):"根拠の選択肢を選ぼう。"}</p></section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>03</span> 結論</h4><p class="${hyp?"board-text":"board-empty"}">${hyp?esc(hyp):"結論の選択肢を選ぼう。"}</p></section></div><label class="board-note-label" for="boardNote">自分の考察・追加で調べたいこと（任意）</label><textarea id="boardNote" maxlength="800" rows="3" placeholder="証拠AとBを比べると…">${esc(draft.note)}</textarea><p class="board-note-status" id="boardNoteStatus" role="status">メモと証拠の並び順はこの端末に保存。採点には使わないよ。</p></section>`;
+ return `<section class="reason-board" aria-labelledby="boardTitle"><div class="board-heading"><div><span class="eyebrow">REASONING BOARD</span><h3 id="boardTitle">推理ボード</h3><p>選んだ証拠を並べ、根拠と結論のつながりを見よう。</p></div><span class="board-count">${cards.length} 枚</span></div><div class="board-columns"><section class="board-lane"><h4><span>01</span> 証拠</h4>${cards.length?cards.map((v,i)=>`<article class="board-evidence"><strong>${esc(v.label)}</strong><p>${esc(v.text)}</p><div class="board-tools"><button type="button" data-action="board-up" data-id="${esc(v.id)}" ${i===0?"disabled":""} aria-label="${esc(v.label)}を前へ">↑ 前へ</button><button type="button" data-action="board-down" data-id="${esc(v.id)}" ${i===cards.length-1?"disabled":""} aria-label="${esc(v.label)}を後ろへ">↓ 後ろへ</button>${!state.locked?`<button type="button" data-action="board-remove" data-id="${esc(v.id)}" aria-label="${esc(v.label)}を外す">外す</button>`:""}</div></article>`).join(""):`<p class="board-empty">上の証拠カードから選ぼう。</p>`}</section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>02</span> 根拠</h4><p class="${reason?"board-text":"board-empty"}">${reason?esc(reason):"根拠の選択肢を選ぼう。"}</p></section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>03</span> 結論</h4><p class="${hyp?"board-text":"board-empty"}">${hyp?esc(hyp):"結論の選択肢を選ぼう。"}</p></section></div>${evidenceMap(state)}<label class="board-note-label" for="boardNote">自分の考察・追加で調べたいこと（任意）</label><textarea id="boardNote" maxlength="800" rows="3" placeholder="証拠AとBを比べると…">${esc(draft.note)}</textarea><p class="board-note-status" id="boardNoteStatus" role="status">メモと証拠の並び順はこの端末に保存。採点には使わないよ。</p></section>`;
 }
- return {dashboard,list,mission,lab,records,teacher,settings,worksheet,board};
+ return {dashboard,list,mission,lab,records,teacher,settings,worksheet,report,board};
 })();
 
 const Collection=(function makeCollection(data){
@@ -636,9 +796,12 @@ const Simulations=(function makeSim(){
  {id:"sim-pendulum",lab:"lab-pendulum",title:"ふりこの周期を測る",grade:"小5",description:"小さい振れ幅の理想的なふりこ。空気抵抗を無視し、重力加速度を9.8m/s²とした計算モデルで、長さとおもりの質量を比べよう。",params:[["length","ふりこの長さ","cm",[25,50,100],50],["mass","おもりの質量","g",[25,50,100],50]],cols:[["1往復","秒"],["10往復","秒"]],tasks:["おもりを同じにし、長さだけ変えた2つの記録を集める。","長さを同じにし、おもりだけ変えた2つの記録を集める。"],question:"小さい振れ幅のモデルでは、周期を変える条件は？",options:["長さ。長いほど周期が長くなり、質量だけ変えても周期は同じ。","おもりの質量だけ。重いほど必ず周期が長い。","どの条件を変えても周期は同じ。"],correct:0,explain:"小さい振れ幅の理想ふりこでは T = 2π√(L/g)。長さを4倍にすると周期は2倍になる。おもりの質量は式に含まれない。実際の実験には測定誤差などがある。",real:"先生とふりこ実験器を使い、振れ幅を小さくそろえて数往復の時間を測ろう。おもりの落下や接触に注意。"},
  {id:"sim-lever",lab:"lab-lever",title:"てこをつり合わせる",grade:"小6",description:"左側は100gのおもりを支点から20cmの位置に固定。棒の重さや摩擦を無視した理想てこで、右側の重さと距離を調べよう。",params:[["mass","右のおもり","g",[50,100,200],100],["distance","右の距離","cm",[10,20,40],20]],cols:[["右の積","g・cm"],["結果",""]],tasks:["つり合う条件を2通り見つける。","つり合う条件と同じ重さで距離だけを変え、つり合わない記録も集める。"],question:"水平なてこがつり合う条件は？",options:["左右の重さだけが同じ。","左右の重さ×支点からの距離の積が等しい。","右側の距離が長いときは必ずつり合う。"],correct:1,explain:"水平な理想てこでは左右の力×支点からの垂直距離が等しいとつり合う。同じ重力のもとでは質量（g）×距離（cm）で比較できる。g・cmはこの比較用の表記で、力のモーメントのSI単位ではない。",real:"先生のもと軽い教材用おもりとてこ実験器で確かめよう。指はさみ・落下に注意。"},
  {id:"sim-mass",lab:"lab-mass",title:"消えた質量を追跡する",grade:"小5",description:"水と食塩の量を選び、水が外へ出なかった場合と水だけが外へ出た場合を比べる仮想計算。室温の食塩水を想定し、実際の加熱や密閉操作は行わない。",params:[["water","初めの水","g",[50,100,150],100],["salt","食塩","g",[5,10],10],["loss","外へ出た水","g",[0,5,10],0]],cols:[["初めの質量","g"],["後の質量","g"],["減った質量","g"]],tasks:["水・食塩の初めの量をそろえ、水が出なかった記録と出た記録を集める。"],question:"このモデルで全体の質量が減った理由は？",options:["食塩が見えなくなったから。","食塩が消滅したから。","水だけが外へ出たから。その分だけ質量が減った。"],correct:2,explain:"水と食塩の合計は、溶かすだけなら変わらない。水が5g外へ出たなら容器内に残った物質の合計は5g減る。容器の質量は含めていない。",real:"学校では先生と水・食塩をこぼさず溶かし、電子てんびんで前後の質量を比べよう。硬い密閉容器を加熱しない。"},
- {id:"sim-air",lab:"lab-air",title:"空気の体積を変える",grade:"小4・発展",description:"一定温度・一定量の理想気体モデル。初めの体積と絶対圧力の倍率を選んで変化を調べる。実際の密閉容器を押したり加熱したりする操作ではない。",params:[["volume","初めの体積","mL",[20,30,40],20],["pressure","絶対圧力","倍",[1,1.5,2],1]],cols:[["圧縮後の体積","mL"],["減った体積","mL"]],tasks:["同じ初めの体積で、圧力1倍と2倍の記録を集める。"],question:"一定温度で同じ量の空気を圧縮すると？",options:["圧力が大きくなると体積が小さくなる。","圧力が大きくなると空気が消滅する。","圧力を変えても体積は必ず同じ。"],correct:0,explain:"一定温度・一定量の理想気体では圧力と体積の積が一定（ボイルの法則）。絶対圧力を2倍にすると体積は半分になる。水は空気より非常に圧縮されにくい。",real:"先生が用意した安全な専用器具の観察記録を比べよう。硬い密閉容器を無理に押したり加熱したりしない。"}
+ {id:"sim-air",lab:"lab-air",title:"空気の体積を変える",grade:"小4・発展",description:"一定温度・一定量の理想気体モデル。初めの体積と絶対圧力の倍率を選んで変化を調べる。実際の密閉容器を押したり加熱したりする操作ではない。",params:[["volume","初めの体積","mL",[20,30,40],20],["pressure","絶対圧力","倍",[1,1.5,2],1]],cols:[["圧縮後の体積","mL"],["減った体積","mL"]],tasks:["同じ初めの体積で、圧力1倍と2倍の記録を集める。"],question:"一定温度で同じ量の空気を圧縮すると？",options:["圧力が大きくなると体積が小さくなる。","圧力が大きくなると空気が消滅する。","圧力を変えても体積は必ず同じ。"],correct:0,explain:"一定温度・一定量の理想気体では圧力と体積の積が一定（ボイルの法則）。絶対圧力を2倍にすると体積は半分になる。水は空気より非常に圧縮されにくい。",real:"先生が用意した安全な専用器具の観察記録を比べよう。硬い密閉容器を無理に押したり加熱したりしない。"} ,
+ {"id":"sim-sound","lab":"lab-sound","title":"音の波形を読み解く","grade":"小3・中1発展","description":"正弦波のモデルで、1秒間にふるえる回数（周波数）とふれの大きさ（振幅）を別々に調べよう。音は再生しない。","params":[["frequency","周波数","Hz",[100,200,400],200],["amplitude","振幅（相対値）","倍",[1,2,3],1]],"cols":[["1回のふるえ","ms"],["振幅（相対値）","倍"]],"tasks":["振幅を同じにし、周波数だけ変えた2つの記録を集める。","周波数を同じにし、振幅だけ変えた2つの記録を集める。"],"question":"音の高さと振幅を別々に考えると？","options":["振幅だけで音の高さが決まる。","周波数が大きいほど高い音に対応し、振幅だけ変えるとふれの大きさが変わる。","周波数と振幅は必ず同時に変わる。"],"correct":1,"explain":"正弦波の周期は周波数の逆数。周波数は音の高さに関係する。ほかの条件が同じなら振幅が大きい波は一般に強い音に対応するが、感じる音の大きさは周波数などにも依存する。振幅は相対値で、実測した音圧ではない。","real":"学校では先生と小さな楽器の振動を観察する。音を耳に近づけず、大きな音を出さない。"},
+ {"id":"sim-ohm","lab":null,"title":"電流と抵抗の謎を解く","grade":"中2","description":"一定温度で抵抗値が一定の理想抵抗器を考える。電圧と抵抗を選び、電流の変化を計算で比較しよう。実際の配線はしない。","params":[["voltage","電圧","V",[1.5,3,6],3],["resistance","抵抗","Ω",[10,20,30],20]],"cols":[["電流","mA"],["電流","A"]],"tasks":["抵抗を同じにし、電圧だけ変えた2つの記録を集める。","電圧を同じにし、抵抗だけ変えた2つの記録を集める。"],"question":"この理想抵抗器を流れる電流について言えることは？","options":["抵抗が同じなら、電圧を2倍にすると電流は2倍。電圧が同じなら、抵抗を2倍にすると電流は半分になる。","抵抗を大きくするほど電流も必ず大きくなる。","電流は電圧や抵抗によらず一定である。"],"correct":0,"explain":"オームの法則 I = V/R。Iは電流（A）、Vは電圧（V）、Rは抵抗（Ω）。1A＝1000mA。抵抗が一定の理想モデルであり、すべての実物がどんな条件でも同様に振る舞うわけではない。","real":"実験は先生が用意する低電圧の教材用電源・抵抗器・測定器で、指示に従って行う。コンセントや電源の短絡を試さない。"},
+ {"id":"sim-buoyancy","lab":null,"title":"浮く・沈むの証拠を集める","grade":"中3","description":"密度1.0g/cm³の水の中で、物体が完全に水中にある瞬間を計算する。水の抵抗や物体の変形を無視し、重力と浮力を比べよう。","params":[["volume","物体の体積","cm³",[20,40,60],40],["mass","物体の質量","g",[20,40,80],40]],"cols":[["浮力","N"],["重力","N"],["放した直後の傾向",""]],"tasks":["質量を同じにし、体積だけ変えた2つの記録を集める。","体積を同じにし、質量だけ変えた2つの記録を集める。"],"question":"完全に水中にある物体の浮力と重力について言えることは？","options":["同じ体積でも物体が重いほど浮力が大きくなる。","浮力と重力は必ず同じになる。","同じ水では、浮力は押しのけた水の体積に関係し、物体の質量が増すと重力が大きくなる。"],"correct":2,"explain":"アルキメデスの原理：浮力は押しのけた水に働く重力に等しい。完全に水中にあるなら浮力は水の密度×物体の体積×重力加速度。浮力が重力より大きい物体は上向きに動き始め、小さい物体は下向きに動き始める。水面に達した後のつり合いとは区別する。重力加速度は9.8m/s²とする。","real":"先生と軽い安全な教材、水槽、ばねばかりを用いて、同じ物体が空気中と水中で示す力を比較する。深い水場で試さない。"}
  ];
- const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>definitions.find(m=>m.lab===id)||null,round=n=>Number(n.toFixed(2));
+ const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
  const defaults=m=>Object.fromEntries(m.params.map(([id,,,,d])=>[id,d]));
@@ -647,12 +810,15 @@ const Simulations=(function makeSim(){
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
  case "sim-air":return [round(p.volume/p.pressure),round(p.volume-p.volume/p.pressure)];
+ case "sim-sound":return [round(1000/p.frequency),p.amplitude];
+ case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
+ case "sim-buoyancy":return [round(p.volume/1000*9.8),round(p.mass/1000*9.8),p.volume===p.mass?"つり合う":p.volume>p.mass?"上向き":"下向き"];
  default:return null;}}
  function goals(m,records){const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
- case "sim-air":return [pairs.some(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2)];default:return [];}}
+ case "sim-air":return [pairs.some(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2)];case "sim-sound":case "sim-ohm":case "sim-buoyancy":return m.params.map(([k])=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));default:return [];}}
  function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length)};}
  function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;s.params={...s.params,[id]:value};s.message="";return true;}
  function measure(s){if(!valid(s.model,s.params))return false;if(s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params))){s.message="この条件は記録済み。別の条件も調べよう。";return false;}s.records.push({...s.params});s.message="観察記録を追加したよ。";return true;}
@@ -667,15 +833,18 @@ const Simulations=(function makeSim(){
 const SimulationViews=(function makeViews(){
  const esc=Views.esc,btn=(a,t,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${a}" ${attrs}>${esc(t)}</button>`;
  const section=(title,desc,body)=>`<section class="academy-page sim-page"><div class="academy-heading"><div><span class="eyebrow">INTERACTIVE SCIENCE LAB</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(desc)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
- function list(storage){return section("体験型科学鑑定","条件を変え、計算モデルで観察・記録・比較を行おう。実測値ではないよ。",`<div class="academy-list">${Simulations.definitions.map((m,i)=>{const s=Simulations.load(storage,m.id);return `<article class="academy-file sim-entry"><span class="eyebrow">SIM ${String(i+1).padStart(2,"0")} ・ ${esc(m.grade)}</span><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p><div class="file-footer"><span>${s.mastered?"研究完了":s.records.length?`途中記録 ${s.records.length}件`:"未着手"}</span>${btn("sim-open",s.records.length?"つづきから":"研究開始",`data-id="${m.id}"`)}</div></article>`;}).join("")}</div><p class="choice-help">観察記録はこのブラウザに保存されます。既存の8題の鑑定とは独立した研究モードです。</p>`);}
+ function list(storage){return section("体験型科学鑑定","条件を変え、計算モデルで観察・記録・比較を行おう。実測値ではないよ。",`<div class="academy-list">${Simulations.definitions.map((m,i)=>{const s=Simulations.load(storage,m.id);return `<article class="academy-file sim-entry"><span class="eyebrow">SIM ${String(i+1).padStart(2,"0")} ・ ${esc(m.grade)}</span><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p><div class="file-footer"><span>${s.mastered?"研究完了":s.records.length?`途中記録 ${s.records.length}件`:"未着手"}</span>${btn("sim-open",s.mastered?"研究記録を見直す":s.records.length?"つづきから":"条件を変えて調べる",`data-id="${m.id}"`)}</div></article>`;}).join("")}</div><p class="choice-help">観察記録はこのブラウザに保存されます。既存の8題の鑑定とは独立した研究モードです。</p>`);}
  function readings(r,m){return `<div class="sim-readings">${r.map((v,i)=>`<div><span>${esc(m.cols[i][0])}</span><strong>${esc(v)} <small>${esc(m.cols[i][1])}</small></strong></div>`).join("")}</div>`;}
  function instrument(s){const m=s.model,p=s.params,r=Simulations.compute(m,p);let diagram="";
  if(m.id==="sim-pendulum")diagram=`<span class="sim-model-label">長さの模式表示（実寸ではない）</span><div class="pendulum-frame" aria-hidden="true"><div class="pendulum-support"></div><div class="pendulum-string" style="height:${p.length*1.8}px"><div class="pendulum-bob"></div></div></div>`;
  if(m.id==="sim-lever")diagram=`<span class="sim-model-label">傾く方向の模式表示（角度は実際の値ではない）</span><div class="lever-frame" aria-hidden="true"><div class="lever-support"></div><div class="lever-beam" style="transform:rotate(${r[0]===2000?0:r[0]<2000?-6:6}deg)"><span class="lever-weight left">100g</span><span class="lever-weight right" style="left:${50+p.distance/40*42}%">${p.mass}g</span></div></div><p>左の積：100×20＝2000 g・cm</p>`;
  if(m.id==="sim-mass"){const bar=w=>`<div class="mass-bar" aria-hidden="true"><span style="width:${w/160*100}%"></span><span style="width:${p.salt/160*100}%"></span></div>`;diagram=`<span class="sim-model-label">同じ目盛で比較（最大160g）</span><p>初め：水 ${p.water}g ＋ 食塩 ${p.salt}g</p>${bar(p.water)}<p>後：水 ${p.water-p.loss}g ＋ 食塩 ${p.salt}g</p>${bar(p.water-p.loss)}<div class="sim-legend"><span>■ 水</span><span>■ 食塩</span></div>`;}
  if(m.id==="sim-air")diagram=`<span class="sim-model-label">同じ目盛で比較（最大40mL）</span><p>初め：${p.volume}mL</p><div class="air-bar"><span style="width:${p.volume/40*100}%"></span></div><p>圧縮後：${r[0]}mL</p><div class="air-bar"><span style="width:${r[0]/40*100}%"></span></div>`;
+ if(m.id==="sim-sound"){const samples=Array.from({length:81},(_,i)=>{const t=i/80*.01,y=50-13*p.amplitude*Math.sin(2*Math.PI*p.frequency*t);return `<span class="wave-point" style="left:${i/80*100}%;top:${y.toFixed(3)}%"></span>`;}).join("");diagram=`<span class="sim-model-label">10msの正弦波モデル（縦軸：相対的なふれ）</span><div class="wave-plot" aria-hidden="true"><div class="wave-axis"></div>${samples}</div><div class="wave-labels"><span>0ms</span><span>5ms</span><span>10ms</span></div><p>10msに${p.frequency/100}回のふるえ。音は再生しないよ。</p>`;}
+ if(m.id==="sim-ohm"){diagram=`<span class="sim-model-label">電流の計算値を比較（最大600mA）</span><div class="sim-compare-values"><div><small>電圧</small><strong>${p.voltage} V</strong></div><div><small>抵抗</small><strong>${p.resistance} Ω</strong></div></div><p>電流 ${r[0]}mA</p><div class="sim-meter" aria-hidden="true"><span style="width:${r[0]/600*100}%"></span></div><div class="wave-labels"><span>0mA</span><span>600mA</span></div>`;}
+ if(m.id==="sim-buoyancy"){const f=(label,value)=>`<p>${label} ${value}N</p><div class="sim-meter" aria-hidden="true"><span style="width:${value/.8*100}%"></span></div>`;diagram=`<span class="sim-model-label">同じ目盛で力の大きさを比較（最大0.8N）</span><div class="force-compare">${f("↑ 浮力",r[0])}${f("↓ 重力",r[1])}</div><div class="wave-labels"><span>0N</span><span>0.8N</span></div><p>完全に水中にある瞬間：${esc(r[2])}</p>`;}
  return `<div class="sim-model">${diagram}${readings(r,m)}</div>`;}
- function view(s){const m=s.model,checks=Simulations.goals(m,s.records);return section(m.title,m.description,`<div class="sim-topline">${btn("mode","研究一覧へ",'data-mode="simulations"')}<span>${s.mastered?"✓ 研究完了":"研究中"} ・ ${s.records.length}件の記録</span></div><div class="sim-layout"><div class="academy-file"><h3>1. 条件を選ぶ</h3>${m.params.map(([id,name,unit,values])=>`<div class="sim-param"><h4>${esc(name)}</h4><div class="sim-buttons" role="group" aria-label="${esc(name)}">${values.map(v=>`<button type="button" class="sim-option" aria-pressed="${s.params[id]===v}" data-action="sim-param" data-param="${id}" data-value="${v}" data-id="${id}-${v}">${v}<small> ${esc(unit)}</small></button>`).join("")}</div></div>`).join("")}<p class="choice-help">数値を変えるとモデルの結果が変わるよ。</p></div><div class="academy-file sim-output"><h3>2. 結果を観察</h3>${instrument(s)}${btn("sim-measure","この条件を記録する",'data-id="measure"',"btn-submit")}</div></div><div class="academy-file"><h3>3. 調査目標</h3><div class="sim-goals">${m.tasks.map((t,i)=>`<div class="${checks[i]?"achieved":""}"><strong>${checks[i]?"✓ 達成":"○ 未達成"}</strong><span>${esc(t)}</span></div>`).join("")}</div><h3>観察記録（モデル値）</h3>${s.records.length?`<div class="record-table-wrap"><table class="record-table sim-table"><thead><tr>${m.params.map(([,name,unit])=>`<th scope="col">${esc(name)}（${esc(unit)}）</th>`).join("")}${m.cols.map(([name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}</tr></thead><tbody>${s.records.map(p=>`<tr>${m.params.map(([id])=>`<td>${p[id]}</td>`).join("")}${Simulations.compute(m,p).map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p>まだ記録がないよ。条件を選んで記録しよう。</p>"}</div><div class="academy-file"><h3>4. 研究報告</h3><p>${esc(m.question)}</p><div class="academy-choices">${s.order.map(i=>`<button type="button" class="academy-choice ${s.choice===i?"chosen":""}" data-action="sim-answer" data-id="${i}" aria-pressed="${s.choice===i}"><span class="choice-mark" aria-hidden="true">${s.choice===i?"✓":"○"}</span><span>${esc(m.options[i])}</span></button>`).join("")}</div>${btn("sim-submit","研究報告を提出",s.choice===null?'disabled data-id="submit"':'data-id="submit"',"btn-submit")}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.mastered?`<div class="result ok"><h3>研究達成</h3><p>${esc(m.explain)}</p><div class="real-note"><h4>学校で確かめるなら</h4><p>${esc(m.real)}</p></div>${btn("lab-start","関連する科学鑑定へ",`data-id="${m.lab}"`)}</div>`:""}</div><p class="choice-help">数値と模式表示は理想化した計算モデルで、実測値ではありません。</p>`);}
+ function view(s){const m=s.model,checks=Simulations.goals(m,s.records);return section(m.title,m.description,`<div class="sim-topline">${btn("mode","研究一覧へ",'data-mode="simulations"')}<span>${s.mastered?"✓ 研究完了":"研究中"} ・ ${s.records.length}件の記録</span></div><div class="sim-layout"><div class="academy-file"><h3>1. 条件を選ぶ</h3>${m.params.map(([id,name,unit,values])=>`<div class="sim-param"><h4>${esc(name)}</h4><div class="sim-buttons" role="group" aria-label="${esc(name)}">${values.map(v=>`<button type="button" class="sim-option" aria-pressed="${s.params[id]===v}" data-action="sim-param" data-param="${id}" data-value="${v}" data-id="${id}-${v}">${v}<small> ${esc(unit)}</small></button>`).join("")}</div></div>`).join("")}<p class="choice-help">数値を変えるとモデルの結果が変わるよ。</p></div><div class="academy-file sim-output"><h3>2. 結果を観察</h3>${instrument(s)}${btn("sim-measure","この条件を記録する",'data-id="measure"',"btn-submit")}</div></div><div class="academy-file"><h3>3. 調査目標</h3><div class="sim-goals">${m.tasks.map((t,i)=>`<div class="${checks[i]?"achieved":""}"><strong>${checks[i]?"✓ 達成":"○ 未達成"}</strong><span>${esc(t)}</span></div>`).join("")}</div><h3>観察記録（モデル値）</h3>${s.records.length?`<div class="record-table-wrap"><table class="record-table sim-table"><thead><tr>${m.params.map(([,name,unit])=>`<th scope="col">${esc(name)}（${esc(unit)}）</th>`).join("")}${m.cols.map(([name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}</tr></thead><tbody>${s.records.map(p=>`<tr>${m.params.map(([id])=>`<td>${p[id]}</td>`).join("")}${Simulations.compute(m,p).map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p>まだ記録がないよ。条件を選んで記録しよう。</p>"}</div><div class="academy-file"><h3>4. 研究報告</h3><p>${esc(m.question)}</p><div class="academy-choices">${s.order.map(i=>`<button type="button" class="academy-choice ${s.choice===i?"chosen":""}" data-action="sim-answer" data-id="${i}" aria-pressed="${s.choice===i}"><span class="choice-mark" aria-hidden="true">${s.choice===i?"✓":"○"}</span><span>${esc(m.options[i])}</span></button>`).join("")}</div>${btn("sim-submit","研究報告を提出",s.choice===null?'disabled data-id="submit"':'data-id="submit"',"btn-submit")}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.mastered?`<div class="result ok"><h3>研究達成</h3><p>${esc(m.explain)}</p><div class="real-note"><h4>学校で確かめるなら</h4><p>${esc(m.real)}</p></div>${m.lab?btn("lab-start","関連する科学鑑定へ",`data-id="${esc(m.lab)}"`):btn("mode","ほかの鑑定に挑戦する",'data-mode="simulations"')}</div>`:""}</div><p class="choice-help">数値と模式表示は理想化した計算モデルで、実測値ではありません。</p>`);}
  return {list,view};
 })();
 
@@ -1116,7 +1285,7 @@ const FieldViews=(function makeViews(){
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
 
   function renderSidebar(){el("sidebar").innerHTML=Views.sidebar(UNITS,state,progress);}
-  function renderGrade(){el("gradeTabs").innerHTML=Views.gradeTabs(PACKS,state.grade);}
+  function renderGrade(){const markup=Views.gradeTabs(PACKS,state.grade);el("gradeTabs").innerHTML=markup;const local=el("standardGradeTabs");if(local)local.innerHTML=markup;}
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
   function home(focus=false,writeRoute=true){
@@ -1128,7 +1297,7 @@ const FieldViews=(function makeViews(){
   }
   function openCase(item,writeRoute=true){
     if(!item||item.access!=="free")return;
-    Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
+    Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
     el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
     el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
   }
@@ -1153,17 +1322,17 @@ const FieldViews=(function makeViews(){
     if(r.ok){
       const newlyCollected=!catalog.all().some(x=>x.unit.id===item.unit.id&&progress.solved.has(x.id));
       if(!progress.solved.has(item.id)){progress.solved.add(item.id);persist(item.id);score();renderSidebar();}
-      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${reviewHTML(c)}<div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
+      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${reviewHTML(c)}<div class="report-callout"><div><strong>科学捜査報告書ができたよ！</strong><p>選んだ証拠・根拠・結論・考察を1枚の報告書にまとめよう。</p></div><button type="button" class="home-btn" data-action="report">報告書をひらく</button></div><div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
     }else{
       const messages=[r.missing.length?"結論を支えるために、まだ必要な証拠があるよ。":"",r.extra.length?"今回の結論には必要ない証拠が含まれているよ。":"",!r.hypothesis?"選んだ結論と証拠の関係を見直そう。":"",!r.reasoning?"証拠から結論へ、理由のつなぎ方を見直そう。":""].filter(Boolean);
       showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
     }
   }
-  function selectGrade(g){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(true);}
+  function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
   function handle(e){
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
-    if(a==="grade"){selectGrade(Number(d.grade));return;}
+    if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
@@ -1211,9 +1380,25 @@ const FieldViews=(function makeViews(){
     if(a==="close-share"){el("shareModal").close();return;}
     if(a==="copy-link"){const input=el("shareUrl");input.focus();input.select();const status=el("copyStatus");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(input.value).then(()=>{status.textContent="コピーしました。";}).catch(()=>{status.textContent="選択されたURLをコピーしてください。";});}else{status.textContent="選択されたURLをコピーしてください。";}return;}
     if(!item)return;
+    if(mode==="case"&&["map-mode","map-relation","map-slot","map-remove"].includes(a)){
+      const map=state.mapDraft;if(!map)return;let changed=false;
+      if(a==="map-mode"){if(!["connect","move"].includes(d.id))return;state.mapMode=d.id;state.mapFocus=null;state.mapMessage="";}
+      else if(a==="map-relation"){if(!Object.hasOwn(Drafts.mapRelations,d.id))return;state.mapRelation=d.id;state.mapMessage="";}
+      else if(a==="map-remove"){changed=Drafts.mapRemove(map,d.id,d.to);if(!changed)return;state.mapMessage="つながりを外したよ。";}
+      else{const i=Number(d.id);if(!Number.isInteger(i)||i<0||i>=map.slots.length)return;const target=map.slots[i],from=state.mapFocus;
+       if(!from){if(!target)return;state.mapFocus=target;state.mapMessage="";}
+       else if(from===target){state.mapFocus=null;state.mapMessage="選択を解除したよ。";}
+       else if(state.mapMode==="move"){changed=Drafts.mapMove(map,from,i);state.mapFocus=null;state.mapMessage=changed?"カードを移動したよ。":"";}
+       else if(target){changed=Drafts.mapConnect(map,from,target,state.mapRelation);state.mapFocus=null;state.mapMessage=changed?"つながりを登録したよ。":"同じつながりがすでにあるよ。";}
+       else return;
+      }
+      if(changed){if(!Drafts.mapSave(storage,item,map))state.mapMessage+=" この端末に保存できませんでした。";else state.mapMessage+=" 保存済み。";}
+      sync();const buttons=[...document.querySelectorAll("#boardSummary .evidence-map button[data-action]")];const replacement=buttons.find(b=>b.dataset.action===a&&b.dataset.id===d.id&&b.dataset.to===d.to&&!b.disabled);if(replacement)replacement.focus({preventScroll:true});else el("mapTitle")?.focus?.({preventScroll:true});return;
+    }
     if(a==="board-up"||a==="board-down"||a==="board-remove"){const draft=state.boardDraft;const changed=a==="board-remove"?(!state.locked&&state.clues.has(d.id)&&Investigation.choose(state,"clue",d.id)):Drafts.move(draft,state.clues,d.id,a==="board-up"?-1:1);if(changed){if(!Drafts.boardSave(storage,item,draft))notice("推理ボードを保存できませんでした。");sync();const replacement=[...document.querySelectorAll("#boardSummary button[data-action]")].find(b=>b.dataset.action===a&&b.dataset.id===d.id&&!b.disabled);replacement?.focus({preventScroll:true});}return;}
-    if(a==="worksheet"){answers=false;el("printSheet").innerHTML=AcademyViews.worksheet(item,false);el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("worksheetModal").showModal();return;}
-    if(a==="worksheet-answers"){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
+    if(a==="report"){const report=AcademyViews.report(state);if(!report)return;answers=false;el("worksheetTitle").textContent="科学捜査報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=report;el("worksheetModal").showModal();return;}
+    if(a==="worksheet"){answers=false;el("worksheetTitle").textContent="ワークシート";el("answerToggle").hidden=false;el("printSheet").innerHTML=AcademyViews.worksheet(item,false);el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("worksheetModal").showModal();return;}
+    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
     if(a==="worksheet-print"){document.body?.classList.add("printing");try{window.print();}finally{document.body?.classList.remove("printing");}return;}
     if(a==="share"){el("copyStatus").textContent="";el("shareUrl").value=window.location.href.split("#")[0]+Routes.hash(item.id);el("shareModal").showModal();return;}
