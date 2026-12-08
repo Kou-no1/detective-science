@@ -8,7 +8,7 @@
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
   const collectionLoaded=Collection.load(storage);let favorites=collectionLoaded.favorites,collectionId=null;
-  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",query:""});let collectionFilter=defaultFilter();
+  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter();
   function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
   function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
   function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
@@ -97,11 +97,13 @@
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
+    if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大表示は元画像の拡大です。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.src=art.path;img.width=art.width;img.height=art.height;el("artModal").showModal();return;}
+    if(a==="art-close"){el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
     if(a==="collection-back"){openMode("collection");return;}
     if(a==="collection-favorite"){updateFavorite(d.id);return;}
     if(a==="collection-keyword"){collectionFilter={...defaultFilter(),query:d.id};openMode("collection");return;}
-    if(a==="collection-filter"&&mode==="collection"){const g=d.group,allowed={kind:["all",...Object.keys(Collection.labels)],state:["all","collected","new","favorite"],category:["all",...Object.keys(Collection.categories)],grade:["all","3","4","5","6","7","8","9"]};if(!Object.hasOwn(allowed,g)||!allowed[g].includes(d.id))return;collectionFilter[g]=d.id;if(g==="grade"&&d.id!=="all"&&["instrument","archive"].includes(collectionFilter.kind))collectionFilter.kind="all";if(g==="kind"&&["instrument","archive"].includes(d.id))collectionFilter.grade="all";el("collectionFilters").innerHTML=CollectionViews.filters(collectionFilter);collectionResults();const button=[...document.querySelectorAll('[data-action="collection-filter"]')].find(b=>b.dataset.group===g&&b.dataset.id===d.id);button?.focus({preventScroll:true});return;}
+    if(a==="collection-filter"&&mode==="collection"){const g=d.group,allowed={kind:["all",...Object.keys(Collection.labels)],state:["all","collected","new","favorite"],category:["all",...Object.keys(Collection.categories)],grade:["all","3","4","5","6","7","8","9"],image:["all","yes"]};if(!Object.hasOwn(allowed,g)||!allowed[g].includes(d.id))return;collectionFilter[g]=d.id;if(g==="grade"&&d.id!=="all"&&["instrument","archive"].includes(collectionFilter.kind))collectionFilter.kind="all";if(g==="kind"&&["instrument","archive"].includes(d.id))collectionFilter.grade="all";el("collectionFilters").innerHTML=CollectionViews.filters(collectionFilter);collectionResults();const button=[...document.querySelectorAll('[data-action="collection-filter"]')].find(b=>b.dataset.group===g&&b.dataset.id===d.id);button?.focus({preventScroll:true});return;}
     if(a==="collection-clear"&&mode==="collection"){collectionFilter.query="";el("collectionSearch").value="";collectionResults();el("collectionSearch").focus();return;}
     if(a==="collection-reset"&&mode==="collection"){collectionFilter=defaultFilter();collectionPage();el("collectionSearch").focus();return;}
     if(a==="open-case"){openCase(catalog.get(d.id));return;}
@@ -149,7 +151,7 @@
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
   document.addEventListener("click",handle);
-  document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}},true);
+  document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
   document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}

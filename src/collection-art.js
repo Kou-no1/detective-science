@@ -1,0 +1,55 @@
+const CollectionArt=(function createCollectionArt(assets,aliases){
+ const caption={instrument:"GPT Images制作・器具イメージ",reference:"GPT Images制作・関連する実験器具の参考画像",archive:"GPT Images制作・架空の現場イメージ"};
+ function get(id){if(typeof id!=="string")return null;if(Object.hasOwn(assets,id))return {...assets[id],kind:"instrument",sourceId:id,caption:caption.instrument};if(Object.hasOwn(aliases,id)){const ref=aliases[id];return {...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference};}if(id.startsWith("archive-")&&typeof FieldArt!=="undefined"){const ref=id.slice(8),a=FieldArt.scenes[ref];if(a)return {...a,kind:"archive",sourceId:id,caption:caption.archive};}return null;}
+ function validate(cards){const errors=[],map=new Map(cards.map(x=>[x.id,x]));for(const [id,a] of Object.entries(assets)){if(map.get(id)?.kind!=="instrument"||!/^\.\/assets\/collection\/tool-[a-z0-9-]+\.webp\?v=[a-f0-9]{12}$/.test(a.path)||!a.path.endsWith(a.gitSha.slice(0,12))||a.width!==768||a.height!==512||!a.alt||!a.genId)errors.push(id);}for(const [id,ref] of Object.entries(aliases))if(map.get(id)?.kind!=="knowledge"||!Object.hasOwn(assets,ref))errors.push(id);return errors;}
+ function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">画像を大きく見る</button></figure>`;}
+ function coverage(cards){const illustrated=cards.filter(c=>get(c.id));return {total:cards.length,illustrated:illustrated.length,dedicated:cards.filter(c=>Object.hasOwn(assets,c.id)).length,references:cards.filter(c=>Object.hasOwn(aliases,c.id)).length,archives:illustrated.filter(c=>get(c.id).kind==="archive").length};}
+ return {assets,aliases,get,validate,preview,coverage};
+})({
+  "tool-lab-mass": {
+    "path": "./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5",
+    "width": 768,
+    "height": 512,
+    "alt": "透明な風防、金属製の計量皿、表示部のある電子てんびん。表示は空欄の器具イメージ。",
+    "gitSha": "59a0fbcfe8c5e44de857014c9d75bdff20dda228",
+    "genId": "5779f675-e290-48df-bdae-09aaf6dc2e81",
+    "sha256": "2387b755006b0865f457394c2412bf3cf2ba8f1c03b375e96745dc64735b7554",
+    "bytes": 56926
+  },
+  "tool-lab-pendulum": {
+    "path": "./assets/collection/tool-lab-pendulum.webp?v=1e4502e389e2",
+    "width": 768,
+    "height": 512,
+    "alt": "スタンドの固定具から細い糸で金属球をつるしたふりこ実験器。",
+    "gitSha": "1e4502e389e2464c8e64084fa713c4de4d89e5ca",
+    "genId": "5779f675-e290-48df-bdae-09aaf6dc2e81",
+    "sha256": "52b5f29af75ad880663315d51086eeb28212ddf014a6ca2318b04afe6ed78fd8",
+    "bytes": 35962
+  },
+  "tool-lab-germination": {
+    "path": "./assets/collection/tool-lab-germination.webp?v=59b7a89f45aa",
+    "width": 768,
+    "height": 512,
+    "alt": "湿らせた綿を入れた皿に、豆の種から根や芽が出ていく様子を並べたイメージ。",
+    "gitSha": "59b7a89f45aa53e2e14ba90c6489e4c693450f5a",
+    "genId": "5779f675-e290-48df-bdae-09aaf6dc2e81",
+    "sha256": "0808ec69d85b73600ba4563d62dd8a8cac481e413c4389517e697ffb9614e7d4",
+    "bytes": 61444
+  },
+  "tool-lab-litmus": {
+    "path": "./assets/collection/tool-lab-litmus.webp?v=5c99fae65283",
+    "width": 768,
+    "height": 512,
+    "alt": "赤色と青色のリトマス紙、空のビーカー、白い反応皿を並べた器具のイメージ。",
+    "gitSha": "5c99fae652835ebca44cfaa51d53436d02a79574",
+    "genId": "5779f675-e290-48df-bdae-09aaf6dc2e81",
+    "sha256": "0b3301dcb09f688158b79e348ffcd8e6f8fa50c31610dbca6d7c54beae3334c0",
+    "bytes": 54300
+  }
+},{
+  "knowledge-g3_08": "tool-lab-mass",
+  "knowledge-g5_02": "tool-lab-germination",
+  "knowledge-g5_07": "tool-lab-mass",
+  "knowledge-g5_10": "tool-lab-pendulum",
+  "knowledge-g6_10": "tool-lab-litmus"
+});

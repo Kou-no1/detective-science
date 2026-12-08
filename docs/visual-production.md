@@ -31,3 +31,14 @@
 - assets/field/mission-moon.webp: 136438 bytes / SHA-256 387b37009fed42b4d83f6a709b36c7c29829e78fb807308bd7b6fe0a434b490a / Git blob c9a0bc144062b82b246f700690cc7c71cab376fe
 
 現場・図鑑の共通参照は src/field-art.js に集約。画像探索は全5現場。通常知識カードと鑑定器具カードの専用画像は今後制作。
+
+## v0.12 鑑定器具画像 第1弾
+
+生成ID: 5779f675-e290-48df-bdae-09aaf6dc2e81。2×2の原版から各768×512のWebPを作成した。実物写真ではなくGPT Imagesによる器具イメージ。画像を採点根拠にしない。
+
+- assets/collection/tool-lab-mass.webp：56926 bytes、SHA-256 2387b755006b0865f457394c2412bf3cf2ba8f1c03b375e96745dc64735b7554、Git blob 59a0fbcfe8c5e44de857014c9d75bdff20dda228
+- assets/collection/tool-lab-pendulum.webp：35962 bytes、SHA-256 52b5f29af75ad880663315d51086eeb28212ddf014a6ca2318b04afe6ed78fd8、Git blob 1e4502e389e2464c8e64084fa713c4de4d89e5ca
+- assets/collection/tool-lab-germination.webp：61444 bytes、SHA-256 0808ec69d85b73600ba4563d62dd8a8cac481e413c4389517e697ffb9614e7d4、Git blob 59b7a89f45aa53e2e14ba90c6489e4c693450f5a
+- assets/collection/tool-lab-litmus.webp：54300 bytes、SHA-256 0b3301dcb09f688158b79e348ffcd8e6f8fa50c31610dbca6d7c54beae3334c0、Git blob 5c99fae652835ebca44cfaa51d53436d02a79574
+
+src/collection-art.js に画像登録情報と関連知識への参照を分離して定義。専用画像と参考画像を区別する。未制作のカードに別の画像を代用品として付けない。
