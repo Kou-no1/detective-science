@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all";
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -20,6 +20,7 @@
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
+    else if(mode==="equipment"){if(!equipmentState)equipmentState=Equipment.create();panel.innerHTML=AcademyViews.equipment(equipmentState);}
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="lesson-pack"&&activeLessonPack)panel.innerHTML=AcademyViews.lessonPackPage(activeLessonPack);
@@ -35,7 +36,7 @@
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -115,6 +116,16 @@
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="equipment-open"){if(!equipmentState)equipmentState=Equipment.create();openMode("equipment");return;}
+    if(a==="equipment-reset"&&mode==="equipment"){equipmentState=Equipment.create();renderMode(true);return;}
+    if(mode==="equipment"&&equipmentState&&["equipment-tool","equipment-method","equipment-submit","equipment-next"].includes(a)){
+      const s=equipmentState;
+      if(a==="equipment-tool")Equipment.choose(s,"tool",d.id);
+      else if(a==="equipment-method"&&/^\d+$/.test(d.id))Equipment.choose(s,"method",Number(d.id));
+      else if(a==="equipment-submit")Equipment.submit(s);
+      else if(a==="equipment-next"){if(Equipment.next(s)){renderMode(true);if(!s.done)el("gearQuestion")?.focus?.({preventScroll:true});}return;}
+      renderMode();return;
+    }
     if(a==="field-grade"){if(mode!=="field-list"||!Field.gradeChoices.includes(d.id))return;fieldGrade=d.id;renderMode();const b=[...document.querySelectorAll('[data-action="field-grade"]')].find(b=>b.dataset.id===d.id);b?.focus({preventScroll:true});return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(Field.ids.includes(d.id)&&fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
     if(mode==="field"&&fieldState&&a==="field-zoom"){fieldState.artZoom=!fieldState.artZoom;fieldState.discovery=null;renderMode();return;}

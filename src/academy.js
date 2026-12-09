@@ -36,3 +36,160 @@ const Academy=(function makeAcademy(data){
  function validate(){const errors=[],ids=new Set();for(const item of [...data.missions,...data.labs]){if(!validId(item.id)||ids.has(item.id)||!item.title)errors.push("id "+item.id);ids.add(item.id);}for(const m of data.missions){if(!Array.isArray(m.stages)||m.stages.length<2)errors.push(m.id);for(const s of m.stages){const rs=new Set(s.records.map(x=>x.id)),os=new Set(s.options.map(x=>x.id));if(rs.size!==s.records.length||os.size!==s.options.length||!s.required.length||new Set(s.required).size!==s.required.length||s.required.some(x=>!rs.has(x))||!os.has(s.answer)||!s.explanation)errors.push(m.id+" "+s.title);}}for(const l of data.labs){const ids=new Set(l.runs.map(x=>x.id));if(ids.size!==l.runs.length||l.required.some(x=>!ids.has(x))||!l.required.length||!Number.isInteger(l.correct)||!l.options[l.correct])errors.push(l.id);}return errors;}
  return {data,initial,clean,merge,load,save,key,backup,record,rank,stats,evaluate,startMission,nextStage,startLab,evaluateLab,validate};
 })(ACADEMY);
+const Equipment=(function createEquipment(items){
+ const getLab=id=>Academy.data.labs.find(l=>l.id===id)||null;
+ const create=()=>({index:0,tool:null,method:null,passed:false,done:false,message:"",completed:new Set()});
+ const current=s=>!s.done?items[s.index]||null:null;
+ function choose(s,kind,value){const q=current(s);if(!q||s.passed)return false;if(kind==="tool"&&q.tools.includes(value))s.tool=value;else if(kind==="method"&&Number.isInteger(value)&&q.methods[value])s.method=value;else return false;s.message="";return true;}
+ function submit(s){const q=current(s);if(!q||s.passed||s.tool===null||s.method===null)return false;const t=s.tool===q.lab,m=s.method===q.answer;
+  if(!t||!m){s.message=!t&&!m?"器具と測り方の両方を見直そう。何を調べたい事件かな？":!t?"調べたいものを直接観察・測定できる器具を選び直そう。":"器具は合っているよ。調べたい条件だけを変えるにはどうする？";return false;}
+  s.passed=true;s.completed.add(q.lab);s.message="鑑定準備完了！";return true;}
+ function next(s){if(!current(s)||!s.passed)return false;if(s.index===items.length-1){s.done=true;return true;}s.index++;s.tool=null;s.method=null;s.passed=false;s.message="";return true;}
+ function validate(){const ids=new Set(),errors=[];for(const q of items){if(ids.has(q.lab)||!getLab(q.lab)||q.tools.length!==3||new Set(q.tools).size!==3||!q.tools.includes(q.lab)||q.tools.some(x=>!getLab(x))||q.methods.length!==3||new Set(q.methods).size!==3||!Number.isInteger(q.answer)||!q.methods[q.answer]||![q.question,q.why,q.grade,q.scene].every(v=>typeof v==="string"&&v.trim()))errors.push(q.lab);ids.add(q.lab);}if(ids.size!==Academy.data.labs.length)errors.push("missing labs");return errors;}
+ return {items,create,current,choose,submit,next,validate};
+})([
+  {
+    "lab": "lab-magnet",
+    "grade": "小3",
+    "scene": "落とし物の倉庫",
+    "question": "鉄・アルミニウム・プラスチックの小片。どれが磁石に引きつけられるか調べたい。",
+    "tools": [
+      "lab-mass",
+      "lab-magnet",
+      "lab-air"
+    ],
+    "methods": [
+      "同じ磁石をそれぞれに近づけ、引きつけられるか比べる。",
+      "片の色だけで決める。",
+      "片の質量だけを量って判断する。"
+    ],
+    "answer": 0,
+    "why": "材質ごとに同じ磁石を使い、引きつけられるかを直接観察する。金属がすべて磁石に引きつけられるわけではない。"
+  },
+  {
+    "lab": "lab-sound",
+    "grade": "小3",
+    "scene": "音の研究室",
+    "question": "同じ太鼓で音の大きさが違うとき、膜のふるえ方に違いがあるか調べたい。",
+    "tools": [
+      "lab-sound",
+      "lab-pendulum",
+      "lab-litmus"
+    ],
+    "methods": [
+      "太鼓の色の違いだけを比べる。",
+      "別々の太鼓を使い、たたく力や場所も変える。",
+      "同じ太鼓でたたく強さを変え、膜のふるえと音を観察する。"
+    ],
+    "answer": 2,
+    "why": "太鼓などの条件をそろえ、ふるえと音の大きさの関係を調べる。画面上の記録で比較し、大きな音を出す必要はない。"
+  },
+  {
+    "lab": "lab-air",
+    "grade": "小4",
+    "scene": "空気と水の資料室",
+    "question": "閉じ込めた空気と水は、同じ程度の力を加えると体積の変化に違いがあるか知りたい。",
+    "tools": [
+      "lab-lever",
+      "lab-litmus",
+      "lab-air"
+    ],
+    "methods": [
+      "液体の色を比べる。",
+      "専用器具の安全な仮想記録で、同じ程度の力を加えたときの体積変化を比べる。",
+      "異なる容器や異なる力で押した結果をそのまま比べる。"
+    ],
+    "answer": 1,
+    "why": "加える力などの条件をそろえて比べる。実際の活動は先生の指示のもとで行い、無理に圧力を加えない。"
+  },
+  {
+    "lab": "lab-germination",
+    "grade": "小5",
+    "scene": "植物観察室",
+    "question": "同じ種類の種子で、水が発芽に関係するか確かめたい。",
+    "tools": [
+      "lab-germination",
+      "lab-magnet",
+      "lab-lever"
+    ],
+    "methods": [
+      "水の有無も温度も種子の種類も変える。",
+      "同じ種類・数の種子を用い、温度や空気などをそろえて水の有無で発芽を比べる。",
+      "発芽後の葉の色だけで判断する。"
+    ],
+    "answer": 1,
+    "why": "調べたい条件は水の有無。ほかの条件をそろえて比較することで、水が発芽に関係するかを考えられる。"
+  },
+  {
+    "lab": "lab-mass",
+    "grade": "小5",
+    "scene": "水溶液の調査室",
+    "question": "食塩が水に溶けて見えなくなったとき、容器を含む全体の質量が変わるか調べたい。",
+    "tools": [
+      "lab-pendulum",
+      "lab-mass",
+      "lab-magnet"
+    ],
+    "methods": [
+      "物質の出入りがないようにし、同じ容器ごと溶かす前後の質量を比べる。",
+      "溶けた食塩が見えるかだけを調べる。",
+      "前後で容器を変え、容器込みの質量をそのまま比べる。"
+    ],
+    "answer": 0,
+    "why": "見え方では質量の変化は判断できない。物質の出入りがない条件で前後の全体の質量を量る。"
+  },
+  {
+    "lab": "lab-pendulum",
+    "grade": "小5",
+    "scene": "周期の研究室",
+    "question": "ふりこの糸を長くすると、1往復にかかる時間はどう変わるか知りたい。",
+    "tools": [
+      "lab-germination",
+      "lab-sound",
+      "lab-pendulum"
+    ],
+    "methods": [
+      "長さとおもりの質量、振れ幅を全部変える。",
+      "おもりの色で周期を決める。",
+      "同じおもり・小さな振れ幅で糸の長さだけを変え、往復の時間を測る。"
+    ],
+    "answer": 2,
+    "why": "糸の長さだけを変えて比較する。複数往復の時間を測って1往復の平均を求めると、測定のばらつきを小さくできる。"
+  },
+  {
+    "lab": "lab-litmus",
+    "grade": "小6",
+    "scene": "液体資料の鑑定室",
+    "question": "架空の水溶液A・B・Cが酸性・中性・アルカリ性のどの反応を示すか調べたい。",
+    "tools": [
+      "lab-litmus",
+      "lab-air",
+      "lab-mass"
+    ],
+    "methods": [
+      "透明ならすべて中性と判断する。",
+      "すべての試料を混ぜ、その色を見る。",
+      "画面の各試料について、赤・青両方のリトマス紙の色の変化を比較する。"
+    ],
+    "answer": 2,
+    "why": "リトマス紙の反応は水溶液の性質を調べる手がかり。透明かどうかだけでは判断できない。未知の液体を実際に混ぜたり触れたりしない。"
+  },
+  {
+    "lab": "lab-lever",
+    "grade": "小6",
+    "scene": "つり合いの研究室",
+    "question": "左側のおもりを固定したてこで、右側のおもりをどこに置くと水平につり合うか調べたい。",
+    "tools": [
+      "lab-magnet",
+      "lab-lever",
+      "lab-germination"
+    ],
+    "methods": [
+      "おもりの色だけを変える。",
+      "右側のおもりの重さを固定し、支点からの距離を変えてつり合いを観察する。",
+      "左右の重さが同じなら置く場所に関係なくつり合うと決める。"
+    ],
+    "answer": 1,
+    "why": "重さと支点からの距離の両方がつり合いに関係する。理想的な水平てこでは左右の力と距離の積が等しい。"
+  }
+]);

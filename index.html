@@ -515,6 +515,22 @@ body.high-contrast .compare-tray,body.high-contrast .compare-slot,body.high-cont
 @media(prefers-reduced-motion:reduce){.field-discovery-new{animation:none}}body.reduce-motion .field-discovery-new{animation:none}body.high-contrast .field-discovery,body.high-contrast .field-review details,body.high-contrast .field-review-records li{border-color:#fff;background:#111d28}
 /* Free placement: real HTML controls, shared relation graph, no mandatory drag. */
 .map-free-area{min-width:0;max-width:100%;display:grid;gap:10px}.map-free-viewport{width:100%;overflow:auto;overscroll-behavior:contain;border:1px solid #7891a6;border-radius:10px;max-height:565px}.map-free-viewport:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.map-free-stage{position:relative;isolation:isolate;width:720px;height:540px;background:repeating-linear-gradient(0deg,#34536a55 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#34536a55 0 1px,transparent 1px 24px),#0a1727}.map-free-tile{position:absolute;transform:translate(-50%,-50%);width:144px;height:84px;margin:0!important;min-height:84px;padding:6px;user-select:none}.map-free-moving .map-free-tile{cursor:grab;touch-action:none}.map-free-moving .map-free-tile:active{cursor:grabbing;z-index:3}.map-free-stage .map-line{height:3px}.map-free-stage .map-line.highlight{height:5px}.map-free-stage.map-free-moving{cursor:crosshair}.map-nudge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.map-nudge .map-option{min-height:48px;padding:4px;font-size:.9rem}.map-nudge .map-option:disabled{opacity:.55;cursor:default}.map-free-area .map-note{margin:0}.map-layout:has(.map-free-area){grid-template-columns:minmax(0,1fr)}body.high-contrast .map-free-viewport{border-color:#fff}body.large-text .map-free-tile strong{font-size:1rem}
+/* v0.23.4: equipment training */
+.gear-entry{border:1px solid #6f98b1;background:linear-gradient(125deg,#18344a,#112337)}
+.gear-entry h3{margin:8px 0}.gear-entry p,.gear-work p,.gear-complete p{line-height:1.75;color:#d1e1ee}
+.gear-entry .btn-submit{margin-top:12px;min-height:52px;white-space:normal}
+.gear-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:#cee4f2}
+.gear-status strong{color:var(--amber);font-variant-numeric:tabular-nums}
+.gear-work h3{font-size:1.25rem;margin:16px 0 8px}.gear-work h4{margin:18px 0 8px;font-size:1.03rem}
+.gear-question{font-size:1.06rem}.gear-tools,.gear-methods{display:grid;gap:10px}
+.gear-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gear-option{min-width:0;min-height:58px;padding:14px 12px;border-radius:10px;border:1px solid #7591a9;color:#f1f7ff;background:#152b40;font:inherit;font-weight:600;white-space:normal;overflow-wrap:anywhere;text-align:left;cursor:pointer;line-height:1.55}
+.gear-option[aria-pressed=true]{border:2px solid #ffd27b;background:#323022;color:#fff4d6}.gear-option:disabled{cursor:default}.gear-mark{color:#ffd27b}
+.gear-work .academy-feedback{min-height:1.4em;margin:10px 0;color:#ffe0a3}
+.gear-work .result .btn-row{flex-wrap:wrap}.gear-work .btn-row button{min-height:48px;white-space:normal}
+body.high-contrast .gear-entry,body.high-contrast .gear-option{border-color:#fff}
+body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
+@media(max-width:600px){.gear-tools{grid-template-columns:1fr}.gear-entry .btn-submit,.gear-work>.btn-submit{width:100%}.gear-work .result .btn-row>*{width:100%}}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -772,6 +788,163 @@ const Academy=(function makeAcademy(data){
  function validate(){const errors=[],ids=new Set();for(const item of [...data.missions,...data.labs]){if(!validId(item.id)||ids.has(item.id)||!item.title)errors.push("id "+item.id);ids.add(item.id);}for(const m of data.missions){if(!Array.isArray(m.stages)||m.stages.length<2)errors.push(m.id);for(const s of m.stages){const rs=new Set(s.records.map(x=>x.id)),os=new Set(s.options.map(x=>x.id));if(rs.size!==s.records.length||os.size!==s.options.length||!s.required.length||new Set(s.required).size!==s.required.length||s.required.some(x=>!rs.has(x))||!os.has(s.answer)||!s.explanation)errors.push(m.id+" "+s.title);}}for(const l of data.labs){const ids=new Set(l.runs.map(x=>x.id));if(ids.size!==l.runs.length||l.required.some(x=>!ids.has(x))||!l.required.length||!Number.isInteger(l.correct)||!l.options[l.correct])errors.push(l.id);}return errors;}
  return {data,initial,clean,merge,load,save,key,backup,record,rank,stats,evaluate,startMission,nextStage,startLab,evaluateLab,validate};
 })(ACADEMY);
+const Equipment=(function createEquipment(items){
+ const getLab=id=>Academy.data.labs.find(l=>l.id===id)||null;
+ const create=()=>({index:0,tool:null,method:null,passed:false,done:false,message:"",completed:new Set()});
+ const current=s=>!s.done?items[s.index]||null:null;
+ function choose(s,kind,value){const q=current(s);if(!q||s.passed)return false;if(kind==="tool"&&q.tools.includes(value))s.tool=value;else if(kind==="method"&&Number.isInteger(value)&&q.methods[value])s.method=value;else return false;s.message="";return true;}
+ function submit(s){const q=current(s);if(!q||s.passed||s.tool===null||s.method===null)return false;const t=s.tool===q.lab,m=s.method===q.answer;
+  if(!t||!m){s.message=!t&&!m?"器具と測り方の両方を見直そう。何を調べたい事件かな？":!t?"調べたいものを直接観察・測定できる器具を選び直そう。":"器具は合っているよ。調べたい条件だけを変えるにはどうする？";return false;}
+  s.passed=true;s.completed.add(q.lab);s.message="鑑定準備完了！";return true;}
+ function next(s){if(!current(s)||!s.passed)return false;if(s.index===items.length-1){s.done=true;return true;}s.index++;s.tool=null;s.method=null;s.passed=false;s.message="";return true;}
+ function validate(){const ids=new Set(),errors=[];for(const q of items){if(ids.has(q.lab)||!getLab(q.lab)||q.tools.length!==3||new Set(q.tools).size!==3||!q.tools.includes(q.lab)||q.tools.some(x=>!getLab(x))||q.methods.length!==3||new Set(q.methods).size!==3||!Number.isInteger(q.answer)||!q.methods[q.answer]||![q.question,q.why,q.grade,q.scene].every(v=>typeof v==="string"&&v.trim()))errors.push(q.lab);ids.add(q.lab);}if(ids.size!==Academy.data.labs.length)errors.push("missing labs");return errors;}
+ return {items,create,current,choose,submit,next,validate};
+})([
+  {
+    "lab": "lab-magnet",
+    "grade": "小3",
+    "scene": "落とし物の倉庫",
+    "question": "鉄・アルミニウム・プラスチックの小片。どれが磁石に引きつけられるか調べたい。",
+    "tools": [
+      "lab-mass",
+      "lab-magnet",
+      "lab-air"
+    ],
+    "methods": [
+      "同じ磁石をそれぞれに近づけ、引きつけられるか比べる。",
+      "片の色だけで決める。",
+      "片の質量だけを量って判断する。"
+    ],
+    "answer": 0,
+    "why": "材質ごとに同じ磁石を使い、引きつけられるかを直接観察する。金属がすべて磁石に引きつけられるわけではない。"
+  },
+  {
+    "lab": "lab-sound",
+    "grade": "小3",
+    "scene": "音の研究室",
+    "question": "同じ太鼓で音の大きさが違うとき、膜のふるえ方に違いがあるか調べたい。",
+    "tools": [
+      "lab-sound",
+      "lab-pendulum",
+      "lab-litmus"
+    ],
+    "methods": [
+      "太鼓の色の違いだけを比べる。",
+      "別々の太鼓を使い、たたく力や場所も変える。",
+      "同じ太鼓でたたく強さを変え、膜のふるえと音を観察する。"
+    ],
+    "answer": 2,
+    "why": "太鼓などの条件をそろえ、ふるえと音の大きさの関係を調べる。画面上の記録で比較し、大きな音を出す必要はない。"
+  },
+  {
+    "lab": "lab-air",
+    "grade": "小4",
+    "scene": "空気と水の資料室",
+    "question": "閉じ込めた空気と水は、同じ程度の力を加えると体積の変化に違いがあるか知りたい。",
+    "tools": [
+      "lab-lever",
+      "lab-litmus",
+      "lab-air"
+    ],
+    "methods": [
+      "液体の色を比べる。",
+      "専用器具の安全な仮想記録で、同じ程度の力を加えたときの体積変化を比べる。",
+      "異なる容器や異なる力で押した結果をそのまま比べる。"
+    ],
+    "answer": 1,
+    "why": "加える力などの条件をそろえて比べる。実際の活動は先生の指示のもとで行い、無理に圧力を加えない。"
+  },
+  {
+    "lab": "lab-germination",
+    "grade": "小5",
+    "scene": "植物観察室",
+    "question": "同じ種類の種子で、水が発芽に関係するか確かめたい。",
+    "tools": [
+      "lab-germination",
+      "lab-magnet",
+      "lab-lever"
+    ],
+    "methods": [
+      "水の有無も温度も種子の種類も変える。",
+      "同じ種類・数の種子を用い、温度や空気などをそろえて水の有無で発芽を比べる。",
+      "発芽後の葉の色だけで判断する。"
+    ],
+    "answer": 1,
+    "why": "調べたい条件は水の有無。ほかの条件をそろえて比較することで、水が発芽に関係するかを考えられる。"
+  },
+  {
+    "lab": "lab-mass",
+    "grade": "小5",
+    "scene": "水溶液の調査室",
+    "question": "食塩が水に溶けて見えなくなったとき、容器を含む全体の質量が変わるか調べたい。",
+    "tools": [
+      "lab-pendulum",
+      "lab-mass",
+      "lab-magnet"
+    ],
+    "methods": [
+      "物質の出入りがないようにし、同じ容器ごと溶かす前後の質量を比べる。",
+      "溶けた食塩が見えるかだけを調べる。",
+      "前後で容器を変え、容器込みの質量をそのまま比べる。"
+    ],
+    "answer": 0,
+    "why": "見え方では質量の変化は判断できない。物質の出入りがない条件で前後の全体の質量を量る。"
+  },
+  {
+    "lab": "lab-pendulum",
+    "grade": "小5",
+    "scene": "周期の研究室",
+    "question": "ふりこの糸を長くすると、1往復にかかる時間はどう変わるか知りたい。",
+    "tools": [
+      "lab-germination",
+      "lab-sound",
+      "lab-pendulum"
+    ],
+    "methods": [
+      "長さとおもりの質量、振れ幅を全部変える。",
+      "おもりの色で周期を決める。",
+      "同じおもり・小さな振れ幅で糸の長さだけを変え、往復の時間を測る。"
+    ],
+    "answer": 2,
+    "why": "糸の長さだけを変えて比較する。複数往復の時間を測って1往復の平均を求めると、測定のばらつきを小さくできる。"
+  },
+  {
+    "lab": "lab-litmus",
+    "grade": "小6",
+    "scene": "液体資料の鑑定室",
+    "question": "架空の水溶液A・B・Cが酸性・中性・アルカリ性のどの反応を示すか調べたい。",
+    "tools": [
+      "lab-litmus",
+      "lab-air",
+      "lab-mass"
+    ],
+    "methods": [
+      "透明ならすべて中性と判断する。",
+      "すべての試料を混ぜ、その色を見る。",
+      "画面の各試料について、赤・青両方のリトマス紙の色の変化を比較する。"
+    ],
+    "answer": 2,
+    "why": "リトマス紙の反応は水溶液の性質を調べる手がかり。透明かどうかだけでは判断できない。未知の液体を実際に混ぜたり触れたりしない。"
+  },
+  {
+    "lab": "lab-lever",
+    "grade": "小6",
+    "scene": "つり合いの研究室",
+    "question": "左側のおもりを固定したてこで、右側のおもりをどこに置くと水平につり合うか調べたい。",
+    "tools": [
+      "lab-magnet",
+      "lab-lever",
+      "lab-germination"
+    ],
+    "methods": [
+      "おもりの色だけを変える。",
+      "右側のおもりの重さを固定し、支点からの距離を変えてつり合いを観察する。",
+      "左右の重さが同じなら置く場所に関係なくつり合うと決める。"
+    ],
+    "answer": 1,
+    "why": "重さと支点からの距離の両方がつり合いに関係する。理想的な水平てこでは左右の力と距離の積が等しい。"
+  }
+]);
 
 const Drafts=(function createDraftStore(){
  const prefix="scidet_draft_v1:",key=(kind,id)=>prefix+kind+":"+id;
@@ -843,7 +1016,19 @@ const AcademyViews=(function makeAcademyViews(){
  const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length}/${s.badges.length} 勲章`],["teacher","授業で使う","ワークシート・事件共有"],["settings","読みやすく調整する","文字・色・動き"]];
  return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle" tabindex="-1">自由に捜査する｜どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
  }
- function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
+
+ function equipmentEntry(){return `<div class="academy-file gear-entry"><span class="eyebrow">EQUIPMENT TRAINING / 8 MISSIONS</span><h3>事件に合う鑑定装備を選ぼう</h3><p>どの器具を使い、何を比べたら証拠になる？ 8つの短い事件で科学捜査の準備を練習しよう。</p>${btn("equipment-open","鑑定装備トレーニングへ","","btn-submit")}</div>`;}
+ function equipment(s){
+  const q=Equipment.current(s),total=Equipment.items.length,count=s.completed.size;
+  if(s.done)return section("鑑定装備トレーニング","8題の鑑定準備を確認できたよ。",`<div class="academy-file gear-complete"><h3>全${total}題の鑑定準備を完了！</h3><p>器具を選ぶだけでなく、測り方を考えて証拠を集めよう。今回は練習なので、事件解決・勲章の記録は変わらないよ。</p><div class="btn-row">${btn("mode","科学鑑定室へ",'data-mode="labs"',"btn-submit")}${btn("equipment-reset","もう一度練習する")}</div></div>`);
+  if(!q)return "";
+  const option=(kind,id,title,selected)=>`<button type="button" class="gear-option${selected?" chosen":""}" data-action="equipment-${kind}" data-id="${esc(String(id))}" aria-pressed="${selected}"${s.passed?" disabled":""}>${selected?"<span class=\"gear-mark\" aria-hidden=\"true\">✓ </span>":""}${esc(title)}</button>`;
+  const toolButtons=q.tools.map(id=>option("tool",id,Collection.get("tool-"+id)?.title||id,s.tool===id)).join("");
+  const methodButtons=q.methods.map((m,i)=>option("method",i,m,s.method===i)).join("");
+  const art=s.passed&&typeof CollectionArt!=="undefined"?CollectionArt.preview("tool-"+q.lab,"detail"):"";
+  return section("鑑定装備トレーニング","事件の問いを読み、器具と測り方を選んでね。",`<div class="academy-file gear-work"><div class="gear-status"><strong>CASE ${String(s.index+1).padStart(2,"0")} / ${total}</strong><span>${count}題完了 ・ ${esc(q.grade)}の学習</span></div><div class="rank-meter" role="progressbar" aria-label="鑑定準備の進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${count}"><span style="width:${count/total*100}%"></span></div><h3 id="gearQuestion" tabindex="-1">${esc(q.scene)}</h3><p class="gear-question">${esc(q.question)}</p><h4>1　どの器具を使う？</h4><div class="gear-tools" role="group" aria-label="鑑定器具">${toolButtons}</div><h4>2　どう調べる？</h4><div class="gear-methods" role="group" aria-label="観察・測定方法">${methodButtons}</div><p class="academy-feedback" role="status">${esc(s.message)}</p>${s.passed?`<div class="result ok"><h4>科学捜査のポイント</h4><p>${esc(q.why)}</p>${art}<div class="btn-row">${btn("equipment-next",s.index===total-1?"完了報告を見る":"次の事件へ","","btn-submit")}${btn("lab-start","この器具で鑑定する",`data-id="${esc(q.lab)}"`)}${btn("collection-open","器具を図鑑で見る",`data-id="tool-${esc(q.lab)}"`)}</div></div>`:btn("equipment-submit","鑑定準備を確認",s.tool===null||s.method===null?"disabled":"","btn-submit")}</div><div class="btn-row">${btn("mode","科学鑑定室へ",'data-mode="labs"')}${btn("equipment-reset","最初から練習する")}</div><p class="choice-help">ページを再読み込みすると練習の進み具合がリセットされます。既存の学習記録は変わりません。</p>`);
+ }
+ function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`${isMission?"":equipmentEntry()}<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
  function mission(s){const m=s.mission,stage=m.stages[s.index];if(s.done)return section(m.title,"特別事件 解決",`<div class="result ok"><h3>捜査報告を提出しました！</h3><p>すべての段階を解決。捜査記録に登録されたよ。</p><div class="collection-unlock"><strong>特別捜査記録カード</strong>${btn("collection-open","図鑑で見る",`data-id="archive-${esc(m.id)}"`)}</div>${btn("mode","特別捜査一覧へ",'data-mode="missions"')}</div>`);
  return section(m.title,`捜査段階 ${s.index+1} / ${m.stages.length} ・ ${m.tag}`,`<div class="stage-steps">${m.stages.map((v,i)=>`<span class="${i<s.index?"complete":i===s.index?"active":""}">${i+1}. ${esc(v.title)}</span>`).join("")}</div><div class="academy-file"><h3>${esc(stage.title)}</h3><p>${esc(stage.question)}</p><h4>必要な証拠をすべて選ぶ</h4>${choices("mission-evidence",stage.records,id=>s.selected.has(id),s.passed)}<h4>結論を選ぶ</h4>${choices("mission-answer",s.optionOrder.map(i=>stage.options[i]),id=>s.answer===id,s.passed)}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.passed?`<div class="result ok">${esc(stage.explanation)}</div>${btn("mission-next",s.index+1===m.stages.length?"捜査を完了":"次の捜査段階へ","","btn-submit")}`:btn("mission-submit","推理を提出",!s.selected.size||!s.answer?"disabled":"","btn-submit")}</div><p class="choice-help">途中の捜査はこの端末に自動保存。全段階の解決で完了記録になる。</p>`);}
@@ -887,7 +1072,7 @@ const AcademyViews=(function makeAcademyViews(){
  const reason=state.reasoning===null?null:c.linkerOptions[state.reasoning]?.text,hyp=state.hypothesis===null?null:c.hypotheses.find(x=>x.id===state.hypothesis)?.text;
  return `<section class="reason-board" aria-labelledby="boardTitle"><div class="board-heading"><div><span class="eyebrow">REASONING BOARD</span><h3 id="boardTitle">推理ボード</h3><p>選んだ証拠を並べ、根拠と結論のつながりを見よう。</p></div><span class="board-count">${cards.length} 枚</span></div><div class="board-columns"><section class="board-lane"><h4><span>01</span> 証拠</h4>${cards.length?cards.map((v,i)=>`<article class="board-evidence"><strong>${esc(v.label)}</strong><p>${esc(v.text)}</p><div class="board-tools"><button type="button" data-action="board-up" data-id="${esc(v.id)}" ${i===0?"disabled":""} aria-label="${esc(v.label)}を前へ">↑ 前へ</button><button type="button" data-action="board-down" data-id="${esc(v.id)}" ${i===cards.length-1?"disabled":""} aria-label="${esc(v.label)}を後ろへ">↓ 後ろへ</button>${!state.locked?`<button type="button" data-action="board-remove" data-id="${esc(v.id)}" aria-label="${esc(v.label)}を外す">外す</button>`:""}</div></article>`).join(""):`<p class="board-empty">上の証拠カードから選ぼう。</p>`}</section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>02</span> 根拠</h4><p class="${reason?"board-text":"board-empty"}">${reason?esc(reason):"根拠の選択肢を選ぼう。"}</p></section><div class="board-arrow" aria-hidden="true">→</div><section class="board-lane"><h4><span>03</span> 結論</h4><p class="${hyp?"board-text":"board-empty"}">${hyp?esc(hyp):"結論の選択肢を選ぼう。"}</p></section></div>${evidenceMap(state)}<label class="board-note-label" for="boardNote">自分の考察・追加で調べたいこと（任意）</label><textarea id="boardNote" maxlength="800" rows="3" placeholder="証拠AとBを比べると…">${esc(draft.note)}</textarea><p class="board-note-status" id="boardNoteStatus" role="status">メモと証拠の並び順はこの端末に保存。採点には使わないよ。</p></section>`;
 }
- return {dashboard,list,mission,lab,records,teacher,settings,worksheet,report,board,achievementDelta,achievementBanner,lessonPacks,lessonPack,lessonPackPage,lessonPackSheet};
+ return {dashboard,list,mission,lab,equipment,records,teacher,settings,worksheet,report,board,achievementDelta,achievementBanner,lessonPacks,lessonPack,lessonPackPage,lessonPackSheet};
 })();
 
 const Collection=(function makeCollection(data){
@@ -1749,7 +1934,7 @@ const FieldViews=(function makeViews(){
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all";
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -1766,6 +1951,7 @@ const FieldViews=(function makeViews(){
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
+    else if(mode==="equipment"){if(!equipmentState)equipmentState=Equipment.create();panel.innerHTML=AcademyViews.equipment(equipmentState);}
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="lesson-pack"&&activeLessonPack)panel.innerHTML=AcademyViews.lessonPackPage(activeLessonPack);
@@ -1781,7 +1967,7 @@ const FieldViews=(function makeViews(){
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -1861,6 +2047,16 @@ const FieldViews=(function makeViews(){
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="equipment-open"){if(!equipmentState)equipmentState=Equipment.create();openMode("equipment");return;}
+    if(a==="equipment-reset"&&mode==="equipment"){equipmentState=Equipment.create();renderMode(true);return;}
+    if(mode==="equipment"&&equipmentState&&["equipment-tool","equipment-method","equipment-submit","equipment-next"].includes(a)){
+      const s=equipmentState;
+      if(a==="equipment-tool")Equipment.choose(s,"tool",d.id);
+      else if(a==="equipment-method"&&/^\d+$/.test(d.id))Equipment.choose(s,"method",Number(d.id));
+      else if(a==="equipment-submit")Equipment.submit(s);
+      else if(a==="equipment-next"){if(Equipment.next(s)){renderMode(true);if(!s.done)el("gearQuestion")?.focus?.({preventScroll:true});}return;}
+      renderMode();return;
+    }
     if(a==="field-grade"){if(mode!=="field-list"||!Field.gradeChoices.includes(d.id))return;fieldGrade=d.id;renderMode();const b=[...document.querySelectorAll('[data-action="field-grade"]')].find(b=>b.dataset.id===d.id);b?.focus({preventScroll:true});return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(Field.ids.includes(d.id)&&fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
     if(mode==="field"&&fieldState&&a==="field-zoom"){fieldState.artZoom=!fieldState.artZoom;fieldState.discovery=null;renderMode();return;}
