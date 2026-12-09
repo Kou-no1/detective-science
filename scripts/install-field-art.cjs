@@ -27,6 +27,8 @@ function install(packDir,{check=false,repo=root}={}){
  const runtime=new Function("return "+pre+"\nreturn {Field,FieldArt};\n})();")();
  const errors=runtime.FieldArt.validate();if(errors.length||runtime.FieldArt.illustrated()!==11)throw Error("Invalid generated field art: "+errors.join(", "));
  for(const id of ids)if(!runtime.FieldArt.get(id)||!out.sw.includes(manifest[id].path))throw Error("Missing generated asset: "+id);
+ // The installed registry and its authoritative manifest must advance together.
+ pending.set("field-art-manifest.json",JSON.stringify(manifest,null,2)+"\n");
  pending.set("index.html",out.html);pending.set("sw.js",out.sw);
  if(!check){for(const [p,b] of assets){const dest=path.join(repo,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,b);}for(const [p,s] of pending)fs.writeFileSync(path.join(repo,p),s);}
  return {checked:ids.length,cacheVersion:out.version,files:[...assets.keys(),...pending.keys()],check};
