@@ -541,6 +541,8 @@ body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 .grade-pathway{margin:0 0 18px;padding:clamp(12px,2vw,20px);border:1px solid #91a8b9;border-top:3px solid #9cd3e3;border-radius:12px;background:#102438;color:#f7fbff;min-width:0}.grade-path-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.grade-path-heading h3{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.45;margin:4px 0}.grade-path-heading p{font-size:.88rem;line-height:1.55;color:#d6e4f0;margin:0 0 9px}.grade-path-count{font-weight:800;color:#c8e6f2;white-space:nowrap}.grade-pathway progress{width:100%;height:10px;accent-color:#9cd3e3;margin:0 0 12px}.grade-path-recommended{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#203b50;border:1px solid #e4bd72;border-radius:10px;padding:14px;margin-bottom:12px}.grade-path-recommended h4{font-size:1.1rem;line-height:1.5;margin:5px 0}.grade-path-recommended p{font-size:.87rem;line-height:1.5;color:#d6e4f0}.grade-path-recommended .btn-submit{min-height:48px}.grade-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.grade-path-card{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-height:104px;min-width:0;padding:12px;text-align:left;border:1px solid #91a8b9;border-radius:9px;background:#1b3549;color:#f7fbff;font:inherit;cursor:pointer}.grade-path-card strong{font-size:1.03rem;line-height:1.4}.grade-path-card small{font-size:.8rem;color:#d6e4f0;line-height:1.5}.grade-path-card>span{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#ffe0a3;font-weight:700}.grade-path-card:hover{background:#29455a}.grade-path-card:focus-visible,.grade-pathway .btn-submit:focus-visible,.grade-scope button:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.grade-scope{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #91a8b9;background:#102438;border-radius:10px;padding:12px;margin:0 0 14px}.grade-scope .home-btn{min-height:48px}body.high-contrast .grade-pathway,body.high-contrast .grade-path-card,body.high-contrast .grade-scope{border-color:white}body.large-text .grade-path-card strong{font-size:1.17rem}body.large-text .grade-path-card small{font-size:1rem}@media(max-width:520px){.grade-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade-path-card{padding:9px;min-height:110px}.grade-path-card strong{font-size:.98rem;overflow-wrap:anywhere}.grade-path-card small{font-size:.76rem}.grade-path-recommended .btn-submit{width:100%}.grade-scope .home-btn{flex:1 1 100%}}@media(max-width:350px){.grade-path-grid{grid-template-columns:1fr}.grade-path-card{min-height:86px}}
 /* Optional micro-practice: ordinary controls, no animation or extra tracking. */
 .practice-card{margin:14px 0;padding:12px;border:1px solid #91a8b9;border-radius:10px;background:#102438;color:#f7fbff;overflow-wrap:anywhere}.practice-card summary{cursor:pointer;min-height:48px;padding:10px 2px;font-weight:800;line-height:1.45}.practice-card p{margin:8px 0;line-height:1.65;color:inherit}.practice-step{font-weight:800;color:#c8e6f2!important}.practice-hint{padding:8px 10px;background:#203b50;border-left:3px solid #e4bd72}.practice-options{display:grid;gap:8px}.practice-options button,.practice-next{min-height:48px;text-align:left;white-space:normal;line-height:1.5;overflow-wrap:anywhere}.practice-options button[aria-pressed=true]{border:2px solid #e4bd72;background:#243e55}.practice-card summary:focus-visible,.practice-card button:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.practice-feedback{min-height:1.5em}.practice-next[hidden]{display:none}body.high-contrast .practice-card,body.high-contrast .practice-hint{border-color:#fff}
+/* Skills desk and print-ready observation cards. */
+.hq-practice-entry{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.hq-practice-entry .btn-submit{min-height:56px}.practice-desk-work{margin-top:16px}.practice-desk .grade-path-card[aria-pressed=true]{border:2px solid #f0c477;background:#29455a}.practice-activity ol,.practice-activity ul,.practice-sheet ol{padding-left:1.6em;margin:8px 0}.practice-activity li,.practice-sheet li{margin:5px 0;line-height:1.55}.practice-activity .home-btn{min-height:48px;white-space:normal;text-align:left}.practice-coach{margin-top:14px}.practice-coach summary{min-height:48px;cursor:pointer;padding:10px 0}.practice-coach summary:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.practice-record-table{width:100%;table-layout:fixed;border-collapse:collapse;color:#17212c;background:white}.practice-record-table th,.practice-record-table td{padding:8px;border:1px solid #777;text-align:left;overflow-wrap:anywhere}.practice-record-table tbody td{height:38px}.practice-sheet .eyebrow{color:#333}.practice-sheet .writing-lines{min-height:40px}.practice-sheet .teacher-answer{margin-top:14px}body.high-contrast .practice-desk .grade-path-card[aria-pressed=true]{border-color:white}@media(max-width:520px){.hq-practice-entry .btn-submit{width:100%}}@media print{body.printing .practice-record-table tr{break-inside:avoid}body.printing .practice-sheet .writing-lines{height:38px}body.printing .practice-sheet .teacher-answer{break-before:page}}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -687,9 +689,32 @@ const Practice=(function(){
  function topic(result){if(!result||result.ok)return "transfer";if(result.missing?.length)return "missing";if(result.extra?.length)return "extra";if(!result.hypothesis)return "hypothesis";if(!result.reasoning)return "reasoning";return null;}
  function question(id,step){return Object.hasOwn(bank,id)&&Number.isInteger(step)&&step>=0&&step<2?bank[id][step]:null;}
  function evaluate(id,step,choice){const q=question(id,step);if(!q||![0,1].includes(choice))return null;return {ok:choice===q[3],message:choice===q[3]?q[4]:"もう一度、記録と問いを見比べよう。",next:choice===q[3]&&step===0};}
- function body(id,step){const q=question(id,step);if(!q)return "";return '<div class="practice-panel" data-topic="'+id+'" data-step="'+step+'"><p class="practice-step">'+(step===0?"1 / 2　手がかり付き":"2 / 2　別の場面で考える")+'</p><p>'+escape(q[0])+'</p>'+(q[5]?'<p class="practice-hint">考え方のヒント：'+escape(q[5])+'</p>':'')+'<div class="practice-options">'+[0,1].map(i=>'<button type="button" class="home-btn" data-action="practice-answer" data-choice="'+i+'" aria-pressed="false">'+escape(q[i+1])+'</button>').join("")+'</div><p class="practice-feedback" role="status" aria-live="polite"></p><button type="button" class="home-btn practice-next" data-action="practice-next" hidden>別の場面でも考える</button></div>';}
+ function body(id,step){const q=question(id,step);if(!q)return "";return '<div class="practice-panel" data-topic="'+id+'" data-step="'+step+'"><p class="practice-step">'+(step===0?"1 / 2　手がかり付き":"2 / 2　別の場面で考える")+'</p><p>'+escape(q[0])+'</p>'+(q[5]?'<p class="practice-hint">考え方のヒント：'+escape(q[5])+'</p>':'')+'<div class="practice-options">'+[0,1].map(i=>'<button type="button" class="home-btn" data-action="practice-answer" data-practice-choice="'+i+'" aria-pressed="false">'+escape(q[i+1])+'</button>').join("")+'</div><p class="practice-feedback" role="status" aria-live="polite"></p><button type="button" class="home-btn practice-next" data-action="practice-next" hidden>別の場面でも考える</button></div>';}
  function markup(id){if(!Object.hasOwn(bank,id))return "";return '<details class="practice-card"><summary>ミニ捜査で練習する：'+escape(labels[id])+'</summary><p>別の学習用記録で練習しよう。任意の練習で、事件の採点・記録には影響しないよ。</p>'+body(id,0)+'</details>';}
- return {labels,topic,question,evaluate,body,markup};
+
+ // Independent, low-risk activities; actual observations are not predetermined.
+ const activities={
+ missing:{title:"どちらが長い？ ふたつの記録",materials:"長さの違う鉛筆2本、定規、紙",steps:["鉛筆AとBを選ぶ。先端でけがをしないよう机に置く。","定規の0に端を合わせ、それぞれの長さを同じ単位で測る。","AとBの長さを記録して比べる。"],rows:["鉛筆Aの長さ（cm）","鉛筆Bの長さ（cm）"],reflect:"片方の長さだけを記録したら、何が分からなくなる？",coach:"両方の長さを測って初めて、長さを数値で比べられる。"},
+ extra:{title:"どの記録が役立つ？ 紙の長さ",materials:"色や長さの異なる紙2枚、定規、紙",steps:["紙AとBの長い辺を比べることにする。","それぞれの長い辺の長さ、色を記録する。","長さを比べるために使う記録を選ぶ。"],rows:["紙A：長い辺の長さ（cm）・色","紙B：長い辺の長さ（cm）・色"],reflect:"長い方を決めるとき、色の記録は必要かな？ 理由も説明しよう。",coach:"今回の問いは長さ。色も事実だが、長さの比較には不要。問いが変われば必要な証拠も変わる。"},
+ hypothesis:{title:"見え方を調べる",materials:"透明なプラスチックの下敷き、紙、文字を書いたカード",steps:["同じ文字カードを机に置く。","下敷きを重ね、文字が読めるか観察する。紙でも同じように観察する。","結果を記録して、この2つの材料について言えることを書く。"],rows:["下敷きを重ねたとき","紙を重ねたとき"],reflect:"この2つの結果から、すべての材料について言い切れるかな？",coach:"選んだ材料・厚さ・照明など、今回の条件で観察した結果に結論を限定する。材料によって見え方は変わる。"},
+ reasoning:{title:"紙の形と落ち方",materials:"同じ大きさ・種類の紙2枚",steps:["片方の紙を丸め、もう片方は平らなままにする。","床に物がない場所で、机の高さ程度から両方を同じ高さで同時に離す。台に乗らない。","どちらが先に着いたか、同じ条件で3回記録する。"],rows:["1回目","2回目","3回目"],reflect:"形の影響を比べるために、どんな条件をそろえた？ 結果が違う回はどう考える？",coach:"紙の種類・大きさ、離す高さや方法をできるだけそろえる。結果は実際の観察を尊重し、必要なら再試行する。"},
+ transfer:{title:"公平な比べ方を考えよう",materials:"大きさの異なる2種類の紙（キッチンペーパーなど）、水、トレー、スポイトまたは小さじ",steps:["大人と一緒に、水を少量ずつ使う。電気製品から離れた場所でトレーを用意する。","種類も大きさも異なる紙に同じ量の水を落とし、ぬれ方を観察する。","紙の種類だけの影響を比べるには、次は何をそろえるか考える。後片付けをする。"],rows:["紙A：種類・大きさ・ぬれ方","紙B：種類・大きさ・ぬれ方"],reflect:"今回の記録だけで、紙の種類が違いの原因だと言えるかな？ 次の実験を考えよう。",coach:"種類と大きさが同時に違う。種類を比べるなら紙の大きさ、水の量、観察時間などをそろえる。観察した結果に応じて説明する。"}
+ };
+ function activity(id){return Object.hasOwn(activities,id)?activities[id]:null;}
+ function activityMarkup(id){
+  const a=activity(id);if(!a)return "";
+  return '<section class="academy-file practice-activity"><span class="eyebrow">REAL WORLD / 実物観察</span><h3>'+escape(a.title)+'</h3><p>時間の目安：5〜10分。家の人や先生と、無理なくできるときに試そう。</p><h4>用意するもの</h4><p>'+escape(a.materials)+'</p><h4>調べ方</h4><ol>'+a.steps.map(s=>'<li>'+escape(s)+'</li>').join("")+'</ol><h4>観察の記録</h4><ul>'+a.rows.map(s=>'<li>'+escape(s)+'</li>').join("")+'</ul><p><strong>考えてみよう：</strong>'+escape(a.reflect)+'</p><p>答えは実際の観察記録から考えよう。思った通りにならなくても大丈夫。</p><button type="button" class="home-btn" data-action="practice-sheet" data-id="'+id+'">観察カードを印刷する / PDF保存</button><details class="practice-coach"><summary>先生・家の人へ：声かけの例</summary><p>'+escape(a.coach)+'</p></details></section>';
+ }
+ function page(id=null){
+  const chosen=activity(id)?id:null;
+  const subtitles={missing:"必要な情報を集める",extra:"問いに合う情報を見分ける",hypothesis:"観察した結果の範囲で説明する",reasoning:"調べる条件を一つにする",transfer:"別の場面でも考え方を使う"};
+  return '<section class="academy-page practice-desk"><div class="academy-heading"><div><span class="eyebrow">SCIENCE SKILLS / TRAINING</span><h2 id="academyTitle" tabindex="-1">科学捜査トレーニング</h2><p>学年共通。観察・比較・根拠のつなぎ方を選んで練習しよう。</p></div><button type="button" class="home-btn" data-action="home">捜査局本部</button></div><p class="choice-help">各テーマ2問。手がかり付きから別場面へ。練習は自由に選べ、記録・勲章に影響しないよ。テーマを選び直すとその練習は最初からになるよ。</p><div class="grade-path-grid" aria-label="練習テーマ">'+Object.keys(labels).map(k=>'<button type="button" class="grade-path-card" data-action="practice-open" data-id="'+k+'" aria-pressed="'+(chosen===k)+'"><strong>'+escape(labels[k])+'</strong><small>'+escape(subtitles[k])+'</small><span>2問・実物観察 <b aria-hidden="true">→</b></span></button>').join("")+'</div>'+(chosen?'<section class="academy-file practice-desk-work"><h3 id="practiceDeskTitle" tabindex="-1">'+escape(labels[chosen])+'</h3>'+body(chosen,0)+'</section>'+activityMarkup(chosen):'<div class="academy-file"><h3>練習するテーマを選ぼう</h3><p>画面のミニ捜査と、実物を使う観察をつなげられるよ。</p></div>')+'</section>';
+ }
+ function sheet(id,answers=false){
+  const a=activity(id);if(!a)return "";
+  return '<article class="worksheet practice-sheet"><p class="eyebrow">理科捜査局 / 実物観察カード</p><h1>'+escape(a.title)+'</h1><p>日付：　　　　　名前（任意）：　　　　　　　　　</p><h2>用意するもの</h2><p>'+escape(a.materials)+'</p><h2>調べ方</h2><ol>'+a.steps.map(s=>'<li>'+escape(s)+'</li>').join("")+'</ol><h2>予想と理由</h2><div class="writing-lines"></div><h2>観察の記録</h2><table class="practice-record-table"><thead><tr><th scope="col">記録すること</th><th scope="col">実際に観察したこと</th></tr></thead><tbody>'+a.rows.map(s=>'<tr><th scope="row">'+escape(s)+'</th><td></td></tr>').join("")+'</tbody></table><h2>考察</h2><p>'+escape(a.reflect)+'</p><div class="writing-lines"></div><h2>次に確かめたいこと</h2><div class="writing-lines"></div><p>実物の結果を記録しよう。無理なく、安全に取り組もう。</p>'+(answers?'<section class="teacher-answer"><h2>先生・家の人へ（声かけの例）</h2><p>'+escape(a.coach)+'</p><p>結果を決めつけず、観察した内容と理由を確認しましょう。</p></section>':'')+'</article>';
+ }
+ return {labels,topic,question,evaluate,body,markup,activity,activityMarkup,page,sheet};
 })();
 
 // Local-first progress. Preserve legacy and unknown case IDs.
@@ -785,6 +810,7 @@ const Views=(function(){
     const integrated=Field.integratedFor(grade),apt=Aptitude.lessons.filter(q=>q.grade===grade),mocks=MockTest.sets.filter(q=>q.grade===grade);
     const units=new Set(cases.map(c=>c.unit.id));
     const routes=[["units","単元から選ぶ",units.size+"単元・"+cases.length+"事件","授業の内容を順番に学ぶ"],["fields","現場で証拠を探す",fields.length+"現場","観察記録を見つけて推理する"],["integrated","総合捜査",integrated?"1コース":"準備中","複数の単元を組み合わせる"],["simulations","実験の条件を変える",models.length+"モデル","条件を変えて結果を比べる"],["collection","科学図鑑",units.size+"単元","知識と観察のポイントを調べる"]];
+    routes.push(["practice","科学の考え方を練習する","学年共通・5テーマ","証拠・比較・根拠のミニ捜査と実物観察"]);
     if(apt.length)routes.push(["aptitude","理科探究",apt.length+"教材","表・グラフを読み、根拠を書く"]);
     if(mocks.length)routes.push(["mock","模擬問題",mocks.length+"回","大問をまとめて解き、振り返る"]);
     const available=routes.filter(([id])=>id==="fields"?fields.length:id==="integrated"?!!integrated:id==="simulations"?models.length:true);
@@ -1075,7 +1101,7 @@ const AcademyViews=(function makeAcademyViews(){
  ];
  const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot">${esc(stat)}<span aria-hidden="true">→</span></span></span></button>`;
  const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length}/${s.badges.length} 勲章`],["teacher","授業で使う","ワークシート・事件共有"],["settings","読みやすく調整する","文字・色・動き"]];
- return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle" tabindex="-1">自由に捜査する｜どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+ return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><h3 id="hqEntryTitle" tabindex="-1">自由に捜査する｜どんな捜査をする？</h3><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容をイメージした既存のGPT Images制作素材です。実測写真ではありません。</p><div class="academy-file hq-practice-entry"><div><span class="eyebrow">TRAINING / 5 THEMES</span><h3>科学の考え方を練習する</h3><p>ミニ捜査10問と、家や学校でできる実物観察。</p></div><button type="button" class="btn-submit" data-action="mode" data-mode="practice">トレーニングへ →</button></div></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><h3 id="hqUtilityTitle">捜査官のデスク</h3>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
  }
 
  function equipmentEntry(){return `<div class="academy-file gear-entry"><span class="eyebrow">EQUIPMENT TRAINING / 8 MISSIONS</span><h3>事件に合う鑑定装備を選ぼう</h3><p>どの器具を使い、何を比べたら証拠になる？ 8つの短い事件で科学捜査の準備を練習しよう。</p>${btn("equipment-open","鑑定装備トレーニングへ","","btn-submit")}</div>`;}
@@ -4738,6 +4764,7 @@ const MockViews=(function makeMockViews(){
   function refreshCollection(){if(mode==="collection"){collectionResults();}else if(mode==="collection-detail")collectionDetail();}
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
+  let practiceTopic=null;
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
@@ -4747,6 +4774,7 @@ const MockViews=(function makeMockViews(){
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="lesson-pack"&&activeLessonPack)panel.innerHTML=AcademyViews.lessonPackPage(activeLessonPack);
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
+    else if(mode==="practice")panel.innerHTML=Practice.page(practiceTopic);
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="collection-compare")collectionCompare();
@@ -4763,8 +4791,8 @@ const MockViews=(function makeMockViews(){
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","aptitude-list","aptitude","mock-list","mock","field","lesson-pack"].includes(next))return;
-    Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","aptitude-list","aptitude","mock-list","mock","field","lesson-pack","practice"].includes(next))return;
+    Investigation.clear(state);route(null);mode=next;if(next==="practice")practiceTopic=null;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
@@ -4839,9 +4867,10 @@ const MockViews=(function makeMockViews(){
     if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
     if(a==="practice-answer"||a==="practice-next"){
-      if(mode!=="case"||!item)return;
+      if(mode!=="practice"&&(mode!=="case"||!item))return;
       const panel=btn.closest?.(".practice-panel");
-      if(!panel||!el("resultArea")?.contains(panel))return;
+      const host=el(mode==="practice"?"academyPanel":"resultArea");
+      if(!panel||!host?.contains(panel))return;
       const topic=panel.dataset.topic,step=Number(panel.dataset.step),q=Practice.question(topic,step);
       if(!q)return;
       const next=panel.querySelector(".practice-next");
@@ -4852,14 +4881,22 @@ const MockViews=(function makeMockViews(){
         holder.querySelector(".practice-options button")?.focus({preventScroll:true});
         return;
       }
-      if(!/^[01]$/.test(d.choice))return;
-      const result=Practice.evaluate(topic,step,Number(d.choice));
+      if(!/^[01]$/.test(d.practiceChoice))return;
+      const result=Practice.evaluate(topic,step,Number(d.practiceChoice));
       if(!result)return;
       panel.querySelectorAll("button[data-action=practice-answer]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
       const feedback=panel.querySelector(".practice-feedback");
-      feedback.textContent=(result.ok?"確認できたね。 ":"")+result.message+(result.ok&&step===1?" ミニ捜査終了。元の事件に戻れるよ。":"");
+      feedback.textContent=(result.ok?"確認できたね。 ":"")+result.message+(result.ok&&step===1?(mode==="practice"?" ミニ捜査終了。下の実物観察にも挑戦できるよ。":" ミニ捜査終了。元の事件に戻れるよ。"):"");
       next.hidden=!result.next;
       return;
+    }
+    if(a==="practice-open"){
+      if(mode!=="practice"||!Practice.activity(d.id))return;
+      practiceTopic=d.id;renderMode();el("practiceDeskTitle")?.focus({preventScroll:true});el("practiceDeskTitle")?.scrollIntoView({block:"start"});return;
+    }
+    if(a==="practice-sheet"){
+      if(mode!=="practice"||d.id!==practiceTopic||!Practice.activity(d.id))return;
+      printKind="practice-sheet";printModel=d.id;answers=false;el("worksheetTitle").textContent="実物観察カード";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=Practice.sheet(printModel,false);el("worksheetModal").showModal();return;
     }
     if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("gradePathTitle").focus({preventScroll:true});el("gradePathTitle").scrollIntoView({block:"start"});return;}
     if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
@@ -4868,6 +4905,7 @@ const MockViews=(function makeMockViews(){
     if(a==="grade-path"){
       const g=Number(d.grade);if(mode!=="home"||g!==navGrade||!catalog.grades.includes(g))return;
       if(d.id==="units"){openMode("standard");return;}
+      if(d.id==="practice"){openMode("practice");return;}
       if(d.id==="fields"&&Field.listIds(String(g)).length){fieldGrade=String(g);gradeField=true;openMode("field-list");return;}
       if(d.id==="integrated"&&Field.integratedFor(g)){openMode("integrated-list");return;}
       if(d.id==="simulations"&&Simulations.definitions.some(m=>Simulations.unitsFor(m.id).some(u=>u.startsWith("g"+g+"_")))){simulationGrade=String(g);openMode("simulations");return;}
@@ -4984,7 +5022,7 @@ const MockViews=(function makeMockViews(){
     if(a==="lesson-pack-print"){const pack=AcademyViews.lessonPack(catalog,d.id);if(!pack)return;printKind="lesson-pack";printModel=pack;answers=false;el("worksheetTitle").textContent="科学捜査学習パック";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=AcademyViews.lessonPackSheet(pack,false);el("worksheetModal").showModal();return;}
     if(a==="sim-sheet"){const model=Simulations.get(d.id);if(!model)return;printKind="simulation-sheet";printModel=model;answers=false;el("worksheetTitle").textContent="科学鑑定ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=SimulationViews.researchWorksheet(model,false);el("worksheetModal").showModal();return;}
     if(a==="sim-report"){if(mode!=="simulation"||!simulationState)return;const report=SimulationViews.researchReport(simulationState);if(!report)return;printKind="simulation-report";printModel=null;answers=false;el("worksheetTitle").textContent="科学鑑定研究報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=report;el("worksheetModal").showModal();return;}
-    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="mock-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=MockViews.worksheet(printModel,answers);}else if(printKind==="aptitude-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=AptitudeViews.worksheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
+    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="practice-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=Practice.sheet(printModel,answers);}else if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="mock-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=MockViews.worksheet(printModel,answers);}else if(printKind==="aptitude-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=AptitudeViews.worksheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
     if(a==="worksheet-print"){if(!printKind)return;document.body?.classList.add("printing");try{window.print();}finally{document.body?.classList.remove("printing");}return;}
     if(!item)return;

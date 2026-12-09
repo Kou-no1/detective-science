@@ -31,6 +31,7 @@ const Views=(function(){
     const integrated=Field.integratedFor(grade),apt=Aptitude.lessons.filter(q=>q.grade===grade),mocks=MockTest.sets.filter(q=>q.grade===grade);
     const units=new Set(cases.map(c=>c.unit.id));
     const routes=[["units","単元から選ぶ",units.size+"単元・"+cases.length+"事件","授業の内容を順番に学ぶ"],["fields","現場で証拠を探す",fields.length+"現場","観察記録を見つけて推理する"],["integrated","総合捜査",integrated?"1コース":"準備中","複数の単元を組み合わせる"],["simulations","実験の条件を変える",models.length+"モデル","条件を変えて結果を比べる"],["collection","科学図鑑",units.size+"単元","知識と観察のポイントを調べる"]];
+    routes.push(["practice","科学の考え方を練習する","学年共通・5テーマ","証拠・比較・根拠のミニ捜査と実物観察"]);
     if(apt.length)routes.push(["aptitude","理科探究",apt.length+"教材","表・グラフを読み、根拠を書く"]);
     if(mocks.length)routes.push(["mock","模擬問題",mocks.length+"回","大問をまとめて解き、振り返る"]);
     const available=routes.filter(([id])=>id==="fields"?fields.length:id==="integrated"?!!integrated:id==="simulations"?models.length:true);
