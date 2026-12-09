@@ -8,10 +8,11 @@
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
   const collectionLoaded=Collection.load(storage);let favorites=collectionLoaded.favorites,collectionId=null;
-  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter();
-  function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
+  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter(),comparisonIds=[];
+  function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites,comparisonIds);el("collectionCompareTray").innerHTML=CollectionViews.compareTray(comparisonIds);}
   function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
-  function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
+  function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites,comparisonIds);}
+  function collectionCompare(){const cards=Collection.compareSelection(comparisonIds).map(id=>collectionStatus().items.find(x=>x.id===id)).filter(Boolean);if(cards.length!==2){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.compare(cards);}
   function refreshCollection(){if(mode==="collection"){collectionResults();}else if(mode==="collection-detail")collectionDetail();}
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
@@ -25,6 +26,7 @@
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
+    else if(mode==="collection-compare")collectionCompare();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
@@ -33,7 +35,7 @@
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -106,6 +108,14 @@
     if(a==="art-close"){el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
     if(a==="collection-back"){openMode("collection");return;}
+    if(a==="collection-compare-toggle"||a==="collection-compare-remove"||a==="collection-compare-clear"){
+      if(!["collection","collection-detail","collection-compare"].includes(mode))return;
+      if(a==="collection-compare-clear")comparisonIds=[];else if(a==="collection-compare-toggle")comparisonIds=Collection.toggleCompare(comparisonIds,d.id);else comparisonIds=comparisonIds.filter(id=>id!==d.id);
+      if(mode==="collection-compare"){openMode("collection");return;}
+      refreshCollection();const target=[...document.querySelectorAll('[data-action="collection-compare-toggle"]')].find(b=>b.dataset.id===d.id&&!b.disabled);
+      if(target)target.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});return;
+    }
+    if(a==="collection-compare-open"){if(["collection","collection-detail"].includes(mode)&&Collection.compareSelection(comparisonIds).length===2)openMode("collection-compare");return;}
     if(a==="collection-favorite"){updateFavorite(d.id);return;}
     if(a==="collection-keyword"){collectionFilter={...defaultFilter(),query:d.id};openMode("collection");return;}
     if(a==="collection-filter"&&mode==="collection"){const g=d.group,allowed={kind:["all",...Object.keys(Collection.labels)],state:["all","collected","new","favorite"],category:["all",...Object.keys(Collection.categories)],grade:["all","3","4","5","6","7","8","9"],image:["all","yes"]};if(!Object.hasOwn(allowed,g)||!allowed[g].includes(d.id))return;collectionFilter[g]=d.id;if(g==="grade"&&d.id!=="all"&&["instrument","archive"].includes(collectionFilter.kind))collectionFilter.kind="all";if(g==="kind"&&["instrument","archive"].includes(d.id))collectionFilter.grade="all";el("collectionFilters").innerHTML=CollectionViews.filters(collectionFilter);collectionResults();const button=[...document.querySelectorAll('[data-action="collection-filter"]')].find(b=>b.dataset.group===g&&b.dataset.id===d.id);button?.focus({preventScroll:true});return;}
