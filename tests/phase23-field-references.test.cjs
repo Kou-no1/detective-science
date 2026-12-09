@@ -9,7 +9,7 @@ test("related field references preserve the 77-card archive and existing artwork
  assert.equal(stats.total,77);assert.equal(F.allIds.length,11);
  assert.equal(A.validate(C.cards).length,0);
  const coverage=A.coverage(C.cards);
- assert.equal(coverage.illustrated,23);assert.equal(coverage.fieldReferences,9);assert.equal(coverage.references,14);
+ const expanded=Object.hasOwn(A.assets,"tool-lab-lever");assert.equal(coverage.illustrated,expanded?29:23);assert.equal(coverage.fieldReferences,9);assert.equal(coverage.references,expanded?16:14);
  for(const [id,ref] of Object.entries(refs)){
   const card=stats.items.find(x=>x.id===id),a=A.get(id);
   assert.equal(A.relatedField(id),ref);assert.ok(F.get(ref));assert.ok(card);

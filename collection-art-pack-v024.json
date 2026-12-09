@@ -1,0 +1,42 @@
+{
+  "tool-lab-lever": {
+    "path": "./assets/collection/tool-lab-lever.webp?v=a4a468bdc1c9",
+    "width": 768,
+    "height": 512,
+    "alt": "支点を中心に穴のある棒の両側におもりをつるした、てこ実験器の参考イメージ。",
+    "gitSha": "a4a468bdc1c9e08553322481ce196b4444e0a135",
+    "genId": "5bc9f642-a37b-45c5-87e1-ac9db8a70384",
+    "sha256": "d74c19ed09555fce08566a9ca1c81544e9e0c663835c14ae83f4e87f8f9cb98f",
+    "bytes": 18690
+  },
+  "tool-lab-magnet": {
+    "path": "./assets/collection/tool-lab-magnet.webp?v=5906f9c7a74f",
+    "width": 768,
+    "height": 512,
+    "alt": "赤と青に塗り分けられた棒磁石とU字形磁石、金属製クリップの参考イメージ。",
+    "gitSha": "5906f9c7a74f6f876160e7d1b273871fbaa92d11",
+    "genId": "5bc9f642-a37b-45c5-87e1-ac9db8a70384",
+    "sha256": "5ce133d1806ecb0b1e8692a624b21f76f4354025bfc70517fe92f61e5ba88ad2",
+    "bytes": 34282
+  },
+  "tool-lab-sound": {
+    "path": "./assets/collection/tool-lab-sound.webp?v=9cb1a7ac3aed",
+    "width": 768,
+    "height": 512,
+    "alt": "ゴムひもを張った木製の共鳴箱と音さの参考イメージ。",
+    "gitSha": "9cb1a7ac3aed17aac8372848e7d25096b73ed8a3",
+    "genId": "5bc9f642-a37b-45c5-87e1-ac9db8a70384",
+    "sha256": "ca9cd33323b3ffb99567009a424c5649d62781865121963fd8806a49453bd6b2",
+    "bytes": 26082
+  },
+  "tool-lab-air": {
+    "path": "./assets/collection/tool-lab-air.webp?v=c8399aa00a7c",
+    "width": 768,
+    "height": 512,
+    "alt": "空気と水を閉じ込めて比べるための、針のない注射器型実験器具の参考イメージ。",
+    "gitSha": "c8399aa00a7ca532c7808a83ad91a98815f23c40",
+    "genId": "5bc9f642-a37b-45c5-87e1-ac9db8a70384",
+    "sha256": "14d6aa2da05a834685b251ee8421c3825bafd62624f57fb5b5388edbb0653c4b",
+    "bytes": 21394
+  }
+}
