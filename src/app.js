@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null,aptitudeLevel="all";
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -32,7 +32,7 @@
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
     else if(mode==="integrated-list")panel.innerHTML=FieldViews.integratedList(storage,state.grade);
-    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage);
+    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage,aptitudeLevel);
     else if(mode==="aptitude"&&aptitudeState)panel.innerHTML=AptitudeViews.view(aptitudeState);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
@@ -119,6 +119,7 @@
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="apt-level"&&mode==="aptitude-list"){if(Aptitude.levels.includes(d.id)){aptitudeLevel=d.id;renderMode();}return;}
     if(a==="apt-open"){const next=Aptitude.load(storage,d.id);if(next){aptitudeState=next;openMode("aptitude");}return;}
     if(mode==="aptitude"&&aptitudeState&&["apt-choice","apt-check","apt-review","apt-rubric"].includes(a)){
       const s=aptitudeState;let ok=false;

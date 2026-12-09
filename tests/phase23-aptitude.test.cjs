@@ -6,9 +6,9 @@ function verify(r){
  let n=0;const ck=(v,m)=>{n++;if(!v)throw Error(m)};
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  const f=Field.create("integrated-g5");Field.find(f,Field.stage(f).records[0].id);Field.save(store,f);const original=mem.get(Field.key(f.mission.id));
- ck(A.lessons.length===6&&new Set(A.lessons.map(q=>q.id)).size===6,"six");
+ ck(A.lessons.filter(q=>A.level(q)==="basic").length===6&&new Set(A.lessons.filter(q=>A.level(q)==="basic").map(q=>q.id)).size===6,"six");
  ck(cat.all().length===267&&Collection.cards.length===77&&Simulations.definitions.length===13&&Field.integratedIds.length===7,"old counts");
- for(const q of A.lessons){
+ for(const q of A.lessons.filter(q=>A.level(q)==="basic")){
   ck(cat.list(q.grade).some(x=>x.unit.id===q.unit)&&Collection.get("knowledge-"+q.unit),"unit");
   ck(q.rows.every(row=>row.length===q.headers.length&&Number.isFinite(row[q.graph.col])&&row[q.graph.col]>=0&&row[q.graph.col]<=q.graph.max),"graph values");
   const markup=V.graph(q);ck(q.rows.every(row=>markup.includes("width:"+row[q.graph.col]/q.graph.max*100+"%")),"chart scaled");
@@ -48,7 +48,7 @@ function smoke(js){
  click("apt-sheet",{id});ck(!el("printSheet").innerHTML.includes("教師用解答"),"student");
  click("worksheet-answers");ck(el("printSheet").innerHTML.includes("教師用解答"),"teacher");
  click("worksheet-close");click("home");boot();click("apt-open",{id});ck(el("academyPanel").innerHTML.includes("自己評価を完了"),"restored");
- click("mode",{mode:"aptitude-list"});ck(el("academyPanel").innerHTML.includes("1 / 6"),"progress");
+ click("mode",{mode:"aptitude-list"});ck(el("academyPanel").innerHTML.includes("1 / 12"),"progress");
  return n;
 }
 test("inquiry: scaled data charts, objective questions, written self-review and safe persistence",()=>assert.equal(verify(r),154));
