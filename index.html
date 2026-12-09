@@ -531,6 +531,8 @@ body.high-contrast .compare-tray,body.high-contrast .compare-slot,body.high-cont
 body.high-contrast .gear-entry,body.high-contrast .gear-option{border-color:#fff}
 body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 @media(max-width:600px){.gear-tools{grid-template-columns:1fr}.gear-entry .btn-submit,.gear-work>.btn-submit{width:100%}.gear-work .result .btn-row>*{width:100%}}
+/* Inquiry exercises: actual numerical chart, accessible table, written self-review. */
+.apt-table-wrap{overflow-x:auto;margin:12px 0}.apt-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.91rem}.apt-table caption{text-align:left;font-weight:700;padding:6px}.apt-table th,.apt-table td{border:1px solid #7891a6;padding:8px 5px;overflow-wrap:anywhere;text-align:center}.apt-table th{background:#20384e;color:#f6fbff}.apt-graph{padding:12px;margin:12px 0;border:1px solid #7891a6;border-radius:9px}.apt-graph figcaption{font-weight:800;margin-bottom:10px}.apt-scale{display:flex;justify-content:space-between;font-size:.75rem;margin:0 70px 6px 36px}.apt-bar-row{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(60px,auto);gap:8px;align-items:center;margin:9px 0}.apt-bar-row strong{font-size:.82rem;text-align:right;overflow-wrap:anywhere}.apt-bar-track{height:20px;background:#172e43;border:1px solid #7891a6;border-radius:3px;overflow:hidden}.apt-bar-track span{display:block;height:100%;background:#9cd3e3}.apt-graph p{font-size:.78rem;color:var(--muted)}.aptitude-page textarea{display:block;width:100%;min-height:150px;resize:vertical;margin:10px 0;padding:12px;border-radius:8px;border:1px solid #b1c2d2;background:#0c1929;color:#fff;font:inherit;line-height:1.65}.aptitude-page textarea:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.aptitude-page .academy-choice{min-height:52px;white-space:normal;text-align:left;overflow-wrap:anywhere}.apt-review{margin:16px 0;padding:12px;border:1px solid #d7b678;border-radius:10px}.apt-review[hidden]{display:none}.apt-review button{width:100%;margin:7px 0}.apt-review button[aria-pressed=true]{border:2px solid #9cd3e3}.apt-success{font-weight:700;color:#b7e6c6}.apt-writing{height:105px}.apt-print-options{margin-left:22px}.apt-sheet .apt-table th{background:#fff;color:#17212c}.apt-sheet .apt-bar-track{background:#fff;border-color:#555}.apt-sheet .apt-bar-track span{background:#56778a}.apt-sheet .apt-graph p{color:#333}.apt-sheet .apt-graph{break-inside:avoid}.apt-sheet .apt-table tr{break-inside:avoid}@media print{body.printing .apt-sheet .apt-graph{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.printing .apt-sheet .apt-bar-track span{border-right:1px solid #222}body.printing .apt-sheet .apt-writing{height:85px}}@media(max-width:420px){.apt-table{font-size:.78rem}.apt-table th,.apt-table td{padding:5px 3px}.apt-bar-row{grid-template-columns:24px minmax(0,1fr) 60px}}body.high-contrast .apt-graph,body.high-contrast .apt-table td,body.high-contrast .apt-table th{border-color:#fff}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -720,7 +722,7 @@ const Views=(function(){
     }).join("");
   }
   const gradeTopics={3:"じしゃく・光・生き物",4:"空気・水・月と星",5:"天気・発芽・ふりこ",6:"燃焼・人体・てこ",7:"光・音・物質・地層",8:"電流・化学変化・気象",9:"運動・イオン・地球"};
-  function gradeNavigator(packs,data,selected){const group=(list,label)=>`<div class="learn-grade-group"><h4>${label}</h4><div class="learn-grade-cards">${list.map(p=>`<button type="button" class="learn-grade" data-action="nav-grade" data-grade="${p.grade}" aria-pressed="${selected===p.grade}"><strong>${esc(gradeLabel(p.grade))}</strong><small>${esc(gradeTopics[p.grade]||"科学事件")}</small><span>${(data[p.grade]||[]).length}単元 →</span></button>`).join("")}</div></div>`;return `<section class="learn-nav" aria-labelledby="learnNavTitle"><h3 id="learnNavTitle">なんねんせい？</h3><p>自分の学年で学ぶ事件を見つけよう。前の学年や発展にも自由に挑戦できるよ。</p>${group(packs.packs.filter(p=>p.grade<=6),"小学校")}${group(packs.packs.filter(p=>p.grade>=7),"中学校") }<button type="button" class="learn-free" data-action="nav-free">学年をえらばず自由に捜査する <span aria-hidden="true">→</span></button><button type="button" class="learn-free" data-action="mode" data-mode="integrated-list">学年別の総合捜査に挑戦する <span aria-hidden="true">→</span></button><p class="learn-scope">収録済み：小3〜中3。単元は本アプリの収録範囲で、教科書の順番や全範囲を保証するものではありません。</p></section>`;}
+  function gradeNavigator(packs,data,selected){const group=(list,label)=>`<div class="learn-grade-group"><h4>${label}</h4><div class="learn-grade-cards">${list.map(p=>`<button type="button" class="learn-grade" data-action="nav-grade" data-grade="${p.grade}" aria-pressed="${selected===p.grade}"><strong>${esc(gradeLabel(p.grade))}</strong><small>${esc(gradeTopics[p.grade]||"科学事件")}</small><span>${(data[p.grade]||[]).length}単元 →</span></button>`).join("")}</div></div>`;return `<section class="learn-nav" aria-labelledby="learnNavTitle"><h3 id="learnNavTitle">なんねんせい？</h3><p>自分の学年で学ぶ事件を見つけよう。前の学年や発展にも自由に挑戦できるよ。</p>${group(packs.packs.filter(p=>p.grade<=6),"小学校")}${group(packs.packs.filter(p=>p.grade>=7),"中学校") }<button type="button" class="learn-free" data-action="nav-free">学年をえらばず自由に捜査する <span aria-hidden="true">→</span></button><button type="button" class="learn-free" data-action="mode" data-mode="integrated-list">学年別の総合捜査に挑戦する <span aria-hidden="true">→</span></button><button type="button" class="learn-free" data-action="mode" data-mode="aptitude-list">資料と記述で理科探究に挑戦する（小5・小6） <span aria-hidden="true">→</span></button><p class="learn-scope">収録済み：小3〜中3。単元は本アプリの収録範囲で、教科書の順番や全範囲を保証するものではありません。</p></section>`;}
   function recommendedCase(catalog,grade,progress){const cases=catalog.list(grade).filter(c=>c.access==="free");if(!cases.length)return null;const last=catalog.get(progress.lastCase);if(last?.grade===grade&&!progress.solved.has(last.id))return {item:last,reason:"前回の未解決事件",review:false};const available=cases.filter(c=>!progress.solved.has(c.id));if(available.length){const same=last?.grade===grade?available.find(c=>c.unit.id===last.unit.id):null;const item=same||available.find(c=>c.case.diff===1)||available[0];return {item,reason:same?"前回と同じ単元":item.case.diff===1?"未解決の入門事件":"未解決の事件",review:false};}return {item:cases[0],reason:"全事件解決・復習",review:true};}
   function recommendation(catalog,grade,progress){const r=recommendedCase(catalog,grade,progress);if(!r)return "";const {item,reason,review}=r;return `<div class="learn-recommend"><div><span class="eyebrow">おすすめの捜査</span><h4>${esc(item.unit.unit)}</h4><p>${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p><small>${esc(reason)}。いつでも別の単元を選べるよ。</small></div><button type="button" class="btn-submit" data-action="open-case" data-id="${esc(item.id)}">${review?"もう一度考える":"この事件を調べる"}</button></div>`;}
   function unitCards(UNITS,state,progress){
@@ -3029,7 +3031,7 @@ const FieldViews=(function makeViews(){
  const section=(title,desc,body)=>`<section class="academy-page field-page"><div class="academy-heading"><div><span class="eyebrow">FIELD INVESTIGATION / 現場捜査</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(desc)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function list(storage,grade="all"){const selected=Field.gradeChoices.includes(String(grade))?String(grade):"all",shown=Field.listIds(selected);return section("現場捜査","資料を探して証拠を発見し、根拠をつなげて推理しよう。画像探索と資料探索の事件に挑戦できるよ。",`<section class="field-grade-filter" aria-label="学年で現場を選ぶ"><h3>自分の学年から探す</h3><p>他の学年にも自由に挑戦できるよ。</p><div class="field-grade-buttons" role="group" aria-label="学年">${Field.gradeChoices.map(g=>`<button type="button" class="home-btn" data-action="field-grade" data-id="${g}" aria-pressed="${g===selected}">${g==="all"?"すべて":esc(Views.gradeLabel(Number(g)))}</button>`).join("")}</div><p role="status">${shown.length}現場</p></section><div class="academy-list">${shown.map((id)=>{const s=Field.load(storage,id);return `<article class="academy-file field-file"><span class="eyebrow">FIELD ${String(Field.allIds.indexOf(id)+1).padStart(2,"0")} ・ ${esc(s.mission.grade)}</span><h3>${esc(s.mission.title)}</h3>${FieldArt.preview(id)}<p class="field-mode-label">${FieldArt.get(id)?"画像探索型":"資料探索型・専用画像は準備中"}</p><p>${esc(s.scene.place)}｜${esc(s.scene.intro)}</p><div class="file-footer"><span>${s.done?"✓ 現場捜査完了":`${s.mastered?"✓ 達成済み・再挑戦中｜":""}第${s.index+1}/${s.steps.length}段階`}</span>${btn("field-open",s.done?"捜査報告を見る":s.steps.some(x=>x.visited.size)?"つづきから":"現場へ",`data-id="${esc(id)}"`)}${s.done?btn("field-replay","再挑戦",`data-id="${esc(id)}"`):""}</div></article>`;}).join("")}</div><p class="choice-help">画像探索${FieldArt.illustrated()}現場と資料探索${Field.allIds.length-FieldArt.illustrated()}現場。画像探索型では画像内の調査ポイントでも操作できます。資料探索型もカードで調べられます。危険な現地へ行く必要はありません。</p>`);}
 
- function integratedList(storage,grade){const recommended=Field.integratedFor(grade),ids=[...Field.integratedIds].sort((a,b)=>Number(b===recommended?.id)-Number(a===recommended?.id)),done=Field.integratedCompleted(storage);return section("学年別総合捜査ミッション","複数の単元をつなげ、資料・条件・数値から結論を導こう。学年を越えて自由に挑戦できます。",`<div class="academy-file"><h3>総合捜査の達成 ${done} / ${ids.length}</h3><progress value="${done}" max="${ids.length}" aria-label="総合捜査の達成数"></progress><p>各3段階。架空の資料を読み、最後に複数の条件を組み合わせるよ。通常事件・現場捜査の達成数とは別に記録する。</p></div><div class="academy-list">${ids.map(id=>{const s=Field.load(storage,id);return `<article class="academy-file field-file"><span class="eyebrow">${esc(s.mission.grade)} ・ 総合捜査 ${recommended?.id===id?"｜おすすめ":""}</span><h3>${esc(s.mission.title)}</h3><p>${esc(s.mission.brief)}</p><p>${s.scene.relatedUnits.map(unit=>esc(Collection.get("knowledge-"+unit)?.title||unit)).join(" × ")}</p><div class="file-footer"><span>${s.done?"✓ 解決済み":s.mastered?"✓ 達成済み・再挑戦中":`第${s.index+1}/3段階`}</span>${btn("field-open",s.done?"捜査報告を見る":s.steps.some(x=>x.visited.size)?"つづきから":"総合捜査を始める",`data-id="${esc(id)}"`,"btn-submit")}${s.done?btn("field-replay","もう一度挑戦",`data-id="${esc(id)}"`):""}</div></article>`;}).join("")}</div><p class="choice-help">独自制作の探究・資料読解教材です。学習指導要領全範囲や特定校の入試形式への完全対応を示すものではありません。</p>`);}
+ function integratedList(storage,grade){const recommended=Field.integratedFor(grade),ids=[...Field.integratedIds].sort((a,b)=>Number(b===recommended?.id)-Number(a===recommended?.id)),done=Field.integratedCompleted(storage);return section("学年別総合捜査ミッション","複数の単元をつなげ、資料・条件・数値から結論を導こう。学年を越えて自由に挑戦できます。",`<div class="academy-file"><h3>総合捜査の達成 ${done} / ${ids.length}</h3>${btn("mode","発展：適性検査を意識した理科探究",'data-mode="aptitude-list"',"btn-submit")}<progress value="${done}" max="${ids.length}" aria-label="総合捜査の達成数"></progress><p>各3段階。架空の資料を読み、最後に複数の条件を組み合わせるよ。通常事件・現場捜査の達成数とは別に記録する。</p></div><div class="academy-list">${ids.map(id=>{const s=Field.load(storage,id);return `<article class="academy-file field-file"><span class="eyebrow">${esc(s.mission.grade)} ・ 総合捜査 ${recommended?.id===id?"｜おすすめ":""}</span><h3>${esc(s.mission.title)}</h3><p>${esc(s.mission.brief)}</p><p>${s.scene.relatedUnits.map(unit=>esc(Collection.get("knowledge-"+unit)?.title||unit)).join(" × ")}</p><div class="file-footer"><span>${s.done?"✓ 解決済み":s.mastered?"✓ 達成済み・再挑戦中":`第${s.index+1}/3段階`}</span>${btn("field-open",s.done?"捜査報告を見る":s.steps.some(x=>x.visited.size)?"つづきから":"総合捜査を始める",`data-id="${esc(id)}"`,"btn-submit")}${s.done?btn("field-replay","もう一度挑戦",`data-id="${esc(id)}"`):""}</div></article>`;}).join("")}</div><p class="choice-help">独自制作の探究・資料読解教材です。学習指導要領全範囲や特定校の入試形式への完全対応を示すものではありません。</p>`);}
  function integratedLinks(s){return `<div class="academy-file"><h3>関連する科学知識を復習</h3><div class="btn-row">${s.scene.relatedUnits.map(unit=>btn("collection-open",Collection.get("knowledge-"+unit)?.title||unit,`data-id="knowledge-${esc(unit)}"`)).join("")}</div></div>`;}
  function checkpoint(s){if(!Field.checkpointNeeded(s))return "";const m=Simulations.get("sim-mass"),r=Simulations.compute(m,{water:100,salt:10,loss:s.checkpointLoss});return `<section class="academy-file field-checkpoint"><span class="eyebrow">LAB CHECK / 科学鑑定</span><h3>質量の計算モデル</h3><p>水100g・食塩10gで、外へ出た水の量だけを変えて比較しよう。実際の加熱は行わない。</p><div class="sim-buttons" role="group" aria-label="外へ出た水の量">${[0,5,10].map(v=>`<button type="button" class="sim-option" data-action="field-loss" data-id="${v}" aria-pressed="${s.checkpointLoss===v}" ${Field.work(s).passed?"disabled":""}>${v}<small> g</small></button>`).join("")}</div><div class="sim-readings"><div><span>初めの質量</span><strong>${r[0]} g</strong></div><div><span>後の質量</span><strong>${r[1]} g</strong></div></div>${btn("field-measure","この条件を記録",`data-id="measure" ${Field.work(s).passed?"disabled":""}`)}<p class="field-small">${Field.checkpointReady(s)?"✓ 比較に必要な記録がそろった":"○ 水が出ない場合と出る場合を記録しよう"}</p>${s.checkpointRecords.length?`<div class="record-table-wrap"><table class="record-table"><thead><tr><th scope="col">外へ出た水</th><th scope="col">前</th><th scope="col">後</th></tr></thead><tbody>${s.checkpointRecords.map(p=>{const a=Simulations.compute(m,p);return `<tr><td>${p.loss}g</td><td>${a[0]}g</td><td>${a[1]}g</td></tr>`;}).join("")}</tbody></table></div>`:""}</section>`;}
 
@@ -3041,12 +3043,447 @@ const FieldViews=(function makeViews(){
  return {list,integratedList,view,discovery,evidence,previous};
 })();
 
+// Original, fictional-data inquiry exercises. Written work is self-reviewed, not automatically graded.
+const Aptitude=(function(){
+ const lessons=[
+  {
+    "id": "apt-seed",
+    "grade": 5,
+    "unit": "g5_02",
+    "title": "発芽率の違いを説明せよ",
+    "intro": "同じ種類の種を各10個用い、3日後の発芽数を調べた架空の実験記録。空気の条件はすべて同じである。",
+    "headers": [
+      "実験",
+      "水",
+      "温度",
+      "発芽数（個）"
+    ],
+    "rows": [
+      [
+        "A",
+        "あり",
+        "25℃",
+        8
+      ],
+      [
+        "B",
+        "なし",
+        "25℃",
+        0
+      ],
+      [
+        "C",
+        "あり",
+        "10℃",
+        2
+      ]
+    ],
+    "graph": {
+      "col": 3,
+      "max": 10,
+      "unit": "個",
+      "title": "3日後に発芽した数"
+    },
+    "read": {
+      "q": "水の有無だけが異なる実験の組み合わせは？",
+      "options": [
+        "AとC",
+        "BとC",
+        "AとB"
+      ],
+      "answer": 2,
+      "why": "AとBは温度・種の種類・個数・期間・空気の条件が同じで、水だけが異なる。"
+    },
+    "plan": {
+      "q": "水を与えた場合の温度の影響をさらに調べる計画は？",
+      "options": [
+        "同じ種類の種・水・空気・期間をそろえ、温度だけを変える。",
+        "温度と水の量を同時に変える。",
+        "発芽した種だけを選び、温度も期間も変える。"
+      ],
+      "answer": 0,
+      "why": "原因を一つに絞るには調べたい条件だけを変える。"
+    },
+    "write": {
+      "q": "AとBの数値を使って、水と発芽の関係を説明し、Cから考えられることも書こう。",
+      "sample": "Aは8個、Bは0個発芽した。温度などをそろえて水だけを変えたので、この記録では水が発芽に必要と考えられる。AとCでは水があり、温度が異なると発芽数が8個と2個だったため、温度も発芽の進み方に関係すると考えられる。",
+      "rubric": [
+        "AとBの発芽数（8個・0個）を示した。",
+        "水以外の条件をそろえた比較だと説明した。",
+        "AとCの比較から温度の影響を述べ、記録以上の断定をしなかった。"
+      ]
+    }
+  },
+  {
+    "id": "apt-solubility",
+    "grade": 5,
+    "unit": "g5_07",
+    "title": "とけ残りの正体を調べろ",
+    "intro": "架空の物質Xを十分に時間をかけて水にとかしたモデル。水温と水の量ごとに、とける最大の質量を記録した。物質Xは実在の特定の薬品ではない。",
+    "headers": [
+      "実験",
+      "水の質量（g）",
+      "水温（℃）",
+      "最大質量（g）"
+    ],
+    "rows": [
+      [
+        "A",
+        100,
+        20,
+        20
+      ],
+      [
+        "B",
+        200,
+        20,
+        40
+      ],
+      [
+        "C",
+        100,
+        40,
+        35
+      ]
+    ],
+    "graph": {
+      "col": 3,
+      "max": 40,
+      "unit": "g",
+      "title": "物質Xがとける最大質量"
+    },
+    "read": {
+      "q": "20℃の水100gに物質Xを30g加えたとき、最大量までとけると何g残る？",
+      "options": [
+        "10g",
+        "20g",
+        "30g"
+      ],
+      "answer": 0,
+      "why": "実験Aから最大20g。30−20＝10gがとけ残る。"
+    },
+    "plan": {
+      "q": "温度だけの影響を確かめる比較と、追加実験の計画は？",
+      "options": [
+        "AとBを比べ、水の量も温度も変える。",
+        "AとCを比べ、水を100gにそろえて別の温度でも最大量を調べる。",
+        "BとCを比べ、水の量も温度も異なるままにする。"
+      ],
+      "answer": 1,
+      "why": "AとCは水の質量が同じで温度だけ異なる。"
+    },
+    "write": {
+      "q": "実験Aのとけ残りをなくす方法を、BとCの資料を使って二つ提案しよう。",
+      "sample": "Aの最大量は20gなので30g加えると10g残る。水を200gに増やすとBでは最大40gとけ、また水100gのまま40℃にするとCでは最大35gとけるので、このモデルではどちらの方法でも30gが全部とける。",
+      "rubric": [
+        "Aの20gと加えた30gの差を説明した。",
+        "Bの40gを根拠に水を増やす方法を説明した。",
+        "Cの35gを根拠に温度を変える方法を説明した。"
+      ]
+    }
+  },
+  {
+    "id": "apt-river",
+    "grade": 5,
+    "unit": "g5_06",
+    "title": "土の流出を減らす計画を立てろ",
+    "intro": "同じ種類・量の土、同じ傾き、同じ水量で作った模型を使い、地表の状態による土の流出を調べた架空の記録。",
+    "headers": [
+      "模型",
+      "地表の状態",
+      "流出した土（g）"
+    ],
+    "rows": [
+      [
+        "A",
+        "裸の土",
+        12
+      ],
+      [
+        "B",
+        "半分を草で覆う",
+        7
+      ],
+      [
+        "C",
+        "全部を草で覆う",
+        3
+      ]
+    ],
+    "graph": {
+      "col": 2,
+      "max": 15,
+      "unit": "g",
+      "title": "流れ出た土の質量"
+    },
+    "read": {
+      "q": "AとCでは流れ出た土の量に何gの差がある？",
+      "options": [
+        "3g",
+        "7g",
+        "9g"
+      ],
+      "answer": 2,
+      "why": "12−3＝9g。"
+    },
+    "plan": {
+      "q": "今度は傾きの影響を確かめたい。どの実験計画が適切？",
+      "options": [
+        "地表の状態と傾きを同時に変える。",
+        "地表・水量・土をそろえ、傾きだけを変える。",
+        "流れ出た土の質量を量らず見た目だけで決める。"
+      ],
+      "answer": 1,
+      "why": "傾き以外をそろえ、同じ方法で土の質量を測る。"
+    },
+    "write": {
+      "q": "模型の結果から土の流出を減らす工夫を提案し、実際の土地で追加して確かめたい条件を一つ書こう。",
+      "sample": "Aでは12g、Cでは3gが流れ出たので、同じ模型条件では草で覆うと流出量が少なかった。地表を草などで覆う工夫を提案する。実際の土地では雨量も影響するため、地表と傾きをそろえて水量を変えた模型で追加確認したい。",
+      "rubric": [
+        "12gと3gなど具体的な数値を比較した。",
+        "模型の結果を根拠に被覆する工夫を提案した。",
+        "水量・傾きなど追加で確かめる条件を一つ挙げた。"
+      ]
+    }
+  },
+  {
+    "id": "apt-lever",
+    "grade": 6,
+    "unit": "g6_08",
+    "title": "展示用てこをつり合わせろ",
+    "intro": "左側に100gのおもりを支点から10cmの位置につるす。棒の重さと摩擦を無視した水平な理想てこについて右側の条件を比べるモデル。",
+    "headers": [
+      "案",
+      "右のおもり（g）",
+      "支点からの距離（cm）",
+      "右の質量×距離（g・cm）"
+    ],
+    "rows": [
+      [
+        "A",
+        50,
+        20,
+        1000
+      ],
+      [
+        "B",
+        100,
+        5,
+        500
+      ],
+      [
+        "C",
+        200,
+        10,
+        2000
+      ]
+    ],
+    "graph": {
+      "col": 3,
+      "max": 2000,
+      "unit": "g・cm",
+      "title": "右の質量×距離（同じ重力の下で比較）"
+    },
+    "read": {
+      "q": "つり合う案は？",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": 0,
+      "why": "左は100×10＝1000、右の積が1000のAがつり合う。"
+    },
+    "plan": {
+      "q": "右のおもりの重さだけの影響を確かめるには？",
+      "options": [
+        "右のおもりと距離を両方変える。",
+        "左の条件を変えながら右も変える。",
+        "左を固定し、右の距離も同じにして右のおもりだけ変える。"
+      ],
+      "answer": 2,
+      "why": "調べたい右のおもりの重さだけを変える。"
+    },
+    "write": {
+      "q": "右側に25gのおもりを使う場合、支点から何cmの位置でつり合うか。計算と理由を書こう。",
+      "sample": "左の質量×距離は100×10＝1000g・cm。右も同じ積にする必要があるので、1000÷25＝40cm。モデルでは右のおもりを支点から40cmにつるすとつり合う。実際にその位置が取れる器具かどうかも確認する。",
+      "rubric": [
+        "左の積1000g・cmを求めた。",
+        "左右の積が等しいという関係を使った。",
+        "1000÷25＝40cmと理由を説明した。"
+      ]
+    }
+  },
+  {
+    "id": "apt-oxygen",
+    "grade": 6,
+    "unit": "g6_03",
+    "title": "水草の酸素記録を読み解け",
+    "intro": "同じ種類・量の水草を用い、水温などをそろえた模型実験の架空記録。明るさと、水中の酸素濃度の30分後の値を比較する。",
+    "headers": [
+      "実験",
+      "光の条件",
+      "初め（mg/L）",
+      "30分後（mg/L）"
+    ],
+    "rows": [
+      [
+        "A",
+        "明るい",
+        6,
+        9
+      ],
+      [
+        "B",
+        "暗い",
+        6,
+        5
+      ],
+      [
+        "C",
+        "水草なし・明るい",
+        6,
+        6
+      ]
+    ],
+    "graph": {
+      "col": 3,
+      "max": 10,
+      "unit": "mg/L",
+      "title": "30分後の酸素濃度（初めは全て6mg/L）"
+    },
+    "read": {
+      "q": "水草がある条件で、明るさだけが違う実験は？",
+      "options": [
+        "AとC",
+        "BとC",
+        "AとB"
+      ],
+      "answer": 2,
+      "why": "AとBでは同じ水草と初めの条件を用い、明るさだけが異なる。"
+    },
+    "plan": {
+      "q": "明るさを変えたときの酸素濃度の変化をより確かめる方法は？",
+      "options": [
+        "水草・水温・初めの酸素濃度などをそろえ、明るさだけを変えて同じ時間後の値を測る。",
+        "明るさと水温を同時に変える。",
+        "初めの酸素濃度を量らず、時間も変える。"
+      ],
+      "answer": 0,
+      "why": "比較条件をそろえ、初めと後の差を同じ方法で調べる。"
+    },
+    "write": {
+      "q": "A、B、Cの値を使い、明るいところと暗いところの植物の働きを説明しよう。",
+      "sample": "Aは6から9mg/Lに増え、Bは6から5mg/Lに減った。Cでは6mg/Lのままだった。この記録から、明るい場所では水草の光合成で生じる酸素が呼吸で使われる分を上回ったと考えられる。暗い条件でも水草は呼吸をする。",
+      "rubric": [
+        "A・Bの初めと後の数値の違いを説明した。",
+        "水草なしのCも比較した。",
+        "光合成と呼吸を区別し、酸素の差し引きの変化を説明した。"
+      ]
+    }
+  },
+  {
+    "id": "apt-electric",
+    "grade": 6,
+    "unit": "g6_09",
+    "title": "非常用の明かりを選び出せ",
+    "intro": "同じ量の電気を蓄えた装置を使い、3種類の明かりの点灯時間と明るさを同じ方法で調べた架空の記録。明るさの数値は比較用の相対値。実際の家庭電源や防災機器の性能を表すものではない。",
+    "headers": [
+      "明かり",
+      "明るさ（相対値）",
+      "点灯時間（分）"
+    ],
+    "rows": [
+      [
+        "A",
+        80,
+        20
+      ],
+      [
+        "B",
+        55,
+        40
+      ],
+      [
+        "C",
+        30,
+        60
+      ]
+    ],
+    "graph": {
+      "col": 2,
+      "max": 60,
+      "unit": "分",
+      "title": "点灯時間"
+    },
+    "read": {
+      "q": "明るさ50以上、点灯時間30分以上の両方を満たす明かりは？",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": 1,
+      "why": "Aは時間不足、Cは明るさ不足。Bは55・40分で両方を満たす。"
+    },
+    "plan": {
+      "q": "種類の違いと点灯時間の関係を確かめる比較では？",
+      "options": [
+        "蓄えた電気の量も種類も変える。",
+        "明るさを目で見るだけで点灯時間は量らない。",
+        "初めに蓄えた電気の量、測り方、周囲の条件をそろえ、明かりの種類を変える。"
+      ],
+      "answer": 2,
+      "why": "比べたい種類以外の条件をそろえて測る。"
+    },
+    "write": {
+      "q": "A・B・Cの数値を使ってBを選ぶ理由を説明し、実際に使う前に確認したいことを書こう。",
+      "sample": "Aは明るさ80だが20分で時間の条件を満たさない。Cは60分だが明るさ30で条件を満たさない。Bは明るさ55、点灯時間40分なので両条件を満たす。実物を使うなら、時間がたっても必要な明るさを保てるか確認する。",
+      "rubric": [
+        "Bの55と40分が両条件を満たすと示した。",
+        "AとCがそれぞれ満たさない条件を説明した。",
+        "実際に確認したい安全性・明るさの持続などの条件を挙げた。"
+      ]
+    }
+  }
+];
+ const get=id=>lessons.find(x=>x.id===id)||null;
+ const key=id=>"scidet_aptitude_v1:"+id;
+ function create(id){const lesson=get(id);return lesson?{lesson,read:null,plan:null,note:"",review:false,checks:[],locked:false,message:""}:null;}
+ const validChoice=(q,n)=>Number.isInteger(n)&&n>=0&&n<q.options.length;
+ const objectives=s=>s.read===s.lesson.read.answer&&s.plan===s.lesson.plan.answer;
+ const canReview=s=>objectives(s)&&s.note.trim().length>0;
+ const completed=s=>s.review&&canReview(s)&&s.lesson.write.rubric.every((_,i)=>s.checks.includes(i));
+ const resetReview=s=>{s.review=false;s.checks=[];s.message="";};
+ function choose(s,k,n){if(!["read","plan"].includes(k)||!validChoice(s.lesson[k],n))return false;if(s[k]!==n){s[k]=n;resetReview(s);}return true;}
+ function note(s,value){if(typeof value!=="string")return false;const text=value.slice(0,800);if(s.note!==text){s.note=text;resetReview(s);}return true;}
+ function checkObjectives(s){if(!objectives(s)){s.message="資料と実験条件をもう一度比べよう。";return false;}s.message="資料の読み取りと実験計画は正解。記述で根拠を説明しよう。";return true;}
+ function reveal(s){if(!canReview(s)){s.message="読み取り・実験計画の正解と、自分の考察を書いてから見直そう。";return false;}s.review=true;s.message="解答例と自分の文章を比べよう。";return true;}
+ function toggle(s,i){if(!s.review||!canReview(s)||!Number.isInteger(i)||i<0||i>=s.lesson.write.rubric.length)return false;s.checks=s.checks.includes(i)?s.checks.filter(x=>x!==i):[...s.checks,i];s.message="";return true;}
+ function snapshot(s){return {version:1,read:s.read,plan:s.plan,note:s.note,review:s.review,checks:[...s.checks]};}
+ function load(storage,id){const s=create(id);if(!s)return null;try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.locked=true;s.message="新しい版の学習記録を保護しています。";return s;}if(d?.version!==1)return s;for(const k of ["read","plan"])if(validChoice(s.lesson[k],d[k]))s[k]=d[k];s.note=typeof d.note==="string"?d.note.slice(0,800):"";s.review=d.review===true&&canReview(s);s.checks=s.review&&Array.isArray(d.checks)?[...new Set(d.checks.filter(i=>Number.isInteger(i)&&i>=0&&i<s.lesson.write.rubric.length))]:[];return s;}catch{s.message="学習記録を読み込めませんでした。";return s;}}
+ function save(storage,s){if(s.locked||!get(s.lesson.id))return false;try{const raw=storage.getItem(key(s.lesson.id));if(raw!==null){try{if(JSON.parse(raw)?.version>1)return false;}catch{}}storage.setItem(key(s.lesson.id),JSON.stringify(snapshot(s)));return true;}catch{return false;}}
+ const count=storage=>lessons.filter(x=>completed(load(storage,x.id))).length;
+ return {lessons,get,key,create,objectives,canReview,completed,choose,note,checkObjectives,reveal,toggle,snapshot,load,save,count};
+})();
+const AptitudeViews=(function(){
+ const esc=Views.esc,btn=(action,label,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${esc(label)}</button>`;
+ const section=(title,sub,body)=>`<section class="academy-page aptitude-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE INQUIRY / 探究</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(sub)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
+ function table(q){return `<div class="apt-table-wrap"><table class="apt-table"><caption>学習用の架空資料</caption><thead><tr>${q.headers.map(t=>`<th scope="col">${esc(t)}</th>`).join("")}</tr></thead><tbody>${q.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(v=>`<td>${esc(String(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+ function graph(q){const g=q.graph;return `<figure class="apt-graph"><figcaption>${esc(g.title)}</figcaption><div class="apt-scale"><span>0${esc(g.unit)}</span><span>${g.max}${esc(g.unit)}</span></div>${q.rows.map(row=>`<div class="apt-bar-row"><span>${esc(row[0])}</span><div class="apt-bar-track" aria-hidden="true"><span style="width:${row[g.col]/g.max*100}%"></span></div><strong>${row[g.col]}${esc(g.unit)}</strong></div>`).join("")}<p>同じ目盛で比較。数値は架空の学習用データ。</p></figure>`;}
+ function list(storage){return section("適性検査を意識した理科探究","小5・小6の資料読み取り、条件整理、実験計画、記述式考察。特定校の過去問・出題形式ではなく独自教材です。",`<div class="academy-file"><h3>自己評価まで取り組んだ教材：${Aptitude.count(storage)} / ${Aptitude.lessons.length}</h3><p>選択問題は正誤を判定。記述は解答例と観点を見て、自分で振り返ろう。</p></div>${[5,6].map(g=>`<h3 class="home-heading">${Views.gradeLabel(g)}</h3><div class="academy-list">${Aptitude.lessons.filter(q=>q.grade===g).map(q=>{const s=Aptitude.load(storage,q.id);return `<article class="academy-file field-file"><h3>${esc(q.title)}</h3><p>${esc(Collection.get("knowledge-"+q.unit)?.title||q.unit)}</p><div class="file-footer"><span>${Aptitude.completed(s)?"✓ 自己評価済み":s.note||s.read!==null||s.plan!==null?"途中記録あり":"未着手"}</span>${btn("apt-open",Aptitude.completed(s)?"見直す":"探究する",`data-id="${q.id}"`,"btn-submit")}${btn("apt-sheet","問題を印刷",`data-id="${q.id}"`)}</div></article>`;}).join("")}</div>`).join("")}<p class="choice-help">学習記録は端末内に保存されます。記述の正しさや入試の得点を自動評価しません。</p>`);}
+ function options(s,k){return `<div class="academy-choices">${s.lesson[k].options.map((t,i)=>`<button type="button" class="academy-choice ${s[k]===i?"chosen":""}" data-action="apt-choice" data-kind="${k}" data-id="${k}-${i}" data-value="${i}" aria-pressed="${s[k]===i}"><span class="choice-mark" aria-hidden="true">${s[k]===i?"✓":"○"}</span><span>${esc(t)}</span></button>`).join("")}</div>`;}
+ function view(s){const q=s.lesson;return section(q.title,Views.gradeLabel(q.grade)+"｜独自の探究教材",`<div class="academy-file"><h3>1. 資料を読み取ろう</h3><p>${esc(q.intro)}</p>${table(q)}${graph(q)}<h4>${esc(q.read.q)}</h4>${options(s,"read")}</div><div class="academy-file"><h3>2. 実験計画を考えよう</h3><p>${esc(q.plan.q)}</p>${options(s,"plan")}${btn("apt-check","選択問題を確認",s.read===null||s.plan===null?"disabled":"","btn-submit")}${Aptitude.objectives(s)?`<p class="apt-success">✓ 選択問題の両方が正解。</p>`:""}</div><div class="academy-file"><h3>3. 根拠を自分の言葉で書こう</h3><label for="aptNote">${esc(q.write.q)}</label><textarea id="aptNote" rows="6" maxlength="800" placeholder="資料の数値と比べた条件を使って説明しよう。">${esc(s.note)}</textarea><p id="aptNoteStatus" role="status">記述は自動採点しません。個人情報を書かないでね。</p>${btn("apt-review","解答例と見比べる",Aptitude.canReview(s)?"":'disabled',"btn-submit")}<p id="aptFeedback" class="academy-feedback" role="status">${esc(s.message)}</p>${s.review?`<section class="apt-review"><h4>解答例（これ以外にも適切な書き方があります）</h4><p>${esc(q.write.sample)}</p><h4>自分の文章を見直そう</h4>${q.write.rubric.map((t,i)=>btn("apt-rubric",(s.checks.includes(i)?"✓ ":"○ ")+t,`data-id="${i}" aria-pressed="${s.checks.includes(i)}"`,"academy-choice")).join("")}<p>${Aptitude.completed(s)?"✓ 自己評価を完了したよ。正誤を保証するものではないよ。":"文章を読み直し、できた観点だけチェックしよう。"}</p></section>`:""}</div><div class="btn-row">${btn("mode","探究教材一覧へ",'data-mode="aptitude-list"')}${btn("apt-sheet","問題を印刷",`data-id="${q.id}"`)}${btn("collection-open","関連する図鑑へ",`data-id="knowledge-${q.unit}"`)}</div>`);}
+ function worksheet(q,answers=false){return `<article class="worksheet apt-sheet"><p class="sheet-label">まなびたね 理科捜査局｜適性検査を意識した独自教材</p><h1>${esc(q.title)}</h1><p>${Views.gradeLabel(q.grade)}　名前：　　　　　　　　日付：　　　　　</p><p>${esc(q.intro)}</p>${table(q)}${graph(q)}${["read","plan"].map((k,i)=>`<section><h2>${i+1}　${esc(q[k].q)}</h2><ol class="apt-print-options">${q[k].options.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></section>`).join("")}<h2>3　記述式考察</h2><p>${esc(q.write.q)}</p><div class="writing-lines apt-writing"></div><p>資料は架空の学習用データです。特定校の過去問ではありません。</p>${answers?`<section class="teacher-answer research-answer"><h2>教師用解答・解説</h2>${["read","plan"].map((k,i)=>`<p><strong>${i+1}：${q[k].answer+1}番</strong>　${esc(q[k].why)}</p>`).join("")}<h2>記述の解答例</h2><p>${esc(q.write.sample)}</p><h2>評価の観点（採点例ではない）</h2><ul>${q.write.rubric.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}</article>`;}
+ return {list,view,worksheet,table,graph};
+})();
+
 (function app(UNITS,PACKS){
   const el=id=>document.getElementById(id),esc=Views.esc;
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -3075,12 +3512,14 @@ const FieldViews=(function makeViews(){
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
     else if(mode==="integrated-list")panel.innerHTML=FieldViews.integratedList(storage,state.grade);
+    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage);
+    else if(mode==="aptitude"&&aptitudeState)panel.innerHTML=AptitudeViews.view(aptitudeState);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","aptitude-list","aptitude","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -3160,6 +3599,16 @@ const FieldViews=(function makeViews(){
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="apt-open"){const next=Aptitude.load(storage,d.id);if(next){aptitudeState=next;openMode("aptitude");}return;}
+    if(mode==="aptitude"&&aptitudeState&&["apt-choice","apt-check","apt-review","apt-rubric"].includes(a)){
+      const s=aptitudeState;let ok=false;
+      if(a==="apt-choice"&&/^\d+$/.test(d.value))ok=Aptitude.choose(s,d.kind,Number(d.value));
+      else if(a==="apt-check")ok=Aptitude.checkObjectives(s);
+      else if(a==="apt-review")ok=Aptitude.reveal(s);
+      else if(a==="apt-rubric"&&/^\d+$/.test(d.id))ok=Aptitude.toggle(s,Number(d.id));
+      if(ok&&!Aptitude.save(storage,s))notice("探究記録を保存できませんでした。この画面では学習できます。");renderMode();return;
+    }
+    if(a==="apt-sheet"){const q=Aptitude.get(d.id);if(!q)return;printKind="aptitude-sheet";printModel=q;answers=false;el("worksheetTitle").textContent="理科探究ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=AptitudeViews.worksheet(q,false);el("worksheetModal").showModal();return;}
     if(a==="equipment-open"){if(!equipmentState)equipmentState=Equipment.create();openMode("equipment");return;}
     if(a==="equipment-reset"&&mode==="equipment"){equipmentState=Equipment.create();renderMode(true);return;}
     if(mode==="equipment"&&equipmentState&&["equipment-tool","equipment-method","equipment-submit","equipment-next"].includes(a)){
@@ -3227,7 +3676,7 @@ const FieldViews=(function makeViews(){
     if(a==="lesson-pack-print"){const pack=AcademyViews.lessonPack(catalog,d.id);if(!pack)return;printKind="lesson-pack";printModel=pack;answers=false;el("worksheetTitle").textContent="科学捜査学習パック";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=AcademyViews.lessonPackSheet(pack,false);el("worksheetModal").showModal();return;}
     if(a==="sim-sheet"){const model=Simulations.get(d.id);if(!model)return;printKind="simulation-sheet";printModel=model;answers=false;el("worksheetTitle").textContent="科学鑑定ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=SimulationViews.researchWorksheet(model,false);el("worksheetModal").showModal();return;}
     if(a==="sim-report"){if(mode!=="simulation"||!simulationState)return;const report=SimulationViews.researchReport(simulationState);if(!report)return;printKind="simulation-report";printModel=null;answers=false;el("worksheetTitle").textContent="科学鑑定研究報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=report;el("worksheetModal").showModal();return;}
-    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
+    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="aptitude-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=AptitudeViews.worksheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
     if(a==="worksheet-print"){if(!printKind)return;document.body?.classList.add("printing");try{window.print();}finally{document.body?.classList.remove("printing");}return;}
     if(!item)return;
@@ -3269,7 +3718,11 @@ const FieldViews=(function makeViews(){
   document.addEventListener("pointerdown",startMapDrag);document.addEventListener("pointermove",moveMapDrag);document.addEventListener("pointerup",e=>finishMapDrag(e));document.addEventListener("pointercancel",e=>finishMapDrag(e,true));
   document.addEventListener("click",handle);
   document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
-  document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
+  document.addEventListener("input",e=>{const target=e.target;if(target?.id==="aptNote"&&mode==="aptitude"&&aptitudeState){
+      Aptitude.note(aptitudeState,String(target.value));const saved=Aptitude.save(storage,aptitudeState);el("aptNoteStatus").textContent=saved?"記述をこの端末に保存しました。":"記述を保存できませんでした。";
+      const panel=el("academyPanel"),button=panel.querySelector?.('[data-action="apt-review"]');if(button)button.disabled=!Aptitude.canReview(aptitudeState);
+      const review=panel.querySelector?.(".apt-review");if(review)review.hidden=!aptitudeState.review;el("aptFeedback").textContent="";return;
+    }if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);

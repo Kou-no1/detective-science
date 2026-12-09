@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -32,12 +32,14 @@
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
     else if(mode==="integrated-list")panel.innerHTML=FieldViews.integratedList(storage,state.grade);
+    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage);
+    else if(mode==="aptitude"&&aptitudeState)panel.innerHTML=AptitudeViews.view(aptitudeState);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","aptitude-list","aptitude","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -117,6 +119,16 @@
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="apt-open"){const next=Aptitude.load(storage,d.id);if(next){aptitudeState=next;openMode("aptitude");}return;}
+    if(mode==="aptitude"&&aptitudeState&&["apt-choice","apt-check","apt-review","apt-rubric"].includes(a)){
+      const s=aptitudeState;let ok=false;
+      if(a==="apt-choice"&&/^\d+$/.test(d.value))ok=Aptitude.choose(s,d.kind,Number(d.value));
+      else if(a==="apt-check")ok=Aptitude.checkObjectives(s);
+      else if(a==="apt-review")ok=Aptitude.reveal(s);
+      else if(a==="apt-rubric"&&/^\d+$/.test(d.id))ok=Aptitude.toggle(s,Number(d.id));
+      if(ok&&!Aptitude.save(storage,s))notice("探究記録を保存できませんでした。この画面では学習できます。");renderMode();return;
+    }
+    if(a==="apt-sheet"){const q=Aptitude.get(d.id);if(!q)return;printKind="aptitude-sheet";printModel=q;answers=false;el("worksheetTitle").textContent="理科探究ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=AptitudeViews.worksheet(q,false);el("worksheetModal").showModal();return;}
     if(a==="equipment-open"){if(!equipmentState)equipmentState=Equipment.create();openMode("equipment");return;}
     if(a==="equipment-reset"&&mode==="equipment"){equipmentState=Equipment.create();renderMode(true);return;}
     if(mode==="equipment"&&equipmentState&&["equipment-tool","equipment-method","equipment-submit","equipment-next"].includes(a)){
@@ -184,7 +196,7 @@
     if(a==="lesson-pack-print"){const pack=AcademyViews.lessonPack(catalog,d.id);if(!pack)return;printKind="lesson-pack";printModel=pack;answers=false;el("worksheetTitle").textContent="科学捜査学習パック";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=AcademyViews.lessonPackSheet(pack,false);el("worksheetModal").showModal();return;}
     if(a==="sim-sheet"){const model=Simulations.get(d.id);if(!model)return;printKind="simulation-sheet";printModel=model;answers=false;el("worksheetTitle").textContent="科学鑑定ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=SimulationViews.researchWorksheet(model,false);el("worksheetModal").showModal();return;}
     if(a==="sim-report"){if(mode!=="simulation"||!simulationState)return;const report=SimulationViews.researchReport(simulationState);if(!report)return;printKind="simulation-report";printModel=null;answers=false;el("worksheetTitle").textContent="科学鑑定研究報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=report;el("worksheetModal").showModal();return;}
-    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
+    if(a==="worksheet-answers"){if(el("answerToggle").hidden)return;if(printKind==="lesson-pack"&&printModel){answers=!answers;el("printSheet").innerHTML=AcademyViews.lessonPackSheet(printModel,answers);}else if(printKind==="aptitude-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=AptitudeViews.worksheet(printModel,answers);}else if(printKind==="simulation-sheet"&&printModel){answers=!answers;el("printSheet").innerHTML=SimulationViews.researchWorksheet(printModel,answers);}else if(printKind==="case-sheet"&&item){answers=!answers;el("printSheet").innerHTML=AcademyViews.worksheet(item,answers);}else return;el("answerToggle").textContent=answers?"教師用解答：表示":"教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed",String(answers));return;}
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
     if(a==="worksheet-print"){if(!printKind)return;document.body?.classList.add("printing");try{window.print();}finally{document.body?.classList.remove("printing");}return;}
     if(!item)return;
@@ -226,7 +238,11 @@
   document.addEventListener("pointerdown",startMapDrag);document.addEventListener("pointermove",moveMapDrag);document.addEventListener("pointerup",e=>finishMapDrag(e));document.addEventListener("pointercancel",e=>finishMapDrag(e,true));
   document.addEventListener("click",handle);
   document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
-  document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
+  document.addEventListener("input",e=>{const target=e.target;if(target?.id==="aptNote"&&mode==="aptitude"&&aptitudeState){
+      Aptitude.note(aptitudeState,String(target.value));const saved=Aptitude.save(storage,aptitudeState);el("aptNoteStatus").textContent=saved?"記述をこの端末に保存しました。":"記述を保存できませんでした。";
+      const panel=el("academyPanel"),button=panel.querySelector?.('[data-action="apt-review"]');if(button)button.disabled=!Aptitude.canReview(aptitudeState);
+      const review=panel.querySelector?.(".apt-review");if(review)review.hidden=!aptitudeState.review;el("aptFeedback").textContent="";return;
+    }if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
