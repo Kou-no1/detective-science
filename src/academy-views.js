@@ -8,7 +8,7 @@ const AcademyViews=(function makeAcademyViews(){
  const toolArt=id=>typeof CollectionArt!=="undefined"?CollectionArt.get(id):null;
  const modes=[
   ["standard","01","事件を捜査する",`学年と単元を選んで、${s.total}件の科学事件に挑戦`,`${s.solved}/${s.total} 解決`,"捜査ファイル",fieldArt("mission-pond")],
-  ["field-list","02","現場で証拠をさがす","写真のような現場イメージから手がかりを発見",`${fieldCount}/5 現場`,"現場調査",fieldArt("mission-liquid")],
+  ["field-list","02","現場で証拠をさがす","画像や観察資料から手がかりを発見",`${fieldCount}/${typeof Field!=="undefined"?Field.allIds.length:5} 現場`,"現場調査",fieldArt("mission-liquid")],
   ["missions","03","難事件を解き明かす","複数の証拠をつないで長編の特別捜査へ",`${s.mission}/${Academy.data.missions.length} 解決`,"特別捜査",fieldArt("mission-moon")],
   ["labs","04","証拠を科学で鑑定する","実験の記録を観察して結果を比べる",`${s.lab}/${Academy.data.labs.length} 鑑定`,"科学鑑定室",toolArt("tool-lab-mass")],
   ["simulations","05","実験の条件を変える","自分で条件を操作し、モデルの結果を記録",`${simulationCount}/${typeof Simulations!=="undefined"?Simulations.definitions.length:4} 研究`,"体験型科学鑑定",toolArt("tool-lab-pendulum")],
