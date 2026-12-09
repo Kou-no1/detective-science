@@ -37,3 +37,12 @@ test("practice hooks remain optional and independent of legacy storage",()=>{
  assert.doesNotMatch(handler,/localStorage|saveAcademy|persist\(|Academy\.record|ProgressStore/);
  assert.match(read("src/styles.css"),/\.practice-next\[hidden\]\{display:none\}/);
 });
+
+test("answer positions are balanced and do not follow a first/second rule",()=>{
+ const pairs=Object.keys(Practice.labels).map(id=>[Practice.question(id,0)[3],Practice.question(id,1)[3]]);
+ const positions=pairs.flat();
+ assert.equal(positions.filter(x=>x===0).length,5);
+ assert.equal(positions.filter(x=>x===1).length,5);
+ assert.ok(pairs.some(p=>p[0]===p[1]));
+ assert.ok(pairs.some(p=>p[0]!==p[1]));
+});
