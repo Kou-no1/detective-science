@@ -1,6 +1,331 @@
 const FieldArt=(function makeFieldArt(scenes){
  // Installed only after real image bytes have been checked by scripts/install-field-art.cjs.
- const extras=/* FIELD_EXTRA_ART_BEGIN */{}/* FIELD_EXTRA_ART_END */;
+ const extras=/* FIELD_EXTRA_ART_BEGIN */{
+  "field-magnet": {
+    "path": "./assets/field/field-magnet.webp?v=6fa9632e295f",
+    "gitSha": "6fa9632e295ff466186d9708727f161515ae031d",
+    "sha256": "cd9a22ae2210b8e3bebefee49468aad47d9850929fcbe23e8483b6817f82c4f9",
+    "bytes": 70622,
+    "width": 730,
+    "height": 292,
+    "alt": "磁石、クリップ、金属板、観察ノートが並ぶ架空の磁石観察資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  },
+  "field-seed": {
+    "path": "./assets/field/field-seed.webp?v=7e8316ca32bd",
+    "gitSha": "7e8316ca32bd560fb9a251acf74aabffcbe96934",
+    "sha256": "81133843e88b27eb084f5c1228b5f01f607bc718f8150cc9a39197715b32c2ca",
+    "bytes": 74042,
+    "width": 730,
+    "height": 292,
+    "alt": "種子、発芽途中の植物、観察皿、ノートが並ぶ架空の植物観察資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  },
+  "field-air-water": {
+    "path": "./assets/field/field-air-water.webp?v=d557434e1756",
+    "gitSha": "d557434e1756cbedf0d2361d0fa5aaaabb3e086f",
+    "sha256": "71b4d1132b32d8fe4db91e27e5788acdd9c01d0a5b1cff53878370c12dd2e5ef",
+    "bytes": 63292,
+    "width": 727,
+    "height": 291,
+    "alt": "注射器型の教材器具、水槽、ビーカー、観察ノートが並ぶ架空の空気と水の資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  },
+  "field-lens": {
+    "path": "./assets/field/field-lens.webp?v=e4278e8e58f6",
+    "gitSha": "e4278e8e58f6626f606d470c19ff34e3453ef362",
+    "sha256": "e6d78bd58e188beb113fd25ee3672570d7e0ae812923d74240569326432bc3a1",
+    "bytes": 52914,
+    "width": 727,
+    "height": 291,
+    "alt": "光源、凸レンズ、スクリーン、光学台、ノートが並ぶ架空の光学資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  },
+  "field-current": {
+    "path": "./assets/field/field-current.webp?v=48b245fc4e3a",
+    "gitSha": "48b245fc4e3a27bbc5a22e3486d64abb73f9ca45",
+    "sha256": "f89b0590fdd50ea09f4b9feecd078db47f71bedc43c41c6a67c9a42c27b93681",
+    "bytes": 56734,
+    "width": 730,
+    "height": 292,
+    "alt": "電源装置、電流計、抵抗器などの部品、観察ノートが並ぶ架空の電気資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  },
+  "field-buoyancy": {
+    "path": "./assets/field/field-buoyancy.webp?v=c069a8abba19",
+    "gitSha": "c069a8abba19a18eb31189a1e04994df58538f26",
+    "sha256": "d49789fd4b13f106946781a13f773d280f2bf6cfd7e2c10de9f3884a23a265e8",
+    "bytes": 67318,
+    "width": 730,
+    "height": 292,
+    "alt": "水槽、ばねばかり、木や金属などの試料、観察ノートが並ぶ架空の水中観察資料室。",
+    "genId": "6faacc02-7233-4e86-bd8e-545022dc3932",
+    "hotspots": [
+      [
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ],
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ]
+      ],
+      [
+        [
+          77,
+          60
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ]
+    ]
+  }
+}/* FIELD_EXTRA_ART_END */;
  const all={...scenes,...extras};
  const get=id=>typeof id==="string"&&Object.hasOwn(all,id)?all[id]:null;
  const esc=()=>Views.esc;
