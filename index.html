@@ -513,6 +513,8 @@ body.high-contrast .compare-tray,body.high-contrast .compare-slot,body.high-cont
 /* Field investigation: new discovery, progress and completed-stage notebook. */
 .field-progress{display:grid;gap:6px;margin:12px 0 8px}.field-progress progress{width:100%;height:12px;accent-color:#e4bd72}.field-discovery{margin:10px 0 20px;padding:13px 15px;display:grid;gap:5px;border:1px solid #8eb4c9;border-left:4px solid #8eb4c9;border-radius:10px;background:#13283a;color:var(--white);overflow-wrap:anywhere}.field-discovery-label{color:#ffe1a0;font-weight:800;font-size:.88rem}.field-discovery strong{font-size:1.05rem}.field-discovery p{margin:0!important;line-height:1.65}.field-discovery .field-discovery-next{color:#d6e6f2;font-size:.87rem}.field-discovery-new{border-color:#f0c477;animation:field-discover .45s ease-out both}@keyframes field-discover{0%{box-shadow:0 0 0 5px #f0c47766}100%{box-shadow:0 0 0 0 #f0c47700}}.field-review details{margin:10px 0;border:1px solid #708ba2;border-radius:9px;padding:0 12px;background:#13273b}.field-review summary{min-height:48px;padding:12px 0;cursor:pointer;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.field-review summary:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.field-review-records{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;text-align:left}.field-review-records li{min-width:0;padding:10px 12px;border:1px solid #607c92;border-radius:8px;background:#102338;color:#f4f8fb;overflow-wrap:anywhere}.field-review-records li strong{display:block;margin-bottom:4px}.field-review-records li p{margin:5px 0 0!important;line-height:1.6;color:#e3edf5}.field-review-tag{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid #9eb4c4;padding:2px 7px;border-radius:4px;color:#e9f3ff}.field-report .field-review-records{margin:10px 0}.field-review details>p{margin:12px 0!important}
 @media(prefers-reduced-motion:reduce){.field-discovery-new{animation:none}}body.reduce-motion .field-discovery-new{animation:none}body.high-contrast .field-discovery,body.high-contrast .field-review details,body.high-contrast .field-review-records li{border-color:#fff;background:#111d28}
+/* Free placement: real HTML controls, shared relation graph, no mandatory drag. */
+.map-free-area{min-width:0;max-width:100%;display:grid;gap:10px}.map-free-viewport{width:100%;overflow:auto;overscroll-behavior:contain;border:1px solid #7891a6;border-radius:10px;max-height:565px}.map-free-viewport:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.map-free-stage{position:relative;isolation:isolate;width:720px;height:540px;background:repeating-linear-gradient(0deg,#34536a55 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#34536a55 0 1px,transparent 1px 24px),#0a1727}.map-free-tile{position:absolute;transform:translate(-50%,-50%);width:144px;height:84px;margin:0!important;min-height:84px;padding:6px;user-select:none}.map-free-moving .map-free-tile{cursor:grab;touch-action:none}.map-free-moving .map-free-tile:active{cursor:grabbing;z-index:3}.map-free-stage .map-line{height:3px}.map-free-stage .map-line.highlight{height:5px}.map-free-stage.map-free-moving{cursor:crosshair}.map-nudge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.map-nudge .map-option{min-height:48px;padding:4px;font-size:.9rem}.map-nudge .map-option:disabled{opacity:.55;cursor:default}.map-free-area .map-note{margin:0}.map-layout:has(.map-free-area){grid-template-columns:minmax(0,1fr)}body.high-contrast .map-free-viewport{border-color:#fff}body.large-text .map-free-tile strong{font-size:1rem}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -773,7 +775,7 @@ const Academy=(function makeAcademy(data){
 
 const Drafts=(function createDraftStore(){
  const prefix="scidet_draft_v1:",key=(kind,id)=>prefix+kind+":"+id;
- const valid=(kind,id)=>["board","mission","lab","map"].includes(kind)&&typeof id==="string"&&/^[a-z0-9_-]{1,100}$/.test(id);
+ const valid=(kind,id)=>["board","mission","lab","map","map-free"].includes(kind)&&typeof id==="string"&&/^[a-z0-9_-]{1,100}$/.test(id);
  function fingerprint(value){let hash=2166136261;for(const ch of JSON.stringify(value)){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619);}return (hash>>>0).toString(16);}
  function read(storage,kind,id,source){if(!valid(kind,id))return {value:null,locked:true};try{const raw=storage.getItem(key(kind,id));if(raw===null)return {value:null,locked:false};const p=JSON.parse(raw);if(p?.version>1)return {value:null,locked:true};if(p?.version!==1||p.id!==id||p.kind!==kind||p.fingerprint!==fingerprint(source)||p.empty)return {value:null,locked:false};return {value:p.value,locked:false};}catch{return {value:null,locked:false};}}
  function write(storage,kind,id,source,value){if(!valid(kind,id)||read(storage,kind,id,source).locked)return false;try{storage.setItem(key(kind,id),JSON.stringify({version:1,kind,id,fingerprint:fingerprint(source),empty:value===null,value}));return true;}catch{return false;}}
@@ -794,6 +796,23 @@ const Drafts=(function createDraftStore(){
  function mapMove(draft,from,to){const i=draft.slots.indexOf(from);if(i<0||from===null||!Number.isInteger(to)||to<0||to>=draft.slots.length||i===to)return false;[draft.slots[i],draft.slots[to]]=[draft.slots[to],draft.slots[i]];return true;}
  function mapConnect(draft,from,to,relation){if(!from||!to||from===to||!draft.slots.includes(from)||!draft.slots.includes(to)||!Object.hasOwn(mapRelations,relation))return false;const i=draft.links.findIndex(l=>(l.from===from&&l.to===to)||(l.from===to&&l.to===from));if(i>=0){const old=draft.links[i];if(old.from===from&&old.to===to&&old.relation===relation)return false;draft.links[i]={from,to,relation};}else draft.links.push({from,to,relation});return true;}
  function mapRemove(draft,from,to){const i=draft.links.findIndex(l=>l.from===from&&l.to===to);if(i<0)return false;draft.links.splice(i,1);return true;}
+
+ // Independent free layout. Existing 9-slot positions and relation graph remain untouched.
+ const freeSize=Object.freeze({width:720,height:540,minX:80,maxX:640,minY:50,maxY:490,sepX:152,sepY:92});
+ const freeClamp=(x,y)=>({x:Math.max(freeSize.minX,Math.min(freeSize.maxX,Math.round(x))),y:Math.max(freeSize.minY,Math.min(freeSize.maxY,Math.round(y)))});
+ const freeValid=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=freeSize.minX&&p.x<=freeSize.maxX&&p.y>=freeSize.minY&&p.y<=freeSize.maxY;
+ const overlaps=(a,b)=>Math.abs(a.x-b.x)<freeSize.sepX&&Math.abs(a.y-b.y)<freeSize.sepY;
+ function freeDefault(c,slots){return Object.fromEntries(normalizeMap(c,{slots}).slots.flatMap((id,i)=>id?[[id,{x:120+(i%3)*240,y:90+Math.floor(i/3)*180}]]:[]));}
+ function normalizeFree(c,raw,slots){const ids=mapNodes(c).map(n=>n.id),positions=raw?.positions;
+  if(positions&&typeof positions==="object"&&!Array.isArray(positions)&&ids.every(id=>Object.hasOwn(positions,id)&&freeValid(positions[id]))){
+   const list=ids.map(id=>positions[id]);
+   if(list.every((p,i)=>list.slice(i+1).every(q=>!overlaps(p,q))))return {positions:Object.fromEntries(ids.map(id=>[id,{x:positions[id].x,y:positions[id].y}])),saved:true};
+  }
+  return {positions:freeDefault(c,slots),saved:false};}
+ function freeLoad(storage,item,slots){return normalizeFree(item.case,read(storage,"map-free",item.id,item.case).value,slots);}
+ function freeSave(storage,item,draft){const clean=normalizeFree(item.case,draft);if(!clean.saved)return false;return write(storage,"map-free",item.id,item.case,{positions:clean.positions});}
+ function freeMove(draft,id,x,y){if(!draft?.positions||!Object.hasOwn(draft.positions,id)||!Number.isFinite(x)||!Number.isFinite(y))return false;const p=freeClamp(x,y),old=draft.positions[id];if(p.x===old.x&&p.y===old.y||Object.entries(draft.positions).some(([k,q])=>k!==id&&overlaps(p,q)))return false;draft.positions[id]=p;return true;}
+ function freeNudge(draft,id,direction){const dirs={left:[-24,0],right:[24,0],up:[0,-24],down:[0,24]},p=draft?.positions&&Object.hasOwn(draft.positions,id)?draft.positions[id]:null;if(!p||!Object.hasOwn(dirs,direction))return false;const [x,y]=dirs[direction];return freeMove(draft,id,p.x+x,p.y+y);}
  function mission(storage,id){const s=Academy.startMission(id);if(!s)return null;const raw=read(storage,"mission",id,s.mission).value;if(!raw||!Number.isInteger(raw.index)||raw.index<0||raw.index>=s.mission.stages.length)return s;const stage=s.mission.stages[raw.index];s.index=raw.index;s.selected=new Set(Array.isArray(raw.selected)?raw.selected.filter(id=>stage.records.some(x=>x.id===id)):[]);s.answer=stage.options.some(x=>x.id===raw.answer)?raw.answer:null;s.passed=raw.passed===true&&Academy.evaluate(stage,s.selected,s.answer).ok;s.optionOrder=Scoring.shuffle(stage.options.length);s.message=s.passed?"この段階の推理に成功！":"";return s;}
  function missionSave(storage,s){return write(storage,"mission",s.mission.id,s.mission,{index:s.index,selected:[...s.selected],answer:s.answer,passed:s.passed});}
  function missionClear(storage,s){return write(storage,"mission",s.mission.id,s.mission,null);}
@@ -801,7 +820,7 @@ const Drafts=(function createDraftStore(){
  function labSave(storage,s){return write(storage,"lab",s.lab.id,s.lab,{observed:[...s.observed],choice:s.choice});}
  function labClear(storage,s){return write(storage,"lab",s.lab.id,s.lab,null);}
  function labels(storage,kind){const list=kind==="missions"?Academy.data.missions:Academy.data.labs,result={};for(const item of list){const type=kind==="missions"?"mission":"lab";const raw=read(storage,type,item.id,item).value;if(!raw)continue;if(type==="mission"){const s=mission(storage,item.id);if(s.index>0||s.selected.size||s.answer!==null||s.passed)result[item.id]=`第${s.index+1}/${item.stages.length}段階${s.passed?"（解決済み）":""}`;}else{const s=lab(storage,item.id);if(s.observed.size||s.choice!==null)result[item.id]=`観察 ${s.observed.size}/${item.runs.length}`;}}return result;}
- return {key,read,write,board,boardSave,move,mapRelations,mapNodes,normalizeMap,mapLoad,mapSave,mapMove,mapConnect,mapRemove,mission,missionSave,missionClear,lab,labSave,labClear,labels};
+ return {key,read,write,board,boardSave,move,mapRelations,mapNodes,normalizeMap,mapLoad,mapSave,mapMove,mapConnect,mapRemove,freeSize,freeClamp,normalizeFree,freeLoad,freeSave,freeMove,freeNudge,mission,missionSave,missionClear,lab,labSave,labClear,labels};
 })();
 
 const AcademyViews=(function makeAcademyViews(){
@@ -846,14 +865,20 @@ const AcademyViews=(function makeAcademyViews(){
   const nodeIds=new Map(Drafts.mapNodes(c).map(n=>[n.id,n.label])),links=(state.mapDraft?.links||[]).filter(l=>nodeIds.has(l.from)&&nodeIds.has(l.to)&&Object.hasOwn(Drafts.mapRelations,l.relation)),note=String(state.boardDraft?.note||"").slice(0,800);
   return `<article class="worksheet investigation-report"><header class="report-sheet-heading"><div><p class="sheet-label">まなびたね　理科捜査局</p><h1>科学捜査報告書</h1><p>事件ID：${esc(item.id)} ｜ ${esc(Views.gradeLabel(item.grade))}</p></div><strong class="report-stamp">事件解決</strong></header><h2>${esc(item.unit.unit)}　${esc(item.node.label)}</h2><p>名前：　　　　　　　　　　日付：　　　　　　　　</p><h2>1　事件の概要</h2><p>${esc(c.story)}</p><h2>2　提出した証拠</h2>${cards.map(v=>`<p class="sheet-clue"><strong>${esc(v.label)}</strong>　${esc(v.text)}</p>`).join("")}<h2>3　根拠と結論</h2><p><strong>根拠：</strong>${esc(reason)}</p><p><strong>結論：</strong>${esc(hyp)}</p><h2>4　自分の推理メモ（採点対象外）</h2>${links.length?`<ul class="report-links">${links.map(l=>`<li>${esc(nodeIds.get(l.from))} → ${esc(nodeIds.get(l.to))}：${esc(Drafts.mapRelations[l.relation])}</li>`).join("")}</ul>`:"<p>登録したつながりはありません。</p>"}${note?`<p class="report-note">${esc(note)}</p>`:"<p>追加で考えたこと：</p><div class=\"writing-lines\"></div>"}<p class="report-disclaimer">推理メモの線は正解を保証しません。観察値・場面は学習用の記録です。氏名などは必要に応じて印刷後に記入してください。</p></article>`;
  }
+
+ function freeBoard(state,nodes,active,moving){const positions=state.freeMap.positions,byId=id=>nodes.find(n=>n.id===id);
+  const lines=state.mapDraft.links.map(l=>{const a=positions[l.from],b=positions[l.to];if(!a||!b)return "";const dx=b.x-a.x,dy=b.y-a.y;return `<span class="map-line ${active&&(l.from===active.id||l.to===active.id)?"highlight":""}" style="left:${a.x}px;top:${a.y}px;width:${Math.hypot(dx,dy).toFixed(3)}px;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(3)}deg)"></span>`;}).join("");
+  const arrows=[["up","↑ 上"],["left","← 左"],["down","↓ 下"],["right","→ 右"]];
+  return `<div class="map-free-area"><p class="map-note">ボードは横にスクロールできます。移動モードでカードをドラッグするか、カードを選び空いている場所を押そう。方向ボタンでも動かせるよ。</p><div id="mapFreeViewport" class="map-free-viewport" tabindex="0" aria-label="自由配置ボードをスクロール"><div id="mapFreeStage" class="map-free-stage ${moving?"map-free-moving":""}" role="group" aria-label="自由配置の推理マップ"><div class="map-lines" aria-hidden="true">${lines}</div>${nodes.map(n=>{const p=positions[n.id];return `<button type="button" class="map-tile map-free-tile map-${n.kind}" style="left:${p.x}px;top:${p.y}px" data-action="map-free-node" data-id="${esc(n.id)}" aria-pressed="${active?.id===n.id}" aria-label="${esc(n.label+"："+n.text)}"><strong>${esc(n.label)}</strong><small>${n.kind==="evidence"?"観察記録":n.kind==="reason"?"理由":"答え"}</small></button>`;}).join("")}</div></div>${moving?`<div class="map-nudge" role="group" aria-label="選択したカードを少しずつ動かす">${arrows.map(([id,t])=>`<button type="button" class="map-option" data-action="map-free-nudge" data-id="${id}" ${active?"":"disabled"}>${t}</button>`).join("")}</div>`:""}</div>`;
+ }
  function evidenceMap(state){
   const c=state.current?.case,draft=state.mapDraft;if(!c||!draft)return "";
-  const nodes=Drafts.mapNodes(c),byId=id=>nodes.find(n=>n.id===id),active=byId(state.mapFocus),moving=state.mapMode==="move",relation=state.mapRelation||"compare";
+  const nodes=Drafts.mapNodes(c),byId=id=>nodes.find(n=>n.id===id),active=byId(state.mapFocus),moving=state.mapMode==="move",free=state.mapLayout==="free"&&!!state.freeMap,relation=state.mapRelation||"compare";
   const detail=active?(active.kind==="reason"&&state.reasoning!==null?c.linkerOptions[state.reasoning]?.text:active.kind==="conclusion"&&state.hypothesis!==null?c.hypotheses.find(h=>h.id===state.hypothesis)?.text:active.text)||active.text:"カードを選ぶと、その内容がここに表示されるよ。";
   const lines=draft.links.map(l=>{const i=draft.slots.indexOf(l.from),j=draft.slots.indexOf(l.to);if(i<0||j<0||i===j)return "";const x=i%3,y=Math.floor(i/3),dx=j%3-x,dy=Math.floor(j/3)-y;return `<span class="map-line ${active&&(l.from===active.id||l.to===active.id)?"highlight":""}" style="left:${((x+.5)/3*100).toFixed(4)}%;top:${((y+.5)/3*100).toFixed(4)}%;width:${(Math.hypot(dx,dy)/3*100).toFixed(4)}%;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(4)}deg)"></span>`;}).join("");
   const button=(action,id,label,pressed,cls="map-option")=>`<button type="button" class="${cls}" data-action="${action}" data-id="${esc(id)}" aria-pressed="${pressed}">${esc(label)}</button>`;
-  const hint=moving?(active?`${active.label}を置く場所を選ぼう。カードがある場所なら入れ替えるよ。`:"移動するカードを選ぼう。"):(active?`${active.label}とつなぐカードを選ぼう。`:"つながりを作る最初のカードを選ぼう。");
-  return `<section class="evidence-map" aria-labelledby="mapTitle"><div class="map-heading"><div><span class="eyebrow">EVIDENCE MAP</span><h4 id="mapTitle" tabindex="-1">証拠をつなぐ推理マップ</h4><p>証拠・根拠・結論を自由に並べて、考えた関係を線でつなごう。</p></div><span class="board-count">${draft.links.length} 本</span></div><div class="map-mode-row" role="group" aria-label="マップの操作">${button("map-mode","connect","↔ つなぐ",!moving)}${button("map-mode","move","↕ 動かす",moving)}</div>${!moving?`<div class="map-relations" role="group" aria-label="つながりの種類">${Object.entries(Drafts.mapRelations).map(([id,label])=>button("map-relation",id,label,relation===id)).join("")}</div>`:""}<p class="map-hint">${esc(hint)}</p><div class="map-layout"><div class="map-grid" role="group" aria-label="9マスの推理マップ"><div class="map-lines" aria-hidden="true">${lines}</div>${draft.slots.map((id,i)=>{const n=byId(id);return `<button type="button" class="map-tile ${n?`map-${n.kind}`:"map-empty"}" data-action="map-slot" data-id="${i}" ${!n&&(!moving||!active)?"disabled":""} aria-pressed="${Boolean(n&&active?.id===id)}" aria-label="${i+1}番の位置：${n?esc(n.label+"："+n.text):"空きマス"}"><span class="map-tile-no">${i+1}</span><strong>${n?esc(n.label):"＋"}</strong>${n?`<small>${n.kind==="evidence"?"観察記録":n.kind==="reason"?"理由":"答え"}</small>`:`<small>空き</small>`}</button>`;}).join("")}</div><div class="map-inspector"><div class="map-detail"><strong>${active?esc(active.label):"選んだカード"}</strong><p>${esc(detail)}</p></div><h5>つながり一覧</h5>${draft.links.length?`<ul class="map-links">${draft.links.map(l=>`<li><span><b>${esc(byId(l.from)?.label)}</b><span class="map-relation-label">${esc(Drafts.mapRelations[l.relation])} →</span><b>${esc(byId(l.to)?.label)}</b></span><button type="button" data-action="map-remove" data-id="${esc(l.from)}" data-to="${esc(l.to)}" aria-label="${esc(byId(l.from)?.label+"と"+byId(l.to)?.label+"のつながりを外す")}">外す</button></li>`).join("")}</ul>`:`<p class="board-empty">まだ線はないよ。2つのカードを選んでみよう。</p>`}</div></div><p class="map-status" role="status">${esc(state.mapMessage||"配置とつながりはこの端末に保存されるよ。")}</p><p class="map-note">線は自分の考えを整理するためのメモ。正しい関係を示すものではなく、提出する証拠・根拠・結論の採点とは別だよ。根拠・結論のカードには今回選択中の内容が表示されるよ。</p></section>`;
+  const hint=moving?(free?(active?`${active.label}を置く空き場所を選ぼう。ドラッグや方向ボタンでも動かせるよ。`:"移動するカードを選ぶか、ドラッグしよう。"):(active?`${active.label}を置く場所を選ぼう。カードがある場所なら入れ替えるよ。`:"移動するカードを選ぼう。")):(active?`${active.label}とつなぐカードを選ぼう。`:"つながりを作る最初のカードを選ぼう。");
+  return `<section class="evidence-map" aria-labelledby="mapTitle"><div class="map-heading"><div><span class="eyebrow">EVIDENCE MAP</span><h4 id="mapTitle" tabindex="-1">証拠をつなぐ推理マップ</h4><p>証拠・根拠・結論を自由に並べて、考えた関係を線でつなごう。</p></div><span class="board-count">${draft.links.length} 本</span></div><div class="map-mode-row" role="group" aria-label="ボードの配置方法">${button("map-layout","grid","9マスで並べる",!free)}${button("map-layout","free","自由に並べる",free)}</div><div class="map-mode-row" role="group" aria-label="マップの操作">${button("map-mode","connect","↔ つなぐ",!moving)}${button("map-mode","move","↕ 動かす",moving)}</div>${!moving?`<div class="map-relations" role="group" aria-label="つながりの種類">${Object.entries(Drafts.mapRelations).map(([id,label])=>button("map-relation",id,label,relation===id)).join("")}</div>`:""}<p class="map-hint">${esc(hint)}</p><div class="map-layout">${free?freeBoard(state,nodes,active,moving):`<div class="map-grid" role="group" aria-label="9マスの推理マップ"><div class="map-lines" aria-hidden="true">${lines}</div>${draft.slots.map((id,i)=>{const n=byId(id);return `<button type="button" class="map-tile ${n?`map-${n.kind}`:"map-empty"}" data-action="map-slot" data-id="${i}" ${!n&&(!moving||!active)?"disabled":""} aria-pressed="${Boolean(n&&active?.id===id)}" aria-label="${i+1}番の位置：${n?esc(n.label+"："+n.text):"空きマス"}"><span class="map-tile-no">${i+1}</span><strong>${n?esc(n.label):"＋"}</strong>${n?`<small>${n.kind==="evidence"?"観察記録":n.kind==="reason"?"理由":"答え"}</small>`:`<small>空き</small>`}</button>`;}).join("")}</div>`}<div class="map-inspector"><div class="map-detail"><strong>${active?esc(active.label):"選んだカード"}</strong><p>${esc(detail)}</p></div><h5>つながり一覧</h5>${draft.links.length?`<ul class="map-links">${draft.links.map(l=>`<li><span><b>${esc(byId(l.from)?.label)}</b><span class="map-relation-label">${esc(Drafts.mapRelations[l.relation])} →</span><b>${esc(byId(l.to)?.label)}</b></span><button type="button" data-action="map-remove" data-id="${esc(l.from)}" data-to="${esc(l.to)}" aria-label="${esc(byId(l.from)?.label+"と"+byId(l.to)?.label+"のつながりを外す")}">外す</button></li>`).join("")}</ul>`:`<p class="board-empty">まだ線はないよ。2つのカードを選んでみよう。</p>`}</div></div><p class="map-status" role="status">${esc(state.mapMessage||"配置とつながりはこの端末に保存されるよ。")}</p><p class="map-note">線は自分の考えを整理するためのメモ。正しい関係を示すものではなく、提出する証拠・根拠・結論の採点とは別だよ。根拠・結論のカードには今回選択中の内容が表示されるよ。</p></section>`;
  }
  function board(state){
  const c=state.current?.case;if(!c)return "";
@@ -1776,7 +1801,7 @@ const FieldViews=(function makeViews(){
   }
   function openCase(item,writeRoute=true){
     if(!item||item.access!=="free")return;
-    Investigation.start(state,item);navGrade=item.grade;state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
+    Investigation.start(state,item);navGrade=item.grade;state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.freeMap=Drafts.freeLoad(storage,item,state.mapDraft.slots);state.mapLayout=state.freeMap.saved?"free":"grid";state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
     el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
     el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
   }
@@ -1791,7 +1816,7 @@ const FieldViews=(function makeViews(){
     });
     const ready=Investigation.ready(state);
     el("selectionStatus").textContent=`証拠 ${state.clues.size}枚・結論 ${state.hypothesis!==null?"選択済み":"未選択"}・根拠 ${state.reasoning!==null?"選択済み":"未選択"}`;
-    el("submitBtn").disabled=state.locked||!ready;el("boardSummary").innerHTML=AcademyViews.board(state);
+    el("submitBtn").disabled=state.locked||!ready;const viewport=document.querySelector?.("#mapFreeViewport"),pos=viewport?{left:viewport.scrollLeft,top:viewport.scrollTop}:null;el("boardSummary").innerHTML=AcademyViews.board(state);if(pos){const next=document.querySelector?.("#mapFreeViewport");if(next){next.scrollLeft=pos.left;next.scrollTop=pos.top;}}
   }
   function showResult(html){el("resultArea").innerHTML=html;el("resultTitle").focus({preventScroll:true});el("resultArea").scrollIntoView({block:"nearest"});}
   function reviewHTML(c){return `<div class="res-exp">${esc(c.explanation)}</div><div class="res-logic"><strong>正しい推理の流れ</strong><p>${esc(c.logic).replace(/\n/g,"<br>")}</p></div>`;}
@@ -1808,8 +1833,28 @@ const FieldViews=(function makeViews(){
     }
   }
   function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;navGrade=g;if(!ProgressStore.saveNav(storage,catalog.grades,g))notice("学年の設定を保存できませんでした。この画面では選択できます。");document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
-  function handle(e){
-    const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
+ 
+  // Move on release only; drag state is transient and never changes submitted answers.
+  let mapDrag=null,skipMapClick=false;
+  function freeActive(){return mode==="case"&&state.current&&state.mapLayout==="free"&&state.freeMap;}
+  function freeMoveTo(id,x,y){if(!freeActive()||state.mapMode!=="move")return false;
+    const changed=Drafts.freeMove(state.freeMap,id,x,y);
+    state.mapFocus=id;state.mapMessage=changed?"カードを移動したよ。":"カードが重なるか、移動できない場所だよ。";
+    if(changed){if(Drafts.freeSave(storage,state.current,state.freeMap)){state.freeMap.saved=true;state.mapMessage+=" 保存済み。";}else state.mapMessage+=" この端末に保存できませんでした。";}
+    sync();return changed;}
+  function startMapDrag(e){skipMapClick=false;if(!freeActive()||state.mapMode!=="move"||e.button!==0||e.isPrimary===false)return;const node=e.target.closest?.('button[data-action="map-free-node"]');const p=node&&state.freeMap.positions[node.dataset.id];if(!p)return;
+    mapDrag={pointer:e.pointerId,caseId:state.current.id,id:node.dataset.id,node,startX:e.clientX,startY:e.clientY,x:p.x,y:p.y,moved:false};
+    try{node.setPointerCapture?.(e.pointerId);}catch{}}
+  function moveMapDrag(e){const d=mapDrag;if(!d||e.pointerId!==d.pointer||!freeActive()||state.current.id!==d.caseId)return;
+    const dx=e.clientX-d.startX,dy=e.clientY-d.startY;if(!d.moved&&Math.hypot(dx,dy)<8)return;d.moved=true;e.preventDefault?.();const p=Drafts.freeClamp(d.x+dx,d.y+dy);d.node.style.left=p.x+"px";d.node.style.top=p.y+"px";}
+  function finishMapDrag(e,cancel=false){const d=mapDrag;if(!d||e.pointerId!==d.pointer)return;mapDrag=null;try{d.node.releasePointerCapture?.(e.pointerId);}catch{}
+    if(!d.moved)return;if(cancel||!freeActive()||state.current.id!==d.caseId){d.node.style.left=d.x+"px";d.node.style.top=d.y+"px";return;}
+    skipMapClick=true;e.preventDefault?.();freeMoveTo(d.id,d.x+e.clientX-d.startX,d.y+e.clientY-d.startY);
+    const node=[...document.querySelectorAll('#mapFreeStage button[data-action="map-free-node"]')].find(b=>b.dataset.id===d.id);node?.focus({preventScroll:true});}
+ function handle(e){
+    if(skipMapClick&&e.detail!==0){skipMapClick=false;return;}skipMapClick=false;
+    const btn=e.target.closest("button[data-action]");
+    if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
     if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
     if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
@@ -1877,9 +1922,14 @@ const FieldViews=(function makeViews(){
     if(a==="worksheet-close"){el("worksheetModal").close();return;}
     if(a==="worksheet-print"){if(!printKind)return;document.body?.classList.add("printing");try{window.print();}finally{document.body?.classList.remove("printing");}return;}
     if(!item)return;
-    if(mode==="case"&&["map-mode","map-relation","map-slot","map-remove"].includes(a)){
+    if(mode==="case"&&["map-mode","map-relation","map-slot","map-remove","map-layout","map-free-node","map-free-nudge"].includes(a)){
       const map=state.mapDraft;if(!map)return;let changed=false;
-      if(a==="map-mode"){if(!["connect","move"].includes(d.id))return;state.mapMode=d.id;state.mapFocus=null;state.mapMessage="";}
+      if(a==="map-layout"){if(!["grid","free"].includes(d.id))return;state.mapLayout=d.id;if(d.id==="free"&&!state.freeMap.saved)state.freeMap=Drafts.normalizeFree(item.case,null,map.slots);state.mapFocus=null;state.mapMessage="";}
+      else if(a==="map-free-nudge"){if(!freeActive()||state.mapMode!=="move"||!state.mapFocus)return;const delta={up:[0,-24],down:[0,24],left:[-24,0],right:[24,0]};if(!Object.hasOwn(delta,d.id))return;const p=state.freeMap.positions[state.mapFocus];if(!p)return;freeMoveTo(state.mapFocus,p.x+delta[d.id][0],p.y+delta[d.id][1]);const b=[...document.querySelectorAll('[data-action="map-free-nudge"]')].find(b=>b.dataset.id===d.id);b?.focus({preventScroll:true});return;}
+      else if(a==="map-free-node"){if(!freeActive()||!map.slots.includes(d.id))return;const from=state.mapFocus;
+        if(state.mapMode==="move"||!from||from===d.id){state.mapFocus=from===d.id?null:d.id;state.mapMessage="";}
+        else{changed=Drafts.mapConnect(map,from,d.id,state.mapRelation);state.mapFocus=null;state.mapMessage=changed?"つながりを登録したよ。":"同じつながりがすでにあるよ。";}}
+      else if(a==="map-mode"){if(!["connect","move"].includes(d.id))return;state.mapMode=d.id;state.mapFocus=null;state.mapMessage="";}
       else if(a==="map-relation"){if(!Object.hasOwn(Drafts.mapRelations,d.id))return;state.mapRelation=d.id;state.mapMessage="";}
       else if(a==="map-remove"){changed=Drafts.mapRemove(map,d.id,d.to);if(!changed)return;state.mapMessage="つながりを外したよ。";}
       else{const i=Number(d.id);if(!Number.isInteger(i)||i<0||i>=map.slots.length)return;const target=map.slots[i],from=state.mapFocus;
@@ -1907,6 +1957,7 @@ const FieldViews=(function makeViews(){
     if(state.locked)return;
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
+  document.addEventListener("pointerdown",startMapDrag);document.addEventListener("pointermove",moveMapDrag);document.addEventListener("pointerup",e=>finishMapDrag(e));document.addEventListener("pointercancel",e=>finishMapDrag(e,true));
   document.addEventListener("click",handle);
   document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
   document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});

@@ -45,7 +45,7 @@ function install(input,{check=false,repo=root}={}){
  const current=read("src/collection-art.js"),previous=new Function(read("src/field-art.js")+"\n"+current+"\nreturn CollectionArt;")();
  const plan=registryPlan(current,read("src/sw.template.js"),previous,expected);
  const pending=new Map([["src/collection-art.js",plan.art],["src/sw.template.js",plan.cache]]);
- const pkg=JSON.parse(read("package.json"));if(!["0.23.1","0.23.2","0.24.0"].includes(pkg.version))throw Error("Installer targets v0.23.1 / v0.23.2 / v0.24.0 only");
+ const pkg=JSON.parse(read("package.json"));if(!["0.23.1","0.23.2","0.23.3","0.24.0"].includes(pkg.version))throw Error("Installer targets v0.23.1 / v0.23.2 / v0.23.3 / v0.24.0 only");
  pkg.version="0.24.0";pending.set("package.json",JSON.stringify(pkg,null,2)+"\n");
  const out=compile(p=>pending.has(p)?pending.get(p):read(p));
  const pre=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
@@ -59,7 +59,7 @@ function install(input,{check=false,repo=root}={}){
  pending.set("index.html",out.html);pending.set("sw.js",out.sw);
  const heading="## v0.24.0 鑑定器具の画像拡充";
  let md=read("README.md");
- if(!md.includes(heading)){if(!md.includes("## 未完了"))throw Error("Missing README anchor");md=md.replace(/^v0\.23\.[12] — [^\n]+$/m,"v0.24.0 — 鑑定器具の画像拡充（開発候補）").replace("## 未完了",heading+"\n\n- GPT Images制作の器具参考画像4点を個別WebPで追加。全8鑑定器具を画像化し、音・てこの科学知識カードにも関連画像を追加（29/77カード）。既存11現場とその関連リンクを保持。\n- 実ファイルのSHA-256・Git blob SHA・寸法を検証してから登録し、PWAのキャッシュとHTMLを再生成。保存・事件ID・採点条件・無料機能は変更しない。\n- 画像は測定値や正確な器具構造を示す実物写真ではない。実ブラウザ・実機・全npm check・本番公開は別途確認。\n\n## 未完了");}
+ if(!md.includes(heading)){if(!md.includes("## 未完了"))throw Error("Missing README anchor");md=md.replace(/^v0\.23\.[123] — [^\n]+$/m,"v0.24.0 — 鑑定器具の画像拡充（開発候補）").replace("## 未完了",heading+"\n\n- GPT Images制作の器具参考画像4点を個別WebPで追加。全8鑑定器具を画像化し、音・てこの科学知識カードにも関連画像を追加（29/77カード）。既存11現場とその関連リンクを保持。\n- 実ファイルのSHA-256・Git blob SHA・寸法を検証してから登録し、PWAのキャッシュとHTMLを再生成。保存・事件ID・採点条件・無料機能は変更しない。\n- 画像は測定値や正確な器具構造を示す実物写真ではない。実ブラウザ・実機・全npm check・本番公開は別途確認。\n\n## 未完了");}
  pending.set("README.md",md);
  if(!check){for(const [p,b] of assets){const dest=path.join(repo,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,b);}for(const [p,s] of pending)fs.writeFileSync(path.join(repo,p),s);}
  return {check,verified:ids.length,coverage:c,version:out.version,files:[...assets.keys(),...pending.keys()]};
