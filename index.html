@@ -543,6 +543,8 @@ body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 .practice-card{margin:14px 0;padding:12px;border:1px solid #91a8b9;border-radius:10px;background:#102438;color:#f7fbff;overflow-wrap:anywhere}.practice-card summary{cursor:pointer;min-height:48px;padding:10px 2px;font-weight:800;line-height:1.45}.practice-card p{margin:8px 0;line-height:1.65;color:inherit}.practice-step{font-weight:800;color:#c8e6f2!important}.practice-hint{padding:8px 10px;background:#203b50;border-left:3px solid #e4bd72}.practice-options{display:grid;gap:8px}.practice-options button,.practice-next{min-height:48px;text-align:left;white-space:normal;line-height:1.5;overflow-wrap:anywhere}.practice-options button[aria-pressed=true]{border:2px solid #e4bd72;background:#243e55}.practice-card summary:focus-visible,.practice-card button:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.practice-feedback{min-height:1.5em}.practice-next[hidden]{display:none}body.high-contrast .practice-card,body.high-contrast .practice-hint{border-color:#fff}
 /* Skills desk and print-ready observation cards. */
 .hq-practice-entry{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.hq-practice-entry .btn-submit{min-height:56px}.practice-desk-work{margin-top:16px}.practice-desk .grade-path-card[aria-pressed=true]{border:2px solid #f0c477;background:#29455a}.practice-activity ol,.practice-activity ul,.practice-sheet ol{padding-left:1.6em;margin:8px 0}.practice-activity li,.practice-sheet li{margin:5px 0;line-height:1.55}.practice-activity .home-btn{min-height:48px;white-space:normal;text-align:left}.practice-coach{margin-top:14px}.practice-coach summary{min-height:48px;cursor:pointer;padding:10px 0}.practice-coach summary:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.practice-record-table{width:100%;table-layout:fixed;border-collapse:collapse;color:#17212c;background:white}.practice-record-table th,.practice-record-table td{padding:8px;border:1px solid #777;text-align:left;overflow-wrap:anywhere}.practice-record-table tbody td{height:38px}.practice-sheet .eyebrow{color:#333}.practice-sheet .writing-lines{min-height:40px}.practice-sheet .teacher-answer{margin-top:14px}body.high-contrast .practice-desk .grade-path-card[aria-pressed=true]{border-color:white}@media(max-width:520px){.hq-practice-entry .btn-submit{width:100%}}@media print{body.printing .practice-record-table tr{break-inside:avoid}body.printing .practice-sheet .writing-lines{height:38px}body.printing .practice-sheet .teacher-answer{break-before:page}}
+/* Image observation: cropping is based on inspected image coordinates, not synthesized detail. */
+.art-view-controls{display:grid;gap:6px;margin:8px 0 12px}.art-view-controls>span{font-weight:700;font-size:.85rem}.art-view-buttons{display:flex;flex-wrap:wrap;gap:6px}.art-view-buttons button{min-height:48px;flex:1 1 92px;white-space:normal}.art-view-buttons button[aria-pressed=true]{border:2px solid #f0c477;background:#243e55;font-weight:800}.art-view-buttons button:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.art-observation-stage{position:relative;min-width:0;max-width:none}.art-observation-stage img{display:block;width:100%;min-width:0;max-width:none;height:auto}.art-observation-stage img[hidden]{display:none}.art-observation-stage.is-crop{overflow:hidden}.art-observation-stage.is-crop img{position:absolute;max-width:none;min-width:0;height:auto;object-fit:fill}.art-modal .art-observation-text{padding:12px;border-left:3px solid #e4bd72;background:#203b50;color:#f7fbff;font-size:.95rem;overflow-wrap:anywhere}body.high-contrast .art-observation-text,body.high-contrast .art-view-buttons button[aria-pressed=true]{border-color:white}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -592,7 +594,7 @@ body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 <dialog class="phase-dialog" id="hintModal" aria-labelledby="hintTitle"><h3 id="hintTitle">捜査官からのヒント</h3><p id="hintText"></p><button type="button" class="modal-close" data-action="close-hint">わかった！</button></dialog>
 <dialog class="phase-dialog" id="shareModal" aria-labelledby="shareTitle"><h3 id="shareTitle">事件へのリンク</h3><p>このURLを共有すると同じ事件を開けます。個人の学習記録は含まれません。</p><input id="shareUrl" class="share-field" aria-label="事件URL" readonly><div class="btn-row"><button type="button" class="modal-close" data-action="copy-link">コピー</button><button type="button" class="btn-hint" data-action="close-share">閉じる</button></div><p id="copyStatus" role="status"></p></dialog>
 <dialog class="phase-dialog worksheet-dialog" id="worksheetModal" aria-labelledby="worksheetTitle"><div class="sheet-controls"><h3 id="worksheetTitle">ワークシート</h3><button type="button" class="home-btn" id="answerToggle" data-action="worksheet-answers" aria-pressed="false">教師用解答：非表示</button><button type="button" class="btn-submit" data-action="worksheet-print">印刷 / PDF保存</button><button type="button" class="home-btn" data-action="worksheet-close">閉じる</button></div><div id="printSheet"></div></dialog>
-<dialog class="phase-dialog art-modal" id="artModal" aria-labelledby="artModalTitle"><div class="art-modal-heading"><h3 id="artModalTitle">画像資料</h3><button type="button" class="home-btn" data-action="art-close">閉じる</button></div><div class="art-modal-viewport" tabindex="0" aria-label="拡大画像。必要に応じてスクロールできます。"><img id="artModalImage" alt="" decoding="async"></div><p id="artModalCaption"></p><p id="artModalStatus" role="status"></p></dialog>
+<dialog class="phase-dialog art-modal" id="artModal" aria-labelledby="artModalTitle"><div class="art-modal-heading"><h3 id="artModalTitle">画像資料</h3><button type="button" class="home-btn" data-action="art-close">閉じる</button></div><div id="artModalControls"></div><div id="artModalViewport" class="art-modal-viewport" tabindex="0" aria-label="拡大画像。必要に応じてスクロールできます。"><div id="artModalStage" class="art-observation-stage"><img id="artModalImage" alt="" decoding="async"></div></div><p id="artModalObservation" class="art-observation-text" role="status" aria-live="polite"></p><p id="artModalCaption"></p><p id="artModalStatus" role="status"></p></dialog>
 <script>
 (function(){
 "use strict";
@@ -3058,9 +3060,55 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
  const caption={instrument:"GPT Images制作・器具イメージ",reference:"GPT Images制作・関連する実験器具の参考画像",archive:"GPT Images制作・架空の現場イメージ",fieldReference:"GPT Images制作・関連する架空の現場参考イメージ"};
  function get(id){if(typeof id!=="string")return null;if(Object.hasOwn(assets,id))return {...assets[id],kind:"instrument",sourceId:id,caption:caption.instrument};if(Object.hasOwn(aliases,id)){const ref=aliases[id];return {...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference};}const field=relatedField(id);if(field){const a=FieldArt.get(field);return {...a,kind:"field-reference",sourceId:field,caption:caption.fieldReference};}if(id.startsWith("archive-")&&typeof FieldArt!=="undefined"){const ref=id.slice(8),a=FieldArt.scenes[ref];if(a)return {...a,kind:"archive",sourceId:id,caption:caption.archive};}return null;}
  function validate(cards){const errors=[],map=new Map(cards.map(x=>[x.id,x]));for(const [id,a] of Object.entries(assets)){if(map.get(id)?.kind!=="instrument"||!/^\.\/assets\/collection\/tool-[a-z0-9-]+\.webp\?v=[a-f0-9]{12}$/.test(a.path)||!a.path.endsWith(a.gitSha.slice(0,12))||a.width!==768||a.height!==512||!a.alt||!a.genId)errors.push(id);}for(const [id,ref] of Object.entries(aliases))if(map.get(id)?.kind!=="knowledge"||!Object.hasOwn(assets,ref))errors.push(id);for(const [id,ref] of Object.entries(fieldRefs))if(map.get(id)?.kind!=="knowledge"||typeof FieldArt==="undefined"||!FieldArt.get(ref))errors.push(id);return errors;}
- function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">画像を大きく見る</button></figure>`;}
+ function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">${observation(id).length?"画像・部位を観察する":"画像を大きく見る"}</button></figure>`;}
  function coverage(cards){const illustrated=cards.filter(c=>get(c.id));return {total:cards.length,illustrated:illustrated.length,dedicated:cards.filter(c=>Object.hasOwn(assets,c.id)).length,references:illustrated.filter(c=>["reference","field-reference"].includes(get(c.id).kind)).length,fieldReferences:illustrated.filter(c=>get(c.id).kind==="field-reference").length,archives:illustrated.filter(c=>get(c.id).kind==="archive").length};}
- return {assets,aliases,fieldRefs,relatedField,get,validate,preview,coverage};
+
+ // Coordinates are normalized crop rectangles on the inspected 768 x 512 image.
+ // A source hash prevents a different image from inheriting obsolete coordinates.
+ const observationSets={
+  "tool-lab-mass":{sha:"59a0fbcfe8c5e44de857014c9d75bdff20dda228",points:[
+   ["shield","風防",[.22,.035,.45,.55],"空気の流れなどによる測定への影響を小さくするための覆い。風防がある器種では、測定中は扉を閉める。"],
+   ["pan","計量皿",[.285,.34,.33,.235],"測る物を置く部分。容器を使うときは容器の質量を差し引く操作を行う。使う器具の説明に従おう。"],
+   ["display","表示部",[.25,.56,.46,.31],"測った値を数字と単位で確認するところ。このイラストの表示は空欄で、測定値や精度は読み取れない。"]
+  ]},
+  "tool-lab-pendulum":{sha:"1e4502e389e2464c8e64084fa713c4de4d89e5ca",points:[
+   ["pivot","固定点",[.46,.015,.24,.22],"糸をつるす固定点。ふりこの長さは、固定点からおもりの中心までを測る。"],
+   ["thread","糸",[.475,.115,.245,.48],"糸でおもりをつるす。長さの影響を調べるときは、おもりや振れ幅などをそろえて比べよう。"],
+   ["bob","おもり",[.49,.50,.23,.25],"糸の先で往復するおもり。小さな振れ幅の理想モデルでは、周期は主にふりこの長さで変わる。"]
+  ]},
+  "tool-lab-germination":{sha:"59b7a89f45aa53e2e14ba90c6489e4c693450f5a",points:[
+   ["seed","種子",[.012,.55,.25,.29],"発芽前の種子。発芽に必要な条件を調べるときは、同じ種類の種子を用い、水・空気・適当な温度を考える。"],
+   ["root","出始めた根",[.265,.55,.24,.28],"根が出始める様子のイメージ。実際の観察では、発芽した日時や根の長さを記録できる。"],
+   ["shoot","芽と葉",[.735,.42,.25,.40],"芽や葉が見えてくる様子。発芽後の成長と、発芽そのものに必要な条件は分けて考えよう。"]
+  ]},
+  "tool-lab-litmus":{sha:"5c99fae652835ebca44cfaa51d53436d02a79574",points:[
+   ["paper","赤・青のリトマス紙",[.06,.55,.38,.38],"青色リトマス紙は酸性で赤色に、赤色リトマス紙はアルカリ性で青色に変わる。画像は使用前の参考イメージ。色だけで酸性の強さは測れない。"],
+   ["beaker","ビーカー",[.10,.005,.53,.53],"液体を入れる器具。中身や液量は写真のような見た目だけで判断できない。正体不明の液体を触らない。"],
+   ["tray","反応皿",[.48,.48,.46,.39],"少量の試料を分けて観察する器具のイメージ。別の試料を混ぜないよう、先生の指示に従って扱う。"]
+  ]}
+ };
+ function observation(id){
+  const a=get(id);if(!a||!Object.hasOwn(observationSets,a.sourceId))return [];
+  const set=observationSets[a.sourceId];return a.gitSha===set.sha?set.points:[];
+ }
+ function cropStyle(rect){
+  if(!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isFinite))return null;
+  const [x,y,w,h]=rect;if(x<0||y<0||w<=0||h<=0||x+w>1||y+h>1)return null;
+  return {width:100/w+"%",left:-100*x/w+"%",top:-100*y/h+"%",ratio:w/h};
+ }
+ function observationControls(id,active="all"){
+  const e=Views.esc,points=observation(id);
+  return '<div class="art-view-controls"><span>全体・拡大</span><div class="art-view-buttons" role="group" aria-label="画像の表示倍率">'+[["all","全体"],["zoom150","1.5倍"],["zoom200","2倍"]].map(([key,label])=>'<button type="button" class="home-btn" data-action="art-view" data-id="'+key+'" aria-pressed="'+(key===active)+'">'+label+'</button>').join("")+'</div>'+(points.length?'<span>観察ポイント</span><div class="art-view-buttons" role="group" aria-label="観察する部分">'+points.map(([key,label])=>'<button type="button" class="home-btn" data-action="art-view" data-id="'+e(key)+'" aria-pressed="'+(key===active)+'">'+e(label)+'</button>').join("")+'</div>':'')+'</div>';
+ }
+ function observationView(id,choice){
+  const art=get(id);if(!art)return null;
+  if(["all","zoom150","zoom200"].includes(choice))return {mode:"full",scale:choice==="zoom150"?1.5:choice==="zoom200"?2:1,text:choice==="all"?"全体の形や配置を観察しよう。": "元の画像を拡大して観察しよう。新しい細部を生成した画像ではないよ。"};
+  const point=observation(id).find(p=>p[0]===choice);
+  if(!point)return null;
+  const crop=cropStyle(point[2]);if(!crop)return null;
+  return {mode:"crop",scale:1,crop:{...crop,ratio:art.width/art.height*crop.ratio},text:point[1]+"： "+point[3]};
+ }
+ return {assets,aliases,fieldRefs,relatedField,get,validate,preview,coverage,observation,observationControls,observationView,cropStyle};
 })({
   "tool-lab-mass": {
     "path": "./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5",
@@ -4765,6 +4813,24 @@ const MockViews=(function makeMockViews(){
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
   let practiceTopic=null;
+  let activeArtId=null;
+  function setArtView(choice){
+    if(!activeArtId)return false;
+    const view=CollectionArt.observationView(activeArtId,choice);if(!view)return false;
+    const img=el("artModalImage"),stage=el("artModalStage"),viewport=el("artModalViewport"),controls=el("artModalControls");
+    if(stage.style&&img.style){
+      stage.classList.toggle("is-crop",view.mode==="crop");
+      stage.style.width=view.mode==="crop"?"100%":(100*view.scale)+"%";
+      stage.style.aspectRatio=view.mode==="crop"?String(view.crop.ratio):"";
+      img.style.width=view.mode==="crop"?view.crop.width:"100%";
+      img.style.left=view.mode==="crop"?view.crop.left:"";
+      img.style.top=view.mode==="crop"?view.crop.top:"";
+      viewport.scrollLeft=0;viewport.scrollTop=0;
+    }
+    controls.innerHTML=CollectionArt.observationControls(activeArtId,choice);
+    el("artModalObservation").textContent=view.text;
+    return true;
+  }
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
@@ -4974,8 +5040,9 @@ const MockViews=(function makeMockViews(){
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
-    if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大表示は元画像の拡大です。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.src=art.path;img.width=art.width;img.height=art.height;el("artModal").showModal();return;}
-    if(a==="art-close"){el("artModal").close();return;}
+    if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;activeArtId=d.id;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大は元画像の切り出し・拡大です。測定資料ではありません。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.width=art.width;img.height=art.height;setArtView("all");img.src=art.path;el("artModal").showModal();return;}
+    if(a==="art-view"){if(!el("artModal").open||!activeArtId||!setArtView(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-view]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
+    if(a==="art-close"){activeArtId=null;el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
     if(a==="collection-back"){openMode("collection");return;}
     if(a==="collection-compare-toggle"||a==="collection-compare-remove"||a==="collection-compare-clear"){
