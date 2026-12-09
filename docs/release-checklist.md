@@ -8,7 +8,8 @@
 - [x] 実ファイル取得済みのWebP15点をGit blob SHA・寸法・登録済みSHA-256/サイズと照合。合計1,350,686 bytes。画像の科学的・美術的品質評価とは別。
 - [x] 教材データ、テンプレート・CSS・モジュールの組み込み、SW版の照合。
 - [ ] 追加器具画像4点の元ZIPを受領し、ハッシュ照合・個別WebP登録（v0.24.0）。ZIPをmainに残さない。
-- [ ] Node 22で `npm run check` と `npm run check:art` を実行し、全成功を確認。
+- [x] Node 22のGitHub Actionsで `npm run check`（全67件成功、失敗・スキップ0）と `npm run check:art`（15点）成功。[検証ログ](https://github.com/Kou-no1/detective-science/actions/runs/48273768524)、対象コミット `1671bc0`、生成SW版 `0e0efd2a`。
+- [ ] 追加器具画像4点登録後に同じCIを再実行する。
 - [ ] 既存公開版の学習記録をコピーしたテストブラウザで、新版への移行・再読み込み・保存拒否・将来版保護を確認。実際の児童の個人情報は使わない。
 
 ## 実機・授業
