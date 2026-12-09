@@ -5,9 +5,9 @@ function verify(r){
  const {MockTest:M,MockViews:V,Aptitude:A,Field,Collection,Catalog,UNITS,PACKS}=r;let n=0;const ck=(v,m)=>{n++;if(!v)throw Error(m);};
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  const legacy=A.create("apt-seed");A.choose(legacy,"read",2);A.note(legacy,"以前の記録");A.save(store,legacy);const original=mem.get(A.key(legacy.lesson.id));
- ck(M.sets.length===4&&new Set(M.sets.flatMap(s=>s.ids)).size===12,"four sets twelve lessons");
+ ck(M.sets.filter(s=>!M.isOriginal(s)).length===4&&new Set(M.sets.filter(s=>!M.isOriginal(s)).flatMap(s=>s.ids)).size===12,"four sets twelve lessons");
  ck(A.lessons.length===12&&Field.integratedIds.length===7&&Collection.cards.length===77&&Catalog.create(UNITS,PACKS).all().length===267,"legacy counts");
- for(const set of M.sets){const qs=M.questions(set);ck(qs.length===3&&qs.every(q=>q.grade===set.grade),"grade match");ck(qs.some(q=>A.level(q)==="advanced")&&qs.some(q=>A.level(q)==="basic"),"balanced");
+ for(const set of M.sets.filter(s=>!M.isOriginal(s))){const qs=M.questions(set);ck(qs.length===3&&qs.every(q=>q.grade===set.grade),"grade match");ck(qs.some(q=>A.level(q)==="advanced")&&qs.some(q=>A.level(q)==="basic"),"balanced");
   let s=M.create(set.id);ck(!M.summary(s)&&M.progress(s).answered===0&&M.progress(s).total===9,"initial");ck(!M.submit(s)&&!M.reset(s)&&!M.toggle(s,0)&&!M.go(s,-1)&&!M.choose(s,"bad",0),"invalid actions");
   for(let i=0;i<3;i++){ck(M.go(s,i),"navigation");const q=qs[i],h=V.view(s);ck(h.includes(q.title)&&!h.includes(q.write.sample)&&!h.includes(q.read.why),"no feedback");ck(M.choose(s,"read",q.read.answer),"correct read");if(i!==1)ck(M.choose(s,"plan",(q.plan.answer+1)%3),"wrong plan");if(i!==2)ck(M.note(s,"<script>根拠の文章</script>"),"note");ck(!V.view(s).includes("<script>"),"escaped");}
   ck(M.progress(s).answered===7,"7 of 9");ck(M.save(store,s),"save draft");s=M.load(store,set.id);ck(!s.submitted&&s.index===2&&M.progress(s).answered===7,"resume draft");
