@@ -86,10 +86,10 @@
     if(r.ok){
       const newlyCollected=!catalog.all().some(x=>x.unit.id===item.unit.id&&progress.solved.has(x.id));
       if(!progress.solved.has(item.id)){progress.solved.add(item.id);persist(item.id);score();renderSidebar();}
-      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${AcademyViews.achievementBanner(before,stats())}${reviewHTML(c)}<div class="report-callout"><div><strong>科学捜査報告書ができたよ！</strong><p>選んだ証拠・根拠・結論・考察を1枚の報告書にまとめよう。</p></div><button type="button" class="home-btn" data-action="report">報告書をひらく</button></div><div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
+      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${AcademyViews.achievementBanner(before,stats())}${reviewHTML(c)}${Practice.markup("transfer")}<div class="report-callout"><div><strong>科学捜査報告書ができたよ！</strong><p>選んだ証拠・根拠・結論・考察を1枚の報告書にまとめよう。</p></div><button type="button" class="home-btn" data-action="report">報告書をひらく</button></div><div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
     }else{
       const messages=[r.missing.length?"結論を支えるために、まだ必要な証拠があるよ。":"",r.extra.length?"今回の結論には必要ない証拠が含まれているよ。":"",!r.hypothesis?"選んだ結論と証拠の関係を見直そう。":"",!r.reasoning?"証拠から結論へ、理由のつなぎ方を見直そう。":""].filter(Boolean);
-      showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
+      showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div>${Practice.markup(Practice.topic(r))}<div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
     }
   }
   function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;navGrade=g;if(!ProgressStore.saveNav(storage,catalog.grades,g))notice("学年の設定を保存できませんでした。この画面では選択できます。");document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
@@ -116,6 +116,29 @@
     const btn=e.target.closest("button[data-action]");
     if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="practice-answer"||a==="practice-next"){
+      if(mode!=="case"||!item)return;
+      const panel=btn.closest?.(".practice-panel");
+      if(!panel||!el("resultArea")?.contains(panel))return;
+      const topic=panel.dataset.topic,step=Number(panel.dataset.step),q=Practice.question(topic,step);
+      if(!q)return;
+      const next=panel.querySelector(".practice-next");
+      if(a==="practice-next"){
+        if(step!==0||!next||next.hidden)return;
+        const holder=panel.parentElement;
+        panel.outerHTML=Practice.body(topic,1);
+        holder.querySelector(".practice-options button")?.focus({preventScroll:true});
+        return;
+      }
+      if(!/^[01]$/.test(d.choice))return;
+      const result=Practice.evaluate(topic,step,Number(d.choice));
+      if(!result)return;
+      panel.querySelectorAll("button[data-action=practice-answer]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+      const feedback=panel.querySelector(".practice-feedback");
+      feedback.textContent=(result.ok?"確認できたね。 ":"")+result.message+(result.ok&&step===1?" ミニ捜査終了。元の事件に戻れるよ。":"");
+      next.hidden=!result.next;
+      return;
+    }
     if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("gradePathTitle").focus({preventScroll:true});el("gradePathTitle").scrollIntoView({block:"start"});return;}
     if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}

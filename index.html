@@ -539,6 +539,8 @@ body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 .mock-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mock-nav button{flex:1 1 90px;min-height:48px}.mock-nav button[aria-pressed=true]{border:2px solid #e4bd72;background:#243e55;font-weight:800}.mock-confirm{border:2px solid #e4bd72}.mock-confirm[hidden]{display:none}.mock-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin:12px 0}.mock-scores>div{display:grid;gap:4px;padding:12px;border:1px solid #7891a6;border-radius:8px;background:#102438}.mock-scores strong{font-size:1.4rem;color:#f0c477}.mock-scores small{font-size:.8rem;color:#d6e4f0}.mock-written{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #7891a6;border-radius:8px;padding:12px;background:#102438}.mock-page .academy-file>.home-btn{margin:5px 4px 5px 0}.mock-page button[data-action="mock-rubric"]{width:100%;margin:6px 0}.mock-page button[data-action="mock-rubric"][aria-pressed=true]{border-color:#9cd3e3}.mock-print{background:white;color:#17212c}.mock-print-question{padding:12px 20px;border-top:2px solid #8899aa}.mock-print-question>.worksheet{padding:8px 0}.mock-print-answers{border-top:2px solid #8899aa}.mock-print-answers li{margin:5px 0;margin-left:20px}@media print{body.printing .mock-print-question,body.printing .mock-print-answers{break-before:page;padding:0;border:0}body.printing .mock-print-answers li{break-inside:avoid}}body.high-contrast .mock-scores>div,body.high-contrast .mock-written{border-color:#fff}
 /* Grade-first desk: visible contextual choices and shared all-grade escape. */
 .grade-pathway{margin:0 0 18px;padding:clamp(12px,2vw,20px);border:1px solid #91a8b9;border-top:3px solid #9cd3e3;border-radius:12px;background:#102438;color:#f7fbff;min-width:0}.grade-path-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.grade-path-heading h3{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.45;margin:4px 0}.grade-path-heading p{font-size:.88rem;line-height:1.55;color:#d6e4f0;margin:0 0 9px}.grade-path-count{font-weight:800;color:#c8e6f2;white-space:nowrap}.grade-pathway progress{width:100%;height:10px;accent-color:#9cd3e3;margin:0 0 12px}.grade-path-recommended{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#203b50;border:1px solid #e4bd72;border-radius:10px;padding:14px;margin-bottom:12px}.grade-path-recommended h4{font-size:1.1rem;line-height:1.5;margin:5px 0}.grade-path-recommended p{font-size:.87rem;line-height:1.5;color:#d6e4f0}.grade-path-recommended .btn-submit{min-height:48px}.grade-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.grade-path-card{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-height:104px;min-width:0;padding:12px;text-align:left;border:1px solid #91a8b9;border-radius:9px;background:#1b3549;color:#f7fbff;font:inherit;cursor:pointer}.grade-path-card strong{font-size:1.03rem;line-height:1.4}.grade-path-card small{font-size:.8rem;color:#d6e4f0;line-height:1.5}.grade-path-card>span{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#ffe0a3;font-weight:700}.grade-path-card:hover{background:#29455a}.grade-path-card:focus-visible,.grade-pathway .btn-submit:focus-visible,.grade-scope button:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.grade-scope{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #91a8b9;background:#102438;border-radius:10px;padding:12px;margin:0 0 14px}.grade-scope .home-btn{min-height:48px}body.high-contrast .grade-pathway,body.high-contrast .grade-path-card,body.high-contrast .grade-scope{border-color:white}body.large-text .grade-path-card strong{font-size:1.17rem}body.large-text .grade-path-card small{font-size:1rem}@media(max-width:520px){.grade-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade-path-card{padding:9px;min-height:110px}.grade-path-card strong{font-size:.98rem;overflow-wrap:anywhere}.grade-path-card small{font-size:.76rem}.grade-path-recommended .btn-submit{width:100%}.grade-scope .home-btn{flex:1 1 100%}}@media(max-width:350px){.grade-path-grid{grid-template-columns:1fr}.grade-path-card{min-height:86px}}
+/* Optional micro-practice: ordinary controls, no animation or extra tracking. */
+.practice-card{margin:14px 0;padding:12px;border:1px solid #91a8b9;border-radius:10px;background:#102438;color:#f7fbff;overflow-wrap:anywhere}.practice-card summary{cursor:pointer;min-height:48px;padding:10px 2px;font-weight:800;line-height:1.45}.practice-card p{margin:8px 0;line-height:1.65;color:inherit}.practice-step{font-weight:800;color:#c8e6f2!important}.practice-hint{padding:8px 10px;background:#203b50;border-left:3px solid #e4bd72}.practice-options{display:grid;gap:8px}.practice-options button,.practice-next{min-height:48px;text-align:left;white-space:normal;line-height:1.5;overflow-wrap:anywhere}.practice-options button[aria-pressed=true]{border:2px solid #e4bd72;background:#243e55}.practice-card summary:focus-visible,.practice-card button:focus-visible{outline:3px solid #f0c477;outline-offset:3px}.practice-feedback{min-height:1.5em}.practice-next[hidden]{display:none}body.high-contrast .practice-card,body.high-contrast .practice-hint{border-color:#fff}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -654,6 +656,40 @@ const Scoring=(function(){
   }
 
   return {shuffle,assess};
+})();
+
+// Optional, original micro-practice; no scoring, diagnosis, or storage changes.
+const Practice=(function(){
+ const labels={missing:"必要な証拠を見つける",extra:"関係する証拠を選ぶ",hypothesis:"結果から結論を考える",reasoning:"条件をそろえて比べる",transfer:"別の場面で考える"};
+ // Each topic has a supported task followed by a different context.
+ const bank={
+ missing:[
+ ["同じ量の水を入れた二つのコップ。片方だけ日なたに置いた。水の減り方を比べたい。","もう一方の水の減り方も記録する。","片方のコップの色だけを記録する。",0,"両方の水の減り方が分かると、比べられる。","比べるには、何と何の結果が必要かな？"],
+ ["同じ種類の苗を日なたと日かげに置いた。高さの変化を比べたい。","日なたの苗の高さの変化だけを測る。","両方の苗の高さの変化を測る。",1,"二つの変化を記録してから比べよう。"]
+ ],
+ extra:[
+ ["紙の形で落ち方が変わるか、同じ紙を平らな形と丸めた形にして調べた。","それぞれが床に着くまでの時間。","実験した机の番号。",0,"形と落ち方の関係を考えるには、落ちる時間の記録が役立つ。","今回、何を知りたいのかな？"],
+ ["同じ長さのゴムを伸ばし方だけ変えて、飛ぶ距離を比べたという資料がある。","記録用紙の色。","それぞれの飛んだ距離。",1,"伸ばし方と飛ぶ距離の記録を比べよう。"]
+ ],
+ hypothesis:[
+ ["学習用記録：同じ量の水で、食塩はかき混ぜると見えなくなった。砂は底に残った。","この条件では食塩と砂で見え方が違った。","どんな物も同じように水にとける。",0,"記録にある違いから結論を出そう。調べていない物まで決められない。","実際に記録した結果だけで言えることは？"],
+ ["学習用記録：同じおもりを、支点から異なる距離に置くと、てこの傾き方が変わった。","すべての道具は同じように傾く。","このてこでは、おもりを置く距離によって傾き方が変わった。",1,"この実験の条件と結果の範囲で説明しよう。"]
+ ],
+ reasoning:[
+ ["同じ種類の紙飛行機で、翼の幅が飛んだ距離に関係するか比べたい。","翼の幅だけを変え、紙の種類や飛ばし方をできるだけそろえる。","翼の幅と紙の種類を同時に変える。",0,"変える条件を一つにすると、結果の違いとその条件の関係を考えやすい。","調べたい条件は何かな？"],
+ ["同じ種類の植物で、水の量が育ち方に関係するか考える。","水の量と日当たりを同時に変える。","水の量だけを変え、日当たりなどをそろえる。",1,"水以外の条件をそろえれば、水の量と育ち方を比べやすい。"]
+ ],
+ transfer:[
+ ["学習用記録：同じ量の水を同じ容器に入れ、片方だけ風を当てた。風を当てた方の水が多く減った。","この条件では風を当てた方が多く減った。","風があればどんな場所でも必ず同じ量の水が減る。",0,"観察結果は、その実験条件の範囲で説明する。","結論を記録の範囲にとどめよう。"],
+ ["植物の育ち方を比べる学習用記録。片方は日なたで水も多く、もう片方は日かげで水も少なかった。","日当たりだけで違いが生じたと断定できる。","日当たりと水の両方が違うので、どちらの影響かはこの記録だけでは分からない。",1,"二つの条件が変わっているので、一方だけの影響とは断定できない。"]
+ ]};
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function topic(result){if(!result||result.ok)return "transfer";if(result.missing?.length)return "missing";if(result.extra?.length)return "extra";if(!result.hypothesis)return "hypothesis";if(!result.reasoning)return "reasoning";return null;}
+ function question(id,step){return Object.hasOwn(bank,id)&&Number.isInteger(step)&&step>=0&&step<2?bank[id][step]:null;}
+ function evaluate(id,step,choice){const q=question(id,step);if(!q||![0,1].includes(choice))return null;return {ok:choice===q[3],message:choice===q[3]?q[4]:"もう一度、記録と問いを見比べよう。",next:choice===q[3]&&step===0};}
+ function body(id,step){const q=question(id,step);if(!q)return "";return '<div class="practice-panel" data-topic="'+id+'" data-step="'+step+'"><p class="practice-step">'+(step===0?"1 / 2　手がかり付き":"2 / 2　別の場面で考える")+'</p><p>'+escape(q[0])+'</p>'+(q[5]?'<p class="practice-hint">考え方のヒント：'+escape(q[5])+'</p>':'')+'<div class="practice-options">'+[0,1].map(i=>'<button type="button" class="home-btn" data-action="practice-answer" data-choice="'+i+'" aria-pressed="false">'+escape(q[i+1])+'</button>').join("")+'</div><p class="practice-feedback" role="status" aria-live="polite"></p><button type="button" class="home-btn practice-next" data-action="practice-next" hidden>別の場面でも考える</button></div>';}
+ function markup(id){if(!Object.hasOwn(bank,id))return "";return '<details class="practice-card"><summary>ミニ捜査で練習する：'+escape(labels[id])+'</summary><p>別の学習用記録で練習しよう。任意の練習で、事件の採点・記録には影響しないよ。</p>'+body(id,0)+'</details>';}
+ return {labels,topic,question,evaluate,body,markup};
 })();
 
 // Local-first progress. Preserve legacy and unknown case IDs.
@@ -4772,10 +4808,10 @@ const MockViews=(function makeMockViews(){
     if(r.ok){
       const newlyCollected=!catalog.all().some(x=>x.unit.id===item.unit.id&&progress.solved.has(x.id));
       if(!progress.solved.has(item.id)){progress.solved.add(item.id);persist(item.id);score();renderSidebar();}
-      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${AcademyViews.achievementBanner(before,stats())}${reviewHTML(c)}<div class="report-callout"><div><strong>科学捜査報告書ができたよ！</strong><p>選んだ証拠・根拠・結論・考察を1枚の報告書にまとめよう。</p></div><button type="button" class="home-btn" data-action="report">報告書をひらく</button></div><div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
+      showResult(`<section class="result ok"><h3 id="resultTitle" tabindex="-1" class="res-ttl">事件解決！</h3>${AcademyViews.achievementBanner(before,stats())}${reviewHTML(c)}${Practice.markup("transfer")}<div class="report-callout"><div><strong>科学捜査報告書ができたよ！</strong><p>選んだ証拠・根拠・結論・考察を1枚の報告書にまとめよう。</p></div><button type="button" class="home-btn" data-action="report">報告書をひらく</button></div><div class="collection-unlock"><strong>${newlyCollected?"科学知識カードを収集したよ！":"関連する図鑑カード"}</strong><button type="button" class="home-btn" data-action="collection-open" data-id="knowledge-${esc(item.unit.id)}">図鑑で見る</button></div><div class="btn-row"><button type="button" class="btn-next" data-action="next">${catalog.next(item)?"次の事件へ":"事件一覧へ"}</button><button type="button" class="btn-hint" data-action="home">事件一覧</button></div></section>`);
     }else{
       const messages=[r.missing.length?"結論を支えるために、まだ必要な証拠があるよ。":"",r.extra.length?"今回の結論には必要ない証拠が含まれているよ。":"",!r.hypothesis?"選んだ結論と証拠の関係を見直そう。":"",!r.reasoning?"証拠から結論へ、理由のつなぎ方を見直そう。":""].filter(Boolean);
-      showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
+      showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div>${Practice.markup(Practice.topic(r))}<div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
     }
   }
   function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;navGrade=g;if(!ProgressStore.saveNav(storage,catalog.grades,g))notice("学年の設定を保存できませんでした。この画面では選択できます。");document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
@@ -4802,6 +4838,29 @@ const MockViews=(function makeMockViews(){
     const btn=e.target.closest("button[data-action]");
     if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="practice-answer"||a==="practice-next"){
+      if(mode!=="case"||!item)return;
+      const panel=btn.closest?.(".practice-panel");
+      if(!panel||!el("resultArea")?.contains(panel))return;
+      const topic=panel.dataset.topic,step=Number(panel.dataset.step),q=Practice.question(topic,step);
+      if(!q)return;
+      const next=panel.querySelector(".practice-next");
+      if(a==="practice-next"){
+        if(step!==0||!next||next.hidden)return;
+        const holder=panel.parentElement;
+        panel.outerHTML=Practice.body(topic,1);
+        holder.querySelector(".practice-options button")?.focus({preventScroll:true});
+        return;
+      }
+      if(!/^[01]$/.test(d.choice))return;
+      const result=Practice.evaluate(topic,step,Number(d.choice));
+      if(!result)return;
+      panel.querySelectorAll("button[data-action=practice-answer]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+      const feedback=panel.querySelector(".practice-feedback");
+      feedback.textContent=(result.ok?"確認できたね。 ":"")+result.message+(result.ok&&step===1?" ミニ捜査終了。元の事件に戻れるよ。":"");
+      next.hidden=!result.next;
+      return;
+    }
     if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("gradePathTitle").focus({preventScroll:true});el("gradePathTitle").scrollIntoView({block:"start"});return;}
     if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
