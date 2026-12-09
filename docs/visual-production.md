@@ -42,3 +42,9 @@
 - assets/collection/tool-lab-litmus.webp：54300 bytes、SHA-256 0b3301dcb09f688158b79e348ffcd8e6f8fa50c31610dbca6d7c54beae3334c0、Git blob 5c99fae652835ebca44cfaa51d53436d02a79574
 
 src/collection-art.js に画像登録情報と関連知識への参照を分離して定義。専用画像と参考画像を区別する。未制作のカードに別の画像を代用品として付けない。
+
+## 新規6現場の素材パック（制作済み・未登録）
+
+GPT Images生成ID 6faacc02-7233-4e86-bd8e-545022dc3932。6場面原版1774×887から個別WebP（727〜730×291〜292）を切り出した。素材は field-magnet、field-seed、field-air-water、field-lens、field-current、field-buoyancy。専用の高解像度個別原版は別途制作する。
+
+素材パックを展開し、開発ブランチ上のリポジトリで `node scripts/install-field-art.cjs <展開先> --check` を実行してから、同じコマンドの --check を外して登録する。寸法・ハッシュ・素材ID・18段階の調査点・オフラインキャッシュを検証し、ビルド出力を更新する。既存の事件定義と保存キーは変更しない。今回の環境から画像バイナリをGitHubに転送できていないため、登録状態は画像探索5現場のまま。実画面・端末の確認は未実施。
