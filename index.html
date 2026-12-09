@@ -720,7 +720,7 @@ const Views=(function(){
     }).join("");
   }
   const gradeTopics={3:"じしゃく・光・生き物",4:"空気・水・月と星",5:"天気・発芽・ふりこ",6:"燃焼・人体・てこ",7:"光・音・物質・地層",8:"電流・化学変化・気象",9:"運動・イオン・地球"};
-  function gradeNavigator(packs,data,selected){const group=(list,label)=>`<div class="learn-grade-group"><h4>${label}</h4><div class="learn-grade-cards">${list.map(p=>`<button type="button" class="learn-grade" data-action="nav-grade" data-grade="${p.grade}" aria-pressed="${selected===p.grade}"><strong>${esc(gradeLabel(p.grade))}</strong><small>${esc(gradeTopics[p.grade]||"科学事件")}</small><span>${(data[p.grade]||[]).length}単元 →</span></button>`).join("")}</div></div>`;return `<section class="learn-nav" aria-labelledby="learnNavTitle"><h3 id="learnNavTitle">なんねんせい？</h3><p>自分の学年で学ぶ事件を見つけよう。前の学年や発展にも自由に挑戦できるよ。</p>${group(packs.packs.filter(p=>p.grade<=6),"小学校")}${group(packs.packs.filter(p=>p.grade>=7),"中学校") }<button type="button" class="learn-free" data-action="nav-free">学年をえらばず自由に捜査する <span aria-hidden="true">→</span></button><p class="learn-scope">収録済み：小3〜中3。単元は本アプリの収録範囲で、教科書の順番や全範囲を保証するものではありません。</p></section>`;}
+  function gradeNavigator(packs,data,selected){const group=(list,label)=>`<div class="learn-grade-group"><h4>${label}</h4><div class="learn-grade-cards">${list.map(p=>`<button type="button" class="learn-grade" data-action="nav-grade" data-grade="${p.grade}" aria-pressed="${selected===p.grade}"><strong>${esc(gradeLabel(p.grade))}</strong><small>${esc(gradeTopics[p.grade]||"科学事件")}</small><span>${(data[p.grade]||[]).length}単元 →</span></button>`).join("")}</div></div>`;return `<section class="learn-nav" aria-labelledby="learnNavTitle"><h3 id="learnNavTitle">なんねんせい？</h3><p>自分の学年で学ぶ事件を見つけよう。前の学年や発展にも自由に挑戦できるよ。</p>${group(packs.packs.filter(p=>p.grade<=6),"小学校")}${group(packs.packs.filter(p=>p.grade>=7),"中学校") }<button type="button" class="learn-free" data-action="nav-free">学年をえらばず自由に捜査する <span aria-hidden="true">→</span></button><button type="button" class="learn-free" data-action="mode" data-mode="integrated-list">学年別の総合捜査に挑戦する <span aria-hidden="true">→</span></button><p class="learn-scope">収録済み：小3〜中3。単元は本アプリの収録範囲で、教科書の順番や全範囲を保証するものではありません。</p></section>`;}
   function recommendedCase(catalog,grade,progress){const cases=catalog.list(grade).filter(c=>c.access==="free");if(!cases.length)return null;const last=catalog.get(progress.lastCase);if(last?.grade===grade&&!progress.solved.has(last.id))return {item:last,reason:"前回の未解決事件",review:false};const available=cases.filter(c=>!progress.solved.has(c.id));if(available.length){const same=last?.grade===grade?available.find(c=>c.unit.id===last.unit.id):null;const item=same||available.find(c=>c.case.diff===1)||available[0];return {item,reason:same?"前回と同じ単元":item.case.diff===1?"未解決の入門事件":"未解決の事件",review:false};}return {item:cases[0],reason:"全事件解決・復習",review:true};}
   function recommendation(catalog,grade,progress){const r=recommendedCase(catalog,grade,progress);if(!r)return "";const {item,reason,review}=r;return `<div class="learn-recommend"><div><span class="eyebrow">おすすめの捜査</span><h4>${esc(item.unit.unit)}</h4><p>${esc(item.node.label)} ・ ${esc(difficulty[item.case.diff])}</p><small>${esc(reason)}。いつでも別の単元を選べるよ。</small></div><button type="button" class="btn-submit" data-action="open-case" data-id="${esc(item.id)}">${review?"もう一度考える":"この事件を調べる"}</button></div>`;}
   function unitCards(UNITS,state,progress){
@@ -1028,7 +1028,7 @@ const AcademyViews=(function makeAcademyViews(){
   const art=s.passed&&typeof CollectionArt!=="undefined"?CollectionArt.preview("tool-"+q.lab,"detail"):"";
   return section("鑑定装備トレーニング","事件の問いを読み、器具と測り方を選んでね。",`<div class="academy-file gear-work"><div class="gear-status"><strong>CASE ${String(s.index+1).padStart(2,"0")} / ${total}</strong><span>${count}題完了 ・ ${esc(q.grade)}の学習</span></div><div class="rank-meter" role="progressbar" aria-label="鑑定準備の進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${count}"><span style="width:${count/total*100}%"></span></div><h3 id="gearQuestion" tabindex="-1">${esc(q.scene)}</h3><p class="gear-question">${esc(q.question)}</p><h4>1　どの器具を使う？</h4><div class="gear-tools" role="group" aria-label="鑑定器具">${toolButtons}</div><h4>2　どう調べる？</h4><div class="gear-methods" role="group" aria-label="観察・測定方法">${methodButtons}</div><p class="academy-feedback" role="status">${esc(s.message)}</p>${s.passed?`<div class="result ok"><h4>科学捜査のポイント</h4><p>${esc(q.why)}</p>${art}<div class="btn-row">${btn("equipment-next",s.index===total-1?"完了報告を見る":"次の事件へ","","btn-submit")}${btn("lab-start","この器具で鑑定する",`data-id="${esc(q.lab)}"`)}${btn("collection-open","器具を図鑑で見る",`data-id="tool-${esc(q.lab)}"`)}</div></div>`:btn("equipment-submit","鑑定準備を確認",s.tool===null||s.method===null?"disabled":"","btn-submit")}</div><div class="btn-row">${btn("mode","科学鑑定室へ",'data-mode="labs"')}${btn("equipment-reset","最初から練習する")}</div><p class="choice-help">ページを再読み込みすると練習の進み具合がリセットされます。既存の学習記録は変わりません。</p>`);
  }
- function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`${isMission?"":equipmentEntry()}<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
+ function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"複数段階の科学推理。最後の報告まで進めよう。":"画面内のモデル実験。結果を集め、条件を比較しよう。",`${isMission?`<div class="academy-file"><h3>学年別総合捜査ミッション</h3><p>複数の単元をつなぐ7学年の総合問題に挑戦しよう。</p>${btn("mode","総合捜査コースを選ぶ",'data-mode="integrated-list"',"btn-submit")}</div>`:equipmentEntry()}<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
  function mission(s){const m=s.mission,stage=m.stages[s.index];if(s.done)return section(m.title,"特別事件 解決",`<div class="result ok"><h3>捜査報告を提出しました！</h3><p>すべての段階を解決。捜査記録に登録されたよ。</p><div class="collection-unlock"><strong>特別捜査記録カード</strong>${btn("collection-open","図鑑で見る",`data-id="archive-${esc(m.id)}"`)}</div>${btn("mode","特別捜査一覧へ",'data-mode="missions"')}</div>`);
  return section(m.title,`捜査段階 ${s.index+1} / ${m.stages.length} ・ ${m.tag}`,`<div class="stage-steps">${m.stages.map((v,i)=>`<span class="${i<s.index?"complete":i===s.index?"active":""}">${i+1}. ${esc(v.title)}</span>`).join("")}</div><div class="academy-file"><h3>${esc(stage.title)}</h3><p>${esc(stage.question)}</p><h4>必要な証拠をすべて選ぶ</h4>${choices("mission-evidence",stage.records,id=>s.selected.has(id),s.passed)}<h4>結論を選ぶ</h4>${choices("mission-answer",s.optionOrder.map(i=>stage.options[i]),id=>s.answer===id,s.passed)}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.passed?`<div class="result ok">${esc(stage.explanation)}</div>${btn("mission-next",s.index+1===m.stages.length?"捜査を完了":"次の捜査段階へ","","btn-submit")}`:btn("mission-submit","推理を提出",!s.selected.size||!s.answer?"disabled":"","btn-submit")}</div><p class="choice-help">途中の捜査はこの端末に自動保存。全段階の解決で完了記録になる。</p>`);}
@@ -1201,13 +1201,1109 @@ const Field=(function makeField(){
  const ids=Object.keys(scenes);
  const extraMissions=[{"id":"field-magnet","title":"落とし物倉庫のじしゃく事件","tag":"物理・じしゃく","grade":"小3","brief":"架空の観察記録を調べ、材質と磁石の反応を比べよう。","stages":[{"title":"材質の比較","question":"鉄とアルミニウムの反応が違うことを示す2枚の記録は？","records":[{"id":"e2","text":"アルミニウム板は、その磁石に目に見えて引きつけられなかった。"},{"id":"e3","text":"観察した箱は青色だった。"},{"id":"e1","text":"鉄のクリップは、同じ磁石に引きつけられた。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"すべての金属は磁石に引きつけられる。"},{"id":"a2","text":"鉄とアルミニウムでは結果が異なった。"},{"id":"a3","text":"箱の色が反応を決めた。"}],"answer":"a2","explanation":"同じ磁石で材質が異なる物を比較した。すべての金属が強く引きつけられるわけではない。"},{"title":"磁石の極","question":"同じ極と異なる極の動きの違いを示す2枚の記録は？","records":[{"id":"e3","text":"磁石をしまった箱の大きさは20cmだった。"},{"id":"e1","text":"N極とN極を近づけると、互いにしりぞけ合った。"},{"id":"e2","text":"N極とS極を近づけると、互いに引き合った。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"同じ極はしりぞけ合い、異なる極は引き合う。"},{"id":"a2","text":"どの極も必ず引き合う。"},{"id":"a3","text":"箱の大きさが極を変える。"}],"answer":"a1","explanation":"同じ極と異なる極で動きが違う。磁石どうしの関係は極の組み合わせに関わる。"},{"title":"距離の謎","question":"距離を変えると反応が違うことを示す2枚の記録は？","records":[{"id":"e2","text":"同じ磁石を10cm離すと、同じクリップは動かなかった。"},{"id":"e1","text":"同じクリップに磁石を1cmまで近づけると動いた。"},{"id":"e3","text":"クリップを置いた机の色は白だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"遠いほど必ず強く引きつける。"},{"id":"a2","text":"机の色が磁力を決める。"},{"id":"a3","text":"この観察では、近づけた場合にクリップが動いた。"}],"answer":"a3","explanation":"磁石とクリップの距離以外をそろえた比較。磁力は触れなくても働くが、距離とともに弱くなる。"}]},{"id":"field-seed","title":"芽が出ない観察室の謎","tag":"生命・発芽","grade":"小5","brief":"同じ種類の種子を用いた架空の発芽記録を比較し、条件を一つずつ調べよう。","stages":[{"title":"水の有無","question":"水の有無だけを変えた記録を選び、結論を出そう。","records":[{"id":"e3","text":"別の観察箱のふたは緑色だった。"},{"id":"e1","text":"同じ種類の種子10個。適温・空気あり・水ありで、8個発芽した。"},{"id":"e2","text":"同じ種類の種子10個。適温・空気あり・水なしで、0個発芽した。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"この比較では、水がある条件で発芽が見られた。"},{"id":"a2","text":"ふたの色が発芽に必要だ。"},{"id":"a3","text":"水は発芽に関係しない。"}],"answer":"a1","explanation":"水の有無だけを変えた対照比較。この記録は、水が発芽に必要な条件であることを支持する。"},{"title":"温度の条件","question":"温度だけの違いを調べられる記録は？","records":[{"id":"e2","text":"同じ種類の種子10個。水・空気あり、低温で1個発芽した。"},{"id":"e3","text":"別の観察では種子の種類と温度を同時に変えた。"},{"id":"e1","text":"同じ種類の種子10個。水・空気あり、適温で8個発芽した。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"種子の種類だけが原因だ。"},{"id":"a2","text":"この比較では、温度が異なると発芽数も異なった。"},{"id":"a3","text":"低温ならすべての種子が必ず発芽する。"}],"answer":"a2","explanation":"同じ種子、水、空気の条件で温度だけを変える。発芽しやすい温度は植物の種類によって異なる。"},{"title":"空気の記録","question":"空気の条件を調べるために、必要な2枚の記録は？","records":[{"id":"e1","text":"同じ種類の種子10個。水あり・適温・酸素を含む空気ありで8個発芽した。"},{"id":"e2","text":"同じ種類の種子10個。水あり・適温・酸素が極めて少ない仮想条件では0個発芽した。"},{"id":"e3","text":"観察票の紙の色は白だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"発芽には紙の色が必要だ。"},{"id":"a2","text":"すべての種子が全条件で同じ数だけ発芽する。"},{"id":"a3","text":"この比較は、酸素が発芽に必要なことを支持する。"}],"answer":"a3","explanation":"一般に種子の発芽には水、適した温度、酸素が必要。これは架空の観察結果で、実際の発芽率を保証しない。"}]},{"id":"field-air-water","title":"押し返す容器のなぞ","tag":"物質・空気と水","grade":"小4","brief":"先生が用意した実験の架空記録を読む。硬い密閉容器を押したり加熱したりしない。","stages":[{"title":"体積を比べる","question":"同じ程度の力を加えたときの空気と水の違いを示す記録は？","records":[{"id":"e2","text":"水20mLに同程度の力を加えても体積はほとんど変わらなかった。"},{"id":"e3","text":"机は茶色だった。"},{"id":"e1","text":"空気20mLに力を加えると体積が小さくなった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"空気は水より圧縮されやすい。"},{"id":"a2","text":"水は空気より圧縮されやすい。"},{"id":"a3","text":"机の色が体積を決める。"}],"answer":"a1","explanation":"空気は水より圧縮されやすい。水も厳密には圧縮されるが、変化は非常に小さい。"},{"title":"力を変える","question":"同じ量の閉じ込めた空気に加える力を変えた記録は？","records":[{"id":"e3","text":"ラベルは青色だった。"},{"id":"e1","text":"弱い力で押すと空気の体積が少し小さくなった。"},{"id":"e2","text":"同じ器具・同じ量の空気をより強く押すと体積がさらに小さくなった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"空気は押すと消える。"},{"id":"a2","text":"この観察では、力を強くすると体積がさらに小さくなった。"},{"id":"a3","text":"ラベルの色が体積を決める。"}],"answer":"a2","explanation":"同じ量の閉じ込めた空気を比較した。体積が小さくなっても空気がなくなったわけではない。"},{"title":"押すのをやめる","question":"押す力を取り除いたときの変化を説明する記録は？","records":[{"id":"e1","text":"閉じ込めた空気を押し縮めると押し返す力を感じた。"},{"id":"e2","text":"押す力を取り除くと動く仕切りが戻り、空気の体積が大きくなった。"},{"id":"e3","text":"用紙の番号は3だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"空気は押し返さない。"},{"id":"a2","text":"用紙が仕切りを戻す。"},{"id":"a3","text":"押し縮めた空気には押し返す働きがある。"}],"answer":"a3","explanation":"圧縮された空気は仕切りを押し返す。先生の用意した安全な専用器具で観察する。"}]},{"id":"field-lens","title":"逆さまの映像が届いた事件","tag":"物理・光と凸レンズ","grade":"中1","brief":"薄い凸レンズの計算モデルと架空の観察票を比較する。太陽や強い光をレンズで集めない。","stages":[{"title":"実像の位置","question":"焦点距離10cmのレンズで、焦点の外側の物体からできる実像を示す記録は？","records":[{"id":"e3","text":"台は黒かった。"},{"id":"e1","text":"物体をレンズの30cm前に置くと反対側15cmのスクリーンに像ができた。"},{"id":"e2","text":"スクリーンの像は物体に対して上下が逆だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"スクリーンに倒立した実像ができた。"},{"id":"a2","text":"台の色が像の向きを決めた。"},{"id":"a3","text":"凸レンズは必ず正立の実像を作る。"}],"answer":"a1","explanation":"焦点距離10cm、物体距離30cmの理想薄レンズでは像距離15cm。スクリーンに映る倒立実像を調べている。"},{"title":"物体を近づける","question":"焦点距離10cmを一定にして、物体を焦点に近づけたときの変化を比較できる記録は？","records":[{"id":"e1","text":"物体距離30cmでは像距離15cm、倍率0.5倍だった。"},{"id":"e2","text":"物体距離20cmでは像距離20cm、倍率1倍だった。"},{"id":"e3","text":"別の実験では焦点距離と物体距離を同時に変えた。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"像の位置・大きさは変わらない。"},{"id":"a2","text":"実像は遠ざかり、大きくなった。"},{"id":"a3","text":"二つの条件を同時に変えると原因を一つに特定できる。"}],"answer":"a2","explanation":"焦点の外側から物体を近づけると実像は遠ざかり、大きくなる。この比較では焦点距離をそろえている。"},{"title":"大きさを推理する","question":"物体距離20cmで、焦点距離を変えた倍率を比較する記録は？","records":[{"id":"e2","text":"焦点距離10cmでは像距離20cm、倍率1倍だった。"},{"id":"e3","text":"観察者は同じ時刻にノートを開いた。"},{"id":"e1","text":"焦点距離5cmでは像距離約6.67cm、倍率約0.33倍だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"倍率は常に同じ。"},{"id":"a2","text":"時刻だけで像の大きさが決まる。"},{"id":"a3","text":"このモデルでは焦点距離が違うと倍率も違う。"}],"answer":"a3","explanation":"物体距離を一定にして焦点距離を比較した。物体が焦点より外側にある場合の理想薄レンズの計算例。"}]},{"id":"field-current","title":"実験室の電流記録を追え","tag":"物理・電流と抵抗","grade":"中2","brief":"一定温度の理想抵抗器の計算記録を調べる。家庭のコンセントや電池の短絡は試さない。","stages":[{"title":"電圧を比較","question":"抵抗20Ωを一定にして電圧と電流の関係を調べる記録は？","records":[{"id":"e1","text":"20Ωの抵抗器に1.5Vを加えたモデルでは75mA。"},{"id":"e2","text":"同じ20Ωに3Vを加えたモデルでは150mA。"},{"id":"e3","text":"器具のケースは灰色だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"電圧が2倍になると電流も2倍になった。"},{"id":"a2","text":"電流は電圧によらず一定。"},{"id":"a3","text":"ケースの色で電流が変わる。"}],"answer":"a1","explanation":"I=V/R。抵抗一定なら電流は電圧に比例する。1.5/20=0.075A、3/20=0.15A。"},{"title":"抵抗を比較","question":"電圧3Vを一定にしたときの抵抗の影響を示す記録は？","records":[{"id":"e2","text":"20Ωでは150mA流れる計算結果だった。"},{"id":"e3","text":"別のモデルでは電圧も抵抗も変えた。"},{"id":"e1","text":"10Ωでは300mA流れる計算結果だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"抵抗が大きいほど必ず電流も大きい。"},{"id":"a2","text":"抵抗が2倍になると電流は半分になった。"},{"id":"a3","text":"電流はいつも一定。"}],"answer":"a2","explanation":"電圧をそろえて抵抗だけを変えた比較。理想抵抗器では電流は抵抗に反比例する。"},{"title":"記録の検算","question":"電圧6Vについて抵抗と電流の積を確認できる記録は？","records":[{"id":"e3","text":"記録用紙はA4サイズだった。"},{"id":"e1","text":"10Ω、0.6Aという計算記録。10×0.6=6。"},{"id":"e2","text":"20Ω、0.3Aという計算記録。20×0.3=6。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"電圧は抵抗と電流の和。"},{"id":"a2","text":"電流の単位はΩ。"},{"id":"a3","text":"両方の記録で電圧=抵抗×電流が成り立つ。"}],"answer":"a3","explanation":"V=RI。抵抗はΩ、電流はA、電圧はVでそろえる。実際の抵抗は温度などで変わる場合がある。"}]},{"id":"field-buoyancy","title":"水槽の浮力を解明せよ","tag":"物理・水中の力","grade":"中3","brief":"水の密度1.0g/cm³、重力加速度9.8m/s²とした架空の計算記録。深い水場や危険な実験は行わない。","stages":[{"title":"体積と浮力","question":"同じ水に完全に沈めた物体の体積だけを変えた比較は？","records":[{"id":"e2","text":"質量40g・体積40cm³の物体の浮力は0.392N。"},{"id":"e3","text":"水槽の外側に番号シールが貼ってある。"},{"id":"e1","text":"質量40g・体積20cm³の物体の浮力は0.196N。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"押しのけた水の体積が2倍になると浮力も2倍になった。"},{"id":"a2","text":"浮力は体積によらない。"},{"id":"a3","text":"シールの番号が浮力を決める。"}],"answer":"a1","explanation":"完全に水中にある物体の浮力は押しのけた水の重力に等しい。同じ水なら体積に比例する。"},{"title":"質量と重力","question":"体積40cm³の完全に水中にある物体について、質量を変えた記録は？","records":[{"id":"e3","text":"机の高さは70cmだった。"},{"id":"e1","text":"質量20gの重力は0.196N、浮力は0.392N。"},{"id":"e2","text":"質量80gの重力は0.784N、浮力は0.392N。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"質量が増すと浮力も必ず増える。"},{"id":"a2","text":"浮力は同じで、質量が大きい物体の重力が大きい。"},{"id":"a3","text":"机の高さで重力が決まる。"}],"answer":"a2","explanation":"同じ水で完全に沈んだ物体の体積が同じなら浮力は同じ。重力は質量×重力加速度。"},{"title":"動く向き","question":"完全に水中で静止した物体を放した直後の動く向きを比較する記録は？","records":[{"id":"e1","text":"物体A：浮力0.392N、重力0.196N。"},{"id":"e2","text":"物体B：浮力0.392N、重力0.784N。"},{"id":"e3","text":"水槽の背景は白だった。"}],"required":["e1","e2"],"options":[{"id":"a1","text":"AもBも必ず上に動き始める。"},{"id":"a2","text":"背景色によって向きが決まる。"},{"id":"a3","text":"Aは上向き、Bは下向きに動き始める。"}],"answer":"a3","explanation":"放した直後は上向きの浮力と下向きの重力を比較する。水面や底に達した後とは区別する。"}]}];
  const extraScenes={"field-magnet":{"place":"落とし物観察資料室","intro":"学習用の観察記録を調べる。小さな磁石を口に入れたり、電子機器に近づけたりしない。","zones":[["アルミニウム板観察票","箱の写真記録","鉄のクリップ観察票"],["保管箱の寸法票","N極とN極の記録","N極とS極の記録"],["遠い位置の観察票","近い位置の観察票","実験机の記録"]],"relatedUnit":"g3_01"},"field-seed":{"place":"植物観察資料室","intro":"実験班の架空の記録を調べる。種を口に入れず、酸素を減らす操作や密閉容器の実験は自分で行わない。","zones":[["ふたの写真","水ありの観察記録","水なしの観察記録"],["低温の観察記録","異なる種子の参考記録","適温の観察記録"],["酸素ありのモデル記録","酸素が少ないモデル記録","観察票の紙の記録"]],"relatedUnit":"g5_02"},"field-air-water":{"place":"空気と水の観察資料室","intro":"先生が用意した実験の架空記録を読む。硬い密閉容器を押したり加熱したりしない。","zones":[["水の体積票","実験机の写真","空気の体積票"],["器具のラベル","弱い力の記録","強い力の記録"],["押したときの記録","力を取り除いた記録","観察用紙"]],"relatedUnit":"g4_01"},"field-lens":{"place":"光学観察資料室","intro":"薄い凸レンズの計算モデルと架空の観察票を比較する。太陽や強い光をレンズで集めない。","zones":[["台の写真","スクリーン位置票","像の向きの記録"],["30cmのモデル票","20cmのモデル票","別条件の参考票"],["焦点距離10cmの記録","観察時刻票","焦点距離5cmの記録"]],"relatedUnit":"g7_06"},"field-current":{"place":"電気実験資料室","intro":"一定温度の理想抵抗器の計算記録を調べる。家庭のコンセントや電池の短絡は試さない。","zones":[["1.5Vの計算票","3Vの計算票","ケースの写真"],["20Ωの計算票","別条件の記録","10Ωの計算票"],["用紙の寸法票","10Ωと0.6Aの記録","20Ωと0.3Aの記録"]],"relatedUnit":"g8_01"},"field-buoyancy":{"place":"水中観察資料室","intro":"水の密度1.0g/cm³、重力加速度9.8m/s²とした架空の計算記録。深い水場や危険な実験は行わない。","zones":[["体積40cm³の記録","水槽の番号票","体積20cm³の記録"],["机の高さの記録","質量20gの計算票","質量80gの計算票"],["物体Aの力の記録","物体Bの力の記録","背景の写真"]],"relatedUnit":"g9_05"}};
+ // Grade-integrated missions are independent of the 11 existing fields.
+ const integrated=[
+  {
+    "mission": {
+      "id": "integrated-g3",
+      "title": "科学展の部品を選び出せ",
+      "tag": "学年別総合捜査",
+      "grade": "小3",
+      "brief": "科学展でじしゃくに引きつけられ、電気も通す部品を探す。",
+      "stages": [
+        {
+          "title": "じしゃくの調査",
+          "question": "同じじしゃくで、鉄とアルミニウムの反応がちがうことが分かる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "鉄のクリップはじしゃくに引きつけられた。"
+            },
+            {
+              "id": "e2",
+              "text": "箱の大きさは10cmだった。"
+            },
+            {
+              "id": "e3",
+              "text": "同じじしゃくではアルミニウム板が目に見えて引きつけられなかった。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "すべての金属はじしゃくにつく。"
+            },
+            {
+              "id": "a2",
+              "text": "鉄とアルミニウムではじしゃくへの反応がちがう。"
+            },
+            {
+              "id": "a3",
+              "text": "箱の大きさだけで反応が決まる。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "じしゃくをそろえて材質を変えた比較。すべての金属が強く引きつけられるわけではない。"
+        },
+        {
+          "title": "電気の通り道",
+          "question": "同じ低電圧の教材用回路で、アルミニウムとプラスチックの電気の通り方を比べる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "プラスチック片を入れると豆電球はつかなかった。"
+            },
+            {
+              "id": "e2",
+              "text": "同じ回路でアルミニウム片を入れると豆電球がついた。"
+            },
+            {
+              "id": "e3",
+              "text": "電池を外した回路では豆電球はつかなかった。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "じしゃくにつかない物は電気も通さない。"
+            },
+            {
+              "id": "a2",
+              "text": "電池なしの記録だけで材質を判定できる。"
+            },
+            {
+              "id": "a3",
+              "text": "この記録ではアルミニウムは電気を通し、プラスチックは通さない。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "同じ回路で試料だけを変えた。じしゃくへの反応と電気を通す性質は別の性質だよ。"
+        },
+        {
+          "title": "二つの条件を満たす部品",
+          "question": "じしゃくにつき、電気も通す部品を1つにしぼるため、A・B・Cの記録をすべて比べよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "B（アルミニウム）：じしゃくにつかない・電気を通す。"
+            },
+            {
+              "id": "e2",
+              "text": "C（プラスチック）：じしゃくにつかない・電気を通さない。"
+            },
+            {
+              "id": "e3",
+              "text": "箱は3つとも同じ色。"
+            },
+            {
+              "id": "e4",
+              "text": "A（鉄）：じしゃくにつく・電気を通す。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "Aを選ぶ。二つの条件を両方満たすのはAだけ。"
+            },
+            {
+              "id": "a2",
+              "text": "Bを選ぶ。電気を通すだけで十分。"
+            },
+            {
+              "id": "a3",
+              "text": "Cを選ぶ。箱の色で決められる。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "二つの性質を別々に確かめて、両方を満たす物を選んだ。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "科学展でじしゃくに引きつけられ、電気も通す部品を探す。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "鉄のクリップ",
+          "別の箱",
+          "アルミニウム板"
+        ],
+        [
+          "プラスチック",
+          "アルミニウム",
+          "電池なしの記録"
+        ],
+        [
+          "部品Bの検査票",
+          "部品Cの検査票",
+          "部品の箱",
+          "部品Aの検査票"
+        ]
+      ],
+      "relatedUnits": [
+        "g3_01",
+        "g3_09"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g4",
+      "title": "校庭の水たまりの謎",
+      "tag": "学年別総合捜査",
+      "grade": "小4",
+      "brief": "雨の後の水の流れ方と、水たまりが小さくなる理由を調べる。",
+      "stages": [
+        {
+          "title": "水の流れる向き",
+          "question": "地面の高さと水が流れる向きの関係を比べる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "風の強い日に紙が飛んだ。"
+            },
+            {
+              "id": "e2",
+              "text": "平らな板では水が広がり、低い向きは決まらなかった。"
+            },
+            {
+              "id": "e3",
+              "text": "同じ板を傾けると水は高い方から低い方へ流れた。"
+            }
+          ],
+          "required": [
+            "e2",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "水は傾いた地面では高い方から低い方へ流れる。"
+            },
+            {
+              "id": "a2",
+              "text": "水はいつも高い方へ流れる。"
+            },
+            {
+              "id": "a3",
+              "text": "風の記録だけで地面の高さが分かる。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "同じ水・板を用い、傾きだけを変えた模型の観察記録。"
+        },
+        {
+          "title": "水はどこへ行った？",
+          "question": "水の蒸発を調べるため、室温・水の量・容器が同じでふたの有無だけが違う記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "水50gを入れた容器Aは2時間後に46gになった。"
+            },
+            {
+              "id": "e2",
+              "text": "水50gを入れた容器Bは同じ場所で2時間後もほぼ50gだった。"
+            },
+            {
+              "id": "e3",
+              "text": "水100gを入れた別の容器を屋外に置いた。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "水は消滅した。"
+            },
+            {
+              "id": "a2",
+              "text": "ふたのない容器で水がより減った。水が水蒸気になって外へ出たと考えられる。"
+            },
+            {
+              "id": "a3",
+              "text": "別の容器との比較だけでふたの影響が分かる。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "蒸発では液体の水が気体の水蒸気になる。ふたありでも容器内の蒸発は起こり得る。"
+        },
+        {
+          "title": "校庭の改善案",
+          "question": "水がたまりにくい場所と水たまりの減り方を説明するには？ 場所A・Bと天候の資料を比べよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "低くくぼんだ場所Aには雨の後に水が集まった。"
+            },
+            {
+              "id": "e2",
+              "text": "雨が止んだ後、風通しのよい場所で水たまりが小さくなった。"
+            },
+            {
+              "id": "e3",
+              "text": "掃除用具の箱は赤色。"
+            },
+            {
+              "id": "e4",
+              "text": "同じ雨の後、排水先へ緩く傾く場所Bでは水が流れた。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "水たまりは蒸発だけでできる。"
+            },
+            {
+              "id": "a2",
+              "text": "水は必ず一つの理由だけで減る。"
+            },
+            {
+              "id": "a3",
+              "text": "水は低い場所に集まり、傾きや排水で流れ、雨が止んだ後は蒸発でも減り得る。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "流れ方と蒸発の両方を使って説明できる。実際には地面へのしみこみもあり、各原因の割合はこの記録だけでは決められない。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "雨の後の水の流れ方と、水たまりが小さくなる理由を調べる。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "別の日の記録",
+          "模型A",
+          "模型B"
+        ],
+        [
+          "ふたなし",
+          "ふたあり",
+          "別の容器"
+        ],
+        [
+          "場所A",
+          "天候記録",
+          "用具記録",
+          "場所B"
+        ]
+      ],
+      "relatedUnits": [
+        "g4_07",
+        "g4_04"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g5",
+      "title": "観察園の種と土を守れ",
+      "tag": "学年別総合捜査",
+      "grade": "小5",
+      "brief": "発芽に必要な水と、土が流れる条件を観察記録から考える。",
+      "stages": [
+        {
+          "title": "発芽に必要な水",
+          "question": "同じ種類・温度・空気の条件で、水だけを変えた記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "水を与えた同じ種類の種10個のうち8個が発芽した。"
+            },
+            {
+              "id": "e2",
+              "text": "別の班は温度と水の量を同時に変えた。"
+            },
+            {
+              "id": "e3",
+              "text": "同じ条件で水を与えなかった種10個は発芽しなかった。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "どんな種も水だけで必ず発芽する。"
+            },
+            {
+              "id": "a2",
+              "text": "この比較から、発芽には水が必要と考えられる。"
+            },
+            {
+              "id": "a3",
+              "text": "温度と水を同時に変えれば水だけの影響が分かる。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "水だけを変えた比較。発芽には適した温度や空気中の酸素も必要だよ。"
+        },
+        {
+          "title": "土が流れる条件",
+          "question": "同じ種類・傾きの土と同じ水量で、地表の被覆だけを比べる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "裸の土を使った模型では流れ出た土が12gだった。"
+            },
+            {
+              "id": "e2",
+              "text": "同じ条件で地表を草で覆った模型では流れ出た土が3gだった。"
+            },
+            {
+              "id": "e3",
+              "text": "別模型は土の種類も傾きも変えた。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "この模型では地表を覆うと流れ出た土が少なかった。"
+            },
+            {
+              "id": "a2",
+              "text": "草があると土は絶対に流れない。"
+            },
+            {
+              "id": "a3",
+              "text": "土の種類も傾きも変えた記録で被覆だけの影響を判定できる。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "条件をそろえた模型で侵食を比較した結果。実際の土地では雨量、地形なども影響する。"
+        },
+        {
+          "title": "発芽と土の両方を守る",
+          "question": "水の確保と土の流出を両方考えるため、3つの記録を確認しよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "適温・空気のある条件では水を与えた種が発芽した。"
+            },
+            {
+              "id": "e2",
+              "text": "水を与えない模型では発芽しなかった。"
+            },
+            {
+              "id": "e3",
+              "text": "観察箱に番号が付いていた。"
+            },
+            {
+              "id": "e4",
+              "text": "同じ水量・傾きでは地表被覆ありの模型の土の流出が少なかった。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "水を一切与えない。"
+            },
+            {
+              "id": "a2",
+              "text": "水を多くするほど必ず発芽も土の保護もうまくいく。"
+            },
+            {
+              "id": "a3",
+              "text": "発芽に必要な水を確保し、土が流れにくい工夫も考える。水の量は別に調べる。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "発芽条件と侵食条件を組み合わせた仮の計画。最適な水量は追加の比較が必要。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "発芽に必要な水と、土が流れる条件を観察記録から考える。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "水あり",
+          "低温の別実験",
+          "水なし"
+        ],
+        [
+          "裸の土",
+          "被覆した土",
+          "別条件"
+        ],
+        [
+          "発芽記録",
+          "乾燥記録",
+          "ラベル",
+          "侵食記録"
+        ]
+      ],
+      "relatedUnits": [
+        "g5_02",
+        "g5_06"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g6",
+      "title": "科学展の酸素記録を解明せよ",
+      "tag": "学年別総合捜査",
+      "grade": "小6",
+      "brief": "植物と燃焼の記録を比較し、酸素が増減する理由を考える。",
+      "stages": [
+        {
+          "title": "光と植物",
+          "question": "同じ水草・時間・初めの条件で、光の有無だけを変えた観察票は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "明るい条件で水中の酸素量が増えた。"
+            },
+            {
+              "id": "e2",
+              "text": "同じ条件で暗くすると酸素量が少し減った。"
+            },
+            {
+              "id": "e3",
+              "text": "別の種類の水草を別の温度で観察した。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "暗いときも必ず酸素が増える。"
+            },
+            {
+              "id": "a2",
+              "text": "別の植物の記録だけで光の効果が分かる。"
+            },
+            {
+              "id": "a3",
+              "text": "この記録では光がある条件で酸素量が増えた。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "光合成で酸素が生じ、植物の呼吸では酸素が使われる。記録は差し引きの変化である。"
+        },
+        {
+          "title": "燃焼後の空気",
+          "question": "ろうそくが燃える前後の酸素と二酸化炭素の記録を比べよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "同じ透明な容器だった。"
+            },
+            {
+              "id": "e2",
+              "text": "燃焼前の気体は酸素約21%、二酸化炭素約0.04%。"
+            },
+            {
+              "id": "e3",
+              "text": "学習用記録では燃焼後に酸素の割合が低下し、二酸化炭素の割合が上昇した。"
+            }
+          ],
+          "required": [
+            "e2",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "ろうそくの燃焼では酸素が使われ、二酸化炭素が生じる。"
+            },
+            {
+              "id": "a2",
+              "text": "燃焼すると酸素だけが増える。"
+            },
+            {
+              "id": "a3",
+              "text": "容器の色で気体の割合が決まる。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "ろうそくの主成分の燃焼では酸素が使われ、二酸化炭素や水が生じる。ここでは火を扱わない。"
+        },
+        {
+          "title": "展示の説明を完成",
+          "question": "展示に書ける説明を選ぶため、光あり・暗所・燃焼の三つの記録を確認しよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "明るい条件で水中の酸素量が増えた。"
+            },
+            {
+              "id": "e2",
+              "text": "暗い条件では水中の酸素量が少し減った。"
+            },
+            {
+              "id": "e3",
+              "text": "燃焼後に酸素の割合が減った。"
+            },
+            {
+              "id": "e4",
+              "text": "展示台の高さは80cm。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "植物はどんな条件でも酸素を増やす。"
+            },
+            {
+              "id": "a2",
+              "text": "植物の光合成は酸素を生じるが、呼吸や燃焼は酸素を使う。全体の酸素量は条件による。"
+            },
+            {
+              "id": "a3",
+              "text": "植物があれば燃焼の影響は必ず打ち消される。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "酸素の出入りの仕組みは比較できるが、別々の記録から一つの場所の全体量を計算することはできない。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "植物と燃焼の記録を比較し、酸素が増減する理由を考える。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "光あり",
+          "光なし",
+          "別の植物"
+        ],
+        [
+          "容器の色",
+          "燃焼前",
+          "燃焼後"
+        ],
+        [
+          "明るい水草",
+          "暗い水草",
+          "ろうそく",
+          "展示台"
+        ]
+      ],
+      "relatedUnits": [
+        "g6_03",
+        "g6_01"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g7",
+      "title": "科学博物館の標本展示を復元せよ",
+      "tag": "学年別総合捜査",
+      "grade": "中1",
+      "brief": "標本の密度と凸レンズの実像の記録を読んで展示条件を選ぶ。",
+      "stages": [
+        {
+          "title": "標本の密度",
+          "question": "質量と体積の両方を用いてAとBの密度を比較する記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "質量40g、体積10cm³。"
+            },
+            {
+              "id": "e2",
+              "text": "質量60g、体積30cm³。"
+            },
+            {
+              "id": "e3",
+              "text": "標本箱の幅は20cm。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "Aは4g/cm³、Bは2g/cm³で、Aの方が密度が大きい。"
+            },
+            {
+              "id": "a2",
+              "text": "質量が大きいBが必ず高密度。"
+            },
+            {
+              "id": "a3",
+              "text": "AとBは密度が同じ。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "密度＝質量÷体積。密度だけで物質名を必ず特定できるわけではない。"
+        },
+        {
+          "title": "像を映す位置",
+          "question": "焦点距離10cmの理想凸レンズで、物体距離を変えた比較は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "物体距離30cmのとき像距離15cm。"
+            },
+            {
+              "id": "e2",
+              "text": "焦点距離5cm、物体距離20cm。"
+            },
+            {
+              "id": "e3",
+              "text": "物体距離20cmのとき像距離20cm。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "焦点距離を変えた記録だけで物体距離の影響が分かる。"
+            },
+            {
+              "id": "a2",
+              "text": "焦点外のどこでも像の位置は同じ。"
+            },
+            {
+              "id": "a3",
+              "text": "同じレンズで物体を焦点に近づけると、実像は遠ざかった。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "物体距離が焦点距離より大きい理想薄レンズの計算例。像は倒立する。"
+        },
+        {
+          "title": "展示の二つの条件",
+          "question": "密度3g/cm³以上の標本を選び、焦点距離10cm・物体距離20cmでスクリーンを置く位置を決める。必要な三資料は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "A：40g、10cm³。"
+            },
+            {
+              "id": "e2",
+              "text": "B：60g、30cm³。"
+            },
+            {
+              "id": "e3",
+              "text": "台は青色。"
+            },
+            {
+              "id": "e4",
+              "text": "焦点距離10cm、物体距離20cmのとき実像距離20cm。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "Bを選び、スクリーンを10cmに置く。"
+            },
+            {
+              "id": "a2",
+              "text": "標本Aを選び、スクリーンをレンズの反対側20cmに置く。"
+            },
+            {
+              "id": "a3",
+              "text": "Aを選べばレンズの位置は無関係。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "Aは4g/cm³で条件を満たす。レンズの記録から実像位置を決定。モデルの値を実物で保証するものではない。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "標本の密度と凸レンズの実像の記録を読んで展示条件を選ぶ。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "標本A",
+          "標本B",
+          "箱の寸法"
+        ],
+        [
+          "焦点外の記録",
+          "別のレンズ",
+          "同じレンズ"
+        ],
+        [
+          "標本A",
+          "標本B",
+          "台の色",
+          "光学記録"
+        ]
+      ],
+      "relatedUnits": [
+        "g7_02",
+        "g7_06"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g8",
+      "title": "観測機器の電力計画を立てろ",
+      "tag": "学年別総合捜査",
+      "grade": "中2",
+      "brief": "理想抵抗器の電流と電力量を求め、二つの制約を満たす設定を選ぶ。",
+      "stages": [
+        {
+          "title": "電流の比較",
+          "question": "同じ20Ωの理想抵抗器で電圧だけを変えた記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "20Ωに1.5Vを加えると0.075A。"
+            },
+            {
+              "id": "e2",
+              "text": "10Ωに3Vを加えた記録。"
+            },
+            {
+              "id": "e3",
+              "text": "同じ20Ωに3Vを加えると0.15A。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "抵抗一定でも電流は常に同じ。"
+            },
+            {
+              "id": "a2",
+              "text": "抵抗も電圧も変えると電圧だけの影響が分かる。"
+            },
+            {
+              "id": "a3",
+              "text": "このモデルでは抵抗一定で電圧2倍なら電流も2倍。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "I＝V/R。一定温度の理想抵抗器で考えている。実際の家庭電源は扱わない。"
+        },
+        {
+          "title": "使用した電力量",
+          "question": "2Wの一定電力で使用時間だけを変えた記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "2Wの機器を60秒使った。"
+            },
+            {
+              "id": "e2",
+              "text": "同じ機器を120秒使った。"
+            },
+            {
+              "id": "e3",
+              "text": "4Wの機器を30秒使った。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "どちらも2J。"
+            },
+            {
+              "id": "a2",
+              "text": "60秒は120J、120秒は240J。時間2倍なら電力量も2倍。"
+            },
+            {
+              "id": "a3",
+              "text": "時間が2倍になると電力量は半分になる。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "電力量＝電力×時間。Wと秒を用いるとJ。"
+        },
+        {
+          "title": "制約を満たす観測設定",
+          "question": "100mA以上で観測し、60秒の電力量は30J以下にしたい。A・B・Cの理想抵抗器の設定をすべて比べよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "電圧3V・抵抗20Ω・60秒。"
+            },
+            {
+              "id": "e2",
+              "text": "電圧3V・抵抗10Ω・60秒。"
+            },
+            {
+              "id": "e3",
+              "text": "電圧1.5V・抵抗20Ω・60秒。"
+            },
+            {
+              "id": "e4",
+              "text": "箱の色は灰色。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "Aのみ。150mA、0.45W、27Jで両方の条件を満たす。"
+            },
+            {
+              "id": "a2",
+              "text": "Bのみ。電力量が小さければ電流は不問。"
+            },
+            {
+              "id": "a3",
+              "text": "Cのみ。電流が大きければ電力量は不問。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "Aは0.15A・27J、Bは0.075A・6.75J、Cは0.3A・54J。I＝V/R、P＝VI、E＝Ptで計算する仮想モデル。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "理想抵抗器の電流と電力量を求め、二つの制約を満たす設定を選ぶ。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "1.5Vの記録",
+          "別の回路",
+          "3Vの記録"
+        ],
+        [
+          "60秒",
+          "120秒",
+          "別の機器"
+        ],
+        [
+          "設定A",
+          "設定C",
+          "設定B",
+          "観測箱"
+        ]
+      ],
+      "relatedUnits": [
+        "g8_01",
+        "g8_07"
+      ]
+    }
+  },
+  {
+    "mission": {
+      "id": "integrated-g9",
+      "title": "水上観測ロボットの試験計画を解け",
+      "tag": "学年別総合捜査",
+      "grade": "中3",
+      "brief": "台車の平均の速さと水中の浮力の計算記録から、二つの試験条件を満たす案を選ぶ。",
+      "stages": [
+        {
+          "title": "走行記録",
+          "question": "距離と時間を用いて台車A・Bの平均の速さを比べる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "8m進むのに4秒かかった。"
+            },
+            {
+              "id": "e2",
+              "text": "6m進むのに6秒かかった。"
+            },
+            {
+              "id": "e3",
+              "text": "Aは白、Bは青。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "AとBの平均の速さは同じ。"
+            },
+            {
+              "id": "a2",
+              "text": "Aは2m/s、Bは1m/sで、Aの平均の速さが大きい。"
+            },
+            {
+              "id": "a3",
+              "text": "台車の色で速さを判定できる。"
+            }
+          ],
+          "answer": "a2",
+          "explanation": "平均の速さ＝道のり÷時間。途中の速さや加速度はこの記録だけでは分からない。"
+        },
+        {
+          "title": "浮力と重力",
+          "question": "同じ水の中で完全に沈めた体積40cm³の試料の、浮力と重力を比べる記録は？",
+          "records": [
+            {
+              "id": "e1",
+              "text": "質量20g、浮力0.392N、重力0.196N。"
+            },
+            {
+              "id": "e2",
+              "text": "体積も質量も異なる試料の記録。"
+            },
+            {
+              "id": "e3",
+              "text": "質量80g、浮力0.392N、重力0.784N。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "静止して完全に沈めた状態から放す直後、Xは上向き、Yは下向きに動き始める。"
+            },
+            {
+              "id": "a2",
+              "text": "両方必ず浮き上がる。"
+            },
+            {
+              "id": "a3",
+              "text": "重いYの浮力がXより必ず大きい。"
+            }
+          ],
+          "answer": "a1",
+          "explanation": "同じ水で体積が同じなら完全に水中にあるときの浮力は同じ。放す直後の力の向きを比較した。"
+        },
+        {
+          "title": "試験計画を決める",
+          "question": "平均1.5m/s以上の台車と、完全に水中で静止した状態から放すと上向きに動き始める試料を組み合わせる。3案を比較しよう。",
+          "records": [
+            {
+              "id": "e1",
+              "text": "台車8m/4秒、試料は浮力0.392N・重力0.196N。"
+            },
+            {
+              "id": "e2",
+              "text": "台車6m/6秒、試料は浮力0.392N・重力0.196N。"
+            },
+            {
+              "id": "e3",
+              "text": "台車8m/4秒、試料は浮力0.392N・重力0.784N。"
+            },
+            {
+              "id": "e4",
+              "text": "ケースは同じ色。"
+            }
+          ],
+          "required": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "options": [
+            {
+              "id": "a1",
+              "text": "B。試料が上向きなら速さは不問。"
+            },
+            {
+              "id": "a2",
+              "text": "C。速さが十分なら浮力と重力は不問。"
+            },
+            {
+              "id": "a3",
+              "text": "Aだけが両方の試験条件を満たす。"
+            }
+          ],
+          "answer": "a3",
+          "explanation": "Aは平均2m/sで浮力が重力より大きい。Bは1m/s、Cは重力が浮力より大きい。これは別々の試験条件の仮想判定で、実際のロボットの性能・安全を保証しない。"
+        }
+      ]
+    },
+    "scene": {
+      "place": "総合捜査資料室",
+      "intro": "台車の平均の速さと水中の浮力の計算記録から、二つの試験条件を満たす案を選ぶ。 記録は学習用の架空データ。実物実験は先生の指示に従い、安全な方法で行う。",
+      "zones": [
+        [
+          "台車A",
+          "台車B",
+          "台車の色"
+        ],
+        [
+          "試料X",
+          "別の試料",
+          "試料Y"
+        ],
+        [
+          "計画A",
+          "計画B",
+          "計画C",
+          "外装"
+        ]
+      ],
+      "relatedUnits": [
+        "g9_01",
+        "g9_05"
+      ]
+    }
+  }
+];
+ const integratedIds=integrated.map(c=>c.mission.id),isIntegrated=id=>integratedIds.includes(id),integratedFor=grade=>integrated.find(c=>c.mission.id==="integrated-g"+grade)?.mission||null;
  const extraIds=Object.keys(extraScenes),allIds=[...ids,...extraIds],key=id=>"scidet_field_v1:"+id;
- const sceneFor=id=>Object.hasOwn(scenes,id)?scenes[id]:Object.hasOwn(extraScenes,id)?extraScenes[id]:null;
- const get=id=>sceneFor(id)?Academy.data.missions.find(x=>x.id===id)||extraMissions.find(x=>x.id===id)||null:null;
+ const sceneFor=id=>Object.hasOwn(scenes,id)?scenes[id]:Object.hasOwn(extraScenes,id)?extraScenes[id]:integrated.find(c=>c.mission.id===id)?.scene||null;
+ const get=id=>sceneFor(id)?Academy.data.missions.find(x=>x.id===id)||extraMissions.find(x=>x.id===id)||integrated.find(c=>c.mission.id===id)?.mission||null:null;
  const gradeChoices=["all","3","4","5","6","7","8","9"];
  const gradesFor=id=>{const grade=get(id)?.grade||"";const elementary=grade.match(/^小([3-6])(?:・([3-6]))?$/),middle=grade.match(/^中([1-3])$/);return elementary?[Number(elementary[1]),...(elementary[2]?[Number(elementary[2])]:[])]:middle?[Number(middle[1])+6]:[];};
  const listIds=grade=>grade==="all"?[...allIds]:gradeChoices.includes(String(grade))?allIds.filter(id=>gradesFor(id).includes(Number(grade))):[];
- function validate(){const errors=[];for(const id of allIds){const m=get(id),s=sceneFor(id);if(!m||s.zones.length!==m.stages.length){errors.push(id);continue;}for(let i=0;i<m.stages.length;i++)if(s.zones[i].length!==m.stages[i].records.length||new Set(s.zones[i]).size!==s.zones[i].length)errors.push(id+":"+i);if(s.checkpoint&&!Simulations.get(s.checkpoint))errors.push(id+":checkpoint");}return errors;}
+ function validate(){const errors=[];for(const id of [...allIds,...integratedIds]){const m=get(id),s=sceneFor(id);if(!m||s.zones.length!==m.stages.length){errors.push(id);continue;}for(let i=0;i<m.stages.length;i++)if(s.zones[i].length!==m.stages[i].records.length||new Set(s.zones[i]).size!==s.zones[i].length)errors.push(id+":"+i);if(s.checkpoint&&!Simulations.get(s.checkpoint))errors.push(id+":checkpoint");}return errors;}
  function fingerprint(m){let h=2166136261;for(const c of JSON.stringify({mission:m,scene:sceneFor(m.id)})){h^=c.codePointAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
  const freshStage=stage=>({visited:new Set(),selected:new Set(),answer:null,passed:false,order:Scoring.shuffle(stage.options.length)});
  const stage=s=>s.mission.stages[s.index],work=s=>s.steps[s.index],allFound=s=>work(s).visited.size===stage(s).records.length;
@@ -1232,7 +2328,8 @@ const Field=(function makeField(){
  function replay(storage,id){const previous=load(storage,id);if(!previous)return null;const s=create(id);s.mastered=previous.mastered;s.locked=previous.locked;return s;}
  const completed=storage=>ids.filter(id=>load(storage,id)?.mastered).length;
  const totalCompleted=storage=>allIds.filter(id=>load(storage,id)?.mastered).length;
- return {ids,allIds,extraIds,extraScenes,sceneFor,scenes,get,key,gradeChoices,gradesFor,listIds,validate,create,stage,work,allFound,find,choose,answer,checkpointNeeded,checkpointReady,selectLoss,measure,submit,advance,snapshot,load,save,replay,completed,totalCompleted};
+ const integratedCompleted=storage=>integratedIds.filter(id=>load(storage,id)?.mastered).length;
+ return {ids,allIds,extraIds,integratedIds,isIntegrated,integratedFor,integratedCompleted,extraScenes,sceneFor,scenes,get,key,gradeChoices,gradesFor,listIds,validate,create,stage,work,allFound,find,choose,answer,checkpointNeeded,checkpointReady,selectLoss,measure,submit,advance,snapshot,load,save,replay,completed,totalCompleted};
 })();
 
 const FieldArt=(function makeFieldArt(scenes){
@@ -1931,14 +3028,17 @@ const FieldViews=(function makeViews(){
  const btn=(a,t,attrs="",cls="home-btn")=>`<button type="button" class="${cls}" data-action="${a}" ${attrs}>${esc(t)}</button>`;
  const section=(title,desc,body)=>`<section class="academy-page field-page"><div class="academy-heading"><div><span class="eyebrow">FIELD INVESTIGATION / 現場捜査</span><h2 id="academyTitle" tabindex="-1">${esc(title)}</h2><p>${esc(desc)}</p></div>${btn("home","捜査局本部")}</div>${body}</section>`;
  function list(storage,grade="all"){const selected=Field.gradeChoices.includes(String(grade))?String(grade):"all",shown=Field.listIds(selected);return section("現場捜査","資料を探して証拠を発見し、根拠をつなげて推理しよう。画像探索と資料探索の事件に挑戦できるよ。",`<section class="field-grade-filter" aria-label="学年で現場を選ぶ"><h3>自分の学年から探す</h3><p>他の学年にも自由に挑戦できるよ。</p><div class="field-grade-buttons" role="group" aria-label="学年">${Field.gradeChoices.map(g=>`<button type="button" class="home-btn" data-action="field-grade" data-id="${g}" aria-pressed="${g===selected}">${g==="all"?"すべて":esc(Views.gradeLabel(Number(g)))}</button>`).join("")}</div><p role="status">${shown.length}現場</p></section><div class="academy-list">${shown.map((id)=>{const s=Field.load(storage,id);return `<article class="academy-file field-file"><span class="eyebrow">FIELD ${String(Field.allIds.indexOf(id)+1).padStart(2,"0")} ・ ${esc(s.mission.grade)}</span><h3>${esc(s.mission.title)}</h3>${FieldArt.preview(id)}<p class="field-mode-label">${FieldArt.get(id)?"画像探索型":"資料探索型・専用画像は準備中"}</p><p>${esc(s.scene.place)}｜${esc(s.scene.intro)}</p><div class="file-footer"><span>${s.done?"✓ 現場捜査完了":`${s.mastered?"✓ 達成済み・再挑戦中｜":""}第${s.index+1}/${s.steps.length}段階`}</span>${btn("field-open",s.done?"捜査報告を見る":s.steps.some(x=>x.visited.size)?"つづきから":"現場へ",`data-id="${esc(id)}"`)}${s.done?btn("field-replay","再挑戦",`data-id="${esc(id)}"`):""}</div></article>`;}).join("")}</div><p class="choice-help">画像探索${FieldArt.illustrated()}現場と資料探索${Field.allIds.length-FieldArt.illustrated()}現場。画像探索型では画像内の調査ポイントでも操作できます。資料探索型もカードで調べられます。危険な現地へ行く必要はありません。</p>`);}
+
+ function integratedList(storage,grade){const recommended=Field.integratedFor(grade),ids=[...Field.integratedIds].sort((a,b)=>Number(b===recommended?.id)-Number(a===recommended?.id)),done=Field.integratedCompleted(storage);return section("学年別総合捜査ミッション","複数の単元をつなげ、資料・条件・数値から結論を導こう。学年を越えて自由に挑戦できます。",`<div class="academy-file"><h3>総合捜査の達成 ${done} / ${ids.length}</h3><progress value="${done}" max="${ids.length}" aria-label="総合捜査の達成数"></progress><p>各3段階。架空の資料を読み、最後に複数の条件を組み合わせるよ。通常事件・現場捜査の達成数とは別に記録する。</p></div><div class="academy-list">${ids.map(id=>{const s=Field.load(storage,id);return `<article class="academy-file field-file"><span class="eyebrow">${esc(s.mission.grade)} ・ 総合捜査 ${recommended?.id===id?"｜おすすめ":""}</span><h3>${esc(s.mission.title)}</h3><p>${esc(s.mission.brief)}</p><p>${s.scene.relatedUnits.map(unit=>esc(Collection.get("knowledge-"+unit)?.title||unit)).join(" × ")}</p><div class="file-footer"><span>${s.done?"✓ 解決済み":s.mastered?"✓ 達成済み・再挑戦中":`第${s.index+1}/3段階`}</span>${btn("field-open",s.done?"捜査報告を見る":s.steps.some(x=>x.visited.size)?"つづきから":"総合捜査を始める",`data-id="${esc(id)}"`,"btn-submit")}${s.done?btn("field-replay","もう一度挑戦",`data-id="${esc(id)}"`):""}</div></article>`;}).join("")}</div><p class="choice-help">独自制作の探究・資料読解教材です。学習指導要領全範囲や特定校の入試形式への完全対応を示すものではありません。</p>`);}
+ function integratedLinks(s){return `<div class="academy-file"><h3>関連する科学知識を復習</h3><div class="btn-row">${s.scene.relatedUnits.map(unit=>btn("collection-open",Collection.get("knowledge-"+unit)?.title||unit,`data-id="knowledge-${esc(unit)}"`)).join("")}</div></div>`;}
  function checkpoint(s){if(!Field.checkpointNeeded(s))return "";const m=Simulations.get("sim-mass"),r=Simulations.compute(m,{water:100,salt:10,loss:s.checkpointLoss});return `<section class="academy-file field-checkpoint"><span class="eyebrow">LAB CHECK / 科学鑑定</span><h3>質量の計算モデル</h3><p>水100g・食塩10gで、外へ出た水の量だけを変えて比較しよう。実際の加熱は行わない。</p><div class="sim-buttons" role="group" aria-label="外へ出た水の量">${[0,5,10].map(v=>`<button type="button" class="sim-option" data-action="field-loss" data-id="${v}" aria-pressed="${s.checkpointLoss===v}" ${Field.work(s).passed?"disabled":""}>${v}<small> g</small></button>`).join("")}</div><div class="sim-readings"><div><span>初めの質量</span><strong>${r[0]} g</strong></div><div><span>後の質量</span><strong>${r[1]} g</strong></div></div>${btn("field-measure","この条件を記録",`data-id="measure" ${Field.work(s).passed?"disabled":""}`)}<p class="field-small">${Field.checkpointReady(s)?"✓ 比較に必要な記録がそろった":"○ 水が出ない場合と出る場合を記録しよう"}</p>${s.checkpointRecords.length?`<div class="record-table-wrap"><table class="record-table"><thead><tr><th scope="col">外へ出た水</th><th scope="col">前</th><th scope="col">後</th></tr></thead><tbody>${s.checkpointRecords.map(p=>{const a=Simulations.compute(m,p);return `<tr><td>${p.loss}g</td><td>${a[0]}g</td><td>${a[1]}g</td></tr>`;}).join("")}</tbody></table></div>`:""}</section>`;}
 
  function discovery(s){const st=Field.stage(s),w=Field.work(s),d=s.discovery,record=d&&d.index===s.index&&w.visited.has(d.id)?st.records.find(r=>r.id===d.id):null,remaining=st.records.length-w.visited.size;const zone=record?s.scene.zones[s.index][st.records.indexOf(record)]:"";return `<div class="field-discovery${record&&d.fresh?" field-discovery-new":""}" role="status" aria-live="polite" aria-atomic="true">${record?`<span class="field-discovery-label">${d.fresh?"✓ 新しい資料を発見！":"✓ 発見済みの資料"}</span><strong>${esc(zone)}</strong><p>${esc(record.text)}</p>`:"<strong>観察記録を集めよう</strong>"}<p class="field-discovery-next">${remaining>0?"あと "+remaining+" か所を調べよう。":"✓ この段階の資料がすべてそろったよ。必要な証拠を選ぼう。"}</p></div>`;}
  function evidence(s,i){const st=s.mission.stages[i],step=s.steps[i];if(!step?.passed)return "";const records=st.records.filter(r=>step.visited.has(r.id));return `<ul class="field-review-records">${records.map(r=>`<li><strong>${esc(s.scene.zones[i][st.records.indexOf(r)])}</strong><span class="field-review-tag">${step.selected.has(r.id)?"✓ 選んだ証拠":"確認した資料"}</span><p>${esc(r.text)}</p></li>`).join("")}</ul>`;}
  function previous(s){const indices=s.steps.map((w,i)=>i<s.index&&w.passed?i:-1).filter(i=>i>=0);if(!indices.length)return "";return `<section class="academy-file field-review"><h3>捜査手帳｜これまでの記録</h3><p>解決した段階の観察記録・根拠・結論を見直せるよ。</p>${indices.map(i=>`<details><summary>第${i+1}段階：${esc(s.mission.stages[i].title)}</summary>${evidence(s,i)}<p><strong>結論：</strong> ${esc(s.mission.stages[i].options.find(o=>o.id===s.steps[i].answer)?.text||"")}</p><p>${esc(s.mission.stages[i].explanation)}</p></details>`).join("")}</section>`;}
- function view(s){const m=s.mission,st=Field.stage(s),w=Field.work(s);if(s.done)return section(m.title,"現場捜査を完了したよ。",`<div class="result ok"><h3>捜査報告 完成！</h3><p>すべての段階の観察記録と推理を確認できたよ。</p>${s.steps.map((x,i)=>`<div class="field-report"><h4>${i+1}. ${esc(m.stages[i].title)}</h4>${evidence(s,i)}<p><strong>結論：</strong> ${esc(m.stages[i].options.find(o=>o.id===x.answer)?.text)}</p><p>${esc(m.stages[i].explanation)}</p></div>`).join("")}<div class="btn-row">${Field.ids.includes(m.id)?btn("collection-open","図鑑の捜査記録を見る",`data-id="archive-${esc(m.id)}"`):btn("collection-open","関連する科学知識カードを見る",`data-id="knowledge-${esc(s.scene.relatedUnit)}"`)}${btn("mode","現場捜査一覧",'data-mode="field-list"')}${btn("field-replay","もう一度捜査",`data-id="${esc(m.id)}"`)}</div></div>`);
+ function view(s){const m=s.mission,st=Field.stage(s),w=Field.work(s);if(s.done)return section(m.title,Field.isIntegrated(m.id)?"総合捜査を完了したよ。":"現場捜査を完了したよ。",`<div class="result ok"><h3>捜査報告 完成！</h3><p>すべての段階の観察記録と推理を確認できたよ。</p>${s.steps.map((x,i)=>`<div class="field-report"><h4>${i+1}. ${esc(m.stages[i].title)}</h4>${evidence(s,i)}<p><strong>結論：</strong> ${esc(m.stages[i].options.find(o=>o.id===x.answer)?.text)}</p><p>${esc(m.stages[i].explanation)}</p></div>`).join("")}<div class="btn-row">${Field.isIntegrated(m.id)?"":Field.ids.includes(m.id)?btn("collection-open","図鑑の捜査記録を見る",`data-id="archive-${esc(m.id)}"`):btn("collection-open","関連する科学知識カードを見る",`data-id="knowledge-${esc(s.scene.relatedUnit)}"`)}${Field.isIntegrated(m.id)?btn("mode","総合捜査一覧へ",'data-mode="integrated-list"'):btn("mode","現場捜査一覧",'data-mode="field-list"')}${btn("field-replay","もう一度捜査",`data-id="${esc(m.id)}"`)}</div></div>${Field.isIntegrated(m.id)?integratedLinks(s):""}`);
  return section(m.title,`${s.scene.place} ・ 第${s.index+1}/${s.steps.length}段階`, `<div class="field-steps">${m.stages.map((v,i)=>`<span class="${s.steps[i].passed?"passed":i===s.index?"current":""}">${s.steps[i].passed?"✓ ":i+1+". "}${esc(v.title)}</span>`).join("")}</div><section class="academy-file"><span class="eyebrow">01 / 調査エリア</span><h3>${esc(st.title)}</h3><p>${esc(s.scene.intro)}</p><div class="field-progress"><p>調査済み ${w.visited.size}/${st.records.length}か所</p><progress value="${w.visited.size}" max="${st.records.length}" aria-label="この段階の資料発見数"></progress></div>${typeof FieldArt!=="undefined"?FieldArt.render(s):""}<div class="field-zones">${st.records.map((r,i)=>`<button type="button" class="field-zone ${w.visited.has(r.id)?"found":""}" data-action="field-find" data-id="${esc(r.id)}" ${w.passed?"disabled":""}><span class="field-zone-number">${String(i+1).padStart(2,"0")}</span><strong>${esc(s.scene.zones[s.index][i])}</strong><small>${w.visited.has(r.id)?"✓ 発見済み":"調べる →"}</small></button>`).join("")}</div>${discovery(s)}<h3>02 / 発見した観察記録</h3>${w.visited.size?`<div class="academy-choices">${st.records.filter(r=>w.visited.has(r.id)).map(r=>`<button type="button" class="academy-choice ${w.selected.has(r.id)?"chosen":""}" data-action="field-select" data-id="${esc(r.id)}" aria-pressed="${w.selected.has(r.id)}" ${w.passed?"disabled":""}><span class="choice-mark" aria-hidden="true">${w.selected.has(r.id)?"✓":"○"}</span><span><small>証拠 ${String.fromCharCode(65+st.records.indexOf(r))}</small><br>${esc(r.text)}</span></button>`).join("")}</div><p class="choice-help">発見した中から結論に必要な証拠を選ぶ。</p>`:`<p class="choice-help">まずは調査エリアのカードを押して記録を発見しよう。</p>`}</section>${checkpoint(s)}<section class="academy-file"><span class="eyebrow">03 / 推理と結論</span><h3>${esc(st.question)}</h3><div class="academy-choices">${w.order.map(i=>{const o=st.options[i];return `<button type="button" class="academy-choice ${w.answer===o.id?"chosen":""}" data-action="field-answer" data-id="${esc(o.id)}" aria-pressed="${w.answer===o.id}" ${w.passed?"disabled":""}><span class="choice-mark" aria-hidden="true">${w.answer===o.id?"✓":"○"}</span><span>${esc(o.text)}</span></button>`;}).join("")}</div><div class="board-row"><div><small>選択した証拠</small><strong>${w.selected.size}枚</strong></div><span aria-hidden="true">→</span><div><small>結論</small><strong>${w.answer?"選択済み":"未選択"}</strong></div></div><p class="academy-feedback" role="status">${esc(s.message)}</p>${w.passed?`<div class="result ok">${esc(st.explanation)}</div>${btn("field-next",s.index===s.steps.length-1?"捜査報告を完成":"次の捜査へ",'data-id="next"',"btn-submit")}`:btn("field-submit","推理を提出",`${!w.selected.size||!w.answer?"disabled":""} data-id="submit"`,"btn-submit")}</section>${previous(s)}<p class="choice-help">途中の発見・選択・鑑定はこのブラウザに保存。終了までに必要な観察記録をすべて確認しよう。</p>`);}
- return {list,view,discovery,evidence,previous};
+ return {list,integratedList,view,discovery,evidence,previous};
 })();
 
 (function app(UNITS,PACKS){
@@ -1974,12 +3074,13 @@ const FieldViews=(function makeViews(){
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
+    else if(mode==="integrated-list")panel.innerHTML=FieldViews.integratedList(storage,state.grade);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","field","lesson-pack"].includes(next))return;
+    if(!["missions","labs","mission","lab","equipment","records","teacher","settings","collection","collection-detail","collection-compare","simulations","simulation","field-list","integrated-list","field","lesson-pack"].includes(next))return;
     Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
