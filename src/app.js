@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),navPref=ProgressStore.loadNav(storage,catalog.grades);let navGrade=navPref.grade||catalog.get(progress.lastCase)?.grade||null;const state=Investigation.create(navGrade||(catalog.grades.includes(5)?5:catalog.grades[0]));
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null,aptitudeLevel="all",mockState=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,printKind="",printModel=null,activeLessonPack=null,fieldGrade="all",equipmentState=null,aptitudeState=null,aptitudeLevel="all",mockState=null,simulationGrade="all",aptitudeGrade="all",mockGrade="all",gradeCollection=false,gradeField=false;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -28,13 +28,13 @@
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="collection-compare")collectionCompare();
-    else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
+    else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage,simulationGrade);
     else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage,fieldGrade);
     else if(mode==="integrated-list")panel.innerHTML=FieldViews.integratedList(storage,state.grade);
-    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage,aptitudeLevel);
+    else if(mode==="aptitude-list")panel.innerHTML=AptitudeViews.list(storage,aptitudeLevel,aptitudeGrade);
     else if(mode==="aptitude"&&aptitudeState)panel.innerHTML=AptitudeViews.view(aptitudeState);
-    else if(mode==="mock-list")panel.innerHTML=MockViews.list(storage);
+    else if(mode==="mock-list")panel.innerHTML=MockViews.list(storage,mockGrade);
     else if(mode==="mock"&&mockState)panel.innerHTML=MockViews.view(mockState);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
@@ -48,7 +48,7 @@
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
 
   function renderSidebar(){el("sidebar").innerHTML=Views.sidebar(UNITS,state,progress);}
-  function renderLearning(){el("learningNavigator").innerHTML=Views.gradeNavigator(PACKS,UNITS,navGrade);el("gradeRecommendation").innerHTML=Views.recommendation(catalog,state.grade,progress);el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);el("standardTitle").textContent=Views.gradeLabel(state.grade)+"｜学ぶ単元を選ぼう";}
+  function renderLearning(){el("learningNavigator").innerHTML=Views.gradeNavigator(PACKS,UNITS,navGrade);el("gradePathway").innerHTML=Views.gradePathway(catalog,navGrade,progress,storage);el("gradePathway").hidden=!catalog.grades.includes(navGrade);el("gradeRecommendation").innerHTML=Views.recommendation(catalog,state.grade,progress);el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);el("standardTitle").textContent=Views.gradeLabel(state.grade)+"｜学ぶ単元を選ぼう";}
   function renderGrade(){const markup=Views.gradeTabs(PACKS,state.grade);el("gradeTabs").innerHTML=markup;const local=el("standardGradeTabs");if(local)local.innerHTML=markup;}
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
@@ -116,11 +116,37 @@
     const btn=e.target.closest("button[data-action]");
     if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
-    if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
+    if(a==="nav-grade"){const g=Number(d.grade);if(!catalog.grades.includes(g))return;selectGrade(g,true);el("gradePathTitle").focus({preventScroll:true});el("gradePathTitle").scrollIntoView({block:"start"});return;}
     if(a==="nav-free"){el("hqEntryTitle")?.scrollIntoView?.({block:"start"});el("hqEntryTitle")?.focus?.({preventScroll:true});return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
-    if(a==="mode"){openMode(d.mode);return;}
+    if(a==="grade-path"){
+      const g=Number(d.grade);if(mode!=="home"||g!==navGrade||!catalog.grades.includes(g))return;
+      if(d.id==="units"){openMode("standard");return;}
+      if(d.id==="fields"&&Field.listIds(String(g)).length){fieldGrade=String(g);gradeField=true;openMode("field-list");return;}
+      if(d.id==="integrated"&&Field.integratedFor(g)){openMode("integrated-list");return;}
+      if(d.id==="simulations"&&Simulations.definitions.some(m=>Simulations.unitsFor(m.id).some(u=>u.startsWith("g"+g+"_")))){simulationGrade=String(g);openMode("simulations");return;}
+      if(d.id==="collection"){collectionFilter={...defaultFilter(),grade:String(g)};gradeCollection=true;openMode("collection");return;}
+      if(d.id==="aptitude"&&Aptitude.lessons.some(q=>q.grade===g)){aptitudeGrade=String(g);aptitudeLevel="all";openMode("aptitude-list");return;}
+      if(d.id==="mock"&&MockTest.sets.some(q=>q.grade===g)){mockGrade=String(g);openMode("mock-list");return;}
+      return;
+    }
+    if(a==="grade-scope-all"){
+      if(mode==="simulations")simulationGrade="all";else if(mode==="aptitude-list")aptitudeGrade="all";else if(mode==="mock-list")mockGrade="all";else return;
+      renderMode(true);return;
+    }
+    if(a==="mode"){
+      if(mode==="home"){
+        if(d.mode==="simulations")simulationGrade="all";
+        if(d.mode==="aptitude-list")aptitudeGrade="all";
+        if(d.mode==="mock-list")mockGrade="all";
+        if(d.mode==="collection"&&gradeCollection){collectionFilter={...collectionFilter,grade:"all"};gradeCollection=false;}
+        if(d.mode==="field-list"&&gradeField){fieldGrade="all";gradeField=false;}
+      }
+      if(mode==="aptitude-list"&&d.mode==="mock-list")mockGrade=aptitudeGrade;
+      if(mode==="mock-list"&&d.mode==="aptitude-list")aptitudeGrade=mockGrade;
+      openMode(d.mode);return;
+    }
     if(a==="mock-open"){const next=MockTest.load(storage,d.id);if(next){mockState=next;openMode("mock");}return;}
     if(mode==="mock"&&mockState&&["mock-go","mock-choice","mock-submit-ask","mock-submit-confirm","mock-reset-ask","mock-reset-confirm","mock-cancel","mock-rubric"].includes(a)){
       const s=mockState;let ok=false,write=false,focus=false;
