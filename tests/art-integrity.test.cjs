@@ -5,7 +5,7 @@ test("every registered image exists, has correct hashes and dimensions, and is c
  const result=audit(root);
  assert.ok(result.field>=11);
  assert.ok(result.collection>=4);
- assert.equal(result.total,result.field+result.collection);
+ assert.equal(result.total,result.field+result.collection+result.atlas);
 });
 test("reject altered bytes, mismatched dimensions, and unversioned paths",()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,"field-art-manifest.json"),"utf8")),id="field-magnet",a=manifest[id];

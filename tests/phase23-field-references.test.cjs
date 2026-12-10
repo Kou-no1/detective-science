@@ -8,7 +8,7 @@ test("related field references preserve the 77-card archive and existing artwork
  const refs={"knowledge-g3_01":"field-magnet","knowledge-g5_02":"field-seed","knowledge-g4_01":"field-air-water","knowledge-g7_06":"field-lens","knowledge-g8_01":"field-current","knowledge-g9_05":"field-buoyancy","knowledge-g6_10":"mission-liquid","knowledge-g6_04":"mission-pond","knowledge-g5_06":"mission-river","knowledge-g6_06":"mission-fossil","knowledge-g6_05":"mission-moon"};
  assert.equal(stats.total,77);assert.equal(F.allIds.length,11);
  assert.equal(A.validate(C.cards).length,0);
- const coverage=A.coverage(C.cards);
+ const coverage=A.legacyCoverage(C.cards);
  const expanded=Object.hasOwn(A.assets,"tool-lab-lever");assert.equal(coverage.illustrated,expanded?29:23);assert.equal(coverage.fieldReferences,9);assert.equal(coverage.references,expanded?16:14);
  for(const [id,ref] of Object.entries(refs)){
   const card=stats.items.find(x=>x.id===id),a=A.get(id);

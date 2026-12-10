@@ -1,0 +1,1417 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "status": "planned",
+  "notes": [
+    "54カード・162点の制作計画。未制作・未登録。",
+    "独自のGPT Images原版を保存し、生成ID・WebP・ハッシュ・レビューを別管理する。",
+    "画像に文字・数値・定量的な図表を焼き付けない。正確な形態・位置・比較条件・安全性は別途レビュー。",
+    "未登録の既存器具4点は元パック入手後に重複を調整。"
+  ],
+  "cards": [
+    {
+      "cardId": "knowledge-g3_02",
+      "title": "光の道すじとかげ",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "同じ空気中で光はおおむね直進する。物が光をさえぎると反対側にかげができる。",
+      "reviewFocus": "光源の向きとかげの向きを比べる。太陽を直接見ない。",
+      "assets": [
+        {
+          "id": "g3-02-overview",
+          "kind": "overview",
+          "brief": "安全なLED光源・不透明な立体・白いスクリーン"
+        },
+        {
+          "id": "g3-02-detail",
+          "kind": "detail",
+          "brief": "立体の輪郭と影の境界"
+        },
+        {
+          "id": "g3-02-study",
+          "kind": "alternate",
+          "brief": "光源位置が異なる比較場面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_03",
+      "title": "音を生むふるえ",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "音は物のふるえが空気などを通して伝わる現象。同じ物ではふるえの大きさと音の大きさに関係がある。",
+      "reviewFocus": "音を出す前後のゴムひもを観察する。耳の近くで大きな音を出さない。",
+      "assets": [
+        {
+          "id": "g3-03-overview",
+          "kind": "overview",
+          "brief": "張ったゴムひもと共鳴箱"
+        },
+        {
+          "id": "g3-03-detail",
+          "kind": "detail",
+          "brief": "ゴムひもと固定端"
+        },
+        {
+          "id": "g3-03-study",
+          "kind": "alternate",
+          "brief": "音さを別資料として観察"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_04",
+      "title": "風とゴムの力",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "風には物を動かす働きがあり、のばしたゴムには元に戻ろうとする働きがある。",
+      "reviewFocus": "同じ模型車と床で、調べる条件を一つだけ変える。",
+      "assets": [
+        {
+          "id": "g3-04-overview",
+          "kind": "overview",
+          "brief": "風で動く模型車とゴム動力車"
+        },
+        {
+          "id": "g3-04-detail",
+          "kind": "detail",
+          "brief": "帆とゴムの固定部分"
+        },
+        {
+          "id": "g3-04-study",
+          "kind": "alternate",
+          "brief": "形の異なる帆の比較"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_05",
+      "title": "こん虫の体と成長",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "成虫の体は頭・むね・はらに分かれ、むねに6本のあしがある。成長にはさなぎになる種類とならない種類がいる。",
+      "reviewFocus": "チョウとバッタの体や成長記録を比べる。生き物を傷つけない。",
+      "assets": [
+        {
+          "id": "g3-05-overview",
+          "kind": "overview",
+          "brief": "チョウ・バッタ成虫の全身"
+        },
+        {
+          "id": "g3-05-detail",
+          "kind": "detail",
+          "brief": "胸の3対の脚・触角・翅"
+        },
+        {
+          "id": "g3-05-study",
+          "kind": "alternate",
+          "brief": "成長段階を区別する別資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_06",
+      "title": "植物の育ち方",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "ホウセンカなどは種から芽を出し、根・くき・葉をもつ。花がさいた後、実や次の種ができる。",
+      "reviewFocus": "同じ株の長さや葉の数を日を変えて記録する。",
+      "assets": [
+        {
+          "id": "g3-06-overview",
+          "kind": "overview",
+          "brief": "ホウセンカの根・茎・葉・花・果実の標本"
+        },
+        {
+          "id": "g3-06-detail",
+          "kind": "detail",
+          "brief": "根と茎のつながり"
+        },
+        {
+          "id": "g3-06-study",
+          "kind": "alternate",
+          "brief": "花と実・種の細部"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_07",
+      "title": "生き物とすみか",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "生き物は食べ物、水、光、温度など周囲の環境と関わっている。",
+      "reviewFocus": "花だんや落ち葉の周りを同じ時間・広さで観察する。一度の結果で断定しない。",
+      "assets": [
+        {
+          "id": "g3-07-overview",
+          "kind": "overview",
+          "brief": "花壇と落ち葉の生息環境"
+        },
+        {
+          "id": "g3-07-detail",
+          "kind": "detail",
+          "brief": "落ち葉周辺の生き物"
+        },
+        {
+          "id": "g3-07-study",
+          "kind": "alternate",
+          "brief": "日なたと日かげの環境比較"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_09",
+      "title": "電気の通り道",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "回路がつながると電流が流れ、豆電球が点く。鉄などは電気を通す。",
+      "reviewFocus": "先生と教材用回路を使う。乾電池の両端を直接つながない。",
+      "assets": [
+        {
+          "id": "g3-09-overview",
+          "kind": "overview",
+          "brief": "乾電池・豆電球・教材用導線の回路"
+        },
+        {
+          "id": "g3-09-detail",
+          "kind": "detail",
+          "brief": "豆電球とソケットの接点"
+        },
+        {
+          "id": "g3-09-study",
+          "kind": "alternate",
+          "brief": "導通を比べる材質見本"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g3_10",
+      "title": "日なたと日かげ",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "日光が地面を温める。日なたと日かげでは温度や湿り気に違いが生じることがある。",
+      "reviewFocus": "同じ時刻、同じ種類の地面で温度を比べる。太陽を直接見ない。",
+      "assets": [
+        {
+          "id": "g3-10-overview",
+          "kind": "overview",
+          "brief": "同じ地面の日なたと日かげ"
+        },
+        {
+          "id": "g3-10-detail",
+          "kind": "detail",
+          "brief": "地面と影の境界"
+        },
+        {
+          "id": "g3-10-study",
+          "kind": "alternate",
+          "brief": "温度計の設置場所"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_02",
+      "title": "温度と体積",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "多くの物質は温度によって体積が変わる。外圧がほぼ一定なら空気を温めると膨張する。水には温度範囲による例外もある。",
+      "reviewFocus": "先生の実験記録で温める前後を比べる。硬い密閉容器を加熱しない。",
+      "assets": [
+        {
+          "id": "g4-02-overview",
+          "kind": "overview",
+          "brief": "温度変化を観察する教材装置"
+        },
+        {
+          "id": "g4-02-detail",
+          "kind": "detail",
+          "brief": "目盛りのない観察部"
+        },
+        {
+          "id": "g4-02-study",
+          "kind": "alternate",
+          "brief": "温度の異なる場面の比較"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_03",
+      "title": "電流とモーター",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "教材用の直流モーターでは電池の向きを逆にすると電流と回転の向きが変わる。",
+      "reviewFocus": "先生と規格に合った器具で比較する。電池の両端を直接つながない。",
+      "assets": [
+        {
+          "id": "g4-03-overview",
+          "kind": "overview",
+          "brief": "教材用直流モーターとプロペラ"
+        },
+        {
+          "id": "g4-03-detail",
+          "kind": "detail",
+          "brief": "モーター軸・端子"
+        },
+        {
+          "id": "g4-03-study",
+          "kind": "cutaway",
+          "brief": "磁石とコイルの参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_04",
+      "title": "水の三つのすがた",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "水は固体（氷）、液体、気体（水蒸気）に状態変化する。湯気は水蒸気が冷えてできた小さな水滴。",
+      "reviewFocus": "冷たい容器の外の水滴を観察し、空気中の水蒸気との関係を考える。",
+      "assets": [
+        {
+          "id": "g4-04-overview",
+          "kind": "overview",
+          "brief": "氷・水・結露した冷たい容器"
+        },
+        {
+          "id": "g4-04-detail",
+          "kind": "detail",
+          "brief": "氷と水滴の表面"
+        },
+        {
+          "id": "g4-04-study",
+          "kind": "alternate",
+          "brief": "湯気の水滴と水蒸気を区別する資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_05",
+      "title": "骨・関節・筋肉",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "骨は体を支え、関節は骨どうしをつなぐ。筋肉が縮んで骨を引くことなどにより体が動く。",
+      "reviewFocus": "腕の模型や自然な曲げ伸ばしを観察する。無理に関節を動かさない。",
+      "assets": [
+        {
+          "id": "g4-05-overview",
+          "kind": "overview",
+          "brief": "上腕と前腕の骨格模型"
+        },
+        {
+          "id": "g4-05-detail",
+          "kind": "detail",
+          "brief": "ひじ関節の骨のつながり"
+        },
+        {
+          "id": "g4-05-study",
+          "kind": "cutaway",
+          "brief": "上腕の筋肉と腱の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_06",
+      "title": "季節と生き物",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "植物の成長や動物の活動は季節や気温によって変化する。冬を越す姿は種類によって異なる。",
+      "reviewFocus": "同じ植物や場所を季節ごとに観察し、気温と一緒に記録する。",
+      "assets": [
+        {
+          "id": "g4-06-overview",
+          "kind": "overview",
+          "brief": "同じ樹木の四季の姿"
+        },
+        {
+          "id": "g4-06-detail",
+          "kind": "detail",
+          "brief": "冬芽と春の芽"
+        },
+        {
+          "id": "g4-06-study",
+          "kind": "alternate",
+          "brief": "季節ごとの昆虫の姿"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_07",
+      "title": "雨水の行方",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "雨水は地面の傾きに沿って低い場所へ集まり、一部はしみ込む。土の粒やすき間などでしみ込みやすさが変わる。",
+      "reviewFocus": "安全な場所で高低と土を観察する。増水した川や水路に近づかない。",
+      "assets": [
+        {
+          "id": "g4-07-overview",
+          "kind": "overview",
+          "brief": "校庭の地形模型と水の集まる場所"
+        },
+        {
+          "id": "g4-07-detail",
+          "kind": "detail",
+          "brief": "砂・土の粒とすき間"
+        },
+        {
+          "id": "g4-07-study",
+          "kind": "cutaway",
+          "brief": "水がしみ込む土の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_08",
+      "title": "一日の気温",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "気温は空気の温度で、時刻や天気によって変化する。晴れた日には昼過ぎに高くなることが多い。",
+      "reviewFocus": "直射日光を避け風通しのよい場所で、同じ高さ・方法で記録する。",
+      "assets": [
+        {
+          "id": "g4-08-overview",
+          "kind": "overview",
+          "brief": "日陰で風通しを確保した観察場所"
+        },
+        {
+          "id": "g4-08-detail",
+          "kind": "detail",
+          "brief": "温度計の設置部"
+        },
+        {
+          "id": "g4-08-study",
+          "kind": "alternate",
+          "brief": "時刻の異なる同じ場所"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_09",
+      "title": "月と星の観察",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "月や星の見える位置は時間とともに変わる。星には見かけの色や明るさの違いがある。星座の並びは短時間ではほぼ同じ。",
+      "reviewFocus": "同じ場所から時刻と方角を記録する。夜は大人と安全に観察する。",
+      "assets": [
+        {
+          "id": "g4-09-overview",
+          "kind": "overview",
+          "brief": "月と星が見える夜空"
+        },
+        {
+          "id": "g4-09-detail",
+          "kind": "detail",
+          "brief": "月の表面の参考像"
+        },
+        {
+          "id": "g4-09-study",
+          "kind": "alternate",
+          "brief": "方位と時刻を記録する道具"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g4_10",
+      "title": "熱の伝わり方",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "金属では熱が高温の部分から低温の部分へ伝わる。水や空気では温度差による流れが熱を運ぶこともある。",
+      "reviewFocus": "先生の観察記録で温まった順番や水・空気の動きを比べる。熱い器具に触れない。",
+      "assets": [
+        {
+          "id": "g4-10-overview",
+          "kind": "overview",
+          "brief": "金属棒・水・空気の熱の移動の観察資料"
+        },
+        {
+          "id": "g4-10-detail",
+          "kind": "detail",
+          "brief": "金属棒の部分観察"
+        },
+        {
+          "id": "g4-10-study",
+          "kind": "cutaway",
+          "brief": "水や空気の流れを考える容器の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_01",
+      "title": "雲の動きと天気",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "雲の量や種類、動きは天気を予想する手がかり。日本付近では雲が西から東に移動することが多いが例外もある。",
+      "reviewFocus": "時刻の異なる気象衛星画像を比較する。雲量だけで雨を断定しない。",
+      "assets": [
+        {
+          "id": "g5-01-overview",
+          "kind": "overview",
+          "brief": "複数種の雲が見られる風景"
+        },
+        {
+          "id": "g5-01-detail",
+          "kind": "detail",
+          "brief": "積雲と層状雲の細部"
+        },
+        {
+          "id": "g5-01-study",
+          "kind": "alternate",
+          "brief": "時刻の異なる気象観測場面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_03",
+      "title": "メダカの卵",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "メダカは受精卵の中で体のつくりが発達し、やがてふ化する。発達の速さは温度などで変わる。",
+      "reviewFocus": "先生と顕微鏡などで観察し、日ごとの変化を記録する。",
+      "assets": [
+        {
+          "id": "g5-03-overview",
+          "kind": "overview",
+          "brief": "受精したメダカの卵の観察イメージ"
+        },
+        {
+          "id": "g5-03-detail",
+          "kind": "detail",
+          "brief": "卵膜・胚・目の拡大"
+        },
+        {
+          "id": "g5-03-study",
+          "kind": "alternate",
+          "brief": "発達した卵とふ化直後のメダカ"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_04",
+      "title": "花粉と実・種",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "被子植物の花粉がめしべの柱頭につくことを受粉という。受精などを経て種子や果実ができる。花のつくりは種類によって異なる。",
+      "reviewFocus": "花の各部分と受粉後の変化を観察する。",
+      "assets": [
+        {
+          "id": "g5-04-overview",
+          "kind": "overview",
+          "brief": "ユリの花の全体"
+        },
+        {
+          "id": "g5-04-detail",
+          "kind": "detail",
+          "brief": "花粉・めしべの柱頭"
+        },
+        {
+          "id": "g5-04-study",
+          "kind": "cutaway",
+          "brief": "子房と胚珠の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_05",
+      "title": "台風と防災",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "台風は強い風や大雨などをもたらす。進路や周囲の条件によって影響が異なる。",
+      "reviewFocus": "進路予報・雨量・自治体の避難情報を確認する。危険な場所へ行かない。",
+      "assets": [
+        {
+          "id": "g5-05-overview",
+          "kind": "overview",
+          "brief": "台風接近時の安全な観測資料室"
+        },
+        {
+          "id": "g5-05-detail",
+          "kind": "detail",
+          "brief": "雨雲・海上の風景"
+        },
+        {
+          "id": "g5-05-study",
+          "kind": "alternate",
+          "brief": "防災情報を確認する室内"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_08",
+      "title": "人の生命の誕生",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "受精卵は母体内で発達する。胎盤を介して酸素や養分などがやりとりされ、へその緒は胎児と胎盤をつなぐ。",
+      "reviewFocus": "模型や資料で発達の様子と胎盤・へその緒の働きを調べる。",
+      "assets": [
+        {
+          "id": "g5-08-overview",
+          "kind": "overview",
+          "brief": "子宮・胎児・胎盤の教育用模型"
+        },
+        {
+          "id": "g5-08-detail",
+          "kind": "detail",
+          "brief": "胎盤とへその緒のつながり"
+        },
+        {
+          "id": "g5-08-study",
+          "kind": "cutaway",
+          "brief": "子宮内の発達の医学模型断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g5_09",
+      "title": "電磁石の働き",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "コイルに電流を流すと磁界が生じる。鉄心、電流の大きさ、巻き数などが電磁石の強さに関係する。",
+      "reviewFocus": "先生の指示のもとで規格に合う器具を使い、条件を一つ変えて比べる。発熱に注意。",
+      "assets": [
+        {
+          "id": "g5-09-overview",
+          "kind": "overview",
+          "brief": "教材用電磁石・コイルと鉄心"
+        },
+        {
+          "id": "g5-09-detail",
+          "kind": "detail",
+          "brief": "コイルの巻きと鉄心"
+        },
+        {
+          "id": "g5-09-study",
+          "kind": "alternate",
+          "brief": "鉄心の有無で比べる器具"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_01",
+      "title": "燃焼と酸素",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "物が燃えるとき酸素が使われることが多い。例えばろうそくが燃えると二酸化炭素や水が生じる。",
+      "reviewFocus": "先生が行う燃焼実験の前後の記録を比べる。火を自分だけで扱わない。",
+      "assets": [
+        {
+          "id": "g6-01-overview",
+          "kind": "overview",
+          "brief": "先生が管理するろうそく燃焼観察装置"
+        },
+        {
+          "id": "g6-01-detail",
+          "kind": "detail",
+          "brief": "炎と芯の形"
+        },
+        {
+          "id": "g6-01-study",
+          "kind": "alternate",
+          "brief": "燃焼前後を比較する観察容器"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_02",
+      "title": "消化・呼吸・血液",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "食べ物は消化・吸収され、呼吸で取り入れた酸素などとともに血液の流れで体の各部へ運ばれる。",
+      "reviewFocus": "人体模型などで臓器どうしのつながりを考える。",
+      "assets": [
+        {
+          "id": "g6-02-overview",
+          "kind": "overview",
+          "brief": "人体の消化・呼吸・循環器の教育用模型"
+        },
+        {
+          "id": "g6-02-detail",
+          "kind": "detail",
+          "brief": "肺と心臓の位置関係"
+        },
+        {
+          "id": "g6-02-study",
+          "kind": "cutaway",
+          "brief": "小腸のひだと絨毛の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_03",
+      "title": "植物の水と光",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "根から吸収した水は茎などを通って運ばれる。葉などから水蒸気が出る蒸散や、光を利用して糖などを作る光合成が行われる。",
+      "reviewFocus": "水の移動や日光の条件を変えた実験記録を比較する。",
+      "assets": [
+        {
+          "id": "g6-03-overview",
+          "kind": "overview",
+          "brief": "根・茎・葉が見える植物標本"
+        },
+        {
+          "id": "g6-03-detail",
+          "kind": "detail",
+          "brief": "根毛と葉の表面"
+        },
+        {
+          "id": "g6-03-study",
+          "kind": "cutaway",
+          "brief": "茎の維管束の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_07",
+      "title": "変わり続ける大地",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "地震や火山活動などは地表を変化させる。断層のずれ、隆起・沈降、火山による堆積などがある。",
+      "reviewFocus": "過去の地形記録や公的な観測資料を比較する。危険な場所へ近づかない。",
+      "assets": [
+        {
+          "id": "g6-07-overview",
+          "kind": "overview",
+          "brief": "火山地形と断層露頭の観察資料"
+        },
+        {
+          "id": "g6-07-detail",
+          "kind": "detail",
+          "brief": "岩盤のずれの特徴"
+        },
+        {
+          "id": "g6-07-study",
+          "kind": "alternate",
+          "brief": "隆起や沈降を扱う地形模型"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_08",
+      "title": "てこのつり合い",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "水平な理想的なてこでは左右の力と支点からの垂直距離の積が等しいとつり合う。",
+      "reviewFocus": "先生と安全な実験器でおもりの位置と重さを比べる。指はさみ・落下に注意。",
+      "assets": [
+        {
+          "id": "g6-08-overview",
+          "kind": "overview",
+          "brief": "てこの実験器と教材用おもり"
+        },
+        {
+          "id": "g6-08-detail",
+          "kind": "detail",
+          "brief": "支点と棒の穴"
+        },
+        {
+          "id": "g6-08-study",
+          "kind": "alternate",
+          "brief": "作用点・力点の別視点"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g6_09",
+      "title": "電気をつくる・使う",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "運動や光などを電気エネルギーに変換できる。電気は光、音、熱、運動などへ変換して利用される。",
+      "reviewFocus": "教材用機器の働きを同じ条件で比較する。家庭用コンセントを実験に使わない。",
+      "assets": [
+        {
+          "id": "g6-09-overview",
+          "kind": "overview",
+          "brief": "手回し発電機と教材用LED・モーター"
+        },
+        {
+          "id": "g6-09-detail",
+          "kind": "detail",
+          "brief": "発電機の軸とコイル"
+        },
+        {
+          "id": "g6-09-study",
+          "kind": "cutaway",
+          "brief": "発電機内部の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "tool-lab-lever",
+      "title": "てこ実験器",
+      "category": "physics",
+      "priority": "器具パックとの重複確認",
+      "status": "planned",
+      "learningGoal": "支点の両側のおもりで力と距離の関係を調べる。",
+      "reviewFocus": "軽い教材用のおもりで落下や指はさみに注意。",
+      "assets": [
+        {
+          "id": "tool-lab-lever-overview",
+          "kind": "overview",
+          "brief": "学校用てこ実験器"
+        },
+        {
+          "id": "tool-lab-lever-detail",
+          "kind": "detail",
+          "brief": "支点とおもり"
+        },
+        {
+          "id": "tool-lab-lever-study",
+          "kind": "alternate",
+          "brief": "棒の穴と力点の別視点"
+        }
+      ]
+    },
+    {
+      "cardId": "tool-lab-magnet",
+      "title": "教材用じしゃく",
+      "category": "physics",
+      "priority": "器具パックとの重複確認",
+      "status": "planned",
+      "learningGoal": "鉄などへの引きつけや、極どうしの関係を観察する。",
+      "reviewFocus": "小さな教材用磁石を使い、口に入れない。",
+      "assets": [
+        {
+          "id": "tool-lab-magnet-overview",
+          "kind": "overview",
+          "brief": "棒磁石・U字形磁石の教材"
+        },
+        {
+          "id": "tool-lab-magnet-detail",
+          "kind": "detail",
+          "brief": "端部と材質試料"
+        },
+        {
+          "id": "tool-lab-magnet-study",
+          "kind": "alternate",
+          "brief": "極の表示を確認する別視点"
+        }
+      ]
+    },
+    {
+      "cardId": "tool-lab-sound",
+      "title": "音の観察器具",
+      "category": "physics",
+      "priority": "器具パックとの重複確認",
+      "status": "planned",
+      "learningGoal": "ゴムひもや膜などのふるえと音との関係を調べる。",
+      "reviewFocus": "耳の近くで鳴らさず、大きな音を出さない。",
+      "assets": [
+        {
+          "id": "tool-lab-sound-overview",
+          "kind": "overview",
+          "brief": "音さと振動を観察する器具"
+        },
+        {
+          "id": "tool-lab-sound-detail",
+          "kind": "detail",
+          "brief": "音さの脚と振動部分"
+        },
+        {
+          "id": "tool-lab-sound-study",
+          "kind": "alternate",
+          "brief": "張ったゴムひもの器具"
+        }
+      ]
+    },
+    {
+      "cardId": "tool-lab-air",
+      "title": "空気と水の実験器",
+      "category": "matter",
+      "priority": "器具パックとの重複確認",
+      "status": "planned",
+      "learningGoal": "閉じ込めた空気や水の体積の変化を比べる専用教材。",
+      "reviewFocus": "先生の器具を使う。密閉容器を無理に押したり加熱したりしない。",
+      "assets": [
+        {
+          "id": "tool-lab-air-overview",
+          "kind": "overview",
+          "brief": "針のない教材用注射器型実験器"
+        },
+        {
+          "id": "tool-lab-air-detail",
+          "kind": "detail",
+          "brief": "押し子・筒・密閉部"
+        },
+        {
+          "id": "tool-lab-air-study",
+          "kind": "alternate",
+          "brief": "空気と水を比較する別資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_01",
+      "title": "反射・屈折・音",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "平面鏡の反射では入射角と反射角が等しい。光は物質の境界で屈折することがあり、音の高さは振動数に関係する。",
+      "reviewFocus": "反射の角度や音の振動の記録を比較する。レーザーや強い光を目に向けない。",
+      "assets": [
+        {
+          "id": "g7-01-overview",
+          "kind": "overview",
+          "brief": "平面鏡・透明ブロック・音の観察器具"
+        },
+        {
+          "id": "g7-01-detail",
+          "kind": "detail",
+          "brief": "鏡と透明ブロックの境界"
+        },
+        {
+          "id": "g7-01-study",
+          "kind": "alternate",
+          "brief": "音さの別視点"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_02",
+      "title": "物質を見分ける",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "密度は質量を体積で割った値。純物質の状態変化には物質ごとの特徴があり、溶液の濃度は質量割合などで表せる。",
+      "reviewFocus": "測定値と単位をそろえて比べる。正体不明の物質を触ったり混ぜたりしない。",
+      "assets": [
+        {
+          "id": "g7-02-overview",
+          "kind": "overview",
+          "brief": "電子てんびんと物質試料"
+        },
+        {
+          "id": "g7-02-detail",
+          "kind": "detail",
+          "brief": "密度を比較する試料の表面"
+        },
+        {
+          "id": "g7-02-study",
+          "kind": "alternate",
+          "brief": "メスシリンダーの器具像"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_03",
+      "title": "生物の特徴を分類する",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "生物は観察できる複数の特徴を用いて分類する。種子植物や脊椎動物などは共通するつくりから考えられる。",
+      "reviewFocus": "生物を傷つけず写真や標本の特徴を比較する。",
+      "assets": [
+        {
+          "id": "g7-03-overview",
+          "kind": "overview",
+          "brief": "植物・動物の分類用標本"
+        },
+        {
+          "id": "g7-03-detail",
+          "kind": "detail",
+          "brief": "分類に使う葉・体の特徴"
+        },
+        {
+          "id": "g7-03-study",
+          "kind": "alternate",
+          "brief": "脊椎動物の骨格比較"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_04",
+      "title": "地層と地震の記録",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "地層の重なりや化石、火山岩のつくりは大地の歴史を示す。地震の揺れは地震波として伝わる。",
+      "reviewFocus": "安全な標本や公的な記録を読む。危険な崖や火山には近づかない。",
+      "assets": [
+        {
+          "id": "g7-04-overview",
+          "kind": "overview",
+          "brief": "地層・火山岩・地震観測の資料室"
+        },
+        {
+          "id": "g7-04-detail",
+          "kind": "detail",
+          "brief": "火山岩の粒と結晶"
+        },
+        {
+          "id": "g7-04-study",
+          "kind": "alternate",
+          "brief": "地震計の参考構造"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_02",
+      "title": "原子の組み替えと質量",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "化学変化では原子の結びつきが変わる。外への物質の出入りがなければ全体の質量は保存される。",
+      "reviewFocus": "専門家による観察記録や粒子モデルを比較する。薬品を自分で混ぜない。",
+      "assets": [
+        {
+          "id": "g8-02-overview",
+          "kind": "overview",
+          "brief": "化学変化の前後を考える教育用分子模型"
+        },
+        {
+          "id": "g8-02-detail",
+          "kind": "detail",
+          "brief": "模型の結合の違い"
+        },
+        {
+          "id": "g8-02-study",
+          "kind": "alternate",
+          "brief": "質量比較の観察器具"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_03",
+      "title": "細胞と体内の運搬",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "多細胞生物の体は細胞から成り、組織や器官をつくる。呼吸・消化・循環などが関わって生命活動を支える。",
+      "reviewFocus": "顕微鏡観察記録や人体模型から器官の関係を考える。",
+      "assets": [
+        {
+          "id": "g8-03-overview",
+          "kind": "overview",
+          "brief": "多細胞生物の組織の教育用模型"
+        },
+        {
+          "id": "g8-03-detail",
+          "kind": "detail",
+          "brief": "細胞と組織のつながり"
+        },
+        {
+          "id": "g8-03-study",
+          "kind": "cutaway",
+          "brief": "毛細血管周辺の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_04",
+      "title": "気象観測と雲",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "気温、湿度、気圧、風などの観測値を関連づけて気象の変化を考える。空気が冷えて飽和すると水蒸気が凝結することがある。",
+      "reviewFocus": "気象記録や公的な情報を比較する。荒天時に野外へ行かない。",
+      "assets": [
+        {
+          "id": "g8-04-overview",
+          "kind": "overview",
+          "brief": "気象観測器具を備えた観測所"
+        },
+        {
+          "id": "g8-04-detail",
+          "kind": "detail",
+          "brief": "気温・湿度観察用器具"
+        },
+        {
+          "id": "g8-04-study",
+          "kind": "alternate",
+          "brief": "雲粒の生じ方の参考素材"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_01",
+      "title": "運動の記録と仕事",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "速さは移動距離を時間で割った値。仕事は力と力の向きへの移動距離の積で表す。エネルギーは形を変えて移る。",
+      "reviewFocus": "運動の時間・距離や力の記録を比較する。",
+      "assets": [
+        {
+          "id": "g9-01-overview",
+          "kind": "overview",
+          "brief": "台車の運動を観察する安全な実験台"
+        },
+        {
+          "id": "g9-01-detail",
+          "kind": "detail",
+          "brief": "車輪と斜面の接点"
+        },
+        {
+          "id": "g9-01-study",
+          "kind": "alternate",
+          "brief": "力を加える器具の別資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_02",
+      "title": "イオンと水溶液",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "水溶液には電荷をもつイオンが存在する場合がある。酸性・アルカリ性は水素イオンや水酸化物イオンに関係し、中和では水ができる。",
+      "reviewFocus": "実験は先生が用意した記録で考える。正体不明の薬品を混ぜない。",
+      "assets": [
+        {
+          "id": "g9-02-overview",
+          "kind": "overview",
+          "brief": "イオンの概念を学ぶ教育用分子模型"
+        },
+        {
+          "id": "g9-02-detail",
+          "kind": "detail",
+          "brief": "水分子とイオンの参考模型"
+        },
+        {
+          "id": "g9-02-study",
+          "kind": "alternate",
+          "brief": "水溶液の教師用観察器具"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_03",
+      "title": "遺伝子と形質",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "生物は生殖によって次の世代を生じる。遺伝子は形質に関わり、有性生殖では両親由来の遺伝情報が組み合わさる。",
+      "reviewFocus": "単純な遺伝モデルや観察記録を用いて考える。人の特徴を安易に単一遺伝子で断定しない。",
+      "assets": [
+        {
+          "id": "g9-03-overview",
+          "kind": "overview",
+          "brief": "植物の世代と形質を観察する標本"
+        },
+        {
+          "id": "g9-03-detail",
+          "kind": "detail",
+          "brief": "染色体とDNAの教育用模型"
+        },
+        {
+          "id": "g9-03-study",
+          "kind": "alternate",
+          "brief": "形質の異なる植物"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_04",
+      "title": "地球と太陽系の運動",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "地球の自転で天体の日周運動が見られる。地球の公転や地軸の傾きにより季節や星の見え方が変化する。",
+      "reviewFocus": "模型や天体の観測記録を使う。太陽を直接見ない。",
+      "assets": [
+        {
+          "id": "g9-04-overview",
+          "kind": "overview",
+          "brief": "太陽・地球・惑星の教育用模型"
+        },
+        {
+          "id": "g9-04-detail",
+          "kind": "detail",
+          "brief": "地軸と自転を考える模型"
+        },
+        {
+          "id": "g9-04-study",
+          "kind": "alternate",
+          "brief": "公転・季節を考える別資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_05",
+      "title": "力を表す矢印",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "力には大きさ・向き・作用点がある。物体に働く二力が同一直線上で等しい大きさ・反対向きならつり合う。",
+      "reviewFocus": "ばねばかりの記録や矢印の向きを比較する。",
+      "assets": [
+        {
+          "id": "g7-05-overview",
+          "kind": "overview",
+          "brief": "ばねばかりと力の教材模型"
+        },
+        {
+          "id": "g7-05-detail",
+          "kind": "detail",
+          "brief": "作用点の固定部"
+        },
+        {
+          "id": "g7-05-study",
+          "kind": "alternate",
+          "brief": "反対側から力を加える比較資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_07",
+      "title": "気体の観察方法",
+      "category": "matter",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "気体の性質は複数の観察記録から判断する。酸素は燃焼を助け、二酸化炭素は石灰水を白く濁らせることがある。",
+      "reviewFocus": "先生の実験記録を使う。気体を直接吸い込んだり火を近づけたりしない。",
+      "assets": [
+        {
+          "id": "g7-07-overview",
+          "kind": "overview",
+          "brief": "教師管理下の気体観察用器具展示"
+        },
+        {
+          "id": "g7-07-detail",
+          "kind": "detail",
+          "brief": "気体を集める容器の構造"
+        },
+        {
+          "id": "g7-07-study",
+          "kind": "alternate",
+          "brief": "複数の観察資料を比較する装置"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g7_08",
+      "title": "堆積岩の見分け方",
+      "category": "earth",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "礫岩・砂岩・泥岩は主に粒の大きさで分類する。堆積物の粒や化石は堆積環境を推定する手がかりとなる。",
+      "reviewFocus": "安全な標本や写真を比較する。",
+      "assets": [
+        {
+          "id": "g7-08-overview",
+          "kind": "overview",
+          "brief": "礫岩・砂岩・泥岩の標本"
+        },
+        {
+          "id": "g7-08-detail",
+          "kind": "detail",
+          "brief": "各岩石の粒の細部"
+        },
+        {
+          "id": "g7-08-study",
+          "kind": "cutaway",
+          "brief": "堆積層の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_05",
+      "title": "葉と水の通り道",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "光合成は光を使って有機物を作る働き。呼吸は昼夜行われ、葉などから水蒸気が出る蒸散は気孔などと関係する。",
+      "reviewFocus": "同じ植物で一つの条件を変えた観察記録を比較する。",
+      "assets": [
+        {
+          "id": "g8-05-overview",
+          "kind": "overview",
+          "brief": "葉の表裏と茎・根の標本"
+        },
+        {
+          "id": "g8-05-detail",
+          "kind": "detail",
+          "brief": "気孔の参考拡大"
+        },
+        {
+          "id": "g8-05-study",
+          "kind": "cutaway",
+          "brief": "葉の維管束・葉肉の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_06",
+      "title": "刺激を伝える神経",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "感覚器官が刺激を受け、神経を介して中枢へ情報が伝わる。反射は意識的な判断に先立つ反応もある。",
+      "reviewFocus": "安全な反応時間の資料や人体模型を使う。危険な刺激を与えない。",
+      "assets": [
+        {
+          "id": "g8-06-overview",
+          "kind": "overview",
+          "brief": "感覚器と中枢神経の教育用模型"
+        },
+        {
+          "id": "g8-06-detail",
+          "kind": "detail",
+          "brief": "神経細胞の参考拡大"
+        },
+        {
+          "id": "g8-06-study",
+          "kind": "cutaway",
+          "brief": "脊髄と末梢神経の参考断面"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_07",
+      "title": "電気のエネルギー",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "電力は電圧×電流で表される。電力量は電力×時間。電気エネルギーは熱・光・運動などへ変換される。",
+      "reviewFocus": "安全な資料の電圧・電流・時間を計算する。家庭用電源を使って実験しない。",
+      "assets": [
+        {
+          "id": "g8-07-overview",
+          "kind": "overview",
+          "brief": "教材用電力測定器と電気機器"
+        },
+        {
+          "id": "g8-07-detail",
+          "kind": "detail",
+          "brief": "発熱や光に変わる器具の部分"
+        },
+        {
+          "id": "g8-07-study",
+          "kind": "cutaway",
+          "brief": "電気機器内部の参考図"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g8_08",
+      "title": "磁界の変化と電流",
+      "category": "physics",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "電流は周囲に磁界をつくり、コイルを貫く磁界が変化すると誘導起電力が生じる。",
+      "reviewFocus": "先生の教材器具の観察記録を比較する。",
+      "assets": [
+        {
+          "id": "g8-08-overview",
+          "kind": "overview",
+          "brief": "コイルと棒磁石の誘導実験用模型"
+        },
+        {
+          "id": "g8-08-detail",
+          "kind": "detail",
+          "brief": "コイルと磁石の相対位置"
+        },
+        {
+          "id": "g8-08-study",
+          "kind": "alternate",
+          "brief": "コイルの別視点"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_06",
+      "title": "細胞分裂の記録",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "体細胞分裂では複製された染色体が二つの細胞に分配される。成長には細胞数の増加や細胞の成長が関係する。",
+      "reviewFocus": "顕微鏡写真や模型の記録で分裂の順序を比べる。",
+      "assets": [
+        {
+          "id": "g9-06-overview",
+          "kind": "overview",
+          "brief": "植物根端の細胞分裂の教育用模型"
+        },
+        {
+          "id": "g9-06-detail",
+          "kind": "detail",
+          "brief": "染色体の参考拡大"
+        },
+        {
+          "id": "g9-06-study",
+          "kind": "alternate",
+          "brief": "異なる分裂段階の比較資料"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_07",
+      "title": "生物の共通性と進化",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "生物には共通する特徴と多様な特徴がある。化石や体のつくり、遺伝情報などは進化の歴史を考える手がかりになる。",
+      "reviewFocus": "標本や信頼できる資料を比較する。進化を個体の努力による変化と混同しない。",
+      "assets": [
+        {
+          "id": "g9-07-overview",
+          "kind": "overview",
+          "brief": "脊椎動物の相同な前肢骨格の標本"
+        },
+        {
+          "id": "g9-07-detail",
+          "kind": "detail",
+          "brief": "共通する骨の形の細部"
+        },
+        {
+          "id": "g9-07-study",
+          "kind": "alternate",
+          "brief": "化石と現生生物の比較展示"
+        }
+      ]
+    },
+    {
+      "cardId": "knowledge-g9_08",
+      "title": "生態系のつながりを調べる",
+      "category": "life",
+      "priority": "教科単元",
+      "status": "planned",
+      "learningGoal": "生産者・消費者・分解者は物質循環に関わり、エネルギーは生態系を通って移る。環境保全の判断には複数の観察が必要。",
+      "reviewFocus": "生物の数・環境条件を同じ方法で記録する。",
+      "assets": [
+        {
+          "id": "g9-08-overview",
+          "kind": "overview",
+          "brief": "森林・水辺の生産者と消費者の環境"
+        },
+        {
+          "id": "g9-08-detail",
+          "kind": "detail",
+          "brief": "落ち葉と分解に関わる生物"
+        },
+        {
+          "id": "g9-08-study",
+          "kind": "alternate",
+          "brief": "生息環境の比較資料"
+        }
+      ]
+    }
+  ]
+}

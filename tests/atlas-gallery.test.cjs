@@ -3,7 +3,7 @@ const out=build(true),pre=out.js.slice(0,out.js.indexOf("(function app(UNITS,PAC
 const {Collection,CollectionArt,FieldArt}=new Function("return "+pre+"\nreturn {Collection,CollectionArt,FieldArt};\n})();")();
 const C=CollectionArt;
 test("all registered gallery sources are distinct real registry assets; pending assets never show",()=>{
- const covered=Collection.cards.filter(c=>C.gallery(c.id).filter(x=>!x.key.startsWith("atlas-")).length>1);
+ const covered=Collection.cards.filter(c=>C.getLegacy(c.id)&&C.gallery(c.id).filter(x=>!x.key.startsWith("atlas-")).length>1);
  assert.equal(covered.length,C.assets["tool-lab-air"]?9:5);
  for(const id of ["knowledge-g5_02","knowledge-g6_10","tool-lab-germination","tool-lab-litmus","archive-mission-liquid"]){
   const items=C.gallery(id).filter(x=>!x.key.startsWith("atlas-"));assert.equal(items.length,2);assert.equal(items[0].key,"primary");assert.notEqual(items[0].art.path,items[1].art.path);
@@ -44,6 +44,6 @@ test("dialog source switch resets crop and zoom, retains related notes and does 
  events.error({target:{id:"artModalImage"}}); // failure leaves the source switch available
  assert.ok(el("artModalStatus").textContent.includes("表示できません"));
  click("art-source",{id:"primary"});assert.equal(el("artModalImage").src,C.get("knowledge-g5_02").path);assert.equal(el("artModalImage").hidden,false);assert.equal(el("artModalStatus").textContent,"");assert.ok(el("artModalControls").innerHTML.includes("出始めた根"));
- click("art-close");click("art-open",{id:"tool-lab-mass"});assert.ok(!el("artModalControls").innerHTML.includes("data-action=\"art-source\""));
+ click("art-close");click("art-open",{id:"tool-lab-mass"});assert.equal(el("artModalControls").innerHTML.includes("data-action=\"art-source\""),C.gallery("tool-lab-mass").length>1);
  assert.equal(JSON.stringify([...mem.entries()]),before);
 });

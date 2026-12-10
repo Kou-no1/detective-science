@@ -3,14 +3,14 @@ const out=build(true),pre=out.js.slice(0,out.js.indexOf("(function app(UNITS,PAC
 const {Collection,CollectionArt}=new Function("return "+pre+"\nreturn {Collection,CollectionArt};\n})();")();
 test("registered images support full and enlarged observation; source hashes gate the twelve reviewed regions",()=>{
  const illustrated=Collection.cards.filter(c=>CollectionArt.get(c.id));
- assert.ok([23,29].includes(illustrated.length));
+ assert.ok([23,29].includes(CollectionArt.legacyCoverage(Collection.cards).illustrated));
  let reviewed=0,primary=0,aliases=0,fieldCards=0;
  for(const c of illustrated){
   for(const [choice,scale] of [["all",1],["zoom150",1.5],["zoom200",2]]){
    const v=CollectionArt.observationView(c.id,choice);assert.equal(v.mode,"full");assert.equal(v.scale,scale);
   }
   const points=CollectionArt.observation(c.id);
-  if(points.length){assert.equal(points.length,3);if(c.kind==="instrument")primary++;else if(["archive","field-reference"].includes(CollectionArt.get(c.id).kind))fieldCards++;else aliases++;
+  if(points.length&&!CollectionArt.get(c.id).sourceId.startsWith("atlas-")){assert.equal(points.length,3);if(c.kind==="instrument")primary++;else if(["archive","field-reference"].includes(CollectionArt.get(c.id).kind))fieldCards++;else aliases++;
    for(const [key,label,rect,explain] of points){
     assert.ok(label&&explain);assert.ok(CollectionArt.cropStyle(rect));
     const v=CollectionArt.observationView(c.id,key);assert.equal(v.mode,"crop");assert.ok(v.crop.ratio>0);assert.ok(v.text.includes(label));assert.ok(v.text.includes(explain));

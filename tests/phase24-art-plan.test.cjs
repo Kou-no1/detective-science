@@ -7,9 +7,9 @@ test("pending image pack plan registers exactly four verified assets and two rel
  const old=runtime(pre),source=read("src/collection-art.js"),sw=read("src/sw.template.js");
  const plan=registryPlan(source,sw,old.CollectionArt,expected),next=runtime(pre.replace(source.trim(),plan.art.trim()));
  assert.equal(next.CollectionArt.validate(next.Collection.cards).length,0);
- assert.equal(next.CollectionArt.coverage(next.Collection.cards).illustrated,29);
- assert.equal(next.CollectionArt.coverage(next.Collection.cards).dedicated,8);
- assert.equal(next.CollectionArt.coverage(next.Collection.cards).fieldReferences,9);
+ assert.equal(next.CollectionArt.legacyCoverage(next.Collection.cards).illustrated,29);
+ assert.equal(next.CollectionArt.legacyCoverage(next.Collection.cards).dedicated,8);
+ assert.equal(next.CollectionArt.legacyCoverage(next.Collection.cards).fieldReferences,9);
  assert.equal(next.Collection.cards.length,77);assert.equal(next.Field.allIds.length,11);
  assert.equal(next.Catalog.create(next.UNITS,next.PACKS).all().length,267);
  const cat=next.Catalog.create(next.UNITS,next.PACKS),stats=next.Collection.stats({solved:new Set()},next.Academy.initial(),cat);
