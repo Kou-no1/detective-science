@@ -8,7 +8,8 @@
     "画像に文字・数値・定量的な図表を焼き付けない。正確な形態・位置・比較条件・安全性は別途レビュー。",
     "未登録の既存器具4点は元パック入手後に重複を調整。",
     "2026-12-10: 昆虫3点の生成・切り出し・観察ポイント案を制作。科学レビューとGitHub実ファイル登録は未実施。登録済み画像として計上しない。",
-    "2026-12-10: ホウセンカ3点を生成・切り出し、10観察ポイント案を制作。昆虫と合わせ計6点・18ポイント。いずれも審査待ちで、GitHubの画像登録数には加えない。ユリの生成試行は題材不一致で不採用。"
+    "2026-12-10: ホウセンカ3点を生成・切り出し、10観察ポイント案を制作。昆虫と合わせ計6点・18ポイント。いずれも審査待ちで、GitHubの画像登録数には加えない。ユリの生成試行は題材不一致で不採用。",
+    "2026-12-10: メダカ3資料・9観察ポイントを制作候補に追加。昆虫・ホウセンカと合わせ9画像・27ポイント、実ファイルの寸法・SHA-256・Git blob SHAをローカル確認。すべて審査待ちで、正式登録数は変えない。"
   ],
   "cards": [
     {
@@ -500,26 +501,34 @@
       "title": "メダカの卵",
       "category": "life",
       "priority": "教科単元",
-      "status": "planned",
+      "status": "generated_candidate",
       "learningGoal": "メダカは受精卵の中で体のつくりが発達し、やがてふ化する。発達の速さは温度などで変わる。",
       "reviewFocus": "先生と顕微鏡などで観察し、日ごとの変化を記録する。",
       "assets": [
         {
           "id": "g5-03-overview",
           "kind": "overview",
-          "brief": "受精したメダカの卵の観察イメージ"
+          "brief": "受精したメダカの卵の観察イメージ",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g5-03-detail",
           "kind": "detail",
-          "brief": "卵膜・胚・目の拡大"
+          "brief": "卵膜・胚・目の拡大",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g5-03-study",
           "kind": "alternate",
-          "brief": "発達した卵とふ化直後のメダカ"
+          "brief": "発達した卵とふ化直後のメダカ",
+          "status": "generated_candidate",
+          "review": "pending"
         }
-      ]
+      ],
+      "review": "pending",
+      "candidateRecord": "docs/atlas-candidate-g5-03.json"
     },
     {
       "cardId": "knowledge-g5_04",

@@ -13,6 +13,7 @@
     "check:art": "node scripts/check-art.cjs",
     "export:mock": "node scripts/export-mock-pack.cjs",
     "install:atlas": "node scripts/install-atlas-art.cjs",
-    "check:atlas-candidate": "node scripts/check-atlas-candidate.cjs"
+    "check:atlas-candidate": "node scripts/check-atlas-candidate.cjs",
+    "review:atlas": "node scripts/atlas-review-html.cjs"
   }
 }

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g5_03",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_scientific_illustration_macro.png",
+    "genId": "dd38d8c4-452f-422d-a670-98a1b75bd2a0",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "01f48c9d2549a6f96292d2c6541d63e057dff36ae1bfc970e5ead0dc200eb544"
+  },
+  "assets": [
+    {
+      "id": "g5-03-overview",
+      "genId": "dd38d8c4-452f-422d-a670-98a1b75bd2a0",
+      "width": 748,
+      "height": 536,
+      "bytes": 117766,
+      "gitSha": "86b0ffd743e0f4c538935a296899232d78fb8d63",
+      "sha256": "b863f758562a03335d14af1264f0bbfedaf2ec61aaa3ad1694eadcec029cb6ca",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "01f48c9d2549a6f96292d2c6541d63e057dff36ae1bfc970e5ead0dc200eb544",
+      "cropPixels": [
+        12,
+        12,
+        760,
+        548
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g5-03-detail",
+      "genId": "dd38d8c4-452f-422d-a670-98a1b75bd2a0",
+      "width": 749,
+      "height": 536,
+      "bytes": 80604,
+      "gitSha": "f4c4092acd79d2b045778866d814be7013fd43d5",
+      "sha256": "39513944ca509c11ba623820acc6310d783e6f812901a96bd45e9a46e09e9726",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "01f48c9d2549a6f96292d2c6541d63e057dff36ae1bfc970e5ead0dc200eb544",
+      "cropPixels": [
+        776,
+        12,
+        1525,
+        548
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g5-03-study",
+      "genId": "dd38d8c4-452f-422d-a670-98a1b75bd2a0",
+      "width": 1513,
+      "height": 449,
+      "bytes": 83676,
+      "gitSha": "d46251162b8ed1298933ee46d3dd68e36704d07f",
+      "sha256": "7c5262c21b96bd7d58e07bfad80d6a9d65c41392a7c6d275865d8b15f9792826",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "01f48c9d2549a6f96292d2c6541d63e057dff36ae1bfc970e5ead0dc200eb544",
+      "cropPixels": [
+        12,
+        563,
+        1525,
+        1012
+      ],
+      "observationPoints": 3
+    }
+  ],
+  "reviewNotes": [
+    "受精卵・胚・ふ化後の姿の生成参考イメージ。卵膜、目、卵黄、体の配置は実物写真・発生段階表との照合が必要。",
+    "同一個体の連続観察ではない。卵の径、胚の体長、ふ化日数、発生段階番号、血管・心臓の正確な位置はこの図から判定しない。",
+    "静止画像で心拍や血流を示したことにはしない。観察活動は先生と実物や確認済み資料で行う。",
+    "1原版を3領域に切り出したもので、独立した高解像度原版3点ではない。独立科学レビューは未実施。"
+  ],
+  "references": [
+    "https://pubmed.ncbi.nlm.nih.gov/15210170/",
+    "https://www.jstage.jst.go.jp/article/jjbe/59/1/59_2/_article/-char/ja/"
+  ],
+  "originalArchive": {
+    "name": "scidet_medaka_original_v1.zip",
+    "sha256": "08cf36ab800368ea5a0776c7fdf6378a248f9ff3aa1842c3d348b16b68e264a6"
+  },
+  "candidateArchive": {
+    "name": "scidet_medaka_atlas_candidate_v1.zip",
+    "sha256": "e9ed04dbafb425ce5f6d2609fdab2f996af9dc35b3a253b9024d41597713d79e"
+  }
+}

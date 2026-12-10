@@ -39,3 +39,28 @@ test("batch production records match manifest identity, links, crop and observat
  assert.throws(()=>compareRecords({...p,links:{...links,[records[0].cardId]:[]}},records),/Card links differ/);
  assert.throws(()=>compareRecords(p,[records[0],records[0]]),/Invalid production record/);
 });
+
+test("batch v2 includes three candidate records, exact manifest fingerprint, and nine pending assets",()=>{
+ const {compareRecords,verifyBatchManifest,parseRecordArgs}=require("../scripts/check-atlas-candidate.cjs"),crypto=require("node:crypto");
+ const batch=JSON.parse(read("docs/atlas-candidate-batch-20261210-v2.json")),records=batch.records.map(p=>JSON.parse(read(p))),assets={},links={};
+ for(const r of records){assert.equal(r.registered,false);links[r.cardId]=r.assets.map(a=>a.id);for(const a of r.assets)assets[a.id]={...a,points:Array.from({length:a.observationPoints},()=>[])};}
+ assert.deepEqual(compareRecords({version:1,assets,links},records),{matchedRecords:3,matchedAssets:9});
+ assert.equal(batch.observationPoints,27);assert.match(batch.manifestSha256,/^[a-f0-9]{64}$/);
+ // Exact-hash test using a generated metadata fixture, not the unregistered binary pack.
+ const raw=Buffer.from(JSON.stringify({version:1,assets,links})),fixture={...batch,manifestSha256:crypto.createHash("sha256").update(raw).digest("hex")};
+ assert.equal(verifyBatchManifest(raw,fixture).batchManifestVerified,true);
+ assert.throws(()=>verifyBatchManifest(Buffer.concat([raw,Buffer.from(" ")]),fixture),/SHA-256 mismatch/);
+ assert.throws(()=>verifyBatchManifest(raw,{...fixture,assets:8}),/count mismatch/);
+ assert.deepEqual(parseRecordArgs(["one.json","--batch","batch.json","two.json"]),{files:["one.json","two.json"],batchFile:"batch.json"});
+ assert.throws(()=>parseRecordArgs(["--batch"]),/Invalid --batch/);
+ assert.throws(()=>parseRecordArgs(["--unknown"]),/Unknown argument/);
+});
+test("offline review embeds actual validated bytes, escapes untrusted text, and does not contain registration or storage code",()=>{
+ const {renderReview}=require("../scripts/atlas-review-html.cjs"),fixture={...a,label:"<img onerror=alert(1)>",points:[["part","部位",[.1,.1,.4,.4],"説明 <script>alert(1)</script>"]]};
+ const html=renderReview({...pack,assets:{[id]:fixture}},()=>bytes,[{cardId:"knowledge-g3_05",reviewNotes:["科学的確認"]}]);
+ assert.ok(html.includes("data:image/webp;base64,")&&html.includes("1テーマ・1画像・1観察ポイント")&&html.includes("審査待ち")&&html.includes("科学的確認"));
+ assert.ok(html.includes("&lt;img onerror=alert(1)&gt;")&&html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+ assert.ok(!html.includes("<script>alert(1)</script>")&&!html.includes("localStorage")&&!html.includes("fetch("));
+ assert.throws(()=>renderReview(pack,()=>Buffer.from("invalid")),/Preview image integrity/);
+ assert.throws(()=>renderReview({version:1,assets:{"../bad":fixture},links:{"knowledge-g3_05":["../bad"]}},()=>{throw Error("read must not happen");}),/Missing asset/);
+});

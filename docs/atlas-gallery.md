@@ -31,3 +31,8 @@ docs/atlas-production-queue.json は現時点の画像未搭載54カードに対
 小3「植物の育ち方」に全体・根と茎・花と果実の3資料、10観察ポイント案を制作。原版1枚から切り出し。形態資料を参照したが果実の裂開などは未審査。ユリ生成試行は題材不一致で不採用。昆虫と合わせて6点・18ポイントを `docs/atlas-candidate-batch-20261210.json` にまとめた。GitHubに画像実体は未登録。
 
 統合候補パックの展開後、`npm run check:atlas-candidate -- <pack-directory> docs/atlas-candidate-g3-05.json docs/atlas-candidate-g3-06.json` で記録との照合も行える。記録照合は生成ID、寸法、バイト数、両ハッシュ、審査状態、カードID、切り出し座標、観察ポイント数を確認する。科学的レビューの代替ではなく、未審査のまま読み取り専用で検証する。
+
+## 制作候補 第3弾（メダカ）とローカル確認ページ
+メダカの卵・胚・ふ化前後の3資料、9観察ポイント案を制作。3領域の切り出し。発生段階の参考文献は `docs/atlas-candidate-g5-03.json`。同一個体の記録、実測、正確な発生段階や心臓の位置とは扱わない。昆虫・ホウセンカと合わせ候補9画像・27ポイント、バッチv2へ更新。実ファイル寸法・両ハッシュをローカルで照合済み。独立レビューと正式登録は未実施。
+
+`check:atlas-candidate` に `--batch docs/atlas-candidate-batch-20261210-v2.json` を追加すると、全キャプション・部位座標を含む manifest 原文のSHA-256も確認する。`npm run review:atlas -- <pack-directory> <repository-outside-output.html> <record1.json> <record2.json> <record3.json> --batch <batch-record.json>` で、読み取り専用検証を経た単体HTMLプレビューを外部フォルダに生成する。既存出力を上書きしない。画像は埋め込み、部位の拡大と全体表示、審査メモを確認できる。保存・承認・公開・通信は行わない。

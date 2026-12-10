@@ -1,5 +1,5 @@
 // Read-only candidate inspection. A pending review is never written or promoted.
-const fs=require("node:fs"),path=require("node:path"),{plan}=require("./install-atlas-art.cjs");
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{plan}=require("./install-atlas-art.cjs");
 const root=path.resolve(__dirname,"..");
 function checkCandidate(pack,read,readBytes){
  if(!pack||pack.version!==1||!pack.assets||typeof pack.assets!=="object"||Array.isArray(pack.assets)||!Object.keys(pack.assets).length)throw Error("Invalid candidate pack");
@@ -32,17 +32,33 @@ function compareRecords(pack,records){
    }
    if((a.points?.length||0)!==item.observationPoints)throw Error("Record point count mismatch: "+item.id);
    const box=item.cropPixels;
-   if(!Array.isArray(box)||box.length!==4||!box.every(Number.isSafeInteger)||box[0]<0||box[1]<0||box[2]>item.sourceWidth||box[3]>item.sourceHeight||box[2]-box[0]!==a.width||box[3]-box[1]!==a.height)throw Error("Record crop mismatch: "+item.id);
+   if(!Number.isSafeInteger(item.sourceWidth)||item.sourceWidth<=0||!Number.isSafeInteger(item.sourceHeight)||item.sourceHeight<=0||!Array.isArray(box)||box.length!==4||!box.every(Number.isSafeInteger)||box[0]<0||box[1]<0||box[2]>item.sourceWidth||box[3]>item.sourceHeight||box[2]-box[0]!==a.width||box[3]-box[1]!==a.height)throw Error("Record crop mismatch: "+item.id);
    if(!/^[a-f0-9]{64}$/.test(item.sourceSha256||""))throw Error("Record source hash: "+item.id);
   }
  }
  if(seen.size!==Object.keys(pack.assets).length||cards.size!==Object.keys(pack.links).length)throw Error("Unrecorded asset or card");
  return {matchedRecords:records.length,matchedAssets:seen.size};
 }
-if(require.main===module){try{const args=process.argv.slice(2);if(args.length<1)throw Error("Usage: node scripts/check-atlas-candidate.cjs <pack-directory> [production-record.json ...]");
- const dir=path.resolve(args[0]),pack=JSON.parse(fs.readFileSync(path.join(dir,"atlas-pack.json"),"utf8")),read=p=>fs.readFileSync(path.join(root,p),"utf8"),readBytes=name=>fs.readFileSync(path.join(dir,name));
- const records=args.slice(1).map(p=>JSON.parse(fs.readFileSync(path.resolve(p),"utf8")));
+// Compare the exact manifest bytes, including all captions and crop coordinates.
+function verifyBatchManifest(raw,batch){
+ if(!Buffer.isBuffer(raw)||!batch||batch.version!==2||!/^[a-f0-9]{64}$/.test(batch.manifestSha256||""))throw Error("Invalid batch fingerprint");
+ if(crypto.createHash("sha256").update(raw).digest("hex")!==batch.manifestSha256)throw Error("Batch manifest SHA-256 mismatch");
+ const p=JSON.parse(raw.toString("utf8"));
+ if(p.version!==1||!p.assets||!p.links||Object.keys(p.assets).length!==batch.assets||Object.keys(p.links).length!==batch.cards||Object.values(p.assets).reduce((n,a)=>n+(a.points?.length||0),0)!==batch.observationPoints)throw Error("Batch manifest count mismatch");
+ if(batch.review==="pending"&&Object.values(p.assets).some(a=>a.review!=="pending"))throw Error("Batch review state mismatch");
+ return {batchManifestVerified:true,assets:batch.assets,cards:batch.cards};
+}
+function parseRecordArgs(args){
+ const files=[],i=args.indexOf("--batch");let batchFile=null;
+ if(i!==-1){if(!args[i+1]||args[i+1].startsWith("--")||args.lastIndexOf("--batch")!==i)throw Error("Invalid --batch argument");batchFile=args[i+1];}
+ for(let j=0;j<args.length;j++){if(j===i){j++;continue;}if(args[j].startsWith("--"))throw Error("Unknown argument: "+args[j]);files.push(args[j]);}
+ return {files,batchFile};
+}
+if(require.main===module){try{const args=process.argv.slice(2);if(args.length<1)throw Error("Usage: node scripts/check-atlas-candidate.cjs <pack-directory> [production-record.json ...] [--batch batch-record.json]");
+ const dir=path.resolve(args[0]),raw=fs.readFileSync(path.join(dir,"atlas-pack.json")),pack=JSON.parse(raw.toString("utf8")),read=p=>fs.readFileSync(path.join(root,p),"utf8"),readBytes=name=>fs.readFileSync(path.join(dir,name));
+ const opts=parseRecordArgs(args.slice(1)),records=opts.files.map(p=>JSON.parse(fs.readFileSync(path.resolve(p),"utf8")));
+ const fingerprint=opts.batchFile?verifyBatchManifest(raw,JSON.parse(fs.readFileSync(path.resolve(opts.batchFile),"utf8"))):{};
  const matched=records.length?compareRecords(pack,records):{};
- console.log(JSON.stringify({...checkCandidate(pack,read,readBytes),...matched},null,2));
+ console.log(JSON.stringify({...checkCandidate(pack,read,readBytes),...matched,...fingerprint},null,2));
 }catch(e){console.error(e.message);process.exitCode=1;}}
-module.exports={checkCandidate,compareRecords};
+module.exports={checkCandidate,compareRecords,verifyBatchManifest,parseRecordArgs};
