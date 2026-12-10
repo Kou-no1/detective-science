@@ -6,6 +6,7 @@ const isRecord=x=>!!x&&typeof x==="object"&&!Array.isArray(x),digest=b=>crypto.c
 function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T00:00:00Z");return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===s;}
 function selectReviewed(raw,review,read,readBytes){
  if(!Buffer.isBuffer(raw)||!isRecord(review)||review.version!==1||review.manifestSha256!==digest(raw)||!isRecord(review.decisions))throw Error("Review fingerprint or format mismatch");
+ if(review.kind!==undefined&&review.kind!=="final")throw Error("Draft or unsupported record cannot select reviewed assets");
  if(typeof review.reviewer!=="string"||!review.reviewer.trim()||review.reviewer.length>100||!validDate(review.reviewedAt))throw Error("Reviewer identifier and valid date required");
  const pack=JSON.parse(raw.toString("utf8"));
  if(pack.version!==1||!isRecord(pack.assets)||!isRecord(pack.links)||!Object.keys(pack.assets).length)throw Error("Invalid candidate pack");

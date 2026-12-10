@@ -27,3 +27,22 @@ test("v4 production record preserves all historical themes and adds 3 pending ar
  const readJson=p=>JSON.parse(read(p)),batch=readJson("docs/atlas-candidate-batch-20261210-v4.json"),records=batch.records.map(readJson),all=records.flatMap(r=>r.assets);
  assert.equal(records.length,5);assert.equal(all.length,15);assert.equal(all.reduce((n,a)=>n+a.observationPoints,0),46);assert.equal(new Set(all.map(a=>a.sourceSha256)).size,7);assert.ok(all.every(a=>a.review==="pending"));assert.ok(records.every(r=>r.registered===false));assert.equal(batch.assets,15);assert.match(batch.manifestSha256,/^[a-f0-9]{64}$/);
 });
+
+test("draft records can be restored but never used to select reviewed assets",()=>{
+ const {validateDraftRecord,attachReviewResume}=require("../scripts/atlas-review-resume.cjs"),expected=Object.fromEntries(Object.entries(pack.assets).map(([id,a])=>[id,a.sha256]));
+ const draft={...review,kind:"draft",reviewer:"",reviewedAt:"",decisions:{...review.decisions,[first]:{...review.decisions[first],checks:{...flags,scientific:false},note:"途中"}}};
+ assert.equal(validateDraftRecord(draft,sha,expected),draft);
+ assert.throws(()=>run({...review,kind:"draft"}),/Draft or unsupported/);
+ assert.throws(()=>validateDraftRecord({...draft,manifestSha256:"0".repeat(64)},sha,expected),/同じ素材/);
+ assert.throws(()=>validateDraftRecord({...draft,decisions:{...draft.decisions,[first]:{...draft.decisions[first],sha256:"wrong"}}},sha,expected),/画像の照合/);
+ assert.throws(()=>validateDraftRecord({...draft,decisions:{[first]:draft.decisions[first]}},sha,expected),/同じ素材/);
+ const html=attachReviewResume(attachReviewControls("<html><head></head><body><main><nav></nav></main></body></html>",pack,sha),sha);
+ assert.ok(html.includes("id=\"save-review-draft\"")&&html.includes("id=\"import-review\"")&&html.includes("id=\"review-progress\"")&&html.includes("grid-template-columns:minmax(0,1fr)"));
+ assert.ok(!html.includes("localStorage")&&!html.includes("fetch("));assert.throws(()=>attachReviewResume(html,sha),/Invalid review HTML/);
+ // Parse emitted JS without running browser APIs.
+ for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);
+});
+test("v5 record tracks 6 themes, 18 pending images and 56 observations",()=>{
+ const readJson=p=>JSON.parse(read(p)),batch=readJson("docs/atlas-candidate-batch-20261210-v5.json"),records=batch.records.map(readJson),all=records.flatMap(r=>r.assets);
+ assert.equal(records.length,6);assert.equal(all.length,18);assert.equal(all.reduce((n,a)=>n+a.observationPoints,0),56);assert.equal(new Set(all.map(a=>a.sourceSha256)).size,8);assert.ok(all.every(a=>a.review==="pending"));assert.ok(records.every(r=>!r.registered));assert.match(batch.manifestSha256,/^[a-f0-9]{64}$/);
+});

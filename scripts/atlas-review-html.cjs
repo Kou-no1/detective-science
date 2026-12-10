@@ -9,7 +9,7 @@ function verifyPreviewBytes(id,a,b){
 function renderReview(pack,readBytes,records=[]){
  if(!pack||pack.version!==1||!pack.assets||!pack.links||!Object.keys(pack.assets).length)throw Error("Invalid preview pack");
  const used=new Set(),cards=Object.entries(pack.links),recordMap=new Map(records.map(r=>[r.cardId,r]));
- const titles={"knowledge-g3_05":"こん虫の体と成長","knowledge-g3_06":"植物の育ち方","knowledge-g5_03":"メダカの卵","knowledge-g5_04":"花粉と実・種","knowledge-g4_05":"骨・関節・筋肉"};
+ const titles={"knowledge-g3_05":"こん虫の体と成長","knowledge-g3_06":"植物の育ち方","knowledge-g5_03":"メダカの卵","knowledge-g5_04":"花粉と実・種","knowledge-g4_05":"骨・関節・筋肉","knowledge-g6_03":"植物の水と光"};
  const sections=cards.map(([cardId,ids],i)=>{
   if(!/^[a-z0-9_-]+$/.test(cardId)||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error("Invalid preview links: "+cardId);
   const rec=recordMap.get(cardId),title=titles[cardId]||cardId;
@@ -36,6 +36,6 @@ if(require.main===module){try{
  const raw=fs.readFileSync(path.join(dir,"atlas-pack.json")),pack=JSON.parse(raw.toString("utf8")),read=p=>fs.readFileSync(path.join(root,p),"utf8"),readBytes=name=>fs.readFileSync(path.join(dir,name));
  const {checkCandidate,compareRecords,verifyBatchManifest,parseRecordArgs}=require("./check-atlas-candidate.cjs"),opts=parseRecordArgs(args.slice(2)),records=opts.files.map(p=>JSON.parse(fs.readFileSync(path.resolve(p),"utf8")));
  if(opts.batchFile)verifyBatchManifest(raw,JSON.parse(fs.readFileSync(path.resolve(opts.batchFile),"utf8")));if(records.length)compareRecords(pack,records);checkCandidate(pack,read,readBytes);
- const html=require("./atlas-review-decisions.cjs").attachReviewControls(renderReview(pack,readBytes,records),pack,digest("sha256",raw));fs.writeFileSync(dest,html,{flag:"wx"});console.log(JSON.stringify({output:dest,cards:Object.keys(pack.links).length,images:Object.keys(pack.assets).length,registered:false},null,2));
+ const fingerprint=digest("sha256",raw),html=require("./atlas-review-resume.cjs").attachReviewResume(require("./atlas-review-decisions.cjs").attachReviewControls(renderReview(pack,readBytes,records),pack,fingerprint),fingerprint);fs.writeFileSync(dest,html,{flag:"wx"});console.log(JSON.stringify({output:dest,cards:Object.keys(pack.links).length,images:Object.keys(pack.assets).length,registered:false},null,2));
 }catch(e){console.error(e.message);process.exitCode=1;}}
 module.exports={renderReview,verifyPreviewBytes};
