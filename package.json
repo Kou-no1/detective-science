@@ -14,6 +14,7 @@
     "export:mock": "node scripts/export-mock-pack.cjs",
     "install:atlas": "node scripts/install-atlas-art.cjs",
     "check:atlas-candidate": "node scripts/check-atlas-candidate.cjs",
-    "review:atlas": "node scripts/atlas-review-html.cjs"
+    "review:atlas": "node scripts/atlas-review-html.cjs",
+    "check:atlas-originals": "node scripts/verify-atlas-originals.cjs"
   }
 }

@@ -36,3 +36,8 @@ docs/atlas-production-queue.json は現時点の画像未搭載54カードに対
 メダカの卵・胚・ふ化前後の3資料、9観察ポイント案を制作。3領域の切り出し。発生段階の参考文献は `docs/atlas-candidate-g5-03.json`。同一個体の記録、実測、正確な発生段階や心臓の位置とは扱わない。昆虫・ホウセンカと合わせ候補9画像・27ポイント、バッチv2へ更新。実ファイル寸法・両ハッシュをローカルで照合済み。独立レビューと正式登録は未実施。
 
 `check:atlas-candidate` に `--batch docs/atlas-candidate-batch-20261210-v2.json` を追加すると、全キャプション・部位座標を含む manifest 原文のSHA-256も確認する。`npm run review:atlas -- <pack-directory> <repository-outside-output.html> <record1.json> <record2.json> <record3.json> --batch <batch-record.json>` で、読み取り専用検証を経た単体HTMLプレビューを外部フォルダに生成する。既存出力を上書きしない。画像は埋め込み、部位の拡大と全体表示、審査メモを確認できる。保存・承認・公開・通信は行わない。
+
+## 制作候補 第4弾（ユリ）と原版照合
+ユリの全体、葯と柱頭、子房の参考構造を生成原版1枚から切り出し、3点・9観察ポイントを制作。4テーマ12点36ポイントの統合候補パックv3。植物誌との基本形態照合は実施したが、正確な切断面・胚珠の形や数は未審査。人体候補2案は文字入り複合図のため不採用。全候補WebPの実バイト数・両ハッシュ・寸法をローカルで照合し、原版6枚のSHA-256と寸法も確認した。単体HTML確認ページv3はChromiumにHTMLを読み込ませ、通信遮断状態の320/390/768/1440pxで36部位の選択と全体復帰、画像読み込み、横幅を確認。ファイルURLの直接遷移はブラウザ管理設定でブロックされたためHTML内容を直接読み込んだ。アプリ本体・実機試験ではない。
+
+原版のZIPを展開したPNGを1つの外部ディレクトリへ集約し、`npm run check:atlas-originals -- <originals-directory> docs/atlas-candidate-g3-05.json docs/atlas-candidate-g3-06.json docs/atlas-candidate-g5-03.json docs/atlas-candidate-g5-04.json` で原版SHA-256、PNGヘッダーの寸法、切り出し座標を確認できる。原版の画像デコード・切り出し後WebPの画素同一性・科学的審査・公開承認を保証しない。実画像はGitHubに未登録。

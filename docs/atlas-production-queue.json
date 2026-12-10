@@ -9,7 +9,8 @@
     "未登録の既存器具4点は元パック入手後に重複を調整。",
     "2026-12-10: 昆虫3点の生成・切り出し・観察ポイント案を制作。科学レビューとGitHub実ファイル登録は未実施。登録済み画像として計上しない。",
     "2026-12-10: ホウセンカ3点を生成・切り出し、10観察ポイント案を制作。昆虫と合わせ計6点・18ポイント。いずれも審査待ちで、GitHubの画像登録数には加えない。ユリの生成試行は題材不一致で不採用。",
-    "2026-12-10: メダカ3資料・9観察ポイントを制作候補に追加。昆虫・ホウセンカと合わせ9画像・27ポイント、実ファイルの寸法・SHA-256・Git blob SHAをローカル確認。すべて審査待ちで、正式登録数は変えない。"
+    "2026-12-10: メダカ3資料・9観察ポイントを制作候補に追加。昆虫・ホウセンカと合わせ9画像・27ポイント、実ファイルの寸法・SHA-256・Git blob SHAをローカル確認。すべて審査待ちで、正式登録数は変えない。",
+    "2026-12-10: ユリ3資料・9観察ポイントを候補化。4テーマ12資料36ポイント。人体生成試行2件は文字入り複合図のため不採用。すべて正式登録前。"
   ],
   "cards": [
     {
@@ -535,26 +536,34 @@
       "title": "花粉と実・種",
       "category": "life",
       "priority": "教科単元",
-      "status": "planned",
+      "status": "generated_candidate",
       "learningGoal": "被子植物の花粉がめしべの柱頭につくことを受粉という。受精などを経て種子や果実ができる。花のつくりは種類によって異なる。",
       "reviewFocus": "花の各部分と受粉後の変化を観察する。",
       "assets": [
         {
           "id": "g5-04-overview",
           "kind": "overview",
-          "brief": "ユリの花の全体"
+          "brief": "ユリの花の全体",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g5-04-detail",
           "kind": "detail",
-          "brief": "花粉・めしべの柱頭"
+          "brief": "花粉・めしべの柱頭",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g5-04-study",
           "kind": "cutaway",
-          "brief": "子房と胚珠の参考断面"
+          "brief": "子房と胚珠の参考断面",
+          "status": "generated_candidate",
+          "review": "pending"
         }
-      ]
+      ],
+      "review": "pending",
+      "candidateRecord": "docs/atlas-candidate-g5-04.json"
     },
     {
       "cardId": "knowledge-g5_05",

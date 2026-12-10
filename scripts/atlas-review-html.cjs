@@ -9,7 +9,7 @@ function verifyPreviewBytes(id,a,b){
 function renderReview(pack,readBytes,records=[]){
  if(!pack||pack.version!==1||!pack.assets||!pack.links||!Object.keys(pack.assets).length)throw Error("Invalid preview pack");
  const used=new Set(),cards=Object.entries(pack.links),recordMap=new Map(records.map(r=>[r.cardId,r]));
- const titles={"knowledge-g3_05":"こん虫の体と成長","knowledge-g3_06":"植物の育ち方","knowledge-g5_03":"メダカの卵"};
+ const titles={"knowledge-g3_05":"こん虫の体と成長","knowledge-g3_06":"植物の育ち方","knowledge-g5_03":"メダカの卵","knowledge-g5_04":"花粉と実・種"};
  const sections=cards.map(([cardId,ids],i)=>{
   if(!/^[a-z0-9_-]+$/.test(cardId)||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error("Invalid preview links: "+cardId);
   const rec=recordMap.get(cardId),title=titles[cardId]||cardId;
