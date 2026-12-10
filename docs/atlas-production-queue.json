@@ -1,12 +1,13 @@
 {
   "version": 1,
   "date": "2026-12-10",
-  "status": "planned",
+  "status": "production_started",
   "notes": [
     "54カード・162点の制作計画。未制作・未登録。",
     "独自のGPT Images原版を保存し、生成ID・WebP・ハッシュ・レビューを別管理する。",
     "画像に文字・数値・定量的な図表を焼き付けない。正確な形態・位置・比較条件・安全性は別途レビュー。",
-    "未登録の既存器具4点は元パック入手後に重複を調整。"
+    "未登録の既存器具4点は元パック入手後に重複を調整。",
+    "2026-12-10: 昆虫3点の生成・切り出し・観察ポイント案を制作。科学レビューとGitHub実ファイル登録は未実施。登録済み画像として計上しない。"
   ],
   "cards": [
     {
@@ -92,26 +93,34 @@
       "title": "こん虫の体と成長",
       "category": "life",
       "priority": "教科単元",
-      "status": "planned",
+      "status": "generated_candidate",
       "learningGoal": "成虫の体は頭・むね・はらに分かれ、むねに6本のあしがある。成長にはさなぎになる種類とならない種類がいる。",
       "reviewFocus": "チョウとバッタの体や成長記録を比べる。生き物を傷つけない。",
       "assets": [
         {
           "id": "g3-05-overview",
           "kind": "overview",
-          "brief": "チョウ・バッタ成虫の全身"
+          "brief": "チョウ・バッタ成虫の全身",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g3-05-detail",
           "kind": "detail",
-          "brief": "胸の3対の脚・触角・翅"
+          "brief": "胸の3対の脚・触角・翅",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g3-05-study",
           "kind": "alternate",
-          "brief": "成長段階を区別する別資料"
+          "brief": "成長段階を区別する別資料",
+          "status": "generated_candidate",
+          "review": "pending"
         }
-      ]
+      ],
+      "review": "pending",
+      "candidateRecord": "docs/atlas-candidate-g3-05.json"
     },
     {
       "cardId": "knowledge-g3_06",
