@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g5_09",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_high_detail_studio_lit_product_educational_phot.png",
+    "genId": "37fac118-7e98-4839-bac7-851179de7ab8",
+    "width": 1774,
+    "height": 887,
+    "sha256": "10c74993b5d398272553688f73ff74cdaf576effe905e41cc771480169290e31"
+  },
+  "assets": [
+    {
+      "id": "g5-09-overview",
+      "genId": "37fac118-7e98-4839-bac7-851179de7ab8",
+      "width": 705,
+      "height": 887,
+      "bytes": 86238,
+      "gitSha": "436c225488c4179e4cdedc0611fc2134318b491a",
+      "sha256": "3c2bc0417664e11f7767422841a24192e760bc82f0e3a026c7838b6aabfc558c",
+      "review": "pending",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourceSha256": "10c74993b5d398272553688f73ff74cdaf576effe905e41cc771480169290e31",
+      "cropPixels": [
+        0,
+        0,
+        705,
+        887
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g5-09-detail",
+      "genId": "37fac118-7e98-4839-bac7-851179de7ab8",
+      "width": 445,
+      "height": 805,
+      "bytes": 81484,
+      "gitSha": "04754df4eddc0adc81c4e9774e499ad97e80abaf",
+      "sha256": "827136425dee7e4085fcd4d5b606581dadabbf970293be66ff66e80ab3a9e150",
+      "review": "pending",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourceSha256": "10c74993b5d398272553688f73ff74cdaf576effe905e41cc771480169290e31",
+      "cropPixels": [
+        155,
+        0,
+        600,
+        805
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g5-09-study",
+      "genId": "37fac118-7e98-4839-bac7-851179de7ab8",
+      "width": 1774,
+      "height": 887,
+      "bytes": 182320,
+      "gitSha": "6831c25fb1774bf3843c0d6cfcbeb832c11f7f65",
+      "sha256": "865c6908f65d67447c2fd208c48a9dca0731400b1fa8d9b92bd6d77e3c20f6d2",
+      "review": "pending",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourceSha256": "10c74993b5d398272553688f73ff74cdaf576effe905e41cc771480169290e31",
+      "cropPixels": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "observationPoints": 3
+    }
+  ],
+  "reviewNotes": [
+    "OpenStax University Physics 2 12.6・12.7を参照し、コイルの磁界、鉄心の影響、残留磁化・飽和の一般的説明を確認。",
+    "画像は通電していない器具の外観イメージ。鉄心の有無、巻き枠、巻線は見えるが、導線端の接続・絶縁・巻き数・材質は実物で確認する。特に両端が下側に描かれているため配線図には使わない。",
+    "同じ原版から全体、部分、比較の3領域を切り出した。別々の撮影角度や独立高解像度原版3枚ではない。",
+    "画像から電流・磁界・吸着力・クリップ数を測定できない。実験は先生の管理下、教材の規格内で行い短絡・発熱に注意する。独立科学レビュー前・正式登録前。"
+  ],
+  "references": [
+    "https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids",
+    "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter"
+  ],
+  "originalArchive": {
+    "name": "scidet_electromagnet_original_v1.zip",
+    "sha256": "8b06430e464d7678b557981c236d3c16432533917ff5855adb0fe18481a63e0f"
+  }
+}
