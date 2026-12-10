@@ -1,10 +1,10 @@
-// Install reviewed, original supplementary atlas images from an extracted directory.
+// Install reviewed, original atlas cover and supplementary images from an extracted directory.
 // --check is read-only. All new assets and proposed generated files are validated before writes.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const {compile}=require("./build.cjs"),{verifyAsset,cacheUrls}=require("./check-art.cjs");
 const root=path.resolve(__dirname,".."),isRecord=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const json=x=>JSON.stringify(x,null,2);
-const stable=x=>JSON.stringify(x,Object.keys(x).sort());
+const stable=x=>JSON.stringify(x,(_k,v)=>isRecord(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 function replaceBlock(source,name,value){
  const start="/* "+name+"_BEGIN */",end="/* "+name+"_END */";
  if(source.split(start).length!==2||source.split(end).length!==2)throw Error("Registry markers: "+name);
@@ -16,8 +16,8 @@ function plan(pack,read,readBytes){
  if(!isRecord(pack)||pack.version!==1||!isRecord(pack.assets)||!isRecord(pack.links)||!Object.keys(pack.assets).length)throw Error("Invalid atlas pack");
  const source=read("src/collection-art.js"),field=read("src/field-art.js");
  const current=new Function(field+"\n"+source+"\nreturn CollectionArt;")();
- const assets={...current.atlasAssets},links={...current.atlasLinks},pending=new Map(),images=new Map(),supplied=new Set(Object.keys(pack.assets)),linked=new Set();
- const cards=JSON.parse(read("data/collection.json")).cards;
+ const assets=Object.assign(Object.create(null),current.atlasAssets),links=Object.assign(Object.create(null),current.atlasLinks),pending=new Map(),images=new Map(),supplied=new Set(Object.keys(pack.assets)),linked=new Set();
+ const cards=JSON.parse(read("data/collection.json")).cards,cardIds=new Set(cards.map(c=>c.id));
  for(const [id,a] of Object.entries(pack.assets)){
   if(!current.atlasMetadataOK(id,a))throw Error("Invalid reviewed asset metadata: "+id);
   if(assets[id]&&stable(assets[id])!==stable(a))throw Error("Refusing to overwrite different atlas asset: "+id);
@@ -26,7 +26,7 @@ function plan(pack,read,readBytes){
   images.set(v.file,bytes);assets[id]=a;
  }
  for(const [id,refs] of Object.entries(pack.links)){
-  if(!Array.isArray(refs)||!refs.length||new Set(refs).size!==refs.length||refs.some(ref=>typeof ref!=="string"||!supplied.has(ref)))throw Error("Invalid pack links: "+id);
+  if(!cardIds.has(id)||!Array.isArray(refs)||!refs.length||new Set(refs).size!==refs.length||refs.some(ref=>typeof ref!=="string"||!supplied.has(ref)))throw Error("Invalid pack links: "+id);
   for(const ref of refs)linked.add(ref);
   links[id]=[...new Set([...(Object.hasOwn(links,id)?links[id]:[]),...refs])];
  }

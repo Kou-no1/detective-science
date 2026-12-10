@@ -51,7 +51,7 @@ function audit(repo=path.resolve(__dirname,"..")){
  assert.deepEqual(plain(c.validateGallery(cardData)),[],"gallery metadata or reference mismatch");
  const artCache=template.filter(url=>/^\.\/assets\/(field|collection|atlas)\/.*\.webp\?/.test(url));
  assert.equal(artCache.length,entries.length,"unregistered or stale image cache entry");
- return {field:Object.keys(f.scenes).length+Object.keys(f.extras).length,collection:Object.keys(c.assets).length,total:entries.length,bytes:entries.reduce((sum,e)=>sum+e.bytes,0)};
+ return {field:Object.keys(f.scenes).length+Object.keys(f.extras).length,collection:Object.keys(c.assets).length,atlas:Object.keys(c.atlasAssets).length,total:entries.length,bytes:entries.reduce((sum,e)=>sum+e.bytes,0)};
 }
 if(require.main===module){try{console.log(JSON.stringify(audit(),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
 module.exports={audit,verifyAsset,cacheUrls};

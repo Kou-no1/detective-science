@@ -14,10 +14,28 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
 });
  function relatedField(id){return typeof id==="string"&&Object.hasOwn(fieldRefs,id)&&typeof FieldArt!=="undefined"&&FieldArt.get(fieldRefs[id])?fieldRefs[id]:null;}
  const caption={instrument:"GPT Images制作・器具イメージ",reference:"GPT Images制作・関連する実験器具の参考画像",archive:"GPT Images制作・架空の現場イメージ",fieldReference:"GPT Images制作・関連する架空の現場参考イメージ"};
- function get(id){if(typeof id!=="string")return null;if(Object.hasOwn(assets,id))return {...assets[id],kind:"instrument",sourceId:id,caption:caption.instrument};if(Object.hasOwn(aliases,id)){const ref=aliases[id];return {...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference};}const field=relatedField(id);if(field){const a=FieldArt.get(field);return {...a,kind:"field-reference",sourceId:field,caption:caption.fieldReference};}if(id.startsWith("archive-")&&typeof FieldArt!=="undefined"){const ref=id.slice(8),a=FieldArt.scenes[ref];if(a)return {...a,kind:"archive",sourceId:id,caption:caption.archive};}return null;}
+ function getLegacy(id){if(typeof id!=="string")return null;if(Object.hasOwn(assets,id))return {...assets[id],kind:"instrument",sourceId:id,caption:caption.instrument};if(Object.hasOwn(aliases,id)){const ref=aliases[id];return {...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference};}const field=relatedField(id);if(field){const a=FieldArt.get(field);return {...a,kind:"field-reference",sourceId:field,caption:caption.fieldReference};}if(id.startsWith("archive-")&&typeof FieldArt!=="undefined"){const ref=id.slice(8),a=FieldArt.scenes[ref];if(a)return {...a,kind:"archive",sourceId:id,caption:caption.archive};}return null;}
+
+ function atlasRefs(id,links=atlasLinks){return typeof id==="string"&&Object.hasOwn(links,id)&&Array.isArray(links[id])?links[id]:[];}
+ function atlasEntry(ref,extra=atlasAssets){
+  const a=typeof ref==="string"&&Object.hasOwn(extra,ref)?extra[ref]:null;
+  return atlasMetadataOK(ref,a)?{...a,sourceId:"atlas-"+ref,caption:"GPT Images制作・"+a.caption}:null;
+ }
+ function atlasOverview(id,extra=atlasAssets,links=atlasLinks){
+  for(const ref of atlasRefs(id,links)){const a=atlasEntry(ref,extra);if(a?.kind==="overview")return a;}
+  return null;
+ }
+ // Preserve existing primary images. The first overview is a new card's cover.
+ function get(id){return getLegacy(id)||atlasOverview(id);}
+ function atlasStats(cards){
+  return {assets:Object.keys(atlasAssets).length,cards:cards.filter(c=>atlasRefs(c.id).some(ref=>atlasEntry(ref))).length,newlyIllustrated:cards.filter(c=>!getLegacy(c.id)&&!!get(c.id)).length,multiSource:cards.filter(c=>gallery(c.id).length>1).length,missing:cards.filter(c=>!get(c.id)).length};
+ }
+
  function validate(cards){const errors=[],map=new Map(cards.map(x=>[x.id,x]));for(const [id,a] of Object.entries(assets)){if(map.get(id)?.kind!=="instrument"||!/^\.\/assets\/collection\/tool-[a-z0-9-]+\.webp\?v=[a-f0-9]{12}$/.test(a.path)||!a.path.endsWith(a.gitSha.slice(0,12))||a.width!==768||a.height!==512||!a.alt||!a.genId)errors.push(id);}for(const [id,ref] of Object.entries(aliases))if(map.get(id)?.kind!=="knowledge"||!Object.hasOwn(assets,ref))errors.push(id);for(const [id,ref] of Object.entries(fieldRefs))if(map.get(id)?.kind!=="knowledge"||typeof FieldArt==="undefined"||!FieldArt.get(ref))errors.push(id);return errors;}
  function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">${gallery(id).length>1?"画像資料を切り替えて観察する":observation(id).length?"画像・部位を観察する":"画像を大きく見る"}</button></figure>`;}
- function coverage(cards){const illustrated=cards.filter(c=>get(c.id));return {total:cards.length,illustrated:illustrated.length,dedicated:cards.filter(c=>Object.hasOwn(assets,c.id)).length,references:illustrated.filter(c=>["reference","field-reference"].includes(get(c.id).kind)).length,fieldReferences:illustrated.filter(c=>get(c.id).kind==="field-reference").length,archives:illustrated.filter(c=>get(c.id).kind==="archive").length};}
+ function coverageFor(cards,resolve){const illustrated=cards.filter(c=>resolve(c.id));return {total:cards.length,illustrated:illustrated.length,dedicated:illustrated.filter(c=>c.kind==="instrument").length,references:illustrated.filter(c=>["reference","field-reference"].includes(resolve(c.id).kind)).length,fieldReferences:illustrated.filter(c=>resolve(c.id).kind==="field-reference").length,archives:illustrated.filter(c=>resolve(c.id).kind==="archive").length};}
+ function coverage(cards){return coverageFor(cards,get);}
+ function legacyCoverage(cards){return coverageFor(cards,getLegacy);}
 
 
  // Related scenes/instruments are distinct registered files, not alternate camera angles.
@@ -37,8 +55,22 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
  const atlasLinks=/* ATLAS_LINKS_BEGIN */{}/* ATLAS_LINKS_END */;
  const atlasKinds=Object.freeze({overview:"全体図",detail:"細部図",cutaway:"内部構造図",alternate:"別視点"});
  function atlasMetadataOK(id,a){
-  return /^[a-z0-9-]+$/.test(id)&&!!a&&Object.hasOwn(atlasKinds,a.kind)&&typeof a.label==="string"&&!!a.label.trim()&&typeof a.alt==="string"&&!!a.alt.trim()&&typeof a.caption==="string"&&!!a.caption.trim()&&typeof a.gitSha==="string"&&/^[a-f0-9]{40}$/.test(a.gitSha)&&a.path==="./assets/atlas/"+id+".webp?v="+a.gitSha.slice(0,12)&&typeof a.sha256==="string"&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&Number.isSafeInteger(a.width)&&Number.isSafeInteger(a.height)&&a.width>0&&a.height>0&&typeof a.genId==="string"&&!!a.genId.trim()&&a.review==="reviewed"&&a.origin==="gpt-images";
+  return /^[a-z0-9-]+$/.test(id)&&!!a&&Object.hasOwn(atlasKinds,a.kind)&&typeof a.label==="string"&&!!a.label.trim()&&typeof a.alt==="string"&&!!a.alt.trim()&&typeof a.caption==="string"&&!!a.caption.trim()&&typeof a.gitSha==="string"&&/^[a-f0-9]{40}$/.test(a.gitSha)&&a.path==="./assets/atlas/"+id+".webp?v="+a.gitSha.slice(0,12)&&typeof a.sha256==="string"&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&Number.isSafeInteger(a.width)&&Number.isSafeInteger(a.height)&&a.width>0&&a.height>0&&typeof a.genId==="string"&&!!a.genId.trim()&&a.review==="reviewed"&&a.origin==="gpt-images"&&validAtlasPoints(a.points);
  }
+
+ function validAtlasPoints(points){
+  if(points===undefined)return true;
+  if(!Array.isArray(points)||!points.length||points.length>12)return false;
+  const used=new Set();
+  for(const p of points){
+   if(!Array.isArray(p)||p.length!==4)return false;
+   const [key,label,rect,explain]=p;
+   if(typeof key!=="string"||!/^[a-z][a-z0-9-]{0,31}$/.test(key)||["all","zoom150","zoom200"].includes(key)||used.has(key)||typeof label!=="string"||!label.trim()||typeof explain!=="string"||!explain.trim()||!cropStyle(rect))return false;
+   used.add(key);
+  }
+  return true;
+ }
+
  function validateGallery(cards,extra=atlasAssets,links=atlasLinks){
   const errors=[],cardIds=new Set(cards.map(x=>x.id)),used=new Set();
   for(const [id,refs] of Object.entries(galleryRelations)){
@@ -47,7 +79,7 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
   }
   for(const [id,a] of Object.entries(extra))if(!atlasMetadataOK(id,a))errors.push("atlas asset "+id);
   for(const [id,refs] of Object.entries(links)){
-   if(!cardIds.has(id)||!get(id)||!Array.isArray(refs)||!refs.length||new Set(refs).size!==refs.length){errors.push("atlas link "+id);continue;}
+   if(!cardIds.has(id)||!Array.isArray(refs)||!refs.length||new Set(refs).size!==refs.length||(!getLegacy(id)&&!atlasOverview(id,extra,links))){errors.push("atlas link "+id);continue;}
    for(const ref of refs){if(!Object.hasOwn(extra,ref))errors.push("atlas missing "+ref);else used.add(ref);}
   }
   for(const id of Object.keys(extra))if(!used.has(id))errors.push("unlinked atlas asset "+id);
@@ -55,7 +87,7 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
  }
  function gallery(id){
   const primary=get(id);if(!primary)return [];
-  const entries=[{key:"primary",label:primary.kind==="archive"||primary.kind==="field-reference"?"現場イメージ":"器具イメージ",art:primary}],paths=new Set([primary.path]);
+  const entries=[{key:"primary",label:primary.sourceId.startsWith("atlas-")?atlasKinds[primary.kind]+"： "+primary.label:primary.kind==="archive"||primary.kind==="field-reference"?"現場イメージ":"器具イメージ",art:primary}],paths=new Set([primary.path]);
   function append(key,label,art){if(art&&!paths.has(art.path)){entries.push({key,label,art});paths.add(art.path);}}
   for(const [kind,ref] of (Object.hasOwn(galleryRelations,id)?galleryRelations[id]:[])){
    if(kind==="field"){
@@ -64,16 +96,16 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
     append("instrument-"+ref,"関連する器具イメージ",{...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference});
    }
   }
-  for(const ref of (Object.hasOwn(atlasLinks,id)&&Array.isArray(atlasLinks[id])?atlasLinks[id]:[])){
-   const a=Object.hasOwn(atlasAssets,ref)?atlasAssets[ref]:null;
-   if(atlasMetadataOK(ref,a))append("atlas-"+ref,atlasKinds[a.kind]+"： "+a.label,{...a,sourceId:"atlas-"+ref,caption:"GPT Images制作・"+a.caption});
+  for(const ref of atlasRefs(id)){
+   const a=atlasEntry(ref);
+   if(a)append(a.sourceId,atlasKinds[a.kind]+"： "+a.label,a);
   }
   return entries;
  }
- function galleryItem(id,source="primary"){return gallery(id).find(x=>x.key===source)||null;}
+ function galleryItem(id,source="primary"){const items=gallery(id);return items.find(x=>x.key===source)||items.find(x=>x.key==="primary"&&x.art.sourceId.startsWith("atlas-")&&x.art.sourceId===source)||null;}
  function galleryControls(id,source="primary"){
   const e=Views.esc,items=gallery(id);if(items.length<2)return "";
-  return '<div class="art-view-controls art-source-controls"><span>画像資料を切り替える（'+items.length+'点）</span><div class="art-view-buttons" role="group" aria-label="画像資料">'+items.map(x=>'<button type="button" class="home-btn art-source-btn" data-action="art-source" data-id="'+e(x.key)+'" aria-pressed="'+(source===x.key)+'"><span>'+e(x.label)+'</span><small>'+x.art.width+' × '+x.art.height+' px</small></button>').join("")+'</div><p>器具や現場は関連する別資料。同じ物を別方向から撮った写真ではないよ。</p></div>';
+  return '<div class="art-view-controls art-source-controls"><span>画像資料を切り替える（'+items.length+'点）</span><div class="art-view-buttons" role="group" aria-label="画像資料">'+items.map(x=>'<button type="button" class="home-btn art-source-btn" data-action="art-source" data-id="'+e(x.key)+'" aria-pressed="'+(source===x.key)+'"><span>'+e(x.label)+'</span><small>'+x.art.width+' × '+x.art.height+' px</small></button>').join("")+'</div><p>全体図・細部図・内部構造図や関連現場は、学習用に制作した別資料。実測写真ではないよ。</p></div>';
  }
 
  // Coordinates are normalized crop rectangles on the inspected 768 x 512 image.
@@ -522,6 +554,7 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
  };
  function observation(id,source="primary"){
   const a=galleryItem(id,source)?.art;if(!a)return [];
+  if(a.sourceId.startsWith("atlas-"))return validAtlasPoints(a.points)?(a.points||[]):[];
   const key=a.kind==="archive"?a.sourceId.slice(8):a.sourceId;
   const set=Object.hasOwn(observationSets,key)?observationSets[key]:Object.hasOwn(sceneObservationSets,key)?sceneObservationSets[key]:null;
   return set&&a.gitSha===set.sha?set.points:[];
@@ -543,7 +576,7 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
   const crop=cropStyle(point[2]);if(!crop)return null;
   return {mode:"crop",scale:1,crop:{...crop,ratio:art.width/art.height*crop.ratio},text:point[1]+"： "+point[3]};
  }
- return {assets,aliases,fieldRefs,relatedField,get,validate,preview,coverage,observation,observationControls,observationView,cropStyle,gallery,galleryItem,galleryControls,atlasAssets,atlasLinks,atlasMetadataOK,validateGallery};
+ return {assets,aliases,fieldRefs,relatedField,get,getLegacy,validate,preview,coverage,legacyCoverage,atlasStats,validAtlasPoints,observation,observationControls,observationView,cropStyle,gallery,galleryItem,galleryControls,atlasAssets,atlasLinks,atlasMetadataOK,validateGallery};
 })({
   "tool-lab-mass": {
     "path": "./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5",
