@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g8_03",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_realistic_but_illustrative_micr.png",
+    "genId": "8133e7ac-35b4-40ca-83a7-d11b4764760c",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9badf4416cf772f75695ae7a36f2347adcc0065e7a77bacad4177c624b27143d"
+  },
+  "assets": [
+    {
+      "id": "g8-03-overview",
+      "genId": "8133e7ac-35b4-40ca-83a7-d11b4764760c",
+      "width": 658,
+      "height": 1010,
+      "bytes": 207872,
+      "gitSha": "97ca19e6ca09d9b651fe9da2bf4f047445f44453",
+      "sha256": "d416de84c4d288cc20ac3c929b8e4d5d444090e3148b4516f01c5c9afa06e7c1",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "9badf4416cf772f75695ae7a36f2347adcc0065e7a77bacad4177c624b27143d",
+      "cropPixels": [
+        7,
+        7,
+        665,
+        1017
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g8-03-detail",
+      "genId": "8133e7ac-35b4-40ca-83a7-d11b4764760c",
+      "width": 855,
+      "height": 501,
+      "bytes": 116044,
+      "gitSha": "4924166fbf472366fd84b6cf56108ab9185af744",
+      "sha256": "f33370a44ace5c43e4f402e22a55f6edf49d8414cfc8d1e732b7dbb60a414116",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "9badf4416cf772f75695ae7a36f2347adcc0065e7a77bacad4177c624b27143d",
+      "cropPixels": [
+        674,
+        7,
+        1529,
+        508
+      ],
+      "observationPoints": 4
+    },
+    {
+      "id": "g8-03-study",
+      "genId": "8133e7ac-35b4-40ca-83a7-d11b4764760c",
+      "width": 855,
+      "height": 501,
+      "bytes": 130978,
+      "gitSha": "86e9d6db6149d56a4d0792d8d9a6ffc7ee0e1c09",
+      "sha256": "4f751ca0408242ad3a933a7ea22c893276297c2f99f37f6e0a6ddaa36ab68045",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "9badf4416cf772f75695ae7a36f2347adcc0065e7a77bacad4177c624b27143d",
+      "cropPixels": [
+        674,
+        516,
+        1529,
+        1017
+      ],
+      "observationPoints": 4
+    }
+  ],
+  "reviewNotes": [
+    "OpenStax Anatomy and Physiology 2e 4.1・20.1・20.3を参照し、細胞・組織・器官、毛細血管と組織液の物質交換の一般的な説明を確認。",
+    "上皮と骨格筋を並べた比較図。実在する一つの器官の連続切片ではない。表面の突起が繊毛か微絨毛か、上皮の型、骨格筋の核の位置は実際の組織標本と照合する。",
+    "細胞小器官は模式的な参考表現で、すべての細胞が同じ形・構造ではない。毛細血管の径、内皮細胞や赤血球の形・比率・周囲の組織は実測ではない。赤血球が通常の毛細血管から組織へ出ると教えない。",
+    "血液と組織液の酸素・養分・二酸化炭素の移動は本文の説明で扱う。静止画だけで移動方向や速度を測定させない。",
+    "原版1枚から3領域を切り出した。独立した原版3枚ではなく、科学的独立レビュー・正式登録は未実施。"
+  ],
+  "references": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange"
+  ],
+  "originalArchive": {
+    "name": "scidet_cell_tissue_original_v1.zip",
+    "sha256": "3500a2eb58126899b53b38c94400a20295e3b5bee1628b6f32bd79ee4eec17d4"
+  }
+}
