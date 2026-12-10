@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g4_05",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_clean_high_detail_medical_anatomy_illustration.png",
+    "genId": "a42f9b3a-42f5-4798-a2b1-60df703ee0c1",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b33cee6560afb8848b5921a48867d77cab4134a35e20e5a60c64fd980c19516d"
+  },
+  "assets": [
+    {
+      "id": "g4-05-overview",
+      "genId": "a42f9b3a-42f5-4798-a2b1-60df703ee0c1",
+      "width": 651,
+      "height": 1012,
+      "bytes": 34856,
+      "gitSha": "10d9a671ec01e776830637f82e9bcb0203a0944a",
+      "sha256": "c54aa889ca1cf2f9a30a98243e8888653381214989930e5350962c3bd7b1691e",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "b33cee6560afb8848b5921a48867d77cab4134a35e20e5a60c64fd980c19516d",
+      "cropPixels": [
+        6,
+        6,
+        657,
+        1018
+      ],
+      "observationPoints": 4,
+      "review": "pending"
+    },
+    {
+      "id": "g4-05-detail",
+      "genId": "a42f9b3a-42f5-4798-a2b1-60df703ee0c1",
+      "width": 863,
+      "height": 447,
+      "bytes": 44022,
+      "gitSha": "15bb6f6d852fe7024eb55288cf6c19b04c8173d1",
+      "sha256": "14e932b8c4d45ea3244075f7f2521a4ee799cc01aba8c51752ad7bf68063a5d8",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "b33cee6560afb8848b5921a48867d77cab4134a35e20e5a60c64fd980c19516d",
+      "cropPixels": [
+        666,
+        6,
+        1529,
+        453
+      ],
+      "observationPoints": 3,
+      "review": "pending"
+    },
+    {
+      "id": "g4-05-study",
+      "genId": "a42f9b3a-42f5-4798-a2b1-60df703ee0c1",
+      "width": 864,
+      "height": 554,
+      "bytes": 64380,
+      "gitSha": "358337666cffdb4ccd36191a5f2075bbc1c0616a",
+      "sha256": "80d52a277ab3706a1a9e3c905a1db568d43c1ea20e0d692a0922e48ead2a6f0d",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "b33cee6560afb8848b5921a48867d77cab4134a35e20e5a60c64fd980c19516d",
+      "cropPixels": [
+        666,
+        462,
+        1530,
+        1016
+      ],
+      "observationPoints": 3,
+      "review": "pending"
+    }
+  ],
+  "reviewNotes": [
+    "上腕骨1本と前腕の2本の骨を描いた参考図。上腕骨・橈骨・尺骨の関節面、手指の骨や連結部の正確性は解剖模型との独立レビューが必要。",
+    "筋肉と腱の接続は生成モデルの参考表現で、上腕二頭筋・三頭筋の個別の起始・停止や正確な走行を示すとは限らない。部位の個別同定を採点に使わない。",
+    "筋肉が縮むことで力を出し、屈筋・伸筋などが協働するという解説はOpenStaxの解剖学教材と照合。画像の形態そのものの独立審査は未実施。",
+    "原版1枚から3領域を切り出した。独立した原版3枚ではない。植物の水の通り道の生成試行は文字入り複合図のため不採用。"
+  ],
+  "references": [
+    "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems"
+  ],
+  "originalArchive": {
+    "name": "scidet_arm_original_v1.zip",
+    "sha256": "09f210387bcc6d295b3a9aa92958d8c0d8c3d9d72634a2197112091044ac1aa9"
+  }
+}

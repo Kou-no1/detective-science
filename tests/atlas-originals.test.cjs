@@ -20,5 +20,5 @@ test("v3 production ledger covers four themes, twelve candidates, thirty-six poi
  assert.equal(records.length,4);assert.equal(all.length,12);assert.equal(all.reduce((n,a)=>n+a.observationPoints,0),36);
  assert.equal(new Set(all.map(a=>a.sourceSha256)).size,6);assert.ok(records.every(r=>r.review==="pending"&&!r.registered));assert.ok(all.every(a=>a.review==="pending"));
  assert.equal(batch.assets,all.length);assert.match(batch.manifestSha256,/^[a-f0-9]{64}$/);
- const q=read("docs/atlas-production-queue.json");assert.equal(q.cards.filter(c=>c.status==="generated_candidate").length,4);
+ const q=read("docs/atlas-production-queue.json");for(const r of records)assert.equal(q.cards.find(c=>c.cardId===r.cardId)?.status,"generated_candidate");
 });
