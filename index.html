@@ -545,6 +545,8 @@ body.large-text .gear-question,body.large-text .gear-option{font-size:1.17rem}
 .hq-practice-entry{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.hq-practice-entry .btn-submit{min-height:56px}.practice-desk-work{margin-top:16px}.practice-desk .grade-path-card[aria-pressed=true]{border:2px solid #f0c477;background:#29455a}.practice-activity ol,.practice-activity ul,.practice-sheet ol{padding-left:1.6em;margin:8px 0}.practice-activity li,.practice-sheet li{margin:5px 0;line-height:1.55}.practice-activity .home-btn{min-height:48px;white-space:normal;text-align:left}.practice-coach{margin-top:14px}.practice-coach summary{min-height:48px;cursor:pointer;padding:10px 0}.practice-coach summary:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.practice-record-table{width:100%;table-layout:fixed;border-collapse:collapse;color:#17212c;background:white}.practice-record-table th,.practice-record-table td{padding:8px;border:1px solid #777;text-align:left;overflow-wrap:anywhere}.practice-record-table tbody td{height:38px}.practice-sheet .eyebrow{color:#333}.practice-sheet .writing-lines{min-height:40px}.practice-sheet .teacher-answer{margin-top:14px}body.high-contrast .practice-desk .grade-path-card[aria-pressed=true]{border-color:white}@media(max-width:520px){.hq-practice-entry .btn-submit{width:100%}}@media print{body.printing .practice-record-table tr{break-inside:avoid}body.printing .practice-sheet .writing-lines{height:38px}body.printing .practice-sheet .teacher-answer{break-before:page}}
 /* Image observation: cropping is based on inspected image coordinates, not synthesized detail. */
 .art-view-controls{display:grid;gap:6px;margin:8px 0 12px}.art-view-controls>span{font-weight:700;font-size:.85rem}.art-view-buttons{display:flex;flex-wrap:wrap;gap:6px}.art-view-buttons button{min-height:48px;flex:1 1 92px;white-space:normal}.art-view-buttons button[aria-pressed=true]{border:2px solid #f0c477;background:#243e55;font-weight:800}.art-view-buttons button:focus-visible{outline:3px solid #f0c477;outline-offset:2px}.art-observation-stage{position:relative;min-width:0;max-width:none}.art-observation-stage img{display:block;width:100%;min-width:0;max-width:none;height:auto}.art-observation-stage img[hidden]{display:none}.art-observation-stage.is-crop{overflow:hidden}.art-observation-stage.is-crop img{position:absolute;max-width:none;min-width:0;height:auto;object-fit:fill}.art-modal .art-observation-text{padding:12px;border-left:3px solid #e4bd72;background:#203b50;color:#f7fbff;font-size:.95rem;overflow-wrap:anywhere}body.high-contrast .art-observation-text,body.high-contrast .art-view-buttons button[aria-pressed=true]{border-color:white}
+/* Real registered source switcher, independent of magnification. */
+.art-source-controls{padding:10px;border:1px solid #91a8b9;border-radius:8px;background:#102438}.art-source-controls p{margin:0!important;font-size:.78rem!important;line-height:1.5}.art-source-btn{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1 1 140px!important;text-align:left;padding:8px}.art-source-btn small{font-size:.72rem;font-weight:400;color:#d6e4f0}.art-source-btn[aria-pressed=true] small{color:inherit}body.high-contrast .art-source-controls{border-color:white}
 </style>
 <meta name="theme-color" content="#080c14">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -3060,8 +3062,65 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
  const caption={instrument:"GPT Images制作・器具イメージ",reference:"GPT Images制作・関連する実験器具の参考画像",archive:"GPT Images制作・架空の現場イメージ",fieldReference:"GPT Images制作・関連する架空の現場参考イメージ"};
  function get(id){if(typeof id!=="string")return null;if(Object.hasOwn(assets,id))return {...assets[id],kind:"instrument",sourceId:id,caption:caption.instrument};if(Object.hasOwn(aliases,id)){const ref=aliases[id];return {...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference};}const field=relatedField(id);if(field){const a=FieldArt.get(field);return {...a,kind:"field-reference",sourceId:field,caption:caption.fieldReference};}if(id.startsWith("archive-")&&typeof FieldArt!=="undefined"){const ref=id.slice(8),a=FieldArt.scenes[ref];if(a)return {...a,kind:"archive",sourceId:id,caption:caption.archive};}return null;}
  function validate(cards){const errors=[],map=new Map(cards.map(x=>[x.id,x]));for(const [id,a] of Object.entries(assets)){if(map.get(id)?.kind!=="instrument"||!/^\.\/assets\/collection\/tool-[a-z0-9-]+\.webp\?v=[a-f0-9]{12}$/.test(a.path)||!a.path.endsWith(a.gitSha.slice(0,12))||a.width!==768||a.height!==512||!a.alt||!a.genId)errors.push(id);}for(const [id,ref] of Object.entries(aliases))if(map.get(id)?.kind!=="knowledge"||!Object.hasOwn(assets,ref))errors.push(id);for(const [id,ref] of Object.entries(fieldRefs))if(map.get(id)?.kind!=="knowledge"||typeof FieldArt==="undefined"||!FieldArt.get(ref))errors.push(id);return errors;}
- function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">${observation(id).length?"画像・部位を観察する":"画像を大きく見る"}</button></figure>`;}
+ function preview(id,variant="card"){const a=get(id);if(!a)return "";const e=Views.esc;const pic=`<img src="${e(a.path)}" width="${a.width}" height="${a.height}" alt="${e(a.alt)}" loading="lazy" decoding="async" data-art-image="true">`;if(variant==="card")return `<span class="art-preview collection-image" data-art-preview="true">${pic}<span class="art-caption">${e(a.caption)}</span></span>`;return `<figure class="art-preview art-preview-detail" data-art-preview="true">${pic}<figcaption>${e(a.caption)}。測定値・実際の操作は本文の記録で確認する。</figcaption><button type="button" class="home-btn art-enlarge" data-action="art-open" data-id="${e(id)}">${gallery(id).length>1?"画像資料を切り替えて観察する":observation(id).length?"画像・部位を観察する":"画像を大きく見る"}</button></figure>`;}
  function coverage(cards){const illustrated=cards.filter(c=>get(c.id));return {total:cards.length,illustrated:illustrated.length,dedicated:cards.filter(c=>Object.hasOwn(assets,c.id)).length,references:illustrated.filter(c=>["reference","field-reference"].includes(get(c.id).kind)).length,fieldReferences:illustrated.filter(c=>get(c.id).kind==="field-reference").length,archives:illustrated.filter(c=>get(c.id).kind==="archive").length};}
+
+
+ // Related scenes/instruments are distinct registered files, not alternate camera angles.
+ const galleryRelations=Object.freeze({
+  "knowledge-g5_02":[["field","field-seed"]],
+  "knowledge-g6_10":[["field","mission-liquid"]],
+  "tool-lab-germination":[["field","field-seed"]],
+  "tool-lab-litmus":[["field","mission-liquid"]],
+  "archive-mission-liquid":[["instrument","tool-lab-litmus"]],
+  "knowledge-g3_01":[["instrument","tool-lab-magnet"]],
+  "knowledge-g4_01":[["instrument","tool-lab-air"]],
+  "tool-lab-magnet":[["field","field-magnet"]],
+  "tool-lab-air":[["field","field-air-water"]]
+ });
+ // Only real, reviewed, registered WebP assets go here. Empty until new bytes are available.
+ const atlasAssets=/* ATLAS_ASSETS_BEGIN */{}/* ATLAS_ASSETS_END */;
+ const atlasLinks=/* ATLAS_LINKS_BEGIN */{}/* ATLAS_LINKS_END */;
+ const atlasKinds=Object.freeze({overview:"全体図",detail:"細部図",cutaway:"内部構造図",alternate:"別視点"});
+ function atlasMetadataOK(id,a){
+  return /^[a-z0-9-]+$/.test(id)&&!!a&&Object.hasOwn(atlasKinds,a.kind)&&typeof a.label==="string"&&!!a.label.trim()&&typeof a.alt==="string"&&!!a.alt.trim()&&typeof a.caption==="string"&&!!a.caption.trim()&&typeof a.gitSha==="string"&&/^[a-f0-9]{40}$/.test(a.gitSha)&&a.path==="./assets/atlas/"+id+".webp?v="+a.gitSha.slice(0,12)&&typeof a.sha256==="string"&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&Number.isSafeInteger(a.width)&&Number.isSafeInteger(a.height)&&a.width>0&&a.height>0&&typeof a.genId==="string"&&!!a.genId.trim()&&a.review==="reviewed"&&a.origin==="gpt-images";
+ }
+ function validateGallery(cards,extra=atlasAssets,links=atlasLinks){
+  const errors=[],cardIds=new Set(cards.map(x=>x.id)),used=new Set();
+  for(const [id,refs] of Object.entries(galleryRelations)){
+   if(!cardIds.has(id))errors.push("gallery card "+id);
+   for(const [kind,ref] of refs)if(kind==="field"?!FieldArt.get(ref):!cardIds.has(ref))errors.push("gallery relation "+id+":"+ref);
+  }
+  for(const [id,a] of Object.entries(extra))if(!atlasMetadataOK(id,a))errors.push("atlas asset "+id);
+  for(const [id,refs] of Object.entries(links)){
+   if(!cardIds.has(id)||!get(id)||!Array.isArray(refs)||!refs.length||new Set(refs).size!==refs.length){errors.push("atlas link "+id);continue;}
+   for(const ref of refs){if(!Object.hasOwn(extra,ref))errors.push("atlas missing "+ref);else used.add(ref);}
+  }
+  for(const id of Object.keys(extra))if(!used.has(id))errors.push("unlinked atlas asset "+id);
+  return errors;
+ }
+ function gallery(id){
+  const primary=get(id);if(!primary)return [];
+  const entries=[{key:"primary",label:primary.kind==="archive"||primary.kind==="field-reference"?"現場イメージ":"器具イメージ",art:primary}],paths=new Set([primary.path]);
+  function append(key,label,art){if(art&&!paths.has(art.path)){entries.push({key,label,art});paths.add(art.path);}}
+  for(const [kind,ref] of (Object.hasOwn(galleryRelations,id)?galleryRelations[id]:[])){
+   if(kind==="field"){
+    const a=FieldArt.get(ref);if(a)append("field-"+ref,"関連する現場イメージ",{...a,kind:"field-reference",sourceId:ref,caption:caption.fieldReference});
+   }else if(Object.hasOwn(assets,ref)){
+    append("instrument-"+ref,"関連する器具イメージ",{...assets[ref],kind:"reference",sourceId:ref,caption:caption.reference});
+   }
+  }
+  for(const ref of (Object.hasOwn(atlasLinks,id)&&Array.isArray(atlasLinks[id])?atlasLinks[id]:[])){
+   const a=Object.hasOwn(atlasAssets,ref)?atlasAssets[ref]:null;
+   if(atlasMetadataOK(ref,a))append("atlas-"+ref,atlasKinds[a.kind]+"： "+a.label,{...a,sourceId:"atlas-"+ref,caption:"GPT Images制作・"+a.caption});
+  }
+  return entries;
+ }
+ function galleryItem(id,source="primary"){return gallery(id).find(x=>x.key===source)||null;}
+ function galleryControls(id,source="primary"){
+  const e=Views.esc,items=gallery(id);if(items.length<2)return "";
+  return '<div class="art-view-controls art-source-controls"><span>画像資料を切り替える（'+items.length+'点）</span><div class="art-view-buttons" role="group" aria-label="画像資料">'+items.map(x=>'<button type="button" class="home-btn art-source-btn" data-action="art-source" data-id="'+e(x.key)+'" aria-pressed="'+(source===x.key)+'"><span>'+e(x.label)+'</span><small>'+x.art.width+' × '+x.art.height+' px</small></button>').join("")+'</div><p>器具や現場は関連する別資料。同じ物を別方向から撮った写真ではないよ。</p></div>';
+ }
 
  // Coordinates are normalized crop rectangles on the inspected 768 x 512 image.
  // A source hash prevents a different image from inheriting obsolete coordinates.
@@ -3087,8 +3146,8 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
    ["tray","反応皿",[.48,.48,.46,.39],"少量の試料を分けて観察する器具のイメージ。別の試料を混ぜないよう、先生の指示に従って扱う。"]
   ]}
  };
- function observation(id){
-  const a=get(id);if(!a||!Object.hasOwn(observationSets,a.sourceId))return [];
+ function observation(id,source="primary"){
+  const a=galleryItem(id,source)?.art;if(!a||!Object.hasOwn(observationSets,a.sourceId))return [];
   const set=observationSets[a.sourceId];return a.gitSha===set.sha?set.points:[];
  }
  function cropStyle(rect){
@@ -3096,19 +3155,19 @@ const CollectionArt=(function createCollectionArt(assets,aliases){
   const [x,y,w,h]=rect;if(x<0||y<0||w<=0||h<=0||x+w>1||y+h>1)return null;
   return {width:100/w+"%",left:-100*x/w+"%",top:-100*y/h+"%",ratio:w/h};
  }
- function observationControls(id,active="all"){
-  const e=Views.esc,points=observation(id);
+ function observationControls(id,active="all",source="primary"){
+  const e=Views.esc,points=observation(id,source);
   return '<div class="art-view-controls"><span>全体・拡大</span><div class="art-view-buttons" role="group" aria-label="画像の表示倍率">'+[["all","全体"],["zoom150","1.5倍"],["zoom200","2倍"]].map(([key,label])=>'<button type="button" class="home-btn" data-action="art-view" data-id="'+key+'" aria-pressed="'+(key===active)+'">'+label+'</button>').join("")+'</div>'+(points.length?'<span>観察ポイント</span><div class="art-view-buttons" role="group" aria-label="観察する部分">'+points.map(([key,label])=>'<button type="button" class="home-btn" data-action="art-view" data-id="'+e(key)+'" aria-pressed="'+(key===active)+'">'+e(label)+'</button>').join("")+'</div>':'')+'</div>';
  }
- function observationView(id,choice){
-  const art=get(id);if(!art)return null;
+ function observationView(id,choice,source="primary"){
+  const art=galleryItem(id,source)?.art;if(!art)return null;
   if(["all","zoom150","zoom200"].includes(choice))return {mode:"full",scale:choice==="zoom150"?1.5:choice==="zoom200"?2:1,text:choice==="all"?"全体の形や配置を観察しよう。": "元の画像を拡大して観察しよう。新しい細部を生成した画像ではないよ。"};
-  const point=observation(id).find(p=>p[0]===choice);
+  const point=observation(id,source).find(p=>p[0]===choice);
   if(!point)return null;
   const crop=cropStyle(point[2]);if(!crop)return null;
   return {mode:"crop",scale:1,crop:{...crop,ratio:art.width/art.height*crop.ratio},text:point[1]+"： "+point[3]};
  }
- return {assets,aliases,fieldRefs,relatedField,get,validate,preview,coverage,observation,observationControls,observationView,cropStyle};
+ return {assets,aliases,fieldRefs,relatedField,get,validate,preview,coverage,observation,observationControls,observationView,cropStyle,gallery,galleryItem,galleryControls,atlasAssets,atlasLinks,atlasMetadataOK,validateGallery};
 })({
   "tool-lab-mass": {
     "path": "./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5",
@@ -4813,10 +4872,10 @@ const MockViews=(function makeMockViews(){
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
   let practiceTopic=null;
-  let activeArtId=null;
+  let activeArtId=null,activeArtSource="primary";
   function setArtView(choice){
     if(!activeArtId)return false;
-    const view=CollectionArt.observationView(activeArtId,choice);if(!view)return false;
+    const view=CollectionArt.observationView(activeArtId,choice,activeArtSource);if(!view)return false;
     const img=el("artModalImage"),stage=el("artModalStage"),viewport=el("artModalViewport"),controls=el("artModalControls");
     if(stage.style&&img.style){
       stage.classList.toggle("is-crop",view.mode==="crop");
@@ -4827,9 +4886,17 @@ const MockViews=(function makeMockViews(){
       img.style.top=view.mode==="crop"?view.crop.top:"";
       viewport.scrollLeft=0;viewport.scrollTop=0;
     }
-    controls.innerHTML=CollectionArt.observationControls(activeArtId,choice);
+    controls.innerHTML=CollectionArt.galleryControls(activeArtId,activeArtSource)+CollectionArt.observationControls(activeArtId,choice,activeArtSource);
     el("artModalObservation").textContent=view.text;
     return true;
+  }
+  function loadArtSource(source){
+    if(!activeArtId)return false;
+    const entry=CollectionArt.galleryItem(activeArtId,source);if(!entry)return false;
+    activeArtSource=source;
+    const art=entry.art,img=el("artModalImage");
+    el("artModalCaption").textContent=art.caption+"（"+art.width+" × "+art.height+" px）。拡大は元画像の切り出し・拡大です。測定資料ではありません。";
+    el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.width=art.width;img.height=art.height;setArtView("all");img.src=art.path;return true;
   }
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
@@ -5040,9 +5107,10 @@ const MockViews=(function makeMockViews(){
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
-    if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;activeArtId=d.id;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大は元画像の切り出し・拡大です。測定資料ではありません。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.width=art.width;img.height=art.height;setArtView("all");img.src=art.path;el("artModal").showModal();return;}
+    if(a==="art-open"){if(!CollectionArt.get(d.id))return;activeArtId=d.id;el("artModalTitle").textContent=Collection.get(d.id)?.title||"画像資料";if(loadArtSource("primary"))el("artModal").showModal();return;}
+    if(a==="art-source"){if(!el("artModal").open||!activeArtId||!loadArtSource(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-source]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
     if(a==="art-view"){if(!el("artModal").open||!activeArtId||!setArtView(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-view]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
-    if(a==="art-close"){activeArtId=null;el("artModal").close();return;}
+    if(a==="art-close"){activeArtId=null;activeArtSource="primary";el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
     if(a==="collection-back"){openMode("collection");return;}
     if(a==="collection-compare-toggle"||a==="collection-compare-remove"||a==="collection-compare-clear"){

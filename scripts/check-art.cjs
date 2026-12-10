@@ -13,7 +13,7 @@ function verifyAsset(id,a,folder,bytes){
  assert.equal(digest("sha1",Buffer.concat([Buffer.from("blob "+bytes.length+"\0"),bytes])),a.gitSha,"Git blob mismatch: "+id);
  if(a.bytes!==undefined)assert.equal(bytes.length,a.bytes,"size mismatch: "+id);
  if(a.sha256!==undefined)assert.equal(digest("sha256",bytes),a.sha256,"SHA-256 mismatch: "+id);
- if(folder==="collection"||id.startsWith("field-")){
+ if(folder==="collection"||folder==="atlas"||id.startsWith("field-")){
   assert.match(a.sha256,/^[a-f0-9]{64}$/,"missing SHA-256: "+id);
   assert.ok(Number.isSafeInteger(a.bytes)&&a.bytes>0,"missing size: "+id);
   assert.ok(typeof a.genId==="string"&&a.genId.trim(),"missing generation ID: "+id);
@@ -36,7 +36,7 @@ function audit(repo=path.resolve(__dirname,"..")){
  const template=cacheUrls(read("src/sw.template.js")),built=cacheUrls(read("sw.js"));
  assert.deepEqual(template,built,"generated service-worker cache differs from template");
  const entries=[];
- for(const [folder,registry] of [["field",{...f.scenes,...f.extras}],["collection",c.assets]]){
+ for(const [folder,registry] of [["field",{...f.scenes,...f.extras}],["collection",c.assets],["atlas",c.atlasAssets]]){
   for(const [id,a] of Object.entries(registry)){
    const file="assets/"+folder+"/"+id+".webp";
    // Validate the ID before reading a path derived from it.
@@ -47,7 +47,9 @@ function audit(repo=path.resolve(__dirname,"..")){
   }
  }
  for(const [id,ref] of Object.entries(c.aliases))assert.ok(Object.hasOwn(c.assets,ref),"missing collection reference: "+id);
- const artCache=template.filter(url=>/^\.\/assets\/(field|collection)\/.*\.webp\?/.test(url));
+ const cardData=JSON.parse(read("data/collection.json")).cards;
+ assert.deepEqual(plain(c.validateGallery(cardData)),[],"gallery metadata or reference mismatch");
+ const artCache=template.filter(url=>/^\.\/assets\/(field|collection|atlas)\/.*\.webp\?/.test(url));
  assert.equal(artCache.length,entries.length,"unregistered or stale image cache entry");
  return {field:Object.keys(f.scenes).length+Object.keys(f.extras).length,collection:Object.keys(c.assets).length,total:entries.length,bytes:entries.reduce((sum,e)=>sum+e.bytes,0)};
 }

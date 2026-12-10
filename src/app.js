@@ -17,10 +17,10 @@
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
   let practiceTopic=null;
-  let activeArtId=null;
+  let activeArtId=null,activeArtSource="primary";
   function setArtView(choice){
     if(!activeArtId)return false;
-    const view=CollectionArt.observationView(activeArtId,choice);if(!view)return false;
+    const view=CollectionArt.observationView(activeArtId,choice,activeArtSource);if(!view)return false;
     const img=el("artModalImage"),stage=el("artModalStage"),viewport=el("artModalViewport"),controls=el("artModalControls");
     if(stage.style&&img.style){
       stage.classList.toggle("is-crop",view.mode==="crop");
@@ -31,9 +31,17 @@
       img.style.top=view.mode==="crop"?view.crop.top:"";
       viewport.scrollLeft=0;viewport.scrollTop=0;
     }
-    controls.innerHTML=CollectionArt.observationControls(activeArtId,choice);
+    controls.innerHTML=CollectionArt.galleryControls(activeArtId,activeArtSource)+CollectionArt.observationControls(activeArtId,choice,activeArtSource);
     el("artModalObservation").textContent=view.text;
     return true;
+  }
+  function loadArtSource(source){
+    if(!activeArtId)return false;
+    const entry=CollectionArt.galleryItem(activeArtId,source);if(!entry)return false;
+    activeArtSource=source;
+    const art=entry.art,img=el("artModalImage");
+    el("artModalCaption").textContent=art.caption+"（"+art.width+" × "+art.height+" px）。拡大は元画像の切り出し・拡大です。測定資料ではありません。";
+    el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.width=art.width;img.height=art.height;setArtView("all");img.src=art.path;return true;
   }
   function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
@@ -244,9 +252,10 @@
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
-    if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;activeArtId=d.id;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大は元画像の切り出し・拡大です。測定資料ではありません。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.width=art.width;img.height=art.height;setArtView("all");img.src=art.path;el("artModal").showModal();return;}
+    if(a==="art-open"){if(!CollectionArt.get(d.id))return;activeArtId=d.id;el("artModalTitle").textContent=Collection.get(d.id)?.title||"画像資料";if(loadArtSource("primary"))el("artModal").showModal();return;}
+    if(a==="art-source"){if(!el("artModal").open||!activeArtId||!loadArtSource(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-source]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
     if(a==="art-view"){if(!el("artModal").open||!activeArtId||!setArtView(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-view]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
-    if(a==="art-close"){activeArtId=null;el("artModal").close();return;}
+    if(a==="art-close"){activeArtId=null;activeArtSource="primary";el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
     if(a==="collection-back"){openMode("collection");return;}
     if(a==="collection-compare-toggle"||a==="collection-compare-remove"||a==="collection-compare-clear"){
