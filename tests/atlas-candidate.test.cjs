@@ -17,3 +17,25 @@ test("real production record is tracked as pending, not as registered images",()
  assert.equal(queue.cards.find(c=>c.cardId===record.cardId).status,"generated_candidate");
  for(const a of record.assets){assert.equal(a.review,"pending");assert.match(a.sha256,/^[a-f0-9]{64}$/);assert.match(a.gitSha,/^[a-f0-9]{40}$/);}
 });
+
+test("batch production records match manifest identity, links, crop and observation metadata",()=>{
+ const {compareRecords}=require("../scripts/check-atlas-candidate.cjs");
+ const batch=JSON.parse(read("docs/atlas-candidate-batch-20261210.json"));
+ const records=batch.records.map(p=>JSON.parse(read(p))),assets={},links={};
+ assert.equal(records.length,2);
+ assert.equal(records.reduce((n,r)=>n+r.assets.length,0),batch.assets);
+ assert.equal(records.reduce((n,r)=>n+r.assets.reduce((m,a)=>m+a.observationPoints,0),0),batch.observationPoints);
+ for(const r of records){
+  assert.equal(r.review,"pending");assert.equal(r.registered,false);
+  links[r.cardId]=r.assets.map(a=>a.id);
+  for(const a of r.assets)assets[a.id]={...a,points:Array.from({length:a.observationPoints},()=>[])};
+ }
+ // Metadata-only fixture. It is never passed to the installer or shown in the app.
+ const p={version:1,assets,links};
+ assert.deepEqual(compareRecords(p,records),{matchedRecords:2,matchedAssets:6});
+ const id=Object.keys(assets)[0];
+ assert.throws(()=>compareRecords({...p,assets:{...assets,[id]:{...assets[id],sha256:"wrong"}}},records),/Record mismatch/);
+ assert.throws(()=>compareRecords({...p,assets:{...assets,[id]:{...assets[id],points:[]}}},records),/point count mismatch/);
+ assert.throws(()=>compareRecords({...p,links:{...links,[records[0].cardId]:[]}},records),/Card links differ/);
+ assert.throws(()=>compareRecords(p,[records[0],records[0]]),/Invalid production record/);
+});

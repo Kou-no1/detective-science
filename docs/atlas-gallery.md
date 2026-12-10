@@ -26,3 +26,8 @@ docs/atlas-production-queue.json は現時点の画像未搭載54カードに対
 昆虫カード knowledge-g3_05 の3資料を生成原版から切り出し、候補WebPと8部位の観察ポイント案を作成。`docs/atlas-candidate-g3-05.json` に生成ID・寸法・ハッシュ・審査項目を記録した。さなぎの固定方法などに修正課題があるため review=pending。実ファイルはまだGitHubへ転送されておらず、公開台帳とPWAには登録しない。
 
 候補を受領したら、展開先に対して `npm run check:atlas-candidate -- <pack-directory>` を実行すると、審査未完でも実ファイルのハッシュ・寸法と仮の登録計画を読み取り専用で検証できる。このコマンドは科学的審査や画像登録を行わない。修正・審査の後にのみ、通常の install:atlas を使用する。
+
+## 制作候補 第2弾（ホウセンカ）
+小3「植物の育ち方」に全体・根と茎・花と果実の3資料、10観察ポイント案を制作。原版1枚から切り出し。形態資料を参照したが果実の裂開などは未審査。ユリ生成試行は題材不一致で不採用。昆虫と合わせて6点・18ポイントを `docs/atlas-candidate-batch-20261210.json` にまとめた。GitHubに画像実体は未登録。
+
+統合候補パックの展開後、`npm run check:atlas-candidate -- <pack-directory> docs/atlas-candidate-g3-05.json docs/atlas-candidate-g3-06.json` で記録との照合も行える。記録照合は生成ID、寸法、バイト数、両ハッシュ、審査状態、カードID、切り出し座標、観察ポイント数を確認する。科学的レビューの代替ではなく、未審査のまま読み取り専用で検証する。

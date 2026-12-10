@@ -7,7 +7,8 @@
     "独自のGPT Images原版を保存し、生成ID・WebP・ハッシュ・レビューを別管理する。",
     "画像に文字・数値・定量的な図表を焼き付けない。正確な形態・位置・比較条件・安全性は別途レビュー。",
     "未登録の既存器具4点は元パック入手後に重複を調整。",
-    "2026-12-10: 昆虫3点の生成・切り出し・観察ポイント案を制作。科学レビューとGitHub実ファイル登録は未実施。登録済み画像として計上しない。"
+    "2026-12-10: 昆虫3点の生成・切り出し・観察ポイント案を制作。科学レビューとGitHub実ファイル登録は未実施。登録済み画像として計上しない。",
+    "2026-12-10: ホウセンカ3点を生成・切り出し、10観察ポイント案を制作。昆虫と合わせ計6点・18ポイント。いずれも審査待ちで、GitHubの画像登録数には加えない。ユリの生成試行は題材不一致で不採用。"
   ],
   "cards": [
     {
@@ -127,26 +128,34 @@
       "title": "植物の育ち方",
       "category": "life",
       "priority": "教科単元",
-      "status": "planned",
+      "status": "generated_candidate",
       "learningGoal": "ホウセンカなどは種から芽を出し、根・くき・葉をもつ。花がさいた後、実や次の種ができる。",
       "reviewFocus": "同じ株の長さや葉の数を日を変えて記録する。",
       "assets": [
         {
           "id": "g3-06-overview",
           "kind": "overview",
-          "brief": "ホウセンカの根・茎・葉・花・果実の標本"
+          "brief": "ホウセンカの根・茎・葉・花・果実の標本",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g3-06-detail",
           "kind": "detail",
-          "brief": "根と茎のつながり"
+          "brief": "根と茎のつながり",
+          "status": "generated_candidate",
+          "review": "pending"
         },
         {
           "id": "g3-06-study",
           "kind": "alternate",
-          "brief": "花と実・種の細部"
+          "brief": "花と実・種の細部",
+          "status": "generated_candidate",
+          "review": "pending"
         }
-      ]
+      ],
+      "review": "pending",
+      "candidateRecord": "docs/atlas-candidate-g3-06.json"
     },
     {
       "cardId": "knowledge-g3_07",

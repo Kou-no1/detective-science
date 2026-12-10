@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g3_06",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_crisp_highly_detailed_botanical_illustration_ph.png",
+    "genId": "9dd15a84-3fe9-41e7-aefb-b1930e27c5b2",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "343cf2478e0e3c3e8bdac516e94f51741766f8ce0e786abc303f59366ce67571"
+  },
+  "reviewNotes": [
+    "植物誌の記述に照らし、鋸歯のある細長い葉、葉腋付近の花、枝分かれした根を確認。画像は生成参考図。",
+    "開いた果実の形や種子の数・配置は実物資料との照合が必要。特に果実の裂開を正確に示すとは限らない。",
+    "花の細部・品種・根の形態は独立レビューが必要。画像だけで形態や成長日数を判定させない。",
+    "原版1枚からの切り出し3点であり、独立した高解像度原版3点ではない。"
+  ],
+  "references": [
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/1/2121",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:373978-1/general-information",
+    "https://plantuse.plantnet.org/en/Impatiens_balsamina_%28PROSEA%29"
+  ],
+  "assets": [
+    {
+      "id": "g3-06-overview",
+      "width": 637,
+      "height": 1024,
+      "bytes": 127318,
+      "gitSha": "8bdb37af0f6963330bd395493b3258c8fde47e20",
+      "sha256": "5d67f05eaa77800cab984e6de56707feb1840581343d05d70a3fc5b001e17f9b",
+      "cropPixels": [
+        0,
+        0,
+        637,
+        1024
+      ],
+      "observationPoints": 4,
+      "genId": "9dd15a84-3fe9-41e7-aefb-b1930e27c5b2",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "343cf2478e0e3c3e8bdac516e94f51741766f8ce0e786abc303f59366ce67571",
+      "review": "pending"
+    },
+    {
+      "id": "g3-06-detail",
+      "width": 893,
+      "height": 517,
+      "bytes": 96686,
+      "gitSha": "92703272170bcaaf0a370d7a9ff4e7d73e5c91f9",
+      "sha256": "75eefacbec2b33f2505c4bc7189abdb4130fedd50a65be4b2d17dea839a2e051",
+      "cropPixels": [
+        643,
+        0,
+        1536,
+        517
+      ],
+      "observationPoints": 3,
+      "genId": "9dd15a84-3fe9-41e7-aefb-b1930e27c5b2",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "343cf2478e0e3c3e8bdac516e94f51741766f8ce0e786abc303f59366ce67571",
+      "review": "pending"
+    },
+    {
+      "id": "g3-06-study",
+      "width": 893,
+      "height": 501,
+      "bytes": 84726,
+      "gitSha": "5e3bf0d6ef68268a14624031e07ce0fad54f9274",
+      "sha256": "e91eeb8a31a80b42da2c6f11af23d9fa6b3337e43c30cf20c5820343dc169a5c",
+      "cropPixels": [
+        643,
+        523,
+        1536,
+        1024
+      ],
+      "observationPoints": 3,
+      "genId": "9dd15a84-3fe9-41e7-aefb-b1930e27c5b2",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "343cf2478e0e3c3e8bdac516e94f51741766f8ce0e786abc303f59366ce67571",
+      "review": "pending"
+    }
+  ],
+  "candidateArchive": {
+    "name": "scidet_balsam_atlas_candidate_v1.zip",
+    "sha256": "e38fe785bacf4f4bf0b9ea669cefd29161115a534e7ad1784035c56e82758fee"
+  },
+  "originalArchive": {
+    "name": "scidet_balsam_original_v1.zip",
+    "sha256": "5b5f797465d2a574eead9c9d933ff9a45626bebd5e90ef99da8c5e53f2c93664"
+  }
+}
