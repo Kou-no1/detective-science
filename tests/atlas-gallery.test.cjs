@@ -3,18 +3,18 @@ const out=build(true),pre=out.js.slice(0,out.js.indexOf("(function app(UNITS,PAC
 const {Collection,CollectionArt,FieldArt}=new Function("return "+pre+"\nreturn {Collection,CollectionArt,FieldArt};\n})();")();
 const C=CollectionArt;
 test("all registered gallery sources are distinct real registry assets; pending assets never show",()=>{
- const covered=Collection.cards.filter(c=>C.gallery(c.id).length>1);
+ const covered=Collection.cards.filter(c=>C.gallery(c.id).filter(x=>!x.key.startsWith("atlas-")).length>1);
  assert.equal(covered.length,C.assets["tool-lab-air"]?9:5);
  for(const id of ["knowledge-g5_02","knowledge-g6_10","tool-lab-germination","tool-lab-litmus","archive-mission-liquid"]){
-  const items=C.gallery(id);assert.equal(items.length,2);assert.equal(items[0].key,"primary");assert.notEqual(items[0].art.path,items[1].art.path);
+  const items=C.gallery(id).filter(x=>!x.key.startsWith("atlas-"));assert.equal(items.length,2);assert.equal(items[0].key,"primary");assert.notEqual(items[0].art.path,items[1].art.path);
   const alt=items[1];assert.ok(C.galleryControls(id,alt.key).includes('data-id="'+alt.key+'" aria-pressed="true"'));assert.ok(C.galleryControls(id).includes(alt.art.width+" × "+alt.art.height));
   for(const item of items){assert.ok(C.observationView(id,"all",item.key));assert.ok(C.observationView(id,"zoom200",item.key));}
  }
  assert.equal(C.galleryItem("knowledge-g5_02","constructor"),null);
  assert.deepEqual(C.gallery("__proto__"),[]);
- assert.equal(C.gallery("knowledge-g3_01").length,C.assets["tool-lab-magnet"]?2:1);
+ assert.equal(C.gallery("knowledge-g3_01").filter(x=>!x.key.startsWith("atlas-")).length,C.assets["tool-lab-magnet"]?2:1);
  assert.equal(C.observation("knowledge-g5_02").length,3);
- assert.equal(C.observation("knowledge-g5_02","field-field-seed").length,0);
+ assert.equal(C.observation("knowledge-g5_02","field-field-seed").length,3);
  assert.equal(C.observationView("knowledge-g5_02","root","field-field-seed"),null);
  assert.equal(C.observation("archive-mission-liquid","instrument-tool-lab-litmus").length,3);
  assert.deepEqual(C.validateGallery(Collection.cards),[]);
@@ -29,7 +29,7 @@ test("future art metadata refuses unknown/unreviewed/missing links and supports 
  assert.ok(C.validateGallery(Collection.cards,{[id]:fixture},{"unknown":[id]}).length);
  assert.ok(C.validateGallery(Collection.cards,{[id]:fixture},{"tool-lab-mass":["missing"]}).length);
  assert.ok(C.validateGallery(Collection.cards,{[id]:fixture},{"tool-lab-mass":[id,id]}).length);
- assert.equal(Object.keys(C.atlasAssets).length,0);
+ assert.deepEqual(C.validateGallery(Collection.cards),[]);
 });
 test("dialog source switch resets crop and zoom, retains related notes and does not mutate storage",()=>{
  const els=new Map(),events={},mem=new Map(),dummy=()=>({innerHTML:"",textContent:"",hidden:false,disabled:false,value:"",style:{},focus(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},setAttribute(){},classList:{toggle(){},add(){},remove(){}}});

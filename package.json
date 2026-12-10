@@ -1,6 +1,6 @@
 {
   "name": "detective-science",
-  "version": "0.23.16",
+  "version": "0.23.17",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -11,6 +11,7 @@
     "test": "node --test tests/*.test.cjs",
     "check": "npm run check:build && npm test",
     "check:art": "node scripts/check-art.cjs",
-    "export:mock": "node scripts/export-mock-pack.cjs"
+    "export:mock": "node scripts/export-mock-pack.cjs",
+    "install:atlas": "node scripts/install-atlas-art.cjs"
   }
 }

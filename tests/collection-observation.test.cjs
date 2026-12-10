@@ -4,13 +4,13 @@ const {Collection,CollectionArt}=new Function("return "+pre+"\nreturn {Collectio
 test("registered images support full and enlarged observation; source hashes gate the twelve reviewed regions",()=>{
  const illustrated=Collection.cards.filter(c=>CollectionArt.get(c.id));
  assert.ok([23,29].includes(illustrated.length));
- let reviewed=0,primary=0,aliases=0;
+ let reviewed=0,primary=0,aliases=0,fieldCards=0;
  for(const c of illustrated){
   for(const [choice,scale] of [["all",1],["zoom150",1.5],["zoom200",2]]){
    const v=CollectionArt.observationView(c.id,choice);assert.equal(v.mode,"full");assert.equal(v.scale,scale);
   }
   const points=CollectionArt.observation(c.id);
-  if(points.length){assert.equal(points.length,3);if(c.kind==="instrument")primary++;else aliases++;
+  if(points.length){assert.equal(points.length,3);if(c.kind==="instrument")primary++;else if(["archive","field-reference"].includes(CollectionArt.get(c.id).kind))fieldCards++;else aliases++;
    for(const [key,label,rect,explain] of points){
     assert.ok(label&&explain);assert.ok(CollectionArt.cropStyle(rect));
     const v=CollectionArt.observationView(c.id,key);assert.equal(v.mode,"crop");assert.ok(v.crop.ratio>0);assert.ok(v.text.includes(label));assert.ok(v.text.includes(explain));
@@ -20,7 +20,7 @@ test("registered images support full and enlarged observation; source hashes gat
   }
   assert.equal(CollectionArt.observationView(c.id,"constructor"),null);
  }
- assert.equal(primary,4);assert.equal(reviewed,12);assert.equal(aliases,5);
+ assert.equal(primary,4);assert.equal(reviewed,12);assert.equal(aliases,5);assert.equal(fieldCards,14);
  for(const c of Collection.cards.filter(c=>!CollectionArt.get(c.id))){assert.equal(CollectionArt.observationView(c.id,"all"),null);assert.equal(CollectionArt.observation(c.id).length,0);}
  for(const rect of [[0,0,0,.2],[-1,0,.2,.2],[.9,.9,.2,.2],[0,0,NaN,.2],[0,0,1]])assert.equal(CollectionArt.cropStyle(rect),null);
  const crop=CollectionArt.cropStyle([.25,.25,.5,.5]);assert.equal(crop.width,"200%");assert.equal(crop.left,"-50%");assert.equal(crop.top,"-50%");assert.equal(crop.ratio,1);
