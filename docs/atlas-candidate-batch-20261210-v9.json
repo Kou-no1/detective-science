@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "date": "2026-12-10",
+  "archive": {
+    "name": "scidet_atlas_candidates_20261210_v9.zip",
+    "sha256": "5bf25061ae38dabc6c87e4b390106cf18b37b5a8588b58055bc3e331caa1105e",
+    "bytes": 3083669
+  },
+  "manifestSha256": "345cb3aa890da48f2cca79c73e7fe24c79b23e5f535efb102c8f9fdc59d4e41f",
+  "records": [
+    "docs/atlas-candidate-g3-05.json",
+    "docs/atlas-candidate-g3-06.json",
+    "docs/atlas-candidate-g5-03.json",
+    "docs/atlas-candidate-g5-04.json",
+    "docs/atlas-candidate-g4-05.json",
+    "docs/atlas-candidate-g6-03.json",
+    "docs/atlas-candidate-g8-05.json",
+    "docs/atlas-candidate-g9-06.json",
+    "docs/atlas-candidate-g8-03.json",
+    "docs/atlas-candidate-g6-02.json"
+  ],
+  "cards": 10,
+  "assets": 30,
+  "observationPoints": 101,
+  "review": "pending",
+  "registered": false
+}

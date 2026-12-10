@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g6_02",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_realistic_medical_anatomical_il.png",
+    "genId": "f3aaa1c0-e28a-4295-92d8-45ed0c60c321",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "7ea9fe0f7d0f60ba0d9b8e5746eb8cb975640d5d07e53ac1df6029d8a7649a26"
+  },
+  "assets": [
+    {
+      "id": "g6-02-overview",
+      "genId": "f3aaa1c0-e28a-4295-92d8-45ed0c60c321",
+      "width": 756,
+      "height": 1010,
+      "bytes": 198544,
+      "gitSha": "f3a6e1f0f5187cbef1f20be0ba306410d80b2819",
+      "sha256": "c5805bc9a68d377d78158b9c98c56b9c704c97b2850f5af5cbb68766b723fe0c",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7ea9fe0f7d0f60ba0d9b8e5746eb8cb975640d5d07e53ac1df6029d8a7649a26",
+      "cropPixels": [
+        8,
+        7,
+        764,
+        1017
+      ],
+      "observationPoints": 6
+    },
+    {
+      "id": "g6-02-detail",
+      "genId": "f3aaa1c0-e28a-4295-92d8-45ed0c60c321",
+      "width": 756,
+      "height": 501,
+      "bytes": 82408,
+      "gitSha": "c14e78c63d794dbf4df4e8515248de57bfd5f768",
+      "sha256": "6ecd59fd7ddd1dad6867dab5ef5fd060a7c46c3b6dc02cd719c02339d1ae128c",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7ea9fe0f7d0f60ba0d9b8e5746eb8cb975640d5d07e53ac1df6029d8a7649a26",
+      "cropPixels": [
+        773,
+        7,
+        1529,
+        508
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g6-02-study",
+      "genId": "f3aaa1c0-e28a-4295-92d8-45ed0c60c321",
+      "width": 756,
+      "height": 499,
+      "bytes": 107014,
+      "gitSha": "106be44f8b86b6c3e4a98a39188c5940f0d01dff",
+      "sha256": "dee4ca3dbf3e6ccccbf513c55d367b39f553bc8674da2182dde249af9ab4e13a",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7ea9fe0f7d0f60ba0d9b8e5746eb8cb975640d5d07e53ac1df6029d8a7649a26",
+      "cropPixels": [
+        773,
+        518,
+        1529,
+        1017
+      ],
+      "observationPoints": 4
+    }
+  ],
+  "reviewNotes": [
+    "OpenStax Anatomy and Physiology 2e 22.1・22.4・23.5・23.7・20.5を参照。肺でのガス交換、小腸での吸収、肺循環・体循環を本文で区別する。",
+    "人体模型の臓器はおおまかな位置の参考。心臓の大血管の接続、肺の葉や気管支の枝、小腸と大腸の連結、肝臓と胃の位置関係は独立した解剖学レビューが必要。",
+    "肺・心臓の図は肺胞の拡大図ではない。赤色・青色は血管の参考配色で、血液が青いことを示さない。血流方向はこの図だけで判断させない。",
+    "柔毛の断面は模式的な参考表現。毛細血管とリンパ管の位置、細胞の形、微絨毛との区別、縮尺は実物資料と照合する。",
+    "原版1枚から3領域を切り出したもの。独立高解像度原版3枚ではない。独立科学レビュー・正式登録は未実施。"
+  ],
+  "references": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
+  ],
+  "originalArchive": {
+    "name": "scidet_digestive_original_v1.zip",
+    "sha256": "b96064b6cb70d4928db14a77930007536f924aa50f9cecf4aa3fe9f05ee3dc71"
+  }
+}

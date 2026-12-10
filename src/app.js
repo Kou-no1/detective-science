@@ -145,7 +145,7 @@
     if(!btn){if(freeActive()&&state.mapMode==="move"&&state.mapFocus){const board=e.target.closest?.("#mapFreeStage");if(board&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){const rect=board.getBoundingClientRect();freeMoveTo(state.mapFocus,e.clientX-rect.left,e.clientY-rect.top);}}return;}if(btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
     if(a==="atlas-study-answer"){
-      if(mode!=="collection-detail"||!["knowledge-g9_06","knowledge-g8_03"].includes(collectionId)||!/^[012]$/.test(d.choice))return;
+      if(mode!=="collection-detail"||!["knowledge-g9_06","knowledge-g8_03","knowledge-g6_02"].includes(collectionId)||!/^[012]$/.test(d.choice))return;
       const panel=btn.closest?.(".atlas-study-question");
       if(!panel||!el("academyPanel")?.contains(panel)||panel.dataset.studyId!==d.id)return;
       const result=CollectionViews.studyCheck(collectionId,d.id,Number(d.choice));if(!result)return;
