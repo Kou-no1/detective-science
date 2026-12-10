@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g8_05",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_realistic_botanical_science_ill.png",
+    "genId": "4e6c0493-5362-4da2-9744-1791c75393e1",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "bb52511a4283ce9f9a725cfe7285ab7372ffff3c2c68c21b39bc404bee727029"
+  },
+  "assets": [
+    {
+      "id": "g8-05-overview",
+      "genId": "4e6c0493-5362-4da2-9744-1791c75393e1",
+      "width": 665,
+      "height": 1010,
+      "bytes": 151438,
+      "gitSha": "4b4982ec187118b857cad931c818ad29ee1d1ecf",
+      "sha256": "f3cd4143089914ee7c55cbbfe89f20653a06047d3ba0066c601cba7439c3f7ea",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "bb52511a4283ce9f9a725cfe7285ab7372ffff3c2c68c21b39bc404bee727029",
+      "cropPixels": [
+        7,
+        7,
+        672,
+        1017
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g8-05-detail",
+      "genId": "4e6c0493-5362-4da2-9744-1791c75393e1",
+      "width": 848,
+      "height": 458,
+      "bytes": 109784,
+      "gitSha": "fa53af9e9aa1e8f49c24e3cc1c3cfb49f8c2e6ac",
+      "sha256": "86e6bb616272b8c80bd8e1f0dde678d5a819de43e1845d0edfc52b7df069b938",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "bb52511a4283ce9f9a725cfe7285ab7372ffff3c2c68c21b39bc404bee727029",
+      "cropPixels": [
+        681,
+        7,
+        1529,
+        465
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g8-05-study",
+      "genId": "4e6c0493-5362-4da2-9744-1791c75393e1",
+      "width": 848,
+      "height": 544,
+      "bytes": 130472,
+      "gitSha": "5dc8a089ce32b3eed08ccebe748a20848257b72f",
+      "sha256": "c292fc63486ffcb2eebef76ff9c8361578aa93cb1785ed4e96ca10972f964198",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "bb52511a4283ce9f9a725cfe7285ab7372ffff3c2c68c21b39bc404bee727029",
+      "cropPixels": [
+        681,
+        473,
+        1529,
+        1017
+      ],
+      "observationPoints": 5
+    }
+  ],
+  "reviewNotes": [
+    "OpenStax Biology 2e 30.4・30.5を参照し、表皮、孔辺細胞、柵状組織、海綿状組織、維管束、蒸散の一般的な説明を確認。",
+    "気孔の細胞形態・周囲の表皮細胞や葉緑体の描写、葉の断面の維管束と気孔の正確な位置は独立レビューが必要。",
+    "生成参考図は実際の顕微鏡写真ではなく、倍率、細胞数、気孔密度、同一種の形態を保証しない。実物資料で確認する。",
+    "原版1枚から3領域を切り出した。独立した高解像度原版3枚ではない。"
+  ],
+  "references": [
+    "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+    "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+  ],
+  "originalArchive": {
+    "name": "scidet_leaf_original_v1.zip",
+    "sha256": "c9cc291e3057dd6ed939d702af9b0e5f799684b6f0a3a0ee9e646d91db75b9db"
+  }
+}

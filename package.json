@@ -16,6 +16,7 @@
     "check:atlas-candidate": "node scripts/check-atlas-candidate.cjs",
     "review:atlas": "node scripts/atlas-review-html.cjs",
     "check:atlas-originals": "node scripts/verify-atlas-originals.cjs",
-    "prepare:atlas-reviewed": "node scripts/select-atlas-reviewed.cjs"
+    "prepare:atlas-reviewed": "node scripts/select-atlas-reviewed.cjs",
+    "migrate:atlas-review": "node scripts/migrate-atlas-review.cjs"
   }
 }
