@@ -49,8 +49,34 @@ test("DOM double: add, predict, dissolve, record, cool, fixed conditions and pro
  const click=id=>get(id).click(),pick=(group,key,value,extra={})=>{const b=allNodes.find(b=>b.dataset[key]===value&&Object.entries(extra).every(([k,v])=>b.dataset[k]===v));assert.ok(b);get(group).click({target:{closest:()=>b}});};
  const param=(k,v)=>pick("conditions","param",k,{value:String(v)});
  assert.equal(get("result").hidden,true);assert.equal(get("mix").disabled,true);click("addFive");assert.ok(get("conditionLabel").textContent.includes("5g"));
- param("material","alum");param("temperature",60);param("solute",40);pick("predictions","predict","all");click("mix");assert.equal(get("dissolved").textContent,"40g");assert.equal(get("remaining").textContent,"0g");click("record");
- pick("coolControls","cool","20");assert.equal(get("result").hidden,true);pick("predictions","predict","remaining");click("mix");assert.equal(get("dissolved").textContent,"11.4g");assert.equal(get("remaining").textContent,"28.6g");assert.ok(get("coolingResult").textContent.includes("28.6g"));click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,2);
- pick("guideChoices","guide","temperature");param("water",200);assert.ok(get("conditionLabel").textContent.includes("100g"));param("temperature",40);pick("predictions","predict","remaining");click("mix");click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,3);
+ param("material","alum");param("temperature",60);param("solute",40);pick("predictions","predict","all");click("mix");assert.equal(get("result").hidden,true);assert.equal(get("reveal").hidden,false);assert.equal(get("record").disabled,true);assert.equal(get("stirRod").attributes.visibility,"visible");click("record");assert.equal(mem.size,0);click("reveal");assert.equal(get("stirRod").attributes.visibility,"hidden");assert.equal(get("dissolved").textContent,"40g");assert.equal(get("remaining").textContent,"0g");click("record");
+ pick("coolControls","cool","20");assert.equal(get("result").hidden,true);assert.equal(get("grain0").attributes.visibility,"hidden");pick("predictions","predict","remaining");click("mix");assert.equal(get("result").hidden,true);assert.equal(get("stirRod").attributes.visibility,"hidden");click("reveal");assert.equal(get("dissolved").textContent,"11.4g");assert.equal(get("remaining").textContent,"28.6g");assert.ok(get("coolingNew").textContent.includes("28.6g")&&get("coolingOld").textContent.includes("0g")&&get("crystalLegend").hidden===false);click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,2);
+ pick("guideChoices","guide","temperature");param("water",200);assert.ok(get("conditionLabel").textContent.includes("100g"));param("temperature",40);pick("predictions","predict","remaining");click("mix");click("reveal");click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,3);
  click("projection");assert.equal(get("labMain").attributes["data-projection"],"true");click("projection");assert.equal(get("labMain").attributes["data-projection"],"false");
+});
+
+test("rounded primary-source hydrate values match all existing conditions and selected temperature indicator",()=>{
+ assert.deepEqual(plain(L.solubility.alum),Object.fromEntries([[20,11.4],[40,23.82],[60,57.36]].map(([t,n])=>[t,Math.round(n*10)])));
+ assert.deepEqual([20,40,60].map(t=>L.thermometerTop(t)),[86,56,26]);assert.equal(L.thermometerTop(25),null);
+});
+test("staged mixing and cooling preserve pre-observation mass, lock conditions and reveal only at equilibrium",()=>{
+ let n=0,cooling=0;
+ for(const p of all){
+  const s=L.create(),records=[];s.params=p;
+  assert.equal(L.finishMix(s,records),false);assert.equal(L.beginMix(s,records),false);
+  L.predict(s,"all");assert.ok(L.beginMix(s,records));assert.equal(s.phase,"mixing");assert.equal(L.record(s,records),false);
+  assert.equal(L.choose(s,"water",p.water===50?100:50),false);assert.equal(L.setGuide(s,"water"),false);assert.equal(L.predict(s,"remaining"),false);
+  assert.deepEqual(plain(L.visualMass(s)),{oldSolid:p.solute*100,newSolid:0});
+  assert.ok(L.finishMix(s,records));const before=L.compute(p);assert.deepEqual(plain(L.visualMass(s)),{oldSolid:before.remaining,newSolid:0});
+  const counts=L.grainCounts(L.visualMass(s));assert.equal(counts.oldCount===0,before.remaining===0);assert.equal(counts.newCount,0);assert.ok(counts.oldCount<=25);
+  for(const to of L.options.temperature.filter(t=>t<p.temperature)){
+   const q=L.create();q.params=p;L.predict(q,"all");L.mix(q,[]);assert.ok(L.cool(q,to));assert.deepEqual(plain(L.visualMass(q)),{oldSolid:before.remaining,newSolid:0});
+   L.predict(q,"remaining");assert.ok(L.beginMix(q,[]));assert.equal(L.coolingResult(q),null);assert.deepEqual(plain(L.visualMass(q)),{oldSolid:before.remaining,newSolid:0});
+   assert.ok(L.finishMix(q,[]));const v=L.visualMass(q),c=L.coolingResult(q);assert.equal(v.oldSolid,before.remaining);assert.equal(v.newSolid,c.crystals);assert.equal(v.oldSolid+v.newSolid,L.compute(q.params).remaining);
+   const counts=L.grainCounts(v);assert.equal(counts.oldCount===0,v.oldSolid===0);assert.equal(counts.newCount===0,v.newSolid===0);assert.ok(counts.oldCount+counts.newCount<=25);cooling++;
+  }
+  n++;
+ }
+ assert.equal(n,504);assert.equal(cooling,504);assert.deepEqual(plain(L.grainCounts({oldSolid:1,newSolid:1})),{oldCount:1,newCount:1});
+ const s=L.create();L.predict(s,"all");L.beginMix(s,[]);L.prepare(s);assert.equal(L.finishMix(s,[]),false);
 });
