@@ -48,7 +48,7 @@ test("DOM double: start, pause, hidden page, step mode, completion and record",(
  const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
  for(const [param,values] of Object.entries(L.options))for(const value of values){const b=make();b.dataset={param,value:String(value)};buttons.push(b);}
  const modes=["live","step"].map(mode=>{const b=make();b.dataset={mode};return b;});
- const doc={getElementById:get,hidden:false,querySelectorAll:s=>s==="[data-param]"?buttons:modes,createElement:make,addEventListener:(n,f)=>events[n]=f};
+ const doc={getElementById:get,hidden:false,querySelectorAll:s=>s==="[data-param]"?buttons:s==="[data-mode]"?modes:[],createElement:make,addEventListener:(n,f)=>events[n]=f};
  let cb=null,id=0;const win={localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},matchMedia:()=>({matches:false}),requestAnimationFrame:f=>{cb=f;return ++id;},cancelAnimationFrame:()=>{cb=null;},addEventListener:(n,f)=>events[n]=f};
  vm.runInNewContext(source+"\n"+controller,{document:doc,window:win});
  const click=id=>get(id).click(),frame=t=>{const f=cb;assert.ok(f);f(t);};
@@ -62,4 +62,61 @@ test("DOM double: start, pause, hidden page, step mode, completion and record",(
  click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,1);
  const b=buttons.find(x=>x.dataset.param==="length"&&x.dataset.value==="100");get("choices").click({target:{closest:()=>b}});assert.equal(get("count").textContent,"0 / 10 往復");
  for(let i=0;i<10;i++)click("step");click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,2);assert.ok(get("comparisonList").children[0].textContent.includes("比較できた"));
+});
+
+test("all fair graphs use completed records only, preserve missing values and fixed conditions",()=>{
+ const full=[];
+ for(const length of L.options.length)for(const mass of L.options.mass)for(const angle of L.options.angle)full.push({length,mass,angle});
+ let checks=0;
+ for(const base of full)for(const key of Object.keys(L.options)){
+  const expected=L.options[key];
+  const all=L.graphRows(full,base,key);assert.deepEqual(plain(all.map(r=>r.value)),plain(expected));assert.ok(all.every(r=>r.seconds!==null&&r.seconds<=25));
+  const only=L.graphRows([base],base,key);assert.equal(only.filter(r=>r.seconds!==null).length,1);
+  assert.equal(only.find(r=>r.value===base[key]).seconds,L.tenSeconds(base));
+  for(const target of full.filter(p=>L.comparable(base,p,key))){
+   const out=L.graphRows([base,target],base,key);assert.equal(out.filter(r=>r.seconds!==null).length,2);
+   const a=Math.round(reference(base)*1000)/100,b=Math.round(reference(target)*1000)/100,actual=b>a?"longer":b<a?"shorter":"same";
+   for(const choice of ["shorter","same","longer"])assert.deepEqual(plain(L.predictionResult(base,target,key,choice)),{a,b,actual,matched:choice===actual});
+   checks++;
+  }
+ }
+ assert.equal(checks,540);
+ assert.equal(L.predictionResult(full[0],full[1],"length","same"),null);
+});
+test("quarter-step and nonlinear trajectory checks beyond cycle endpoints",()=>{
+ for(const angle of L.options.angle){
+  const p={length:100,mass:50,angle},s=L.create(p),T=L.period(p),rad=angle*Math.PI/180;
+  for(let i=1;i<=40;i++){
+   assert.ok(L.quarterStep(s));assert.equal(L.cycles(s),Math.floor(i/4));
+   assert.ok(Math.abs(L.angleAt(p,s.elapsed)-[angle,0,-angle,0][i%4])<1e-5);
+  }assert.equal(s.phase,"complete");assert.equal(L.quarterStep(s),false);
+  // Numerical energy conservation from finite-difference velocity on the interpolated RK4 orbit.
+  for(let i=1;i<40;i++){const time=i*T/40,h=T/720,x=L.angleAt(p,time)*Math.PI/180,v=(L.angleAt(p,time+h)-L.angleAt(p,time-h))*Math.PI/180/(2*h);
+   const energy=v*v/2+9.8*(1-Math.cos(x)),expected=9.8*(1-Math.cos(rad));assert.ok(Math.abs(energy-expected)/expected<0.0002);
+  }
+ }
+});
+test("DOM double: guided comparison gates measurement and reveals only recorded graph values",()=>{
+ const events={},mem=new Map(),nodes=new Map(),groups={};
+ const make=()=>({hidden:false,disabled:false,textContent:"",value:0,dataset:{},children:[],attributes:{},setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,f){this[k]=f;},replaceChildren(){this.children=[];},appendChild(v){this.children.push(v);}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+ const setup=(name,entries)=>groups["[data-"+name+"]"]=entries.map(d=>{const b=make();b.dataset=d;return b;});
+ setup("param",Object.entries(L.options).flatMap(([param,values])=>values.map(value=>({param,value:String(value)}))));
+ setup("mode",["live","step"].map(mode=>({mode})));setup("guide",["free","length","mass","angle"].map(guide=>({guide})));setup("predict",["shorter","same","longer"].map(predict=>({predict})));setup("graph",["length","mass","angle"].map(graph=>({graph})));
+ const doc={getElementById:get,hidden:false,querySelectorAll:s=>groups[s]||[],createElement:make,addEventListener:(n,f)=>events[n]=f};
+ const win={localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},matchMedia:()=>({matches:true}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},addEventListener:(n,f)=>events[n]=f,print(){}};
+ vm.runInNewContext(source+"\n"+controller,{document:doc,window:win});
+ const click=id=>get(id).click(),choose=(group,data,selector)=>{const b=groups["[data-"+data+"]"].find(selector);assert.ok(b);get(group).click({target:{closest:()=>b}});};
+ const param=(key,v)=>choose("choices","param",b=>b.dataset.param===key&&b.dataset.value===String(v));
+ const graphValues=()=>get("graphRows").children.map(x=>x.children[2].textContent);
+ choose("guideChoices","guide",b=>b.dataset.guide==="length");
+ assert.ok(groups["[data-param]"].filter(b=>b.dataset.param!=="length").every(b=>b.disabled));assert.ok(graphValues().every(x=>x==="未測定"));
+ param("length",100);assert.equal(get("step").disabled,true);click("step");assert.equal(get("count").textContent,"0 / 10 往復");
+ click("restoreGuideBase");assert.equal(get("step").disabled,false);for(let i=0;i<10;i++)click("step");click("record");
+ assert.equal(graphValues().filter(x=>x!=="未測定").length,1);
+ param("length",100);assert.equal(get("step").disabled,true);choose("predictChoices","predict",b=>b.dataset.predict==="longer");assert.equal(get("step").disabled,false);
+ click("quarter");assert.equal(get("count").textContent,"0 / 10 往復");assert.notEqual(get("bob").attributes.cx,"0");
+ for(let i=0;i<10;i++)click("step");assert.equal(get("result").hidden,false);assert.ok(get("predictionFeedback").textContent.includes("予想と同じ"));
+ assert.equal(graphValues().filter(x=>x!=="未測定").length,1);click("record");assert.equal(graphValues().filter(x=>x!=="未測定").length,2);
+ choose("guideChoices","guide",b=>b.dataset.guide==="free");assert.ok(groups["[data-param]"].every(b=>!b.disabled));
 });
