@@ -24,7 +24,12 @@
     function tick(now){if(pendulumRun!==run)return;if(mode!=="simulation"||simulationState!==run.state||el("pendulumRod")!==nodes.rod){clearPendulum();return;}if(document.hidden){stopPendulum("画面が非表示になったため実験を中止しました。");return;}if(run.start===null)run.start=now;const sample=Simulations.pendulumSample(run.params,Math.max(0,(now-run.start)/1000));paintPendulum(nodes,sample);if(sample.done){run.frame=null;clearPendulum();nodes.status.textContent="10往復完了！ この条件を記録して比べよう。";}else run.frame=window.requestAnimationFrame(tick);}
     run.frame=window.requestAnimationFrame(tick);
   }
-  function renderMode(focus=false){clearPendulum();const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
+  let leverDrag=null;
+  function clearLeverDrag(){if(!leverDrag)return;const run=leverDrag;leverDrag=null;run.ghost.hidden=true;run.preview.textContent="おもりを横にドラッグするか、距離を押そう。";}
+  function leverPointerDown(e){if(mode!=="simulation"||simulationState?.model.id!=="sim-lever"||e.button!==0||e.isPrimary===false||leverDrag)return;const weight=e.target?.closest?.('[data-lever-drag="true"]'),axis=el("leverAxis"),ghost=el("leverGhost"),preview=el("leverPreview");if(!weight||!axis||!ghost||!preview)return;const rect=axis.getBoundingClientRect();if(rect.width<=0)return;const offset=e.clientX-(rect.left+rect.width*Simulations.leverPosition(simulationState.params.distance)/100);leverDrag={id:e.pointerId,state:simulationState,axis,ghost,preview,offset,startX:e.clientX,distance:simulationState.params.distance};e.preventDefault();try{weight.setPointerCapture?.(e.pointerId);}catch{}}
+  function leverPointerMove(e){const run=leverDrag;if(!run||e.pointerId!==run.id)return;if(mode!=="simulation"||simulationState!==run.state||el("leverAxis")!==run.axis){clearLeverDrag();return;}const rect=run.axis.getBoundingClientRect(),distance=Simulations.leverSnap(e.clientX-run.offset,rect.left,rect.width);if(distance===null)return;run.distance=distance;run.ghost.hidden=false;run.ghost.style.left=Simulations.leverPosition(distance)+"%";run.preview.textContent="ここに移動： "+distance+"cm";if(e.cancelable)e.preventDefault();}
+  function leverPointerEnd(e,commit){const run=leverDrag;if(!run||e.pointerId!==run.id)return;if(commit&&Math.abs(e.clientX-run.startX)>=4)leverPointerMove(e);const distance=run.distance,valid=mode==="simulation"&&simulationState===run.state&&el("leverAxis")===run.axis;clearLeverDrag();if(!commit||!valid||distance===simulationState.params.distance)return;if(Simulations.choose(simulationState,"distance",distance)){if(!Simulations.save(storage,simulationState))notice("研究記録を保存できませんでした。");renderMode();const button=[...el("academyPanel").querySelectorAll?.('[data-action="sim-param"]')||[]].find(x=>x.dataset.id==="distance-"+distance);button?.focus({preventScroll:true});}}
+  function renderMode(focus=false){clearLeverDrag();clearPendulum();const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
@@ -51,14 +56,14 @@
   function renderGrade(){const markup=Views.gradeTabs(PACKS,state.grade);el("gradeTabs").innerHTML=markup;const local=el("standardGradeTabs");if(local)local.innerHTML=markup;}
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
-  function home(focus=false,writeRoute=true){clearPendulum();
+  function home(focus=false,writeRoute=true){clearLeverDrag();clearPendulum();
     Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
     const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;
     renderGrade();renderSidebar();if(focus)el("homeTitle").focus();
   }
-  function openCase(item,writeRoute=true){clearPendulum();
+  function openCase(item,writeRoute=true){clearLeverDrag();clearPendulum();
     if(!item||item.access!=="free")return;
     Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
     el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
@@ -178,7 +183,12 @@
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
   document.addEventListener("click",handle);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&pendulumRun)stopPendulum("画面が非表示になったため実験を中止しました。");});
+  document.addEventListener("pointerdown",leverPointerDown);
+  document.addEventListener("pointermove",leverPointerMove,{passive:false});
+  document.addEventListener("pointerup",e=>leverPointerEnd(e,true));
+  document.addEventListener("pointercancel",e=>leverPointerEnd(e,false));
+  document.addEventListener("lostpointercapture",e=>leverPointerEnd(e,false));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearLeverDrag();if(document.hidden&&pendulumRun)stopPendulum("画面が非表示になったため実験を中止しました。");});
   document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
   document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
   applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
