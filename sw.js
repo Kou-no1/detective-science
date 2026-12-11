@@ -1,5 +1,5 @@
-// Generated release: 85f6fd44
-const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"85f6fd44";
+// Generated release: bca1cd65
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"bca1cd65";
 const shell=new URL("./index.html",scope).href;
 const assets=["./docs/virtual-lab-records.html","./docs/virtual-labs.html","./docs/virtual-lab-worksheets.html","./docs/circuit-lab.html","./docs/lens-lab.html","./docs/magnet-lab.html","./docs/dissolve-lab.html","./docs/lever-lab.html","./docs/pendulum-lab.html","./docs/user-guide.html","./docs/research-planner.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34","./assets/field/mission-pond.webp?v=62de68126c6b","./assets/field/mission-river.webp?v=9ac4165e407c","./assets/field/mission-fossil.webp?v=17798707ec9d","./assets/field/mission-moon.webp?v=c9a0bc144062","./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5","./assets/collection/tool-lab-pendulum.webp?v=1e4502e389e2","./assets/collection/tool-lab-germination.webp?v=59b7a89f45aa","./assets/collection/tool-lab-litmus.webp?v=5c99fae65283",.../* FIELD_EXTRA_CACHE_BEGIN */[
   "./assets/field/field-magnet.webp?v=6fa9632e295f",

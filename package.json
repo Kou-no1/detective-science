@@ -1,6 +1,6 @@
 {
   "name": "detective-science",
-  "version": "0.23.37",
+  "version": "0.23.38",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -18,6 +18,7 @@
     "check:atlas-originals": "node scripts/verify-atlas-originals.cjs",
     "prepare:atlas-reviewed": "node scripts/select-atlas-reviewed.cjs",
     "migrate:atlas-review": "node scripts/migrate-atlas-review.cjs",
-    "sync:lab-records": "node scripts/sync-lab-records.cjs"
+    "sync:lab-records": "node scripts/sync-lab-records.cjs",
+    "check:browser": "node scripts/check-browser.cjs"
   }
 }
