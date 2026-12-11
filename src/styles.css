@@ -595,3 +595,18 @@ body.high-contrast .sim-entry-card,body.high-contrast .sim-card-icon,body.high-c
 body.large-text .sim-card-summary,body.large-text .sim-card-action,body.large-text .sim-mission-text strong,body.large-text .sim-disclosure summary,body.large-text .sim-workbench .sim-model .choice-help,body.large-text .sim-workbench .sim-setup-note{font-size:1.08rem}
 @media(max-width:760px){.sim-catalog-grid{grid-template-columns:1fr}.sim-entry-card{min-height:120px;grid-template-columns:60px minmax(0,1fr)}.sim-card-icon{width:60px;height:60px}.sim-workbench .sim-layout{grid-template-columns:minmax(0,1fr);gap:0}.sim-workbench .sim-setup{padding-bottom:8px}.sim-workbench .sim-param{margin-bottom:9px}.sim-workbench .sim-setup-note{margin:0}.sim-workbench .sim-output{padding:10px}.sim-workbench .sim-model{padding:8px}}
 @media(max-width:360px){.sim-entry-card{grid-template-columns:44px minmax(0,1fr);padding:10px;gap:8px}.sim-card-icon{width:44px;height:44px;font-size:1.65rem}.sim-mission{gap:8px;padding:9px;grid-template-columns:minmax(0,1fr) 72px}.sim-workbench .sim-readings{grid-template-columns:repeat(auto-fit,minmax(min(100%,98px),1fr))}.sim-workbench .sim-option{font-size:1rem}.sim-workbench .compression-buttons .sim-option,.sim-workbench .circuit-config-buttons .sim-option,.sim-workbench .optics-material-buttons .sim-option{font-size:.85rem}}
+/* v0.24: thin-lens ray diagram and screen */
+.lens-diagram{display:block;width:100%;height:auto;max-height:410px}
+.lens-diagram text{fill:#f1f5f8;font:700 12px var(--sans);paint-order:stroke;stroke:#122335;stroke-width:2;stroke-linejoin:round}
+.lens-diagram .lens-small{font-size:10px}.lens-diagram .lens-axis-label{font:700 10px var(--mono)}
+.lens-axis{stroke:#b2c8d7;stroke-width:1.4;stroke-dasharray:5 3}.lens-tick{stroke:#b2c8d7;stroke-width:1.5}
+.lens-glass{fill:#72b9d5;fill-opacity:.3;stroke:#bbebf7;stroke-width:2}
+.lens-focus{fill:#f9d67e}.lens-ray{fill:none;stroke-width:2.4;stroke-linecap:round}.lens-ray.ray-parallel{stroke:#f9d67e}.lens-ray.ray-center{stroke:#a8e5f1}.lens-ray.ray-virtual{stroke:#f3a4c5;stroke-dasharray:5 4}
+.lens-object,.lens-image{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.lens-image{stroke:#a5efb8}.lens-image.virtual{stroke:#f3a4c5;stroke-dasharray:4 3}
+.lens-screen-marker{fill:none;stroke:#e5e8ed;stroke-width:2.5;stroke-linecap:round}
+.lens-legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--white)}
+.lens-legend span{display:flex;align-items:center;gap:4px}.lens-legend i{width:22px;height:0;border-top:3px solid #f9d67e}.lens-legend .central{border-color:#a8e5f1}.lens-legend .virtual{border-color:#f3a4c5;border-top-style:dashed}
+.lens-position-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lens-screen-caption{font-size:.85rem;margin:12px 0 6px;color:var(--muted)}
+.lens-screen-preview{display:flex;align-items:center;justify-content:center;gap:14px;min-height:88px;padding:9px;background:#d5e0e8;color:#1a2c3c;border:2px solid #9aafbe;border-radius:8px}
+.lens-screen-preview.sharp{border-color:#a5efb8}.lens-screen-arrow{line-height:1;font-weight:800;color:#21394b}.lens-screen-spot{width:32px;height:32px;border-radius:50%;background:#7e91a0;filter:blur(8px);opacity:.7;flex:none}

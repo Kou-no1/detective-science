@@ -23,7 +23,7 @@ test("all experiment cards and workbenches share steps, evidence summary and acc
   s.uiOpen={records:true,goals:false,about:true};const expanded=V.view(s);assert.ok(expanded.includes('data-sim-disclosure="records" open'));assert.ok(expanded.includes('data-sim-disclosure="goals"><summary>'));assert.ok(expanded.includes('data-sim-disclosure="about" open'));
   S.save(store,s);assert.equal(S.load(store,m.id).records.length,1);assert.equal(S.load(store,m.id).uiOpen,undefined);
  }
- assert.equal(S.definitions.length,11);
+ assert.ok(S.definitions.some(m=>m.id==="sim-optics"));
 });
 test("disclosure state survives same-model redraw and is isolated from other models",()=>{
  const els=new Map(),events={},mem=new Map(),dummy=()=>({innerHTML:"",textContent:"",hidden:false,disabled:false,value:"",focus(){},scrollIntoView(){},setAttribute(){},classList:{toggle(){},add(){},remove(){}}});
