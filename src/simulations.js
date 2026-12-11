@@ -12,8 +12,10 @@ const Simulations=(function makeSim(){
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
  const defaults=m=>Object.fromEntries(m.params.map(([id,,,,d])=>[id,d]));
+ const pendulumPeriod=length=>2*Math.PI*Math.sqrt(length/100/9.8);
+ function pendulumSample(p,elapsed){if(!valid(get("sim-pendulum"),p)||!Number.isFinite(elapsed)||elapsed<0)return null;const period=pendulumPeriod(p.length),duration=period*10,time=Math.min(elapsed,duration),done=elapsed>=duration;return {time,period,count:done?10:Math.min(9,Math.floor(time/period+1e-9)),angle:done?10:10*Math.cos(2*Math.PI*time/period),done};}
  function compute(m,p){if(!valid(m,p))return null;switch(m.id){
- case "sim-pendulum":{const t=2*Math.PI*Math.sqrt(p.length/100/9.8);return [round(t),round(t*10)];}
+ case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
  case "sim-air":return [round(p.volume/p.pressure),round(p.volume-p.volume/p.pressure)];
@@ -34,5 +36,5 @@ const Simulations=(function makeSim(){
  const key=id=>"scidet_simulation_v1:"+id;
  function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
  function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
- return {definitions,get,byLab,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
+ return {definitions,get,byLab,valid,keyOf,compute,pendulumPeriod,pendulumSample,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();
