@@ -1,0 +1,166 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102033"><title>電磁石実験室｜理科捜査局</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1624;color:#eef5fc;font:17px/1.6 system-ui,sans-serif}main{max-width:1100px;padding:20px;margin:auto}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #6e98ad;padding-bottom:12px;margin-bottom:14px}h1{font-size:clamp(25px,4vw,40px);line-height:1.3;margin:4px 0}h2{font-size:21px;line-height:1.35;margin:0 0 10px}h3{font-size:17px;margin:12px 0 6px}p{margin:6px 0}.eyebrow{font-size:13px;color:#f3cb87;letter-spacing:.08em;font-weight:800}.note{font-size:14px;color:#c5d6e5}.panel{background:#14283b;border:1px solid #7a9bab;border-radius:12px;padding:16px;margin:12px 0;min-width:0}.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}.lab-grid>.panel{margin:0}.buttons,.controls,.header-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.buttons button{flex:1 1 65px;min-width:0}.controls button{flex:1 1 140px}button,a.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border:1px solid #a8bfd0;border-radius:8px;background:#213e54;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}button[aria-pressed=true]{border:2px solid #f8d58d;background:#42617b;box-shadow:inset 0 -3px 0 #e8bb65}button[aria-pressed=true]::before{content:"✓ ";margin-right:4px}button:disabled{opacity:.55;cursor:not-allowed}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #ffda8f;outline-offset:3px}.primary{background:#f3cb87;color:#102435;border-color:#f3cb87;min-height:56px}.apparatus{display:block;width:100%;height:auto;border:1px solid #66889b;border-radius:10px;margin:12px 0}.fixed{padding:8px 10px;border-left:3px solid #f3cb87;background:#203b50;overflow-wrap:anywhere}.result{border:2px solid #8cc7d6;background:#102f40;padding:12px;border-radius:8px;margin-top:10px}.result h3{color:#ffdc9c;font-size:23px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metrics>div{background:#0d2130;border:1px solid #86a6b8;border-radius:8px;padding:10px}.metrics strong{display:block;font-size:clamp(18px,3vw,26px);font-variant-numeric:tabular-nums}.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px;text-align:right;border-bottom:1px solid #7690a1}th{background:#203b50}#notice{min-height:1.7em;color:#ffe0a4;font-weight:700}.graph-row{margin:10px 0;border-bottom:1px solid #66889b;padding-bottom:8px}.graph-result{font-size:14px}.track{display:flex;height:20px;background:repeating-linear-gradient(to right,#244359 0%,#244359 calc(20% - 1px),#80a2b6 calc(20% - 1px),#80a2b6 20%);border:1px solid #80a2b6;border-radius:3px;overflow:hidden;margin:5px 0}.dissolved-bar{background:#8bcbdc;height:100%}.remaining-bar{background:#ebc17a;height:100%}.scale{display:flex;justify-content:space-between;font-size:12px;color:#c5d6e5}.guide{border:1px solid #91b9cd;border-radius:10px;background:#0d2030;padding:12px;margin-top:15px}.dose-options{max-height:190px;overflow:auto;padding:4px}.section-divider{margin-top:16px;padding-top:12px;border-top:1px solid #91b9cd}.sources a{color:#c3e8f5}footer{font-size:14px;color:#c9d8e6;padding:12px 0}
+@media(max-width:760px){main{padding:12px}.lab-grid{grid-template-columns:1fr}.panel{padding:12px}.header-actions{width:100%}.header-actions>*{flex:1 1 130px}}@media(max-width:360px){.metrics{grid-template-columns:1fr}.buttons button{flex-basis:62px}.guide{padding:8px}.scale{font-size:10px}}
+@media screen{main[data-projection=true]{max-width:1380px;padding:12px}main[data-projection=true] .lab-grid{grid-template-columns:minmax(0,1fr)}main[data-projection=true] .lab-grid>section:first-child,main[data-projection=true] .lab-grid~section{display:none}main[data-projection=true] .apparatus{max-height:45vh}main[data-projection=true] .controls button{min-height:60px}main[data-projection=true] #conditionLabel{font-size:20px;font-weight:bold}}
+@media print{@page{size:A4;margin:12mm}body{background:white;color:black;font-size:11pt}main{padding:0}.panel{background:white;color:black;border-color:#999}.lab-grid,.header-actions,.graph-controls,.paper-link{display:none!important}.fixed,.note,.scale,footer{color:black;background:white}.table-wrap{overflow:visible}table{font-size:9pt;white-space:normal}th{background:#eee;color:black}th,td{border-color:#888}.track{background:white;border-color:#555}.dissolved-bar{background:#777;print-color-adjust:exact}.remaining-bar{background:#bbb;print-color-adjust:exact}.graph-row{break-inside:avoid}.sources a{color:black}}
+
+.crystal-legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:14px}.crystal-legend>span{display:inline-flex;align-items:center;gap:6px}.legend-mark{display:inline-block;width:15px;height:15px;border:1px solid #c4a773;background:#f1dfc4}.legend-mark.new{background:#9fe0f2;border:2px dashed #28687c;transform:rotate(45deg)}#apparatus[data-stirring="true"] #stirRod{animation:stirMotion .8s ease-in-out infinite alternate;transform-origin:200px 55px}@keyframes stirMotion{from{transform:rotate(-6deg) translateX(-3px)}to{transform:rotate(6deg) translateX(3px)}}@media(prefers-reduced-motion:reduce){#apparatus[data-stirring="true"] #stirRod{animation:none!important}}
+@media print{.legend-mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.coil-result{background:#102f40;border:2px solid #8cc7d6;border-radius:10px;padding:14px}.bar{background:#8bcbdc;height:100%}.track{display:block}.track>.bar{display:block}.graph-row>div{font-size:14px}.experiment-note{border-left:3px solid #b8cfe0;padding:8px 10px;margin:10px 0}.sources a{overflow-wrap:anywhere}.result strong{font-variant-numeric:tabular-nums}@media print{.bar{background:#777;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main id="labMain" data-projection="false">
+<header><div><p class="eyebrow">SCIENCE DETECTIVE ACADEMY ／ 小学5年理科</p><h1>電磁石実験室</h1><p>巻き数と電流を変え、電流がつくる磁力を調べよう。</p></div><div class="header-actions"><button id="projection" type="button" aria-pressed="false">授業用の大型表示</button><a class="action" href="../index.html">捜査局本部へ戻る</a></div></header>
+<div class="lab-grid"><section class="panel" aria-labelledby="conditionsTitle"><h2 id="conditionsTitle">1　実験条件を選ぶ</h2><p class="note">電流の値を直接指定する理想モデルです。電池・抵抗・発熱・実際の配線を再現するものではありません。</p><div id="conditions">
+<h3>導線の巻き数</h3><div class="buttons" role="group" aria-label="巻き数" id="choices-turns"></div><h3>設定電流</h3><div class="buttons" role="group" aria-label="設定電流" id="choices-current"></div>
+<h3>電流の向き（左端から見たコイル）</h3><div class="buttons" role="group" aria-label="電流の向き" id="choices-direction"></div>
+<h3>鉄心</h3><div class="buttons" role="group" aria-label="鉄心" id="choices-core"></div><h3>スイッチ</h3><div class="buttons" role="group" aria-label="スイッチ" id="choices-power"></div></div>
+<div class="guide"><h3>一つの条件だけ変える</h3><div class="buttons" id="guideChoices" role="group" aria-label="変える条件"></div><div id="guideInfo" hidden><p class="fixed" id="baseLabel"></p><div class="buttons"><button id="setBase" type="button">今の条件を基準にする</button><button id="restoreBase" type="button">基準に戻す</button></div><p class="note">基準を記録して、選んだ条件だけを変えよう。</p></div></div><p class="note">条件を変えると、観察結果を隠して予想から始めます。</p></section>
+<section class="panel" aria-labelledby="experimentTitle"><h2 id="experimentTitle">2　予想して、磁界を観察する</h2><p class="fixed" id="conditionLabel"></p>
+<svg class="apparatus" viewBox="0 0 480 285" role="img" aria-label="横向きのコイルと鉄心、極、コイルの内側と外側の磁界、左端から見た電流の向きを示す模式図">
+<defs><linearGradient id="magBack" x2="0" y2="1"><stop stop-color="#152c40"/><stop offset="1" stop-color="#091622"/></linearGradient><linearGradient id="iron" x2="0" y2="1"><stop stop-color="#d6e0e7"/><stop offset=".45" stop-color="#899dab"/><stop offset="1" stop-color="#536775"/></linearGradient><linearGradient id="copper" x2="0" y2="1"><stop stop-color="#ffe0a8"/><stop offset=".45" stop-color="#d99653"/><stop offset="1" stop-color="#98512c"/></linearGradient><marker id="fieldHead" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6" fill="#91dbeb"/></marker><marker id="currentHead" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7" fill="#f1c278"/></marker></defs>
+<rect x="1" y="1" width="478" height="283" rx="10" fill="url(#magBack)"/>
+<g id="fieldLines" visibility="hidden" fill="none" stroke="#91dbeb" stroke-width="1.6" stroke-dasharray="5 4"><path id="fieldPath0" marker-end="url(#fieldHead)"/><path id="fieldPath1" marker-end="url(#fieldHead)"/><path id="axisArrow" stroke-dasharray="none" marker-end="url(#fieldHead)"/></g>
+<rect x="154" y="104" width="148" height="52" rx="12" fill="#9fc7dc" fill-opacity=".1" stroke="#7698ac" stroke-width="1.2"/><rect id="coreRod" x="141" y="116" width="172" height="28" rx="5" fill="url(#iron)" stroke="#d4e1ea" stroke-width="1"/>
+<ellipse id="coil0" cx="166" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil1" cx="171.4" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil2" cx="176.8" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil3" cx="182.2" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil4" cx="187.6" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil5" cx="193" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil6" cx="198.4" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil7" cx="203.8" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil8" cx="209.2" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil9" cx="214.6" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil10" cx="220" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil11" cx="225.4" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil12" cx="230.8" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil13" cx="236.2" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil14" cx="241.60000000000002" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil15" cx="247" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil16" cx="252.4" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil17" cx="257.8" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil18" cx="263.2" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil19" cx="268.6" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil20" cx="274" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil21" cx="279.4" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil22" cx="284.8" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/><ellipse id="coil23" cx="290.2" cy="130" rx="7" ry="28" fill="none" stroke="url(#copper)" stroke-width="3.2"/>
+<text id="leftPole" x="127" y="135" text-anchor="middle" font-size="23" font-weight="800" fill="#b9e2f3">—</text><text id="rightPole" x="328" y="135" text-anchor="middle" font-size="23" font-weight="800" fill="#b9e2f3">—</text>
+<text id="turnLabel" x="228" y="88" text-anchor="middle" font-size="12" fill="#f2ca8b"></text><text id="coreLabel" x="228" y="183" text-anchor="middle" font-size="13" fill="#d5e4ef"></text>
+<g transform="translate(60 2)"><rect x="320" y="105" width="50" height="68" rx="8" fill="#203c50" stroke="#8eabbc"/><circle cx="345" cy="138" r="20" fill="#0e2434" stroke="#c4dbe7"/><path id="currentArrow" fill="none" stroke="#f1c278" stroke-width="2.5" marker-end="url(#currentHead)" visibility="hidden"/><text x="345" y="185" text-anchor="middle" font-size="10" fill="#d5e4ef">左端の見方</text></g>
+<circle id="switchLamp" cx="28" cy="28" r="7" fill="#647d8c"/><text id="switchLabel" x="42" y="33" font-size="12" fill="#d5e4ef"></text><text id="directionLabel" x="240" y="265" text-anchor="middle" font-size="13" fill="#f2ca8b"></text>
+</svg>
+<p class="note">コイル・磁界の線は模式図です。巻線の実数、磁界の分布・密度・吸引力はこの図から測定できません。電流の向きは左端を正面から見た向きです。</p>
+<h3 id="predictionPrompt">予想しよう</h3><div id="predictions" class="buttons" role="group" aria-label="実験の予想"></div><p id="gate" class="note"></p><div class="controls"><button id="observe" type="button" class="primary">設定した条件で実験する</button><button id="reset" type="button">同じ条件でやり直す</button></div>
+<div id="result" class="result" hidden><h3>観察結果（モデル）</h3><div class="metrics"><div>流れた電流<strong id="actualCurrent"></strong></div><div>巻き数×電流<strong id="excitation"></strong></div></div><p id="polarity" class="fixed"></p><p id="equation"></p><p id="coreEffect"></p><p id="airValue" class="note"></p><p id="feedback"></p><p class="experiment-note note">A・回は起磁力の単位で、磁力や磁束密度の単位ではありません。鉄心の有無や電流の向きによる変化をこの数値だけで判断しないようにしよう。</p><button id="record" type="button" class="primary">この実験を記録する</button></div><p id="notice" role="status"></p></section></div>
+<section class="panel"><h2>3　記録を比べよう</h2><p id="recordCount"></p><ul id="goals"></ul><div id="recordTable" class="table-wrap" hidden><table><thead><tr><th scope="col">記録</th><th scope="col">巻数</th><th scope="col">設定 A</th><th scope="col">左端から見た向き</th><th scope="col">鉄心</th><th scope="col">スイッチ</th><th scope="col">実際の電流 A</th><th scope="col">A・回</th><th scope="col">左/右 極</th><th scope="col">空芯 mT</th></tr></thead><tbody id="recordBody"></tbody></table></div>
+<div class="section-divider"><h3>一条件比較グラフ</h3><p class="note">記録した条件のみ、巻き数×実際に流れる電流を0〜80 A・回の共通目盛で比較。棒は鉄心を含む磁界の強さを表しません。極の向きと鉄心の有無は文字でも確認できます。</p><div class="buttons graph-controls" id="graphChoices" role="group" aria-label="比較する条件"></div><p class="fixed" id="graphFixed"></p><div class="scale" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80 A・回</span></div><div id="graphRows"></div><div class="controls graph-controls"><button id="print" type="button">実験記録を印刷 / PDF保存</button></div></div><p class="note">端末内の独立記録です。既存の採点・学習記録とは別です。</p><div class="paper-link"><a class="action" href="research-planner.html">自由研究計画シートで考察する</a></div></section>
+<section class="panel sources"><h2>実物の実験との違い・出典</h2><p>コイルの長さ6cm・半径1.2cmを固定し、巻き数・電流を独立に変えられる理想モデルです。右ねじの法則により、左端を正面から見て反時計回りの電流なら左がN極、時計回りなら左がS極。磁界は外側ではNからSへ、内側ではSからNへ向かいます。空芯の中心軸上の中心だけ、有限長の理想コイルの式で磁束密度を計算します。</p><p>鉄心の磁化は定性的に扱います。実際の磁界や鉄を引きつける力は、鉄心の形・材質・飽和・残留磁化・距離などにも依存します。スイッチ切では電流による磁界を0とし、残留磁化・地磁気は扱いません。磁界の線は強さを定量表示しません。</p><p>実物では先生の指示に従い、教材用の低電圧電源・電流計を使用。ショートや長時間通電を避け、発熱に注意しましょう。この画面は配線指示や実験の安全性の保証ではありません。</p><details><summary>先生向け：出典とモデルの根拠</summary><p><a href="https://www.nier.go.jp/edsc/edp/data/zenkokugakuryoku/kyoka_archive/surveys/2025/elementary/science/major-questions/2/questions/3/">国立教育政策研究所・令和7年度小学校理科2(3)</a>：平成29年告示の小5「電流がつくる磁力」と巻き数の対応。</p><p><a href="https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids">OpenStax University Physics 2, §12.6</a>：有限コイル軸上磁界の式を中心に適用し、B=μ₀NI/√(L²+4R²)。<a href="https://openstax.org/books/college-physics/pages/22-2-ferromagnets-and-electromagnets">College Physics §22.2</a>・<a href="https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter">University Physics 2 §12.7</a>：鉄心・飽和・残留磁化。参照日2026-12-11。</p></details></section><footer>まなびたね｜理科捜査局　電磁石実験室（v0.23.33 開発候補）</footer></main>
+<script id="magnet-model">
+const MagnetLab=(()=>{
+ "use strict";
+ // Same ideal air-core cylindrical winding geometry for all turn counts.
+ // No numerical iron-core field, lifting force or clip count is inferred.
+ const options=Object.freeze({turns:Object.freeze([50,100,150,200]),current:Object.freeze([100,200,300,400]),direction:Object.freeze(["ccw","cw"]),core:Object.freeze(["iron","air"]),power:Object.freeze(["on","off"])});
+ const keys=Object.keys(options),labels=Object.freeze({turns:"巻き数",current:"設定電流",direction:"電流の向き",core:"鉄心",power:"スイッチ"});
+ const key="scidet_magnet_lab_v1",mu0=4*Math.PI*1e-7,length=.06,radius=.012;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]])),id=p=>keys.map(k=>p[k]).join(":");
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const create=()=>({params:{turns:100,current:200,direction:"ccw",core:"iron",power:"on"},phase:"ready",guide:"free",base:null,prediction:null});
+ function compute(p){
+  if(!valid(p))return null;
+  const active=p.power==="on",currentMA=active?p.current:0,ampereTurns=p.turns*currentMA/1000;
+  const left=!active?null:p.direction==="ccw"?"N":"S",right=!active?null:left==="N"?"S":"N";
+  // Finite air-core solenoid, on-axis field at its center: B = mu0 NI / sqrt(L^2+4R^2).
+  const airMilliTesla=1000*mu0*ampereTurns/Math.hypot(length,2*radius);
+  return {active,currentMA,ampereTurns,left,right,airMilliTesla:p.core==="air"?airMilliTesla:null,coreEffect:!active?"off":p.core==="iron"?"magnetized":"air-field"};
+ }
+ const prepare=s=>{s.phase="ready";s.prediction=null;};
+ function setGuide(s,k){if(!["free",...keys].includes(k)||s.guide===k)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){if(!Object.hasOwn(options,k)||!options[k].includes(v)||(s.guide!=="free"&&s.guide!==k)||s.params[k]===v)return false;s.params={...s.params,[k]:v};prepare(s);return true;}
+ const polePredictions=Object.freeze({N:"左端がN極",S:"左端がS極",off:"電流による磁界はない"});
+ function question(s,records){
+  // Ask about the quantity appropriate to each controlled comparison.
+  if(s.guide!=="free"&&valid(s.base)&&!same(s.base,s.params)&&records.some(p=>same(p,s.base))){
+   const p=s.params,b=s.base,r=compute(p),a=compute(b);
+   if(s.guide==="core"&&r.active)return {type:"core",prompt:"同じコイル・電流で鉄心を変えると？",choices:{stronger:"鉄心ありの方が一般に磁気作用が強い",same:"鉄心の有無は関係ない",weaker:"鉄心なしの方が必ず強い"},correct:"stronger"};
+   if(s.guide==="turns"||s.guide==="current"||s.guide==="power")return {type:"excitation",prompt:"巻き数×実際に流れる電流（起磁力）は基準と比べて？",choices:{more:"大きくなる",same:"同じ",less:"小さくなる"},correct:r.ampereTurns>a.ampereTurns?"more":r.ampereTurns<a.ampereTurns?"less":"same"};
+  }
+  return {type:"pole",prompt:"スイッチの設定どおりに実験すると、左端は？",choices:polePredictions,correct:s.params.power==="off"?"off":s.params.direction==="ccw"?"N":"S"};
+ }
+ function predict(s,v,records){if(s.phase!=="ready"||!Object.hasOwn(question(s,records).choices,v))return false;s.prediction=v;return true;}
+ function canObserve(s,records){return s.phase==="ready"&&valid(s.params)&&Object.hasOwn(question(s,records).choices,s.prediction)&&(s.guide==="free"||same(s.params,s.base)||(comparable(s.base,s.params,s.guide)&&records.some(p=>same(p,s.base))));}
+ function observe(s,records){if(!canObserve(s,records))return false;s.phase="observed";return true;}
+ function record(s,records){if(s.phase!=="observed"||!valid(s.params)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false};const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true};const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=128)break;}return {records,locked:false};}catch{return {records:[],locked:true};}}
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records)if(valid(p))merged.set(id(p),clean(p));try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,b,k){if(!valid(b)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===b[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ function goals(records){const r=records.filter(valid);return keys.map(k=>({key:k,done:r.some((a,i)=>r.slice(i+1).some(b=>comparable(a,b,k)&&((k==="power")||a.power==="on")))}));}
+ return {options,keys,labels,key,mu0,length,radius,valid,id,same,comparable,create,compute,prepare,setGuide,setBase,restoreBase,choose,question,predict,canObserve,observe,record,load,save,graphRows,goals};
+})();
+</script><script id="magnet-controller">
+(()=>{
+ "use strict";
+ const L=MagnetLab,$=id=>document.getElementById(id),s=L.create(),store={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
+ const loaded=L.load(store),records=loaded.records;let graphKey="turns",projection=false;
+ const fmt=n=>Number(n.toFixed(2)).toString(),val=(k,v)=>k==="turns"?v+"回":k==="current"?fmt(v/1000)+"A":k==="direction"?v==="ccw"?"反時計回り":"時計回り":k==="core"?v==="iron"?"あり":"なし":v==="on"?"入":"切";
+ const label=p=>L.keys.map(k=>L.labels[k]+" "+val(k,p[k])).join(" ／ ");
+ const notice=t=>{$("notice").textContent=t;};
+ function button(text,data){const b=document.createElement("button");b.type="button";b.textContent=text;Object.assign(b.dataset,data);return b;}
+ for(const k of L.keys)for(const v of L.options[k])$("choices-"+k).appendChild(button(val(k,v),{param:k,value:String(v)}));
+ for(const k of ["free",...L.keys])$("guideChoices").appendChild(button(k==="free"?"自由実験":L.labels[k]+"だけ変える",{guide:k}));
+ for(const k of L.keys)$("graphChoices").appendChild(button(L.labels[k],{graph:k}));
+ const permitted=k=>s.guide==="free"||s.guide===k;
+ function paint(){
+  const p=s.params,r=s.phase==="observed"?L.compute(p):null,active=!!r?.active;
+  $("conditionLabel").textContent=label(p);$("coreRod").setAttribute("visibility",p.core==="iron"?"visible":"hidden");
+  $("coreLabel").textContent=p.core==="iron"?"鉄心あり":"空芯（鉄心なし）";
+  $("turnLabel").textContent=p.turns+"回巻き（線の本数は模式表示）";
+  for(let i=0;i<24;i++)$("coil"+i).setAttribute("visibility",i<p.turns/200*24?"visible":"hidden");
+  $("switchLabel").textContent=r?(active?"通電中（モデル）":"スイッチ切"):"予想・実験準備中";
+  $("switchLamp").setAttribute("fill",active?"#a2e2af":"#647d8c");
+  $("currentArrow").setAttribute("visibility",active?"visible":"hidden");
+  $("currentArrow").setAttribute("d",p.direction==="ccw"?"M345 125A24 24 0 1 0 321 149":"M345 125A24 24 0 1 1 369 149");
+  $("directionLabel").textContent=active?"左端から見て "+val("direction",p.direction):"電流の向きは観察後に表示";
+  $("fieldLines").setAttribute("visibility",active?"visible":"hidden");
+  $("fieldLines").setAttribute("data-reverse",String(active&&r.left==="S"));
+  for(const i of [0,1])$("fieldPath"+i).setAttribute("d",active&&r.left==="S"?(i===0?"M300 108C363 15 97 15 160 108":"M300 152C363 245 97 245 160 152"):(i===0?"M160 108C97 15 363 15 300 108":"M160 152C97 245 363 245 300 152"));
+  $("axisArrow").setAttribute("d",active&&r.left==="S"?"M175 130H285":"M285 130H175");
+  $("leftPole").textContent=active?r.left:"—";$("rightPole").textContent=active?r.right:"—";
+  $("leftPole").setAttribute("fill",active&&r.left==="N"?"#ffb1a8":"#b9e2f3");$("rightPole").setAttribute("fill",active&&r.right==="N"?"#ffb1a8":"#b9e2f3");
+  $("result").hidden=!r;
+  if(r){
+   $("actualCurrent").textContent=fmt(r.currentMA/1000)+" A";$("excitation").textContent=fmt(r.ampereTurns)+" A・回";
+   $("polarity").textContent=active?"左 "+r.left+"極 ／ 右 "+r.right+"極":"電流による極は表示しない";
+   $("coreEffect").textContent=r.coreEffect==="off"?"電流による磁界は0。鉄心に残る磁化はモデル外。":r.coreEffect==="magnetized"?"鉄心は磁化され、同じコイル・電流では一般に磁気作用が強くなる。強さの絶対値は求めない。":"鉄心がなくても電流の流れるコイルは磁界をつくる。";
+   $("airValue").hidden=r.airMilliTesla===null;$("airValue").textContent=r.airMilliTesla===null?"":"空芯コイル中心の磁束密度（理想モデル）：約 "+fmt(r.airMilliTesla)+" mT";
+   const q=L.question(s,records);$("feedback").textContent=s.prediction===q.correct?"予想と合ったね。変えた条件と結果を比べよう。":"予想と違ったね。電流・巻き数・向き・鉄心の働きを整理しよう。";
+   $("equation").textContent=p.turns+"回 × "+fmt(r.currentMA/1000)+"A ＝ "+fmt(r.ampereTurns)+" A・回（起磁力）";
+  }
+ }
+ function refresh(){
+  for(const b of document.querySelectorAll("[data-param]")){const k=b.dataset.param,v=k==="turns"||k==="current"?Number(b.dataset.value):b.dataset.value;b.disabled=!permitted(k);b.setAttribute("aria-pressed",String(s.params[k]===v));}
+  for(const b of document.querySelectorAll("[data-guide]"))b.setAttribute("aria-pressed",String(s.guide===b.dataset.guide));
+  $("guideInfo").hidden=s.guide==="free";$("baseLabel").textContent=s.base?"基準："+label(s.base):"";
+  $("setBase").disabled=!s.base;$("restoreBase").disabled=!s.base||L.same(s.params,s.base);
+  const q=L.question(s,records);$("predictionPrompt").textContent=q.prompt;const group=$("predictions");group.replaceChildren();
+  for(const [v,t] of Object.entries(q.choices)){const b=button(t,{predict:v});b.disabled=s.phase!=="ready";b.setAttribute("aria-pressed",String(v===s.prediction));group.appendChild(b);}
+  $("observe").disabled=!L.canObserve(s,records);$("reset").disabled=s.phase==="ready"&&s.prediction===null;
+  $("record").disabled=s.phase!=="observed"||records.some(p=>L.same(p,s.params));
+  $("gate").textContent=s.phase==="observed"?"結果を記録して、条件を変えよう。":s.guide!=="free"&&!L.same(s.params,s.base)&&!records.some(p=>L.same(p,s.base))?"まず基準条件を実験して記録しよう。":!s.prediction?"予想を選ぼう。":"設定した条件で実験しよう。";
+ }
+ function renderGraph(){
+  const fixed=s.guide==="free"?s.params:s.base;
+  $("graphFixed").textContent="そろえる条件："+L.keys.filter(k=>k!==graphKey).map(k=>L.labels[k]+" "+val(k,fixed[k])).join(" ／ ");
+  for(const b of document.querySelectorAll("[data-graph]"))b.setAttribute("aria-pressed",String(b.dataset.graph===graphKey));
+  const box=$("graphRows");box.replaceChildren();
+  for(const row of L.graphRows(records,fixed,graphKey)){
+   const item=document.createElement("div"),t=document.createElement("strong"),line=document.createElement("div");item.className="graph-row";t.textContent=val(graphKey,row.value);item.appendChild(t);
+   if(!row.result){line.textContent="未記録";line.className="note";}
+   else{const track=document.createElement("div"),bar=document.createElement("span"),text=document.createElement("span");track.className="track";bar.className="bar";bar.style.width=(row.result.ampereTurns/80*100)+"%";track.setAttribute("aria-hidden","true");track.appendChild(bar);
+    text.textContent=fmt(row.result.ampereTurns)+" A・回 ／ "+(row.result.active?"左 "+row.result.left+"・右 "+row.result.right:"通電なし")+(row.result.airMilliTesla!==null?" ／ 空芯中心 "+fmt(row.result.airMilliTesla)+"mT":" ／ 鉄心あり（磁界の数値なし）");line.appendChild(track);line.appendChild(text);}
+   item.appendChild(line);box.appendChild(item);
+  }
+ }
+ function renderRecords(){
+  const body=$("recordBody");body.replaceChildren();const rows=records.slice(-30);
+  rows.forEach((p,i)=>{const r=L.compute(p),tr=document.createElement("tr");for(const [j,v] of [records.length-rows.length+i+1,p.turns,fmt(p.current/1000),val("direction",p.direction),val("core",p.core),val("power",p.power),fmt(r.currentMA/1000),fmt(r.ampereTurns),r.active?r.left+"/"+r.right:"—",r.airMilliTesla===null?"—":fmt(r.airMilliTesla)].entries()){const c=document.createElement(j===0?"th":"td");if(j===0)c.scope="row";c.textContent=String(v);tr.appendChild(c);}body.appendChild(tr);});
+  $("recordTable").hidden=!records.length;$("recordCount").textContent="記録 "+records.length+" / 128条件"+(records.length>30?"（直近30件を表示）":"");
+  const goals=$("goals");goals.replaceChildren();for(const g of L.goals(records)){const li=document.createElement("li");li.textContent=(g.done?"比較できた：":"未比較：")+L.labels[g.key];goals.appendChild(li);}renderGraph();
+ }
+ function update(message){paint();refresh();renderRecords();if(message)notice(message);}
+ $("conditions").addEventListener("click",e=>{const b=e.target.closest("button[data-param]");if(!b||b.disabled)return;const k=b.dataset.param;if(L.choose(s,k,k==="turns"||k==="current"?Number(b.dataset.value):b.dataset.value))update("条件を変更したよ。予想してから実験しよう。");});
+ $("guideChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-guide]");if(b&&L.setGuide(s,b.dataset.guide)){if(s.guide!=="free")graphKey=s.guide;update("基準を設定したよ。");}});
+ $("setBase").addEventListener("click",()=>{if(L.setBase(s))update("今の条件を基準にしたよ。");});
+ $("restoreBase").addEventListener("click",()=>{if(L.restoreBase(s))update("基準に戻ったよ。");});
+ $("predictions").addEventListener("click",e=>{const b=e.target.closest("button[data-predict]");if(b&&!b.disabled&&L.predict(s,b.dataset.predict,records)){for(const x of $("predictions").children)x.setAttribute("aria-pressed",String(x.dataset.predict===s.prediction));$("observe").disabled=!L.canObserve(s,records);$("gate").textContent=$("observe").disabled?"基準条件を先に記録しよう。":"設定した条件で実験しよう。";}});
+ $("observe").addEventListener("click",()=>{if(L.observe(s,records))update("磁界・極・起磁力を確かめよう。");});
+ $("reset").addEventListener("click",()=>{L.prepare(s);update("予想からやり直そう。");});
+ $("record").addEventListener("click",()=>{if(L.record(s,records))update(L.save(store,records)?"記録したよ。":"画面内に記録したよ。端末への保存はできませんでした。");});
+ $("graphChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-graph]");if(b&&Object.hasOwn(L.options,b.dataset.graph)){graphKey=b.dataset.graph;renderGraph();}});
+ $("projection").addEventListener("click",()=>{projection=!projection;$("labMain").setAttribute("data-projection",String(projection));$("projection").setAttribute("aria-pressed",String(projection));$("projection").textContent=projection?"通常表示に戻す":"授業用の大型表示";});
+ $("print").addEventListener("click",()=>window.print());
+ update(loaded.locked?"元の記録を保護しています。今回の記録は画面内のみです。":"");
+})();
+</script></body></html>
