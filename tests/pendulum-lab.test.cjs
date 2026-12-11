@@ -135,6 +135,7 @@ test("manual stopwatch uses actual elapsed time, independent of the physics peri
  assert.ok(L.manualStart(s,p,0));assert.equal(L.manualStop(s,50),null);assert.equal(s.phase,"aborted");
  assert.ok(L.manualStart(s,p,1000));assert.equal(L.manualTick(s,1501),false);assert.equal(s.phase,"aborted");
  assert.ok(L.manualStart(s,p,0));for(let t=250;t<60000;t+=250)assert.ok(L.manualTick(s,t));assert.equal(L.manualStop(s,60000),null);
+ assert.ok(L.manualStart(s,p,0));for(let t=250;t<60000;t+=250)assert.ok(L.manualTick(s,t));assert.equal(L.manualStop(s,59999),null);
  assert.ok(L.manualStart(s,p,1000));assert.ok(L.manualAbort(s));assert.equal(L.manualStop(s,1100),null);
  const trials=[10,11,12,13].map(seconds=>({params:p,seconds,tally:10}));trials.push({params:{...p,mass:100},seconds:50,tally:10});
  const stats=L.manualStats(trials,p);assert.equal(stats.count,4);assert.equal(stats.mean,12);assert.deepEqual(plain(stats.last.map(x=>x.seconds)),[11,12,13]);
@@ -151,7 +152,7 @@ test("manual mode DOM double: counts are voluntary, no auto-stop, repeat average
  let now=0,cb=null,seq=0;
  const win={performance:{now:()=>now},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},matchMedia:()=>({matches:false}),requestAnimationFrame:f=>{cb=f;return ++seq;},cancelAnimationFrame:()=>{cb=null;},addEventListener:(n,f)=>events[n]=f,print(){}};
  vm.runInNewContext(source+"\n"+controller,{document:doc,window:win});
- const click=id=>get(id).click(),mode=m=>get("modeChoices").click({target:{closest:()=>groups["[data-mode]"].find(b=>b.dataset.mode===m)}}),tick=dt=>{now+=dt;const f=cb;assert.ok(f);f(now);};
+ const click=id=>get(id).click(),mode=m=>get("modeChoices").click({target:{closest:()=>groups["[data-mode]"].find(b=>b.dataset.mode===m)}}),tick=dt=>{now+=dt;const f=cb;assert.ok(f);cb=null;f(now);};
  mode("manual");assert.equal(get("autoMeasurement").hidden,true);assert.equal(get("manualMeasurement").hidden,false);
  for(let i=0;i<3;i++){
   click("manualStart");assert.ok(groups["[data-param]"].every(b=>b.disabled));assert.ok(groups["[data-mode]"].every(b=>b.disabled));

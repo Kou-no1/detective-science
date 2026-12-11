@@ -126,7 +126,7 @@ const PendulumLab=(()=>{
  function manualStop(s,now){
   if(!manualTick(s,now))return null;
   const seconds=Math.round(s.elapsed*100)/100;
-  if(seconds<.1){manualAbort(s);return null;}
+  if(seconds<.1||seconds>=manualLimit){manualAbort(s);return null;}
   s.phase="complete";
   return {params:clean(s.params),seconds,tally:s.tally};
  }
