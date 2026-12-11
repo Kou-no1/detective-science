@@ -15,7 +15,7 @@ test("all experiment cards and workbenches share steps, evidence summary and acc
   assert.ok(html.includes('data-sim-disclosure="records"><summary>'));
   assert.ok(html.includes('data-sim-disclosure="about"><summary>'));
   for(const [id,,unit,values] of m.params){
-   if(m.id==="sim-circuit"&&["wire","switch"].includes(id)){assert.ok(html.includes('data-param="'+id+'"'));continue;}
+   if((m.id==="sim-circuit"&&["wire","switch"].includes(id))||(m.id==="sim-electromagnet"&&id==="switch")){assert.ok(html.includes('data-param="'+id+'"'));continue;}
    for(const value of values)assert.ok(html.includes('data-param="'+id+'" data-value="'+value+'"')||html.includes('data-param="'+id+'" data-value="'+value+'"'));
   }
   assert.equal(S.measure(s),true);assert.ok(V.view(s).includes("観察記録を追加したよ。"));assert.ok(V.view(s).includes("1件の記録"));

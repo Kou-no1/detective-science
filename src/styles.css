@@ -610,3 +610,14 @@ body.large-text .sim-card-summary,body.large-text .sim-card-action,body.large-te
 .lens-screen-caption{font-size:.85rem;margin:12px 0 6px;color:var(--muted)}
 .lens-screen-preview{display:flex;align-items:center;justify-content:center;gap:14px;min-height:88px;padding:9px;background:#d5e0e8;color:#1a2c3c;border:2px solid #9aafbe;border-radius:8px}
 .lens-screen-preview.sharp{border-color:#a5efb8}.lens-screen-arrow{line-height:1;font-weight:800;color:#21394b}.lens-screen-spot{width:32px;height:32px;border-radius:50%;background:#7e91a0;filter:blur(8px);opacity:.7;flex:none}
+/* v0.25: electromagnet polarity and excitation, schematic (not magnetic-force measurements) */
+.magnet-diagram{display:block;width:100%;height:auto;max-height:380px}
+.magnet-diagram text{fill:#f0f5fa;font:700 12px var(--sans)}
+.magnet-core{stroke:#acbecb;stroke-width:1.8}.magnet-core.iron{fill:#8497a7}.magnet-core.air{fill:#1a3043;stroke-dasharray:5 4}
+.magnet-coil{fill:none;stroke:#b58e64;stroke-width:3.4}.magnet-coil.energized{stroke:#f6c17d}
+.magnet-field{fill:none;stroke:#b6e3ed;stroke-width:1.7;stroke-dasharray:5 3}
+.magnet-pole{stroke:#d5e6ed;stroke-width:1.7}.magnet-pole.north{fill:#a63f45}.magnet-pole.south{fill:#23618a}.magnet-pole.off{fill:#293d4f}
+.magnet-diagram .magnet-pole-text{font-size:17px;font-weight:800}
+.magnet-switch{width:100%;min-height:66px;margin:8px 0}.magnet-pair-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.magnet-pair-buttons .sim-option{font:700 .96rem var(--sans)}
+.magnet-model .circuit-brightness p{margin:0;line-height:1.5}
+body.high-contrast .magnet-core,body.high-contrast .magnet-pole{stroke:#fff}
