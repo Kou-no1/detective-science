@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g5_04",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_botanical_illustration_composite.png",
+    "genId": "37446931-d7b8-4eae-b90a-4bd5e2f2df9c",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "febaea866f2a50b60ef0cee7f9aad5a02b0ae0fbb0cc4da23dee8b50bf4084a6"
+  },
+  "assets": [
+    {
+      "id": "g5-04-overview",
+      "genId": "37446931-d7b8-4eae-b90a-4bd5e2f2df9c",
+      "width": 803,
+      "height": 1024,
+      "bytes": 106234,
+      "gitSha": "c2152e5af589413a6f8a2fe4a05ca2e0de7ce29c",
+      "sha256": "49235dab9ded965426312ebfca992e43c92d7dd735b75a9612a8b6cab890f88d",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "febaea866f2a50b60ef0cee7f9aad5a02b0ae0fbb0cc4da23dee8b50bf4084a6",
+      "cropPixels": [
+        0,
+        0,
+        803,
+        1024
+      ],
+      "observationPoints": 3,
+      "review": "pending"
+    },
+    {
+      "id": "g5-04-detail",
+      "genId": "37446931-d7b8-4eae-b90a-4bd5e2f2df9c",
+      "width": 712,
+      "height": 500,
+      "bytes": 77036,
+      "gitSha": "6cdf41981fff378e06019f1d7b28115bbadc86a8",
+      "sha256": "2ec27438dd21f0292bbd837c551a300742b968cd445aa7c3a17b13b940d6e4b0",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "febaea866f2a50b60ef0cee7f9aad5a02b0ae0fbb0cc4da23dee8b50bf4084a6",
+      "cropPixels": [
+        815,
+        7,
+        1527,
+        507
+      ],
+      "observationPoints": 3,
+      "review": "pending"
+    },
+    {
+      "id": "g5-04-study",
+      "genId": "37446931-d7b8-4eae-b90a-4bd5e2f2df9c",
+      "width": 712,
+      "height": 500,
+      "bytes": 43524,
+      "gitSha": "46179fe1c47922d7bf4004a7fd9a7f6ad4c17796",
+      "sha256": "57c38f705afc4649464bb1247e07ab7e9d621e3dc803b487a7d54b6e05cb18d3",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "febaea866f2a50b60ef0cee7f9aad5a02b0ae0fbb0cc4da23dee8b50bf4084a6",
+      "cropPixels": [
+        815,
+        517,
+        1527,
+        1017
+      ],
+      "observationPoints": 3,
+      "review": "pending"
+    }
+  ],
+  "reviewNotes": [
+    "植物誌でユリ属の花被片6枚、おしべ6本、柱頭3裂、子房3室・多数の胚珠を確認。全体図の花被片と葯は目視で数えたが、個々の花糸の付着や種・品種の同定は未確認。",
+    "子房の図は横断面と縦方向の形を組み合わせた模式的な参考表現で、実際の切断面と一致するとは限らない。胚珠の位置・数・形の独立レビューが必要。",
+    "花粉の粒子形状・実測倍率は画像から判断しない。受粉と受精を区別する。",
+    "原版1枚から切り出した3資料。独立した高解像度原版3枚ではない。人体候補2案は文字入り・複数テーマのため不採用。"
+  ],
+  "references": [
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=gn&name=Lilium&page=nswfl",
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/09f67269-a87d-455a-932d-de58cbfc70ec"
+  ],
+  "originalArchive": {
+    "name": "scidet_lily_original_v1.zip",
+    "sha256": "aa8dfcaf38bd0cfafd178db5decfb061211449e60e3ea2b10a90df24fae83d3f"
+  },
+  "candidateArchive": {
+    "name": "scidet_lily_atlas_candidate_v1.zip",
+    "sha256": "dd656b3e21f15be7d87f55d8871e284762e4070e05790dece2b1508f7b1f24ab"
+  }
+}

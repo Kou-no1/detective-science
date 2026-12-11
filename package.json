@@ -1,6 +1,6 @@
 {
   "name": "detective-science",
-  "version": "0.16.0",
+  "version": "0.23.38",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -9,6 +9,16 @@
     "build": "node scripts/build.cjs",
     "check:build": "node scripts/build.cjs --check",
     "test": "node --test tests/*.test.cjs",
-    "check": "npm run check:build && npm test"
+    "check": "npm run check:build && npm test",
+    "check:art": "node scripts/check-art.cjs",
+    "export:mock": "node scripts/export-mock-pack.cjs",
+    "install:atlas": "node scripts/install-atlas-art.cjs",
+    "check:atlas-candidate": "node scripts/check-atlas-candidate.cjs",
+    "review:atlas": "node scripts/atlas-review-html.cjs",
+    "check:atlas-originals": "node scripts/verify-atlas-originals.cjs",
+    "prepare:atlas-reviewed": "node scripts/select-atlas-reviewed.cjs",
+    "migrate:atlas-review": "node scripts/migrate-atlas-review.cjs",
+    "sync:lab-records": "node scripts/sync-lab-records.cjs",
+    "check:browser": "node scripts/check-browser.cjs"
   }
 }

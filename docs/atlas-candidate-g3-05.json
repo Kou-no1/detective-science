@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g3_05",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "candidateArchive": {
+    "name": "scidet_insects_atlas_candidate_v1.zip",
+    "sha256": "330010c66198d2c7db0d9189cae06c56a4ec02b17ded1834847b18b41c9c87e3"
+  },
+  "originalArchive": {
+    "name": "scidet_insects_originals_v1.zip",
+    "sha256": "cf23b66d36be688fea06b1f7b084b2aee781b65ae131c0198c7643c89e281ff1"
+  },
+  "assets": [
+    {
+      "id": "g3-05-overview",
+      "genId": "fef73226-d025-46bb-a4b5-514783ad47c6",
+      "width": 1536,
+      "height": 320,
+      "bytes": 81828,
+      "gitSha": "5f58b49d2c2e1539edea0d2c2cad24b7980b41e3",
+      "sha256": "8054acbb08c9b330e44d101ff6752b4474fb9176b62f3d1251770e320909b32c",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "8df3791fdee3a5443ad08fbbd91bd82bfe8be470ccab2b5a9bb9534e168a6271",
+      "cropPixels": [
+        0,
+        0,
+        1536,
+        320
+      ],
+      "observationPoints": 2,
+      "review": "pending"
+    },
+    {
+      "id": "g3-05-detail",
+      "genId": "4b1255b7-efc3-4622-b9e4-5dab106721e2",
+      "width": 738,
+      "height": 437,
+      "bytes": 61518,
+      "gitSha": "e67db6a5ce0319ac3b39f65e8e6c163471155a94",
+      "sha256": "ceeb2edafab786231fe0215d98d52a0ba761861d367f0df4a99958436ef97334",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "9fd2e39fdf864709bb2fdc2c49b3583ec4262d15a4f17a0719f864fc12dd8d1a",
+      "cropPixels": [
+        788,
+        9,
+        1526,
+        446
+      ],
+      "observationPoints": 4,
+      "review": "pending"
+    },
+    {
+      "id": "g3-05-study",
+      "genId": "e245ef67-d838-4ba7-a37e-04fbf7b502b3",
+      "width": 1524,
+      "height": 566,
+      "bytes": 164614,
+      "gitSha": "9fe9a071f185b561ba6bc7317b8ad86e40ca34e8",
+      "sha256": "a5674c4ea9e52adeac904313b0cb4df0f411693f08d520e1aecd6572c9341f9f",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "b1435fa6bbf6f20b2b201b0856eb54d0e3c981aad3ada4b180e6251e8b154b94",
+      "cropPixels": [
+        6,
+        452,
+        1530,
+        1018
+      ],
+      "observationPoints": 2,
+      "review": "pending"
+    }
+  ],
+  "reviewNotes": [
+    "成虫の脚は胸に3対あるが、生成画の重なりで厳密な本数・付着位置を確かめられない。図だけを採点に使わない。",
+    "モンシロチョウとして使うには、さなぎを腹端と帯糸で固定する描写を再制作・確認する。成長図のつり下がった姿は修正候補。",
+    "バッタの幼虫と成虫の翅の発達、卵の形、画像の部位座標を確認する。",
+    "生成原版の部分切り出しであり、独立した高解像度画像3点ではない。",
+    "候補WebPと原版PNGは作業環境にあり、GitHubに実体を転送していない。"
+  ],
+  "references": [
+    "https://cms.ctahr.hawaii.edu/ckm/Home/Insects-and-Other-Pests/Caterpillars/Pieris-rapae",
+    "https://ask.ifas.ufl.edu/publication/IN283"
+  ]
+}

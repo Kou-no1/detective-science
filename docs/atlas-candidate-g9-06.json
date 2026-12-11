@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g9_06",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_highly_detailed_scientific_educational_illustrat.png",
+    "genId": "d73af73f-79b6-4441-bc28-1470ac81bfe1",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "dc31650a9f2ba186bd8cf151f3d379bd8784eb2648d3f949eba78df9e5e252ac"
+  },
+  "assets": [
+    {
+      "id": "g9-06-overview",
+      "genId": "d73af73f-79b6-4441-bc28-1470ac81bfe1",
+      "width": 535,
+      "height": 1010,
+      "bytes": 68938,
+      "gitSha": "5fe08839a4c20905f3187e8099e35ef81542c507",
+      "sha256": "3e8fd12d7ad0b91e529f17d42ad4a41be9827ddb3d81aa54a02366695083e999",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "dc31650a9f2ba186bd8cf151f3d379bd8784eb2648d3f949eba78df9e5e252ac",
+      "cropPixels": [
+        7,
+        7,
+        542,
+        1017
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g9-06-detail",
+      "genId": "d73af73f-79b6-4441-bc28-1470ac81bfe1",
+      "width": 979,
+      "height": 545,
+      "bytes": 122362,
+      "gitSha": "e7321fb2fc7b526c8aa098bf517aeaae8b277a9c",
+      "sha256": "29e9ac62ab322db7dbc1c4689664a73f160a55185b9efb1c33a1f2176f53ed41",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "dc31650a9f2ba186bd8cf151f3d379bd8784eb2648d3f949eba78df9e5e252ac",
+      "cropPixels": [
+        550,
+        7,
+        1529,
+        552
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g9-06-study",
+      "genId": "d73af73f-79b6-4441-bc28-1470ac81bfe1",
+      "width": 979,
+      "height": 457,
+      "bytes": 74098,
+      "gitSha": "e36625b655ee8ae91d29a7b5f39e3d450ac00ba4",
+      "sha256": "e445d1451f93b00cad755df368d4def842edd5414e864c379f9f1430ecfacc6e",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "dc31650a9f2ba186bd8cf151f3d379bd8784eb2648d3f949eba78df9e5e252ac",
+      "cropPixels": [
+        550,
+        560,
+        1529,
+        1017
+      ],
+      "observationPoints": 4
+    }
+  ],
+  "reviewNotes": [
+    "OpenStax Biology 2e 10.2とタマネギ根端の実際の顕微鏡資料（Cell Image Library CIL:43552）を参照して、分裂各段階の一般的な説明を確認。",
+    "タマネギの通常の体細胞の染色体数は2n=16。生成図の中期・後期の本数は一致せず、紡錘糸や接続点にも不正確な描写がある。図だけで染色体を数えたり分裂像を同定させたりしない。細胞分裂図は修正優先。",
+    "根端における分裂組織・根冠の位置、緑色の細胞壁や細胞内容物、各段階の細胞形態は模式表現であり、実際の組織や色を保証しない。",
+    "原版1枚から3領域を切り出した。科学的独立レビュー前・正式登録前。"
+  ],
+  "references": [
+    "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle",
+    "https://www.vlab.andcollege.du.ac.in/bioSc/zoology/mitosis/mitosis.html",
+    "https://www.cellimagelibrary.org/images/43552"
+  ],
+  "originalArchive": {
+    "name": "scidet_mitosis_original_v1.zip",
+    "sha256": "08019b60c546d5b92c2b311a921d26fcb80fe7be5db2405cb0035a86ace832cd"
+  }
+}

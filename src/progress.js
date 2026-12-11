@@ -28,5 +28,9 @@ const ProgressStore=(function(){
     let saved=false,backedUp=false;try{storage.setItem(primary,value);saved=true;}catch{}try{storage.setItem(backup,value);backedUp=true;}catch{}
     return {saved:saved||backedUp,backedUp:saved&&backedUp,locked:false};
   }
-  return {load,save,primary,backup};
+  // An optional grade preference, independent of all existing progress keys.
+  const navKey="scidet_learning_nav_v1";
+  function loadNav(storage,grades){try{const raw=storage.getItem(navKey);if(raw===null)return {grade:null,locked:false};const p=JSON.parse(raw);if(p?.version>1)return {grade:null,locked:true};return {grade:p?.version===1&&Number.isInteger(p.grade)&&grades.includes(p.grade)?p.grade:null,locked:false};}catch{return {grade:null,locked:false};}}
+  function saveNav(storage,grades,grade){if(!grades.includes(grade)||loadNav(storage,grades).locked)return false;try{storage.setItem(navKey,JSON.stringify({version:1,grade}));return true;}catch{return false;}}
+  return {load,save,primary,backup,navKey,loadNav,saveNav};
 })();

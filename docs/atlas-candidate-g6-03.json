@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "cardId": "knowledge-g6_03",
+  "status": "generated_candidate",
+  "review": "pending",
+  "registered": false,
+  "date": "2026-12-10",
+  "source": {
+    "name": "a_clean_high_detail_botanical_educational_illustr.png",
+    "genId": "4a5c574d-37b3-4705-a615-59cbaca26cdf",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "7db62594034902aa988daed11dabadd8562e8b5eef5ff2bc28c00f315bf53ad2"
+  },
+  "assets": [
+    {
+      "id": "g6-03-overview",
+      "genId": "4a5c574d-37b3-4705-a615-59cbaca26cdf",
+      "width": 718,
+      "height": 1010,
+      "bytes": 118424,
+      "gitSha": "47afcbb4c3c64e5393617db2449e579eeb7a3883",
+      "sha256": "b40c0359066c8a5bf92ec4b3df0a73036e427c8e4cd657a5691dc64f9b5ea48a",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7db62594034902aa988daed11dabadd8562e8b5eef5ff2bc28c00f315bf53ad2",
+      "cropPixels": [
+        7,
+        7,
+        725,
+        1017
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g6-03-detail",
+      "genId": "4a5c574d-37b3-4705-a615-59cbaca26cdf",
+      "width": 794,
+      "height": 373,
+      "bytes": 43008,
+      "gitSha": "c22ecfa7605b67007825c93062c41aee878f3eeb",
+      "sha256": "0b5500a12dbd6091b5e63c4212eaae481d8387aebafe2d65a47d813226667c3b",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7db62594034902aa988daed11dabadd8562e8b5eef5ff2bc28c00f315bf53ad2",
+      "cropPixels": [
+        734,
+        7,
+        1528,
+        380
+      ],
+      "observationPoints": 3
+    },
+    {
+      "id": "g6-03-study",
+      "genId": "4a5c574d-37b3-4705-a615-59cbaca26cdf",
+      "width": 794,
+      "height": 627,
+      "bytes": 117942,
+      "gitSha": "769eaa114ff25af69396879f35d8f8d5f7492222",
+      "sha256": "f7395618e96e72edf2d30a308ab0266e33f3a16ac21f4ac57c33fde5abc4ffe8",
+      "review": "pending",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7db62594034902aa988daed11dabadd8562e8b5eef5ff2bc28c00f315bf53ad2",
+      "cropPixels": [
+        734,
+        390,
+        1528,
+        1017
+      ],
+      "observationPoints": 4
+    }
+  ],
+  "reviewNotes": [
+    "植物の水の移動・根毛・木部と師部の基本的な働きはOpenStax Biology 2eと照合。",
+    "根毛は分化領域に形成される。生成図では先端との間隔・形態が不正確な可能性があるため、根冠と根毛の位置関係は実物や確認済み顕微鏡資料と照合する。",
+    "茎の横断面は輪状の維管束の模式図。木部・師部の配色、維管束数、細胞配置は実測値ではない。実際の植物の種や染色条件を断定しない。",
+    "根・茎・葉の画像は特定種を同定したものではない。根毛・維管束を学ぶ参考素材。葉表面の気孔の独立画像は未制作。",
+    "原版1枚から3領域を切り出した。独立高解像度原版3枚ではなく、科学的独立レビュー前。"
+  ],
+  "references": [
+    "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body",
+    "https://openstax.org/books/biology-2e/pages/30-3-roots",
+    "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+  ],
+  "originalArchive": {
+    "name": "scidet_plant_water_original_v1.zip",
+    "sha256": "e0036fc1fd9c501f91e4ffcd7dfb614852162fdc6df93fdb67a25173a33fc43d"
+  }
+}

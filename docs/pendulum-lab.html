@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f30"><title>ふりこ実験室｜理科捜査局</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1624;color:#eef5fc;font:17px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #6e98ad;margin-bottom:14px;padding-bottom:12px}h1{font-size:clamp(25px,4.5vw,40px);line-height:1.25;margin:4px 0}h2{font-size:21px;line-height:1.35;margin:0 0 10px}h3{font-size:17px;margin:12px 0 6px}p{margin:6px 0}.eyebrow{font-size:13px;letter-spacing:.09em;color:#f3cb87;font-weight:800}.subtitle,.note{color:#c5d6e5}.note{font-size:14px}.panel{background:#14283b;border:1px solid #7a9bab;border-radius:12px;padding:16px;margin:12px 0;min-width:0}.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px}.lab-grid>.panel{margin:0}.button-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.button-group button{flex:1 1 65px;min-width:0}button,a.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:9px 12px;border:1px solid #a8bfd0;border-radius:8px;background:#213e54;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}button[aria-pressed=true]{border:2px solid #f8d58d;background:#42617b;box-shadow:inset 0 -3px 0 #e8bb65}button[aria-pressed=true]::before{content:"✓ ";margin-right:4px}button:disabled{opacity:.55;cursor:not-allowed}button[hidden],a[hidden],[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #ffda8f;outline-offset:3px}.primary{background:#f3cb87;color:#102435;border-color:#f3cb87;min-height:56px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.controls button{flex:1 1 125px}.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readout{padding:10px;border:1px solid #7896a9;background:#0b1b29;border-radius:8px}.readout span{display:block;font-size:14px;color:#d5e4ef}.readout strong{font-size:clamp(19px,4vw,27px);font-variant-numeric:tabular-nums;white-space:nowrap}#phase{font-weight:700;color:#f3cb87}progress{width:100%;height:14px;accent-color:#f3cb87}.apparatus{width:100%;height:auto;display:block;background:#0d1b2a;border:1px solid #66889b;border-radius:10px;margin:10px 0}.result{border:2px solid #8cc7d6;background:#102f40;padding:12px;border-radius:8px;margin-top:10px}.result strong{font-size:23px;color:#ffdc9c}.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #7690a1}th{background:#203b50}#comparisonList{padding-left:1.5em}#comparisonList li{margin:8px 0;overflow-wrap:anywhere}#notice{min-height:1.7em;color:#ffe0a4;font-weight:700}.paper-link{margin-top:10px}footer{padding:12px 0;color:#c9d8e6;font-size:14px}@media(max-width:760px){main{padding:12px}.lab-grid{grid-template-columns:1fr}.panel{padding:12px}.lab-grid .panel:last-child{grid-row:2}}@media(max-width:360px){.readouts{gap:5px}.readout{padding:7px}.readout strong{font-size:18px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}@media print{body{background:white;color:black;font-size:11pt}main{padding:0}.panel{background:white;color:black;border-color:#999}.lab-grid,.controls,.paper-link,header a,#notice{display:none!important}.note,.subtitle,.eyebrow,footer{color:black}table{font-size:10pt}th{background:#eee;color:black}th,td{border-color:#888}.table-wrap{overflow:visible}}
+
+.compare-setup{margin:16px 0;padding:12px;border:1px solid #91b9cd;border-radius:10px;background:#0d2030}.compare-setup h3{margin-top:3px}.guide-base,.graph-fixed{font-weight:700;padding:8px 10px;border-left:3px solid #f3cb87;background:#203b50}.prediction-feedback{padding:10px;background:#173d51;border:1px solid #96c0d4;border-radius:8px}.graph-section{margin-top:20px;border-top:1px solid #91b9cd;padding-top:14px}.graph-units{font-weight:700;font-size:15px}.graph-scale{margin:8px 80px 0 80px;display:flex;justify-content:space-between;gap:0;font-size:12px;color:#c5d6e5;font-variant-numeric:tabular-nums}.graph-row{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:8px;align-items:center;min-height:37px;font-variant-numeric:tabular-nums}.graph-label,.graph-value{font-size:14px;font-weight:700;overflow-wrap:anywhere}.graph-value{text-align:right}.graph-track{height:20px;background:repeating-linear-gradient(to right,#244359 0%,#244359 calc(20% - 1px),#80a2b6 calc(20% - 1px),#80a2b6 20%);border:1px solid #80a2b6;border-radius:3px;overflow:hidden}.graph-bar{height:100%;background:#edc581;border-right:1px solid #fff2ca}.graph-bar-empty{height:100%;background:none}.graph-rows{margin-top:8px}.graph-controls button{min-height:48px}.graph-fixed{overflow-wrap:anywhere}
+@media(max-width:420px){.graph-row{grid-template-columns:53px minmax(0,1fr) 58px;gap:5px}.graph-label,.graph-value{font-size:12px}.graph-scale{margin-left:58px;margin-right:63px;font-size:10px}.compare-setup{padding:9px}}
+@media print{.graph-controls{display:none!important}.graph-fixed{background:white;color:black}.graph-scale{color:black}.graph-track{background:#fff;border-color:#555;print-color-adjust:exact;-webkit-print-color-adjust:exact}.graph-bar{background:#555;print-color-adjust:exact;-webkit-print-color-adjust:exact}.graph-row{break-inside:avoid}}
+
+.manual-measurement{border-top:1px solid #91b9cd;padding-top:12px;margin-top:10px}.manual-clock{padding:16px 10px;background:#091825;border:1px solid #86a8be;border-radius:10px;text-align:center;margin:10px 0}.manual-clock>span{display:block;color:#c5d6e5;font-size:14px}.manual-clock strong{display:block;color:#f8d58d;font-size:clamp(30px,7vw,46px);font-variant-numeric:tabular-nums;letter-spacing:.03em}.manual-clock p{font-variant-numeric:tabular-nums}.manual-measurement .controls button{flex:1 1 45%;min-height:56px}.manual-measurement #manualStop:not(:disabled){background:#f3cb87;color:#102435}.manual-measurement #manualStop:disabled{background:#213e54;color:#fff;border-color:#a8bfd0}.trial-mean{font-size:18px;font-weight:800;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:360px){.manual-measurement .controls button{flex-basis:100%}}
+@media print{#manualTrials .trial-mean{color:black}#manualTrials table{white-space:normal}}
+
+/* v0.23.29: accessible direct manipulation and classroom projection */
+.header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.header-actions button,.header-actions a{min-height:48px}.drag-help{padding:9px 11px;border:1px solid #89aabf;border-radius:8px;color:#eaf2f8;background:#0e2536;font-size:15px}.side-controls button{min-height:48px}.apparatus #bobHandle[data-draggable="true"]{pointer-events:all;touch-action:none;cursor:grab}.apparatus[data-dragging="true"] #bobHandle{cursor:grabbing;stroke:#f3cb87;stroke-width:1.5;stroke-dasharray:4 4}.apparatus[data-dragging="true"] #bob{stroke:#fff1b6;stroke-width:2.5}
+@media screen{main[data-projection="true"]{max-width:1380px;padding:12px}main[data-projection="true"] .lab-grid{grid-template-columns:minmax(0,1fr)}main[data-projection="true"] .lab-grid>section:first-child,main[data-projection="true"] .lab-grid~section{display:none}main[data-projection="true"] .lab-grid>section:last-child{grid-row:auto}main[data-projection="true"] .apparatus{max-height:48vh}main[data-projection="true"] .readout strong{font-size:clamp(25px,5vw,48px)}main[data-projection="true"] .manual-clock strong{font-size:clamp(32px,6vw,60px)}main[data-projection="true"] .controls button{min-height:60px}main[data-projection="true"] #lengthLabel{font-size:20px;font-weight:bold}main[data-projection="true"] .panel{padding:12px}}
+@media(max-width:420px){.header-actions{width:100%}.header-actions>*{flex:1 1 100%}}
+@media print{#projection,.header-actions{display:none!important}}
+
+.lab-quickstart{margin:0 0 14px;padding:12px 14px;border:1px solid #8ca9bb;border-radius:10px;background:#10283a;color:#eef5fc}.lab-quickstart summary{font-weight:800;font-size:17px;cursor:pointer;min-height:48px;display:list-item;align-content:center}.lab-quickstart summary:focus-visible{outline:3px solid #f3cb87;outline-offset:3px}.lab-quickstart ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:8px 0}.lab-quickstart li{background:#19374c;border:1px solid #7293a7;border-radius:8px;padding:10px;font-size:14px;overflow-wrap:anywhere}.lab-quickstart strong{display:block;color:#f6d59b;margin-bottom:4px;font-size:15px}.lab-quickstart p{font-size:14px;color:#d8e7f1}.lab-quickstart a{color:#e9efff}@media(max-width:760px){.lab-quickstart ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.lab-quickstart ol{grid-template-columns:1fr}}@media screen{main[data-projection=true] .lab-quickstart{display:none}}@media print{.lab-quickstart{display:none!important}}
+</style></head><body><main id="labMain" data-projection="false"><header><div><p class="eyebrow">SCIENCE DETECTIVE ACADEMY ／ 小学5年理科</p><h1>ふりこ実験室</h1><p class="subtitle">長さ・おもり・振れ幅を変えて、10往復する時間を測ろう。</p></div><div class="header-actions"><button type="button" id="projection" aria-pressed="false">授業用の大型表示</button><a class="action" href="../index.html">捜査局本部へ戻る</a><a class="action" href="virtual-labs.html">実験室一覧</a><a class="action" href="virtual-lab-records.html">実験記録</a><a class="action" href="virtual-lab-worksheets.html?lab=pendulum">ワークシート</a></div></header><details class="lab-quickstart" id="quickStart"><summary>はじめての人へ｜4ステップで実験</summary><ol><li><strong>1　条件を選ぶ</strong>長さ・重さ・振れ幅を設定。比べるときは一つだけ変える。</li><li><strong>2　おもりをはなす</strong>自動で測る、または自分で測るを選ぶ。おもりを引いて放すか、開始ボタンを押す。</li><li><strong>3　10往復を観察</strong>元の側に戻るまでが1往復。手動なら自分でストップする。</li><li><strong>4　記録して比べる</strong>自動計測は記録ボタンで保存。手動の試行はページ内だけに残る。</li></ol><p>モデルの結果と実物で測った値は区別しよう。<a href="virtual-lab-records.html">保存した実験記録を見る</a></p></details>
+<div class="lab-grid">
+<section class="panel" aria-labelledby="conditionTitle"><h2 id="conditionTitle">1　実験の条件を選ぶ</h2><p class="note">何を変える？　ほかの条件を同じにして比べよう。</p><div id="choices">
+<h3>ふりこの長さ（固定点からおもりの中心）</h3><div class="button-group" role="group" aria-label="ふりこの長さ"><button data-param="length" data-value="25" type="button">25 cm</button><button data-param="length" data-value="50" type="button">50 cm</button><button data-param="length" data-value="75" type="button">75 cm</button><button data-param="length" data-value="100" type="button">100 cm</button></div>
+<h3>おもりの質量</h3><div class="button-group" role="group" aria-label="おもりの質量"><button data-param="mass" data-value="25" type="button">25 g</button><button data-param="mass" data-value="50" type="button">50 g</button><button data-param="mass" data-value="100" type="button">100 g</button></div>
+<h3>片側の振れ幅（鉛直からの角度）</h3><div class="button-group" role="group" aria-label="片側の振れ幅"><button data-param="angle" data-value="5" type="button">5°</button><button data-param="angle" data-value="10" type="button">10°</button><button data-param="angle" data-value="15" type="button">15°</button><button data-param="angle" data-value="30" type="button">30°<small> 発展</small></button><button data-param="angle" data-value="45" type="button">45°<small> 発展</small></button></div>
+</div><section id="guideSetup" class="compare-setup" aria-labelledby="guideTitle"><h3 id="guideTitle">条件をそろえて調べる</h3><p class="note">基準を決めて、一つの条件だけ変えてみよう。自由実験もできるよ。</p><div id="guideChoices" class="button-group" role="group" aria-label="条件比較モード"><button type="button" data-guide="free">自由に選ぶ</button><button type="button" data-guide="length">長さだけ</button><button type="button" data-guide="mass">重さだけ</button><button type="button" data-guide="angle">振れ幅だけ</button></div><div id="guideDetail" hidden><p id="guideBase" class="guide-base"></p><div class="button-group"><button id="setGuideBase" type="button">今の条件を基準にする</button><button id="restoreGuideBase" type="button">基準の条件へ戻す</button></div><p id="guideStatus" class="note"></p><div id="predictBlock" hidden><h3>測る前の予想</h3><p>10往復する時間は、基準に比べてどうなる？</p><div id="predictChoices" class="button-group" role="group" aria-label="10往復の時間の予想"><button type="button" data-predict="shorter">短くなる</button><button type="button" data-predict="same">同じになる</button><button type="button" data-predict="longer">長くなる</button></div><p class="note">表示する0.01秒単位で比べます。予想は採点しません。</p></div></div></section><p class="note">測定中は条件を変えられません。一時停止して条件を変えると、測定を最初からやり直します。</p>
+<h3>観察の方法</h3><div id="modeChoices" class="button-group" role="group" aria-label="観察方法"><button data-mode="live" type="button">自動で測る</button><button data-mode="manual" type="button">自分で測る</button><button data-mode="step" type="button">静止観察</button></div><p class="note">「自分で測る」は10往復を目で数えて自分で止める練習です。動きを減らす設定の端末では、静止表示が初期設定になります。</p></section>
+<section class="panel" aria-labelledby="measureTitle"><h2 id="measureTitle">2　ふりこを動かして測る</h2><p id="lengthLabel" class="note"></p>
+<svg id="apparatus" class="apparatus" viewBox="0 0 420 282" role="img" aria-label="ふりこの固定点、糸、おもり、鉛直線と左右の振れ幅を示す模式図。ボタンでも振れ幅と出発方向を選べます。">
+<defs>
+<linearGradient id="labBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14283a"/><stop offset="1" stop-color="#081622"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dae6eb"/><stop offset=".35" stop-color="#98b2c1"/><stop offset=".65" stop-color="#536f80"/><stop offset="1" stop-color="#aec1cb"/></linearGradient>
+<radialGradient id="brass" cx=".30" cy=".23" r=".78"><stop stop-color="#fff0b7"/><stop offset=".35" stop-color="#e7c177"/><stop offset=".75" stop-color="#ad7532"/><stop offset="1" stop-color="#68421f"/></radialGradient>
+<pattern id="labGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#436377" stroke-width=".5" opacity=".25"/></pattern>
+</defs>
+<rect x="1" y="1" width="418" height="280" rx="10" fill="url(#labBack)"/><rect x="1" y="1" width="418" height="280" rx="10" fill="url(#labGrid)"/>
+<path d="M395 20V264" stroke="#06121c" stroke-width="14" stroke-linecap="round"/><path d="M393 20V263" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/><path d="M367 267H410" stroke="url(#metal)" stroke-width="12" stroke-linecap="round"/>
+<path d="M42 18H395" stroke="#06121c" stroke-width="11" stroke-linecap="round"/><path d="M42 17H395" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/><path d="M210 30V261" stroke="#8aa0b0" stroke-dasharray="5 5" stroke-width="1.5"/>
+<g stroke="#7494a8" stroke-width="1" fill="#c6dbe9" font-size="10"><path d="M24 30V245M24 83.75H33M24 137.5H33M24 191.25H33M24 245H33"/><text x="37" y="87" stroke="none">25 cm</text><text x="37" y="141" stroke="none">50 cm</text><text x="37" y="195" stroke="none">75 cm</text><text x="37" y="249" stroke="none">100 cm</text></g>
+<path id="arc" d="" fill="none" stroke="#eac481" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line id="thread" x1="210" y1="30" x2="210" y2="137.5" stroke="#eff7ff" stroke-width="2.8"/><circle id="bob" cx="210" cy="137.5" r="13" fill="url(#brass)" stroke="#ffe2a7" stroke-width="1.4"/>
+<circle cx="210" cy="30" r="7" fill="url(#metal)" stroke="#c6dbe9" stroke-width="1.5"/><circle cx="210" cy="30" r="2.4" fill="#13293a"/><text x="224" y="44" fill="#dce8f0" font-size="12">固定点</text><text x="216" y="274" fill="#9eb4c6" font-size="11">鉛直</text>
+<circle id="bobHandle" cx="210" cy="137.5" r="34" fill="transparent" pointer-events="none" aria-hidden="true"/></svg>
+<p class="note">画面上の模式図（実寸ではありません）。片側から出発し、反対側へ行って元の側に戻るまでが1往復。</p><p id="dragHelp" class="drag-help" role="status">おもりを引いて放そう。振れ幅は選べる角度に合わせます。</p><div id="sideControls" class="button-group side-controls" role="group" aria-label="ふりこの出発方向"><button type="button" data-side="-1">左側から</button><button type="button" data-side="1">右側から</button></div><div id="autoMeasurement"><div class="readouts"><div class="readout"><span>モデル内の経過時間</span><strong id="elapsed">0.00 秒</strong></div><div class="readout"><span>往復回数</span><strong id="count">0 / 10 往復</strong></div></div><progress id="progress" value="0" max="10" aria-label="10往復の進み具合"></progress><p id="phase" role="status">準備完了</p>
+<div class="controls"><button type="button" class="primary" id="start">ふりこをはなす・測定開始</button><button type="button" id="pause">一時停止</button><button type="button" class="primary" id="step" hidden>1往復進める</button><button type="button" id="quarter" hidden>1/4往復進める</button><button type="button" id="reset">測り直す</button></div>
+<div id="result" class="result" hidden><h3>測定結果（計算モデル値）</h3><p>10往復：<strong id="ten"></strong></p><p>1往復（10で割った平均）：<strong id="one"></strong></p><p class="note">実際の測定では誤差があります。この画面は理想モデルの結果です。</p><p id="predictionFeedback" class="prediction-feedback" hidden></p><button type="button" id="record" class="primary">この実験を記録する</button></div></div><section id="manualMeasurement" class="manual-measurement" aria-labelledby="manualTitle" hidden><h3 id="manualTitle">自分でストップウォッチを操作</h3><p>ふりこをはなすと同時に計時が始まります。元の側へ戻るたびに1往復。10往復したと思ったら「ストップ」を押そう。</p><div class="manual-clock"><span>ストップウォッチ</span><strong id="manualElapsed">0.00 秒</strong><p id="manualTally">自分で数えた往復：0</p></div><div class="controls"><button type="button" id="manualStart" class="primary">はなす・計時開始</button><button type="button" id="manualStop" class="primary" disabled>ストップ</button><button type="button" id="manualCount" disabled>1往復数えた ＋1</button><button type="button" id="manualCancel" disabled>中止</button></div><p class="note">回数は自分で数えます。＋1は任意で、自動カウント・自動停止はしません。60秒を超えた場合や画面を離れた場合は測定を中止します。</p><div id="manualResult" class="result" hidden><h3>今回の計時結果</h3><p>自分で測った時間：<strong id="manualObserved"></strong></p><p id="manualReference"></p><p id="manualDelta"></p><p class="note">差にはボタン操作・数え違い・端末の表示遅れなども含まれます。実物の振り子の誤差ではありません。</p></div></section><p id="notice" role="status"></p></section></div>
+<section class="panel" aria-labelledby="recordsTitle"><h2 id="recordsTitle">3　実験結果を比べよう</h2><p>10往復したら記録を追加して、変えた条件と1往復の時間を比べよう。同じ条件ではモデル値は同じです。</p><p id="recordEmpty" class="note">まだ実験記録がありません。</p><div class="table-wrap" id="recordTable" hidden><table><thead><tr><th scope="col">記録</th><th scope="col">長さ cm</th><th scope="col">質量 g</th><th scope="col">振れ幅 °</th><th scope="col">10往復 秒</th><th scope="col">1往復 秒</th></tr></thead><tbody id="recordBody"></tbody></table></div><h3>一つの条件だけ変えた比較</h3><ul id="comparisonList"></ul><div class="graph-section" aria-labelledby="graphTitle"><h3 id="graphTitle">条件を変えたときのグラフ</h3><p class="note">記録した実験だけを表示します。ほかの条件が異なる実験は混ぜません。</p><div id="graphChoices" class="button-group graph-controls" role="group" aria-label="グラフの横の条件"><button type="button" data-graph="length">長さ</button><button type="button" data-graph="mass">重さ</button><button type="button" data-graph="angle">振れ幅</button></div><p id="graphFixed" class="graph-fixed"></p><p class="graph-units">10往復のモデル時間（秒）・全条件で同じ0〜25秒の目盛</p><div class="graph-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div><div id="graphRows" class="graph-rows"></div><p id="graphSummary" class="note"></p><p class="note">棒の長さは0秒を基準にしています。未測定は0秒ではありません。</p><div class="button-group graph-controls"><button type="button" id="printRecord">実験記録を印刷 / PDF保存</button></div></div><p class="note">記録はこの端末にだけ保存されます。実測値や児童名は収集しません。既存の理科捜査局の研究記録・採点とは独立しています。</p><div class="paper-link"><a class="action" href="research-planner.html">自由研究計画シートで考察する</a></div></section>
+<section class="panel" id="manualTrials" aria-labelledby="manualTrialsTitle" hidden><h2 id="manualTrialsTitle">4　手動計時をくり返して比べる</h2><p id="trialConditions" class="graph-fixed"></p><p class="note">現在と同じ条件の直近3回を表示します。10往復を目指して測った値であり、正確に10往復できたかの判定ではありません。自動計測の表とは別です。</p><div class="table-wrap"><table><thead><tr><th scope="col">回</th><th scope="col">自分で測った時間（秒）</th><th scope="col">任意のカウント</th><th scope="col">基準との差（秒）</th></tr></thead><tbody id="trialBody"></tbody></table></div><p id="trialMean" class="trial-mean"></p><p class="note">同じ条件で3回測って平均を求めよう。試行の記録はページ内にだけ残り、再読み込みで消えます。必要なら印刷してください。</p><div class="button-group graph-controls"><button type="button" id="printManual">手動計時の記録を印刷 / PDF保存</button></div></section><section class="panel"><h2>実物の実験とモデルの違い</h2><p>このふりこは、軽く伸びない糸、質点のおもり、摩擦や空気抵抗なし、重力加速度9.8 m/s²の理想モデルです。振れ幅が小さいと、周期はほぼ長さで決まり、おもりの質量には依存しません。厳密には振れ幅が大きいほど周期が長くなります。</p><p>小学校の実験では、先生と振れ幅を小さくそろえ、固定点からおもりの中心までの長さを測ります。おもりの落下や人との接触に気を付け、複数回測って実物の誤差も考えましょう。</p></section><footer>理科捜査局｜まなびたね　ふりこ実験室（v0.23.29 開発候補）</footer></main>
+<script id="pendulum-model">
+const PendulumLab=(()=>{
+ "use strict";
+ const options=Object.freeze({length:Object.freeze([25,50,75,100]),mass:Object.freeze([25,50,100]),angle:Object.freeze([5,10,15,30,45])});
+ const names=Object.freeze({length:"ふりこの長さ",mass:"おもりの質量",angle:"片側の振れ幅"});
+ const key="scidet_pendulum_lab_v1",keys=Object.keys(options),g=9.8,N=720,TAU=2*Math.PI;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]]));
+ const id=p=>keys.map(k=>p[k]).join(":");
+ // Exact period of a frictionless planar simple pendulum, via the arithmetic-geometric mean.
+ function period(p){
+  if(!valid(p))return null;
+  const k=Math.sin(p.angle*Math.PI/360);let x=1,y=Math.sqrt(1-k*k);
+  for(let i=0;i<40&&Math.abs(x-y)>1e-15;i++){const a=(x+y)/2,b=Math.sqrt(x*y);x=a;y=b;}
+  return TAU*Math.sqrt(p.length/100/g)/x;
+ }
+ const smallPeriod=p=>valid(p)?TAU*Math.sqrt(p.length/100/g):null;
+ // RK4 trajectory over a dimensionless cycle; samples are independent of length and mass.
+ const trajectories=new Map();
+ function trajectory(angle){
+  if(!options.angle.includes(angle))return null;
+  if(trajectories.has(angle))return trajectories.get(angle);
+  const p={length:100,mass:50,angle},initial=angle*Math.PI/180;
+  const dt=period(p)*Math.sqrt(g)/N,arr=[initial];let x=initial,v=0;
+  for(let i=0;i<N;i++){
+   const a1=v,b1=-Math.sin(x),a2=v+dt*b1/2,b2=-Math.sin(x+dt*a1/2);
+   const a3=v+dt*b2/2,b3=-Math.sin(x+dt*a2/2),a4=v+dt*b3,b4=-Math.sin(x+dt*a3);
+   x+=dt*(a1+2*a2+2*a3+a4)/6;v+=dt*(b1+2*b2+2*b3+b4)/6;arr.push(x);
+  }
+  arr[N]=initial;trajectories.set(angle,arr);return arr;
+ }
+ function angleAt(p,elapsed){
+  const t=period(p);if(!t||!Number.isFinite(elapsed)||elapsed<0)return null;
+  const phase=((elapsed/t)%1+1)%1,position=phase*N,i=Math.floor(position),f=position-i,arr=trajectory(p.angle);
+  return (arr[i]+(arr[i+1]-arr[i])*f)*180/Math.PI;
+ }
+ function create(p={length:50,mass:50,angle:10}){return {params:valid(p)?clean(p):{length:50,mass:50,angle:10},elapsed:0,phase:"ready"};}
+ const reset=s=>{s.elapsed=0;s.phase="ready";};
+ function choose(s,k,v){if(s.phase==="running"||!Object.hasOwn(options,k)||!options[k].includes(v)||s.params[k]===v)return false;s.params={...s.params,[k]:v};reset(s);return true;}
+ function start(s){if(!["ready","paused"].includes(s.phase))return false;s.phase="running";return true;}
+ function pause(s){if(s.phase!=="running")return false;s.phase="paused";return true;}
+ function cycles(s){return Math.min(10,Math.max(0,Math.floor(s.elapsed/period(s.params)+1e-9)));}
+ function advance(s,dt){if(s.phase!=="running"||!Number.isFinite(dt)||dt<=0)return false;const end=10*period(s.params);s.elapsed=Math.min(end,s.elapsed+dt);if(s.elapsed>=end){s.elapsed=end;s.phase="complete";}return true;}
+ function step(s){if(s.phase==="running"||s.phase==="complete")return false;const n=cycles(s)+1;s.elapsed=n*period(s.params);s.phase=n===10?"complete":"paused";return true;}
+ function record(s,records){
+  if(s.phase!=="complete"||cycles(s)!==10||!valid(s.params)||records.some(p=>id(p)===id(s.params)))return false;
+  records.push(clean(s.params));return true;
+ }
+ function read(storage){
+  try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false,notice:""};
+   const d=JSON.parse(raw);if(Number.isInteger(d?.version)&&d.version>1)return {records:[],locked:true,notice:"新しい版の記録は保護しています。今回の記録は画面内だけに残ります。"};
+   if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true,notice:"保存形式が確認できないため、元の記録は上書きしません。"};
+   const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=60)break;}
+   return {records,locked:false,notice:""};
+  }catch{return {records:[],locked:true,notice:"記録を読み込めません。元の保存データは上書きしません。"};}
+ }
+ function save(storage,records){
+  const existing=read(storage);if(existing.locked)return false;
+  const merged=new Map(existing.records.map(p=>[id(p),p]));
+  for(const p of records)if(valid(p))merged.set(id(p),clean(p));
+  try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}
+ }
+ function pairs(records){
+  return keys.map(k=>{for(let i=records.length-1;i>0;i--)for(let j=i-1;j>=0;j--){
+   const a=records[j],b=records[i];if(valid(a)&&valid(b)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]))return {key:k,a:j,b:i};
+  }return {key:k,a:null,b:null};});
+ }
+ // The graph uses only completed, recorded conditions; fixed conditions come from the reference.
+ const tenSeconds=p=>valid(p)?Math.round(1000*period(p))/100:null;
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ function graphRows(records,reference,k){
+  if(!valid(reference)||!keys.includes(k))return [];
+  const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===reference[x])).map(p=>[p[k],p]));
+  return options[k].map(value=>({value,seconds:found.has(value)?tenSeconds(found.get(value)):null}));
+ }
+ function predictionResult(reference,target,k,choice){
+  if(!comparable(reference,target,k)||!["shorter","same","longer"].includes(choice))return null;
+  const a=tenSeconds(reference),b=tenSeconds(target),actual=b>a?"longer":b<a?"shorter":"same";
+  return {a,b,actual,matched:choice===actual};
+ }
+ function quarterStep(s){
+  if(s.phase==="running"||s.phase==="complete")return false;
+  const t=period(s.params),quarter=Math.min(40,Math.floor(4*s.elapsed/t+1e-8)+1);
+  s.elapsed=quarter*t/4;s.phase=quarter===40?"complete":"paused";return true;
+ }
+ // Manual stopwatch practice uses actual elapsed foreground time, not the auto-completed period.
+ const manualLimit=60, manualMaxGap=.5;
+ function manualCreate(){return {phase:"ready",params:null,started:null,last:null,elapsed:0,tally:0};}
+ function manualStart(s,p,now){if(s.phase==="running"||!valid(p)||!Number.isFinite(now)||now<0)return false;Object.assign(s,{phase:"running",params:clean(p),started:now,last:now,elapsed:0,tally:0});return true;}
+ function manualAbort(s){if(s.phase!=="running")return false;s.phase="aborted";return true;}
+ function manualTick(s,now){
+  if(s.phase!=="running"||!Number.isFinite(now)||now<s.last)return false;
+  const elapsed=(now-s.started)/1000;
+  if((now-s.last)/1000>manualMaxGap||elapsed>=manualLimit){manualAbort(s);return false;}
+  s.last=now;s.elapsed=elapsed;return true;
+ }
+ function manualTally(s){if(s.phase!=="running"||s.tally>=99)return false;s.tally++;return true;}
+ function manualStop(s,now){
+  if(!manualTick(s,now))return null;
+  const seconds=Math.round(s.elapsed*100)/100;
+  if(seconds<.1||seconds>=manualLimit){manualAbort(s);return null;}
+  s.phase="complete";
+  return {params:clean(s.params),seconds,tally:s.tally};
+ }
+ function manualStats(trials,params){
+  if(!valid(params))return null;
+  const rows=trials.filter(t=>valid(t?.params)&&id(t.params)===id(params)&&Number.isFinite(t.seconds)&&t.seconds>=.1&&t.seconds<manualLimit&&Number.isInteger(t.tally)&&t.tally>=0&&t.tally<=99);
+  const last=rows.slice(-3),mean=last.length?last.reduce((sum,r)=>sum+r.seconds,0)/last.length:null,expected=10*period(params);
+  return {count:rows.length,last,mean,expected,difference:mean===null?null:mean-expected};
+ }
+ // SVG model geometry; drag selects a discrete existing amplitude, not a new model condition.
+ const geometry=Object.freeze({x:210,y:30,scale:2.15});
+ function dragTarget(x,y,p,fixedAngle=false,fallback=1){
+  if(!valid(p)||!Number.isFinite(x)||!Number.isFinite(y))return null;
+  const dx=x-geometry.x,dy=y-geometry.y;
+  if(Math.hypot(dx,dy)<8)return null;
+  const side=dx===0?(fallback===-1?-1:1):dx<0?-1:1;
+  const requested=Math.min(45,Math.abs(Math.atan2(dx,dy))*180/Math.PI);
+  const angle=fixedAngle?p.angle:options.angle.reduce((best,v)=>Math.abs(v-requested)<Math.abs(best-requested)?v:best,options.angle[0]);
+  return {angle,side};
+ }
+ function apparatusPoint(p,signedDegrees){
+  if(!valid(p)||!Number.isFinite(signedDegrees)||Math.abs(signedDegrees)>p.angle+1e-6)return null;
+  const t=signedDegrees*Math.PI/180,len=p.length*geometry.scale;
+  return {x:geometry.x+len*Math.sin(t),y:geometry.y+len*Math.cos(t)};
+ }
+ return {options,names,key,valid,id,period,smallPeriod,angleAt,create,choose,reset,start,pause,cycles,advance,step,record,read,save,pairs,tenSeconds,comparable,graphRows,predictionResult,quarterStep,manualCreate,manualStart,manualAbort,manualTick,manualTally,manualStop,manualStats,geometry,dragTarget,apparatusPoint};
+})();
+</script><script id="pendulum-controller">
+(()=>{
+ "use strict";
+ const L=PendulumLab,$=id=>document.getElementById(id),state=L.create();
+ const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
+ const loaded=L.read(storage),records=loaded.records;
+ const prefersReduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+ let mode=prefersReduced?"step":"live",last=null,frame=null,guide="free",reference={...state.params},prediction=null,graphKey="length";
+ const manual=L.manualCreate(),trials=[];let manualFrame=null,manualResult=null;
+ let side=1,drag=null,projection=false;
+ const labels={length:"cm",mass:"g",angle:"°"};
+ function showNotice(msg){$("notice").textContent=msg;}
+ function sameReference(){return L.id(state.params)===L.id(reference);}
+ function hasBaseline(){return records.some(p=>L.id(p)===L.id(reference));}
+ function compareTarget(){return guide!=="free"&&L.comparable(reference,state.params,guide);}
+ function canMeasure(){return guide==="free"||sameReference()||(compareTarget()&&hasBaseline()&&prediction!==null);}
+ function refreshGuide(){
+  const running=state.phase==="running"||manual.phase==="running",locked=state.phase!=="ready"||mode==="manual";
+  document.querySelectorAll("[data-guide]").forEach(b=>{b.disabled=running||mode==="manual";b.setAttribute("aria-pressed",String(guide===b.dataset.guide));});
+  $("guideDetail").hidden=guide==="free";$("guideSetup").hidden=mode==="manual";$("setGuideBase").disabled=running||mode==="manual";$("restoreGuideBase").disabled=running||mode==="manual"||sameReference();
+  $("guideBase").textContent="基準：長さ "+reference.length+"cm・重さ "+reference.mass+"g・振れ幅 "+reference.angle+"°";
+  $("guideStatus").textContent=guide==="free"?"":sameReference()?(hasBaseline()?"基準は記録済み。選んだ条件だけを変えよう。":"まず基準を10往復測り、記録しよう。"):!hasBaseline()?"先に基準の条件へ戻って測り、記録しよう。":prediction===null?"ほかの条件は固定中。予想を選んでから測ろう。":"ほかの条件は固定中。予想をもとに測定しよう。";
+  $("predictBlock").hidden=mode==="manual"||!compareTarget()||!hasBaseline();
+  document.querySelectorAll("[data-predict]").forEach(b=>{b.disabled=locked;b.setAttribute("aria-pressed",String(prediction===b.dataset.predict));});
+  const result=state.phase==="complete"&&hasBaseline()?L.predictionResult(reference,state.params,guide,prediction):null;
+  $("predictionFeedback").hidden=!result;
+  $("predictionFeedback").textContent=result?"基準 "+result.a.toFixed(2)+"秒 ／ 今回 "+result.b.toFixed(2)+"秒。"+(result.matched?"予想と同じ結果だったね。":"予想と違ったね。変えた条件と結果を考えよう。")+"（表示値の比較）":"";
+ }
+ function renderGraph(){
+  const fixed=guide==="free"?state.params:reference;
+  document.querySelectorAll("[data-graph]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.graph===graphKey)));
+  $("graphFixed").textContent="そろえる条件："+Object.keys(L.options).filter(k=>k!==graphKey).map(k=>L.names[k]+" "+fixed[k]+labels[k]).join(" ／ ");
+  const rows=L.graphRows(records,fixed,graphKey),container=$("graphRows");container.replaceChildren();
+  for(const row of rows){
+   const item=document.createElement("div"),label=document.createElement("span"),track=document.createElement("div"),bar=document.createElement("div"),value=document.createElement("span");
+   item.className="graph-row";label.className="graph-label";label.textContent=row.value+labels[graphKey];track.className="graph-track";track.setAttribute("aria-hidden","true");bar.className=row.seconds===null?"graph-bar-empty":"graph-bar";
+   if(row.seconds!==null)bar.setAttribute("style","width:"+(row.seconds/25*100)+"%");
+   value.className="graph-value";value.textContent=row.seconds===null?"未測定":row.seconds.toFixed(2)+"秒";track.appendChild(bar);item.appendChild(label);item.appendChild(track);item.appendChild(value);container.appendChild(item);
+  }
+  const count=rows.filter(row=>row.seconds!==null).length;$("graphSummary").textContent=count+" / "+rows.length+" 条件を記録済み。"+(count<2?"そろえた条件で2つ以上記録して比べよう。":"棒と数値を見て、変えた条件と周期の関係を考えよう。");
+ }
+ function canDrag(){return !document.hidden&&mode!=="step"&&state.phase==="ready"&&manual.phase!=="running";}
+ function refreshDrag(){
+  const enabled=canDrag();
+  $("bobHandle").setAttribute("data-draggable",String(enabled));
+  $("apparatus").setAttribute("data-dragging",String(!!drag));
+  document.querySelectorAll("[data-side]").forEach(b=>{b.disabled=!enabled||!!drag;b.setAttribute("aria-pressed",String(Number(b.dataset.side)===side));});
+  const help=mode==="step"?"静止観察は下のボタンで進めよう。":!enabled?"測定中・測定後は、測り直してからおもりを引けるよ。":guide!=="free"&&guide!=="angle"?"振れ幅は固定中。おもりを引いて放すと、同じ振れ幅で開始するよ。":"おもりを指やマウスで引いて放そう。振れ幅は5・10・15・30・45°のいずれかに合わせるよ。";
+  $("dragHelp").textContent=drag?"準備中：片側 "+drag.angle+"°。放すと測定開始（条件比較の手順が必要な場合は準備まで）。":help;
+ }
+ function localPoint(e){
+  if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return null;
+  try{const svg=$("apparatus"),matrix=svg.getScreenCTM();if(!matrix)return null;const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;return point.matrixTransform(matrix.inverse());}catch{return null;}
+ }
+ function dragPreview(e){
+  const p=localPoint(e);if(!p)return false;
+  const target=L.dragTarget(p.x,p.y,state.params,mode!=="manual"&&guide!=="free"&&guide!=="angle",drag.side);
+  if(!target)return false;
+  drag.angle=target.angle;drag.side=target.side;return true;
+ }
+ function dragDown(e){
+  if(drag||!canDrag()||e.target?.id!=="bobHandle"||e.button!==0||e.isPrimary===false)return;
+  drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,angle:state.params.angle,side,moved:false};
+  try{$("apparatus").setPointerCapture(e.pointerId);}catch{drag=null;return;}
+  e.preventDefault();refreshDrag();paint();
+ }
+ function dragMove(e){
+  if(!drag||drag.pointer!==e.pointerId)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=4)drag.moved=true;
+  if(drag.moved&&dragPreview(e)){paint();refreshDrag();}
+  e.preventDefault();
+ }
+ function finishDrag(e,cancel=false){
+  if(!drag||(e&&drag.pointer!==e.pointerId))return false;
+  const d=drag;
+  if(!cancel&&e&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=4){d.moved=true;if(!dragPreview(e))cancel=true;}
+  drag=null;
+  try{if($("apparatus").hasPointerCapture?.(d.pointer))$("apparatus").releasePointerCapture(d.pointer);}catch{}
+  if(cancel||!d.moved||!canDrag()){paint();refreshDrag();return false;}
+  if(mode==="manual")clearManual();
+  if(state.params.angle!==d.angle){
+   if(!L.choose(state,"angle",d.angle)){paint();refreshDrag();return false;}
+   prediction=null;
+  }
+  side=d.side;paint();refreshButtons();renderGraph();
+  if(mode==="manual")startManual();
+  else if(!startAutomatic())showNotice("ふりこの準備ができたよ。基準の記録や予想の手順を確認してから始めよう。");
+  return true;
+ }
+ $("apparatus").addEventListener("pointerdown",dragDown);
+ $("apparatus").addEventListener("pointermove",dragMove);
+ $("apparatus").addEventListener("pointerup",e=>finishDrag(e));
+ $("apparatus").addEventListener("pointercancel",e=>finishDrag(e,true));
+ $("apparatus").addEventListener("lostpointercapture",e=>finishDrag(e,true));
+ $("sideControls").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-side]"),value=Number(b?.dataset.side);
+  if(!b||b.disabled||drag||!canDrag()||![-1,1].includes(value))return;
+  if(mode==="manual")clearManual();side=value;paint();refreshButtons();showNotice(value===-1?"左側から始めるよ。":"右側から始めるよ。");
+ });
+ $("projection").addEventListener("click",()=>{
+  if(drag)finishDrag(null,true);projection=!projection;
+  $("labMain").setAttribute("data-projection",String(projection));$("projection").setAttribute("aria-pressed",String(projection));
+  $("projection").textContent=projection?"通常表示に戻す":"授業用の大型表示";
+ });
+ function refreshButtons(){
+  const running=state.phase==="running"||manual.phase==="running",complete=state.phase==="complete";
+  document.querySelectorAll("[data-param]").forEach(b=>{b.disabled=running||(mode!=="manual"&&guide!=="free"&&b.dataset.param!==guide);b.setAttribute("aria-pressed",String(state.params[b.dataset.param]===Number(b.dataset.value)));});
+  document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=manual.phase==="running";b.setAttribute("aria-pressed",String(mode===b.dataset.mode));});
+  $("autoMeasurement").hidden=mode==="manual";$("manualMeasurement").hidden=mode!=="manual";$("manualTrials").hidden=mode!=="manual";
+  $("start").hidden=mode!=="live";$("start").disabled=running||complete||!canMeasure();
+  $("start").textContent=state.phase==="paused"?"測定を再開する":"ふりこをはなす・測定開始";
+  $("pause").hidden=mode!=="live";$("pause").disabled=!running;
+  $("step").hidden=mode!=="step";$("step").disabled=complete||!canMeasure();$("quarter").hidden=mode!=="step";$("quarter").disabled=complete||!canMeasure();
+  $("record").disabled=!complete||records.some(p=>L.id(p)===L.id(state.params));
+  $("reset").disabled=state.phase==="ready";
+  $("phase").textContent={ready:"準備完了",running:"測定中",paused:"一時停止",complete:"10往復の測定完了"}[state.phase];refreshGuide();refreshManual();refreshDrag();
+ }
+ function paint(){
+  const p=drag?{...state.params,angle:drag.angle}:state.params;
+  const angle=drag?drag.angle*drag.side:side*L.angleAt(p,mode==="manual"?manual.elapsed:state.elapsed),len=p.length*L.geometry.scale,r=10*Math.cbrt(p.mass/25);
+  const pos=L.apparatusPoint(p,angle),left=L.apparatusPoint(p,-p.angle),right=L.apparatusPoint(p,p.angle);
+  $("thread").setAttribute("x2",String(pos.x));$("thread").setAttribute("y2",String(pos.y));
+  $("bob").setAttribute("cx",String(pos.x));$("bob").setAttribute("cy",String(pos.y));$("bob").setAttribute("r",String(r));
+  $("bobHandle").setAttribute("cx",String(pos.x));$("bobHandle").setAttribute("cy",String(pos.y));
+  $("arc").setAttribute("d","M "+left.x+" "+left.y+" A "+len+" "+len+" 0 0 0 "+right.x+" "+right.y);
+  $("lengthLabel").textContent=p.length+" cm ／ "+p.mass+" g ／ "+p.angle+"°"+(drag?"（準備中）":"");
+  $("elapsed").textContent=state.elapsed.toFixed(2)+" 秒";
+  const n=L.cycles(state);$("count").textContent=n+" / 10 往復";$("progress").value=n;
+  // No answer is shown before ten complete cycles.
+  $("result").hidden=state.phase!=="complete";
+  if(state.phase==="complete"){
+   $("ten").textContent=(10*L.period(p)).toFixed(2)+" 秒";
+   $("one").textContent=L.period(p).toFixed(3)+" 秒";
+  }
+ }
+ function manualNow(){return window.performance.now();}
+ function cancelManualFrame(){if(manualFrame!==null)window.cancelAnimationFrame(manualFrame);manualFrame=null;}
+ function clearManual(){cancelManualFrame();Object.assign(manual,L.manualCreate());manualResult=null;}
+ function abortManual(msg){if(L.manualAbort(manual)){cancelManualFrame();manualResult=null;paint();refreshButtons();showNotice(msg);return true;}return false;}
+ function manualPaint(){
+  $("manualElapsed").textContent=manual.elapsed.toFixed(2)+" 秒";$("manualTally").textContent="自分で数えた往復："+manual.tally;
+ }
+ function renderTrials(){
+  const stats=L.manualStats(trials,state.params),p=state.params,tbody=$("trialBody");
+  $("trialConditions").textContent="長さ "+p.length+"cm・重さ "+p.mass+"g・振れ幅 "+p.angle+"°";
+  tbody.replaceChildren();
+  stats.last.forEach((r,i)=>{const tr=document.createElement("tr"),diff=r.seconds-stats.expected;
+   for(const [j,v] of [stats.count-stats.last.length+i+1,r.seconds.toFixed(2),r.tally===0?"記録なし":r.tally,(diff>=0?"+":"")+diff.toFixed(2)].entries()){
+    const cell=document.createElement(j===0?"th":"td");if(j===0)cell.scope="row";cell.textContent=String(v);tr.appendChild(cell);
+   }tbody.appendChild(tr);
+  });
+  $("trialMean").textContent=stats.last.length?stats.last.length+"回の平均："+stats.mean.toFixed(2)+"秒（1往復あたり "+(stats.mean/10).toFixed(3)+"秒 ※10往復した場合）":"同じ条件で測定してみよう。";
+ }
+ function refreshManual(){
+  const running=manual.phase==="running",active=mode==="manual";
+  $("manualStart").disabled=!active||running;$("manualStop").disabled=!active||!running;$("manualCount").disabled=!active||!running||manual.tally>=99;$("manualCancel").disabled=!active||!running;
+  $("manualResult").hidden=!manualResult;
+  if(manualResult){const expected=10*L.period(manualResult.params),delta=manualResult.seconds-expected;
+   $("manualObserved").textContent=manualResult.seconds.toFixed(2)+" 秒";$("manualReference").textContent="モデルの正確な10往復："+expected.toFixed(2)+" 秒";
+   $("manualDelta").textContent="基準との差："+(delta>=0?"+":"")+delta.toFixed(2)+" 秒";
+  }
+  manualPaint();if(active)renderTrials();
+ }
+ function manualAnimate(now){
+  manualFrame=null;if(manual.phase!=="running"||mode!=="manual")return;
+  // RAF timestamps may precede a click's performance.now(): wait for the next frame rather than abort.
+  if(now<manual.last){manualFrame=window.requestAnimationFrame(manualAnimate);return;}
+  if(document.hidden){abortManual("画面が非表示になったため、今回の手動計時を中止したよ。");return;}
+  if(!L.manualTick(manual,now)){cancelManualFrame();paint();refreshButtons();showNotice("計時が長くなったか画面表示が止まったため、今回の計時を中止したよ。");return;}
+  paint();manualPaint();manualFrame=window.requestAnimationFrame(manualAnimate);
+ }
+ function startManual(){
+  if(mode!=="manual"||manual.phase==="running"||document.hidden)return false;
+  if(drag)finishDrag(null,true);clearManual();if(!L.manualStart(manual,state.params,manualNow()))return false;
+  paint();refreshButtons();showNotice("ふりこが動き始めたよ。自分で10往復数えよう。");manualFrame=window.requestAnimationFrame(manualAnimate);return true;
+ }
+ $("manualStart").addEventListener("click",startManual);
+ $("manualCount").addEventListener("click",()=>{if(mode==="manual"&&L.manualTally(manual)){manualPaint();$("manualCount").disabled=manual.tally>=99;}});
+ $("manualStop").addEventListener("click",()=>{
+  if(mode!=="manual"||manual.phase!=="running")return;
+  const result=document.hidden?null:L.manualStop(manual,manualNow());
+  if(!result){abortManual("今回の計時は中止したよ。");cancelManualFrame();paint();refreshButtons();showNotice("計時が短すぎるか、画面表示が止まったため記録しません。もう一度試そう。");return;}
+  cancelManualFrame();manualResult=result;
+  // Retain at most 30 attempts for this condition; distinct trials are never put in the auto graph.
+  const matching=trials.reduce((acc,r,i)=>L.id(r.params)===L.id(result.params)?[...acc,i]:acc,[]);
+  if(matching.length>=30)trials.splice(matching[0],1);
+  trials.push(result);paint();refreshButtons();showNotice("自分の計時結果とモデルの基準時間を比べよう。");
+ });
+ $("manualCancel").addEventListener("click",()=>abortManual("手動計時を中止したよ。記録には追加しません。"));
+ $("printManual").addEventListener("click",()=>{if(manual.phase==="running"){abortManual("印刷のため、今回の手動計時を中止したよ。");}window.print();});
+ function stopFrame(){if(frame!==null)window.cancelAnimationFrame(frame);frame=null;last=null;}
+ function animate(now){
+  frame=null;if(state.phase!=="running")return;
+  if(last!==null){const dt=(now-last)/1000;
+   if(dt>.5||document.hidden){L.pause(state);last=null;refreshButtons();showNotice("画面が非表示になるなどして測定を一時停止しました。再開できます。");return;}
+   if(dt>0)L.advance(state,dt);
+  }
+  last=now;paint();
+  if(state.phase==="running")frame=window.requestAnimationFrame(animate);
+  else{last=null;refreshButtons();showNotice("10往復したよ。1往復の時間を計算して、記録しよう。");}
+ }
+ function pause(){if(L.pause(state)){stopFrame();paint();refreshButtons();return true;}return false;}
+ function renderRecords(){
+  const tbody=$("recordBody");tbody.replaceChildren();
+  records.forEach((p,i)=>{const tr=document.createElement("tr");
+   for(const [j,value] of [i+1,p.length,p.mass,p.angle,(10*L.period(p)).toFixed(2),L.period(p).toFixed(3)].entries()){
+    const cell=document.createElement(j===0?"th":"td");if(j===0)cell.scope="row";cell.textContent=String(value);tr.appendChild(cell);
+   }tbody.appendChild(tr);
+  });
+  $("recordEmpty").hidden=records.length>0;$("recordTable").hidden=records.length===0;
+  const list=$("comparisonList");list.replaceChildren();
+  for(const pair of L.pairs(records)){
+   const li=document.createElement("li"),name=L.names[pair.key];
+   if(pair.a===null){li.textContent="未比較："+name+"だけを変えた2つの条件を記録しよう。";}
+   else{const a=records[pair.a],b=records[pair.b];li.textContent="比較できた："+name+"だけを変更（記録"+(pair.a+1)+"・"+(pair.b+1)+"）。"+(10*L.period(a)).toFixed(2)+"秒 → "+(10*L.period(b)).toFixed(2)+"秒。";}
+   list.appendChild(li);
+  }
+  renderGraph();
+ }
+ $("choices").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-param]");if(!b||b.disabled)return;
+  if(drag)finishDrag(null,true);
+  if(manual.phase==="running"||(mode!=="manual"&&guide!=="free"&&b.dataset.param!==guide))return;if(L.choose(state,b.dataset.param,Number(b.dataset.value))){if(mode==="manual")clearManual();prediction=null;paint();refreshButtons();renderGraph();showNotice("条件を変更したよ。予想してから測定しよう。");}
+ });
+ $("guideChoices").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-guide]"),k=b?.dataset.guide;if(!b||b.disabled||mode==="manual"||state.phase==="running"||!["free",...Object.keys(L.options)].includes(k)||guide===k)return;
+  if(drag)finishDrag(null,true);guide=k;reference={...state.params};prediction=null;if(state.phase==="paused")L.reset(state);if(k!=="free")graphKey=k;
+  paint();refreshButtons();renderGraph();showNotice(k==="free"?"自由実験に戻ったよ。":"今の条件を基準にしたよ。ほかの条件を固定して比べよう。");
+ });
+ $("setGuideBase").addEventListener("click",()=>{if(mode==="manual"||guide==="free"||state.phase==="running")return;if(drag)finishDrag(null,true);reference={...state.params};prediction=null;if(state.phase==="paused")L.reset(state);paint();refreshButtons();renderGraph();showNotice("今の条件を新しい基準にしたよ。");});
+ $("restoreGuideBase").addEventListener("click",()=>{if(mode==="manual"||guide==="free"||state.phase==="running"||sameReference())return;if(drag)finishDrag(null,true);state.params={...reference};L.reset(state);prediction=null;paint();refreshButtons();renderGraph();showNotice("基準に戻ったよ。");});
+ $("predictChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-predict]"),p=b?.dataset.predict;if(!b||b.disabled||mode==="manual"||state.phase!=="ready"||!compareTarget()||!hasBaseline()||!["shorter","same","longer"].includes(p))return;prediction=p;refreshButtons();showNotice("予想を選んだよ。測って確かめよう。");});
+ $("graphChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-graph]"),k=b?.dataset.graph;if(!Object.hasOwn(L.options,k))return;graphKey=k;renderGraph();});
+ $("printRecord").addEventListener("click",()=>{if(manual.phase==="running")abortManual("印刷のため今回の計時を中止したよ。");pause();window.print();});
+ $("modeChoices").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-mode]");if(!b||b.disabled||manual.phase==="running"||!["live","step","manual"].includes(b.dataset.mode)||b.dataset.mode===mode)return;
+  const next=b.dataset.mode,previous=mode;if(drag)finishDrag(null,true);pause();if(next==="manual"||previous==="manual"){L.reset(state);clearManual();guide="free";reference={...state.params};prediction=null;}mode=next;paint();refreshButtons();renderGraph();showNotice(mode==="manual"?"手動計時モード。自分で数えてストップしよう。":mode==="step"?"静止観察に切り替えたよ。":"自動測定に切り替えたよ。");
+ });
+ function startAutomatic(){if(drag)finishDrag(null,true);if(mode!=="live"||document.hidden||!canMeasure()||!L.start(state))return false;last=null;refreshButtons();showNotice("10往復するまで観察しよう。");frame=window.requestAnimationFrame(animate);return true;}
+ $("start").addEventListener("click",startAutomatic);
+ $("pause").addEventListener("click",()=>{if(pause())showNotice("一時停止したよ。");});
+ $("reset").addEventListener("click",()=>{if(drag)finishDrag(null,true);stopFrame();L.reset(state);prediction=null;paint();refreshButtons();showNotice("測定をリセットしたよ。記録済みの表はそのまま。");});
+ $("step").addEventListener("click",()=>{if(mode==="step"&&canMeasure()&&L.step(state)){paint();refreshButtons();showNotice(state.phase==="complete"?"10往復の計算モデル値を表示したよ。":"1往復分進めたよ。");}});
+ $("quarter").addEventListener("click",()=>{if(mode==="step"&&canMeasure()&&L.quarterStep(state)){paint();refreshButtons();showNotice(state.phase==="complete"?"10往復の計算モデル値を表示したよ。":"1/4往復分進めたよ。ふりこの位置を観察しよう。");}});
+ $("record").addEventListener("click",()=>{if(mode!=="manual"&&L.record(state,records)){const ok=L.save(storage,records);renderRecords();refreshButtons();showNotice(ok?"今回の実験を記録したよ。":"今回の実験は画面内に記録したよ。端末に保存できませんでした。");}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(drag)finishDrag(null,true);abortManual("画面が非表示になったため手動計時を中止したよ。");if(pause())showNotice("画面が非表示になったため一時停止しました。");}});
+ window.addEventListener("pagehide",()=>{if(drag)finishDrag(null,true);abortManual("ページを離れたため手動計時を中止したよ。");pause();});
+ paint();refreshButtons();renderRecords();if(loaded.notice)showNotice(loaded.notice);
+})();
+</script></body></html>
