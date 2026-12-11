@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,paperKind=null,paperCase=null,projecting=false,projectTab="experiment",projectReveal=false;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,paperKind=null,paperCase=null,projecting=false,projectTab="experiment",projectReveal=false,guideScope="all",guideId=null,guideAnswer=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -87,6 +87,8 @@
   function handle(e){
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="tool-guide-open"){if(el("instrumentGuideModal").open)return;guideScope=SimulationViews.guideScope(d.id);guideId=null;guideAnswer=null;el("instrumentGuideBody").innerHTML=SimulationViews.guideList(guideScope);el("instrumentGuideModal").showModal();return;}
+    if(["tool-guide-all","tool-guide-list","tool-guide-detail","tool-guide-answer","tool-guide-close"].includes(a)){if(!el("instrumentGuideModal").open)return;if(a==="tool-guide-close"){el("instrumentGuideModal").close();guideId=null;guideAnswer=null;return;}if(a==="tool-guide-all"){guideScope="all";guideId=null;guideAnswer=null;}else if(a==="tool-guide-list"){guideId=null;guideAnswer=null;}else if(a==="tool-guide-detail"){if(!SimulationViews.guideItems(guideScope).some(g=>g.id===d.id))return;guideId=d.id;guideAnswer=null;}else if(a==="tool-guide-answer"){const g=SimulationViews.guideGet(guideId),i=Number(d.id);if(!g||!["0","1","2"].includes(String(d.id))||i>=g.options.length)return;guideAnswer=i;}const g=SimulationViews.guideGet(guideId);el("instrumentGuideBody").innerHTML=g?SimulationViews.guideDetail(g,guideAnswer):SimulationViews.guideList(guideScope);if(a==="tool-guide-answer"){el("instrumentGuideBody").querySelector?.('button[data-action="tool-guide-answer"][aria-pressed="true"]')?.focus();}else if(g)el("guideDetailTitle")?.focus();else el("instrumentGuideTitle")?.focus();return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
