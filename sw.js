@@ -1,7 +1,7 @@
-// Generated release: c5815fb0
-const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"c5815fb0";
+// Generated release: dcd17970
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"dcd17970";
 const shell=new URL("./index.html",scope).href;
-const assets=["./docs/circuit-lab.html","./docs/lens-lab.html","./docs/magnet-lab.html","./docs/dissolve-lab.html","./docs/lever-lab.html","./docs/pendulum-lab.html","./docs/user-guide.html","./docs/research-planner.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34","./assets/field/mission-pond.webp?v=62de68126c6b","./assets/field/mission-river.webp?v=9ac4165e407c","./assets/field/mission-fossil.webp?v=17798707ec9d","./assets/field/mission-moon.webp?v=c9a0bc144062","./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5","./assets/collection/tool-lab-pendulum.webp?v=1e4502e389e2","./assets/collection/tool-lab-germination.webp?v=59b7a89f45aa","./assets/collection/tool-lab-litmus.webp?v=5c99fae65283",.../* FIELD_EXTRA_CACHE_BEGIN */[
+const assets=["./docs/virtual-labs.html","./docs/virtual-lab-worksheets.html","./docs/circuit-lab.html","./docs/lens-lab.html","./docs/magnet-lab.html","./docs/dissolve-lab.html","./docs/lever-lab.html","./docs/pendulum-lab.html","./docs/user-guide.html","./docs/research-planner.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34","./assets/field/mission-pond.webp?v=62de68126c6b","./assets/field/mission-river.webp?v=9ac4165e407c","./assets/field/mission-fossil.webp?v=17798707ec9d","./assets/field/mission-moon.webp?v=c9a0bc144062","./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5","./assets/collection/tool-lab-pendulum.webp?v=1e4502e389e2","./assets/collection/tool-lab-germination.webp?v=59b7a89f45aa","./assets/collection/tool-lab-litmus.webp?v=5c99fae65283",.../* FIELD_EXTRA_CACHE_BEGIN */[
   "./assets/field/field-magnet.webp?v=6fa9632e295f",
   "./assets/field/field-seed.webp?v=7e8316ca32bd",
   "./assets/field/field-air-water.webp?v=d557434e1756",
@@ -17,4 +17,5 @@ self.addEventListener("fetch",event=>{
   if(event.request.mode==="navigate"&&isShell(url)){
     event.respondWith((async()=>{try{const response=await fetch(event.request);if(response.ok){try{const cache=await caches.open(CACHE);await cache.put(shell,response.clone());}catch{}}return response;}catch{const cached=await caches.match(shell,{cacheName:CACHE});return cached||new Response("オフラインの準備ができていません。最初はオンラインで開いてください。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});}})());
   }else if(assets.includes(url.href)){event.respondWith((async()=>{const cached=await caches.match(event.request,{cacheName:CACHE});return cached||fetch(event.request);})());}
+  else if(event.request.mode==="navigate"&&url.origin===scope.origin&&["./docs/virtual-labs.html","./docs/virtual-lab-worksheets.html"].some(p=>new URL(p,scope).pathname===url.pathname)){event.respondWith((async()=>{const base=new URL(url.pathname,url.origin).href;const cached=await caches.match(base,{cacheName:CACHE});return cached||fetch(event.request);})());}
 });
