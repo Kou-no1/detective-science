@@ -548,3 +548,17 @@ body.high-contrast .syringe-stage,body.high-contrast .syringe-reading{border-col
 .circuit-lightbar{height:12px;border:1px solid #8fa9bc;border-radius:3px;background:#0b1929;overflow:hidden}.circuit-lightbar i{display:block;height:100%;background:#f0c477}
 body.high-contrast .circuit-toggle,body.high-contrast .circuit-verdict,body.high-contrast .circuit-brightness{border-color:#fff}
 @media(max-width:400px){.circuit-config-buttons .sim-option{font-size:.84rem}.circuit-toggle strong{font-size:1rem}}
+/* v0.22: calibrated light rays, normal and angle arcs */
+.optics-diagram{display:block;width:100%;height:auto;max-height:340px}
+.optics-diagram text{fill:#fff;font:700 12px var(--sans);paint-order:stroke;stroke:#122335;stroke-width:2.5;stroke-linejoin:round}
+.optics-diagram .optics-small{font-size:10px}.optics-air{fill:#1b3047}.optics-water{fill:#245c81}.optics-glass{fill:#405f6d}.optics-mirror{fill:#4b5968}
+.optics-hatch{fill:none;stroke:#acbecb;stroke-width:1;opacity:.55}
+.optics-boundary{stroke:#f2f4f6;stroke-width:2.5}.optics-normal{stroke:#e3e9ef;stroke-width:1.4;stroke-dasharray:5 4}
+.optics-ray{fill:none;stroke-width:3.1;stroke-linecap:round}.optics-incident{stroke:#f9d67e}.optics-reflected{stroke:#f3a4c5}.optics-reflected.partial{stroke-dasharray:5 3}.optics-transmitted{stroke:#a8e5f1}
+.optics-angle-arc{fill:none;stroke-width:1.6}.optics-angle-arc.in{stroke:#f9d67e}.optics-angle-arc.reflect{stroke:#f3a4c5}.optics-angle-arc.through{stroke:#a8e5f1}.optics-contact{fill:#fff}
+.optics-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0;color:var(--white);font-size:.86rem}
+.optics-legend span{display:flex;align-items:center;gap:5px}.optics-legend i{width:24px;height:0;border-top:3px solid #f9d67e}.optics-legend .reflected{border-color:#f3a4c5;border-top-style:dashed}.optics-legend .transmitted{border-color:#a8e5f1}
+.optics-material-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.optics-material-buttons .sim-option{min-height:60px;font:700 .98rem var(--sans);overflow-wrap:anywhere}
+.optics-material-buttons .sim-option:first-child{grid-column:1/-1}.optics-angle-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.optics-result{margin-top:12px;padding:12px 8px;border:1px solid #7891a6;background:#17283b;border-radius:8px;text-align:center;color:#fff;font-weight:700;line-height:1.5}
+body.high-contrast .optics-result{border-color:#fff}
