@@ -168,3 +168,48 @@ test("manual mode DOM double: counts are voluntary, no auto-stop, repeat average
  mode("step");assert.equal(get("manualMeasurement").hidden,true);assert.equal(get("autoMeasurement").hidden,false);assert.equal(mem.size,0);
  for(let i=0;i<10;i++)click("step");click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,1);
 });
+
+test("drag snaps to existing conditions and exact pendulum geometry preserves length and symmetry",()=>{
+ for(const length of L.options.length)for(const mass of L.options.mass)for(const angle of L.options.angle){
+  const p={length,mass,angle},len=length*L.geometry.scale;
+  for(const side of [-1,1]){
+   const pos=L.apparatusPoint(p,side*angle);
+   assert.ok(Math.abs(Math.hypot(pos.x-L.geometry.x,pos.y-L.geometry.y)-len)<1e-10);
+   assert.deepEqual(plain(L.dragTarget(pos.x,pos.y,p)),{angle,side});
+   for(const raw of [-80,-45,-24,-12,-6,0,7,20,40,80]){
+    const x=L.geometry.x+len*Math.sin(raw*Math.PI/180),y=L.geometry.y+len*Math.cos(raw*Math.PI/180);
+    const r=L.dragTarget(x,y,p,true,side);assert.equal(r.angle,angle);assert.equal(r.side,raw===0?side:Math.sign(raw));
+    const q=L.dragTarget(x,y,p,false,side);assert.ok(L.options.angle.includes(q.angle));
+   }
+  }
+  assert.equal(L.dragTarget(L.geometry.x,L.geometry.y,p),null);
+  assert.equal(L.apparatusPoint(p,angle+1),null);
+ }
+});
+test("DOM double: drag, condition control, cancel, manual start and projection",()=>{
+ const events={},mem=new Map(),nodes=new Map(),groups={};
+ const make=()=>({hidden:false,disabled:false,textContent:"",value:0,dataset:{},children:[],attributes:{},setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,f){this[k]=f;},replaceChildren(){this.children=[];},appendChild(v){this.children.push(v);}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+ const setup=(name,entries)=>groups["[data-"+name+"]"]=entries.map(d=>{const b=make();b.dataset=d;return b;});
+ setup("param",Object.entries(L.options).flatMap(([param,values])=>values.map(value=>({param,value:String(value)}))));
+ setup("mode",["live","manual","step"].map(mode=>({mode})));setup("guide",["free","length","mass","angle"].map(guide=>({guide})));setup("predict",["shorter","same","longer"].map(predict=>({predict})));setup("graph",["length","mass","angle"].map(graph=>({graph})));setup("side",["-1","1"].map(side=>({side})));
+ const svg=get("apparatus");let captured=null;svg.setPointerCapture=id=>captured=id;svg.hasPointerCapture=id=>captured===id;svg.releasePointerCapture=id=>{if(captured===id)captured=null;};svg.getScreenCTM=()=>({inverse:()=>({})});svg.createSVGPoint=()=>({x:0,y:0,matrixTransform(){return {x:this.x,y:this.y};}});
+ const doc={getElementById:get,hidden:false,querySelectorAll:s=>groups[s]||[],createElement:make,addEventListener:(n,f)=>events[n]=f};
+ let now=0,cb=null,seq=0;const win={performance:{now:()=>now},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},matchMedia:()=>({matches:false}),requestAnimationFrame:f=>{cb=f;return ++seq;},cancelAnimationFrame:()=>{cb=null;},addEventListener:(n,f)=>events[n]=f,print(){}};
+ vm.runInNewContext(source+"\n"+controller,{document:doc,window:win});
+ const click=id=>get(id).click(),select=(group,k,v)=>get(group).click({target:{closest:()=>groups["[data-"+k+"]"].find(b=>b.dataset[k]===v)}});
+ const event=(x,y,pointerId=1)=>({clientX:x,clientY:y,pointerId,button:0,isPrimary:true,target:{id:"bobHandle"},preventDefault(){}});
+ const down=()=>svg.pointerdown(event(Number(get("bob").attributes.cx),Number(get("bob").attributes.cy)));
+ const at=(degrees,length=50)=>event(210+length*2.15*Math.sin(degrees*Math.PI/180),30+length*2.15*Math.cos(degrees*Math.PI/180));
+ down();svg.pointermove(at(-43));assert.ok(get("lengthLabel").textContent.includes("45°"));svg.pointercancel(at(-43));assert.equal(captured,null);assert.ok(get("lengthLabel").textContent.includes("10°"));assert.equal(cb,null);
+ down();svg.pointermove(at(-30));svg.pointerup(at(-30));assert.equal(captured,null);assert.ok(get("lengthLabel").textContent.includes("30°"));assert.ok(Number(get("bob").attributes.cx)<210);assert.ok(cb);
+ click("reset");assert.equal(cb,null);
+ select("guideChoices","guide","length");down();svg.pointermove(at(45));svg.pointerup(at(45));assert.ok(get("lengthLabel").textContent.includes("30°"));assert.ok(cb);click("reset");
+ select("guideChoices","guide","angle");down();svg.pointermove(at(45));svg.pointerup(at(45));assert.ok(get("lengthLabel").textContent.includes("45°"));assert.equal(cb,null);assert.equal(get("start").disabled,true);
+ click("restoreGuideBase");assert.equal(get("start").disabled,false);
+ select("modeChoices","mode","manual");down();svg.pointermove(at(-15));svg.pointerup(at(-15));assert.ok(get("lengthLabel").textContent.includes("15°"));assert.ok(cb);assert.equal(get("manualStop").disabled,false);
+ click("manualCancel");assert.equal(cb,null);
+ select("modeChoices","mode","step");assert.equal(get("bobHandle").attributes["data-draggable"],"false");down();assert.equal(captured,null);
+ click("projection");assert.equal(get("labMain").attributes["data-projection"],"true");click("projection");assert.equal(get("labMain").attributes["data-projection"],"false");
+ assert.equal(mem.size,0);
+});
