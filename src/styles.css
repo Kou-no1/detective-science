@@ -443,3 +443,34 @@ body.large-text .wave-labels{font-size:.9rem}
 @media(prefers-reduced-motion:reduce){.pendulum-string{transform:rotate(0deg)!important}}
 body.reduce-motion .pendulum-string{transform:rotate(0deg)!important}
 body.high-contrast .pendulum-counter>div{border-color:#fff}
+/* v0.18: calibrated lever apparatus */
+.lever-workbench{position:relative;height:184px;margin:4px 0 0;overflow:hidden;background:linear-gradient(#132337,#0b1929);border-radius:9px}
+.lever-workbench .lever-support{top:83px;height:67px;width:54px;z-index:1}
+.lever-level{position:absolute;top:79px;left:7%;width:86%;border-top:1px dashed #a2b8c9}
+.lever-axis{position:absolute;top:79px;left:15%;width:70%;height:8px;z-index:2}
+.lever-axis .lever-beam{left:0;top:0;width:100%;height:8px;overflow:visible}
+.lever-notch{position:absolute;top:-4px;width:2px;height:16px;background:#d8c59e;transform:translateX(-50%)}
+.lever-notch.fulcrum-notch{width:5px;background:#fff0c9}
+.lever-hanger{position:absolute;top:4px;width:0;height:1px;transform-origin:0 0;z-index:2;transition:transform .18s,left .18s}
+.lever-thread{position:absolute;width:2px;height:20px;left:-1px;top:0;background:#e2e9ed}
+.lever-axis .lever-load{top:19px;min-width:0;width:var(--load-size);height:var(--load-size);display:flex;align-items:center;justify-content:center;gap:1px;padding:0;font-size:.95rem;box-shadow:0 3px 7px #0006}
+.lever-load small{font-size:.65rem}
+.lever-axis .lever-drag{background:#23515f;border:2px solid #b8e9f0;color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-width:44px;min-height:44px}
+.lever-axis .lever-drag:active{cursor:grabbing}
+.lever-ghost{position:absolute;top:-24px;transform:translateX(-50%);width:14px;height:22px;background:#f0c477;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);z-index:5}
+.lever-fulcrum-label{position:absolute;top:150px;width:100%;text-align:center;color:var(--white);font-size:.8rem}
+.lever-scale{display:flex;justify-content:space-between;position:relative;margin:4px calc(15% - .6em) 0;font:700 .7rem var(--mono);color:var(--white)}
+.lever-scale span{width:1.2em;text-align:center}
+.lever-scale-caption{text-align:center;color:var(--muted);font-size:.78rem;margin:6px 0 18px}
+.lever-direct h4{margin:0 0 8px}
+.lever-direct .choice-help{min-height:2.8em;margin:8px 0}
+.lever-moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lever-moments>div{min-width:0;background:#17283b;border:1px solid #7891a6;border-radius:8px;padding:8px}
+.lever-moments>div>span{display:block;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.lever-moments strong{display:block;color:var(--white);font:700 clamp(1.2rem,4vw,1.7rem) var(--mono);margin:6px 0}
+.lever-meter{height:12px;border:1px solid #7891a6;background:#0b1929;border-radius:3px;overflow:hidden}
+.lever-meter i{display:block;height:100%;background:#f0c477}
+.lever-moments>div:last-child .lever-meter i{background:#91d3e1}
+.lever-verdict{text-align:center;padding:12px 6px;margin-top:10px;border:1px solid #7891a6;border-radius:8px;color:var(--white);font-weight:700;font-size:1.15rem}
+.lever-verdict.is-balanced{border:2px solid #a9e8bb;color:#a9e8bb}
+body.high-contrast .lever-verdict,body.high-contrast .lever-moments>div{border-color:#fff}
