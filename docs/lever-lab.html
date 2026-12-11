@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102033"><title>てこ実験室｜理科捜査局</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1624;color:#eef5fc;font:17px/1.55 system-ui,sans-serif}main{max-width:1100px;padding:20px;margin:auto}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #6e98ad;padding-bottom:12px;margin-bottom:14px}h1{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:4px 0}h2{font-size:21px;line-height:1.35;margin:0 0 10px}h3{font-size:17px;margin:12px 0 6px}p{margin:6px 0}.eyebrow{font-size:13px;color:#f3cb87;letter-spacing:.08em;font-weight:800}.note{font-size:14px;color:#c5d6e5}.panel{background:#14283b;border:1px solid #7a9bab;border-radius:12px;padding:16px;margin:12px 0;min-width:0}.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}.lab-grid>.panel{margin:0}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.buttons button{flex:1 1 65px;min-width:0}button,a.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border:1px solid #a8bfd0;border-radius:8px;background:#213e54;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}button[aria-pressed=true]{border:2px solid #f8d58d;background:#42617b;box-shadow:inset 0 -3px 0 #e8bb65}button[aria-pressed=true]::before{content:"✓ ";margin-right:4px}button:disabled{opacity:.55;cursor:not-allowed}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #ffda8f;outline-offset:3px}.primary{background:#f3cb87;color:#102435;border-color:#f3cb87;min-height:56px}.header-actions,.controls{display:flex;flex-wrap:wrap;gap:8px}.controls button{flex:1 1 140px}.apparatus{display:block;width:100%;height:auto;background:#0d1b2a;border:1px solid #66889b;border-radius:10px;margin:12px 0}.apparatus circle[data-draggable=true]{pointer-events:all;touch-action:none;cursor:grab}.apparatus circle[data-draggable=true]:active{cursor:grabbing}.fixed{padding:8px 10px;border-left:3px solid #f3cb87;background:#203b50;overflow-wrap:anywhere}.result{border:2px solid #8cc7d6;background:#102f40;padding:12px;border-radius:8px;margin-top:10px}.result h3{color:#ffdc9c;font-size:24px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.products>div{background:#0d2130;border:1px solid #86a6b8;border-radius:8px;padding:10px}.products strong{display:block;font-size:clamp(16px,2.5vw,23px);overflow-wrap:anywhere}.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px;text-align:right;border-bottom:1px solid #7690a1}th{background:#203b50}#notice{min-height:1.7em;color:#ffe0a4;font-weight:700}.graph-row{margin:10px 0;border-bottom:1px solid #66889b;padding-bottom:8px}.graph-line{display:grid;grid-template-columns:20px minmax(0,1fr) 50px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.track{height:17px;background:repeating-linear-gradient(to right,#244359 0%,#244359 calc(16.667% - 1px),#80a2b6 calc(16.667% - 1px),#80a2b6 16.667%);border:1px solid #80a2b6;border-radius:3px;overflow:hidden}.bar{height:100%;background:#eac481}.bar.right{background:#90ccdf}.graph-line strong{text-align:right;font-variant-numeric:tabular-nums}.scale{display:flex;justify-content:space-between;margin:0 58px 0 28px;font-size:12px;color:#c5d6e5}.guide{border:1px solid #91b9cd;border-radius:10px;background:#0d2030;padding:12px;margin-top:15px}.section-divider{margin-top:16px;padding-top:12px;border-top:1px solid #91b9cd}footer{font-size:14px;color:#c9d8e6;padding:12px 0}
+@media(max-width:760px){main{padding:12px}.lab-grid{grid-template-columns:1fr}.panel{padding:12px}.lab-grid>.panel{margin:0}.header-actions{width:100%}.header-actions>*{flex:1 1 130px}}@media(max-width:360px){.products{grid-template-columns:1fr}.buttons button{flex-basis:62px}.guide{padding:8px}.scale{font-size:10px}}
+@media screen{main[data-projection=true]{max-width:1380px;padding:12px}main[data-projection=true] .lab-grid{grid-template-columns:minmax(0,1fr)}main[data-projection=true] .lab-grid>section:first-child,main[data-projection=true] .lab-grid~section{display:none}main[data-projection=true] .apparatus{max-height:46vh}main[data-projection=true] .controls button{min-height:60px}main[data-projection=true] #conditionLabel{font-size:20px;font-weight:bold}}
+@media print{@page{size:A4;margin:12mm}body{background:white;color:black;font-size:11pt}main{padding:0}.panel{background:white;color:black;border-color:#999}.lab-grid,.header-actions,.graph-controls,.paper-link{display:none!important}.fixed,.note,.scale,footer{color:black;background:white}.table-wrap{overflow:visible}table{font-size:9pt;white-space:normal}th{background:#eee;color:black}th,td{border-color:#888}.track{background:white;border-color:#555}.bar{background:#666;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar.right{background:#aaa}.graph-row{break-inside:avoid}}
+</style></head><body><main id="labMain" data-projection="false"><header><div><p class="eyebrow">SCIENCE DETECTIVE ACADEMY ／ 小学6年理科</p><h1>てこ実験室</h1><p>おもりの重さと位置を変えて、つり合う条件を見つけよう。</p></div><div class="header-actions"><button id="projection" type="button" aria-pressed="false">授業用の大型表示</button><a class="action" href="../index.html">捜査局本部へ戻る</a></div></header>
+<div class="lab-grid"><section class="panel" aria-labelledby="conditionTitle"><h2 id="conditionTitle">1　条件を選ぶ</h2><p class="note">左右に1個ずつおもりをつるします。距離は支点からおもりをつるす位置まで。</p>
+<div id="conditions"><h3>左のおもりの質量</h3><div class="buttons" role="group" aria-label="左のおもりの質量" id="choices-leftMass"></div><h3>左の支点からの距離</h3><div class="buttons" role="group" aria-label="左の支点からの距離" id="choices-leftDistance"></div><h3>右のおもりの質量</h3><div class="buttons" role="group" aria-label="右のおもりの質量" id="choices-rightMass"></div><h3>右の支点からの距離</h3><div class="buttons" role="group" aria-label="右の支点からの距離" id="choices-rightDistance"></div></div>
+<div class="guide"><h3>条件をそろえて比べる</h3><div id="guideChoices" class="buttons" role="group" aria-label="変える条件"></div><div id="guideInfo" hidden><p class="fixed" id="baseLabel"></p><div class="buttons"><button id="setBase" type="button">今の条件を基準にする</button><button id="restoreBase" type="button">基準に戻す</button></div><p class="note">基準を記録してから、一つの条件だけ変えて調べます。</p></div></div>
+<p class="note">条件を変更すると、支えを入れて水平に戻ります。すでに記録したデータは残ります。</p></section>
+<section class="panel" aria-labelledby="experimentTitle"><h2 id="experimentTitle">2　予想して、支えを外す</h2><p id="conditionLabel" class="fixed"></p><p id="holdLabel" class="note"></p>
+<svg class="apparatus" id="apparatus" viewBox="0 0 480 270" role="img" aria-label="支点の左右に等間隔の穴があるてこ実験器。左右のおもりと傾きを表示。操作は条件のボタンでも可能。">
+<defs><linearGradient id="beamMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4ecf0"/><stop offset=".48" stop-color="#99b5c7"/><stop offset="1" stop-color="#56778d"/></linearGradient><linearGradient id="metalWeight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0be"/><stop offset=".45" stop-color="#dcb477"/><stop offset="1" stop-color="#b57f3b"/></linearGradient><linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#152c40"/><stop offset="1" stop-color="#091622"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#426277" opacity=".28" stroke-width=".5"/></pattern></defs>
+<rect x="1" y="1" width="478" height="268" rx="10" fill="url(#back)"/><rect x="1" y="1" width="478" height="268" rx="10" fill="url(#grid)"/><path d="M240 95V239" stroke="#adc4d2" stroke-width="10"/><path d="M185 245H295" stroke="url(#beamMetal)" stroke-width="15" stroke-linecap="round"/><path d="M240 101L216 135H264Z" fill="#a4bbc9" stroke="#e4eef4" stroke-width="2"/><path d="M60 95H420" stroke="#8da8ba" stroke-dasharray="4 5" opacity=".7"/><g id="beam"><rect x="64" y="87" width="352" height="16" rx="5" fill="url(#beamMetal)" stroke="#cbdce6" stroke-width="1.5"/><g transform="translate(75 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">30</text></g><g transform="translate(102.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">25</text></g><g transform="translate(130 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">20</text></g><g transform="translate(157.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">15</text></g><g transform="translate(185 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">10</text></g><g transform="translate(212.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">5</text></g><g transform="translate(240 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">0</text></g><g transform="translate(267.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">5</text></g><g transform="translate(295 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">10</text></g><g transform="translate(322.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">15</text></g><g transform="translate(350 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">20</text></g><g transform="translate(377.5 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">25</text></g><g transform="translate(405 95)"><path d="M0 -5V6" stroke="#213849" stroke-width="1.5"/><circle cy="0" r="2.1" fill="#1c3448"/><text x="0" y="-12" text-anchor="middle" font-size="10" fill="#e7f3fa">30</text></g></g><circle cx="240" cy="95" r="6" fill="#173348" stroke="#d8e8ef" stroke-width="2"/><text x="252" y="123" fill="#c7dce8" font-size="12">支点</text><text x="240" y="25" text-anchor="middle" fill="#c7dce8" font-size="12">左右の支点からの距離（cm）</text><g id="leftWeight"><path d="M0 0V25" stroke="#e8f3fc" stroke-width="2"/><rect id="leftBody" x="-18" y="25" width="36" height="35" rx="6" fill="url(#metalWeight)" stroke="#ffe1a5" stroke-width="1.5"/><text id="leftMassLabel" x="0" y="47" fill="#1c2931" text-anchor="middle" font-size="12" font-weight="800">50g</text><circle id="leftHandle" cy="42" r="36" fill="transparent" pointer-events="none" aria-hidden="true"/></g><g id="rightWeight"><path d="M0 0V25" stroke="#e8f3fc" stroke-width="2"/><rect id="rightBody" x="-18" y="25" width="36" height="35" rx="6" fill="url(#metalWeight)" stroke="#ffe1a5" stroke-width="1.5"/><text id="rightMassLabel" x="0" y="47" fill="#1c2931" text-anchor="middle" font-size="12" font-weight="800">50g</text><circle id="rightHandle" cy="42" r="36" fill="transparent" pointer-events="none" aria-hidden="true"/></g></svg>
+<p class="note">おもりは常に鉛直に下がる模式図です。支えを外す前は水平、つり合わない場合は下がる側を15°の図で表します。実際の傾く速さや最終角度を求めるモデルではありません。</p><p id="dragHint" class="fixed"></p>
+<h3>どちらになると思う？</h3><div id="predictions" class="buttons" role="group" aria-label="つり合いの予想"><button type="button" data-predict="left">左が下がる</button><button type="button" data-predict="balance">つり合う</button><button type="button" data-predict="right">右が下がる</button></div><p id="gateText" class="note"></p>
+<div class="controls"><button id="release" type="button" class="primary">支えを外す</button><button id="prepare" type="button">水平に戻す</button></div>
+<div class="result" id="result" hidden><h3 id="resultTitle"></h3><div class="products"><div><span>左の質量 × 距離</span><strong id="leftProduct"></strong></div><div><span>右の質量 × 距離</span><strong id="rightProduct"></strong></div></div><p id="siValues" class="note"></p><p id="feedback"></p><p class="note">g・cmは同じ重力のもとで比較するための質量×距離の単位です。力のモーメントのSI単位はN·mです。</p><button class="primary" id="record" type="button">この実験を記録する</button></div><p id="notice" role="status"></p></section></div>
+<section class="panel" aria-labelledby="recordTitle"><h2 id="recordTitle">3　記録を比べよう</h2><p id="recordCount"></p><div class="table-wrap" id="recordTable" hidden><table><thead><tr><th scope="col">記録</th><th scope="col">左 g</th><th scope="col">左 cm</th><th scope="col">右 g</th><th scope="col">右 cm</th><th scope="col">左 g・cm</th><th scope="col">右 g・cm</th><th scope="col">結果</th></tr></thead><tbody id="recordBody"></tbody></table></div><h3 id="balanceGoal"></h3><ul id="comparisonGoals"></ul>
+<div class="section-divider"><h3>一条件比較グラフ</h3><p class="note">同じ固定条件で実験し、記録したデータだけを表示。左・右の質量×距離を同じ0〜3000 g・cmの目盛で比較します。</p><div id="graphChoices" class="buttons graph-controls" role="group" aria-label="グラフで変える条件"></div><p id="graphFixed" class="fixed"></p><div class="scale" aria-hidden="true"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>2500</span><span>3000</span></div><div id="graphRows"></div><div class="buttons graph-controls"><button id="print" type="button">実験記録を印刷 / PDF保存</button></div></div><p class="note">記録は端末内に保存されます。既存の学習記録・採点とは独立し、氏名は不要です。</p><div class="paper-link"><a class="action" href="research-planner.html">自由研究計画シートで考察する</a></div></section>
+<section class="panel"><h2>理想モデルと実物の違い</h2><p>同じ重力のもとで、水平な棒の支点の左右の「質量×距離」が等しいと、てこはつり合います。棒は質量のない剛体、支点は摩擦なし、おもりは鉛直下向きに力を加えると仮定しています。実物では棒やおもりをつるす器具の質量、摩擦、測定誤差なども関係します。</p><p>学校では先生の指示に従い、てこ実験器の指はさみ、おもりの落下に気を付けましょう。</p></section><footer>まなびたね｜理科捜査局　てこ実験室（v0.23.30 開発候補）</footer></main>
+<script id="lever-model">
+const LeverLab=(()=>{
+ "use strict";
+ const distances=Object.freeze([5,10,15,20,25,30]),masses=Object.freeze([25,50,100]);
+ const options=Object.freeze({leftMass:masses,leftDistance:distances,rightMass:masses,rightDistance:distances});
+ const names=Object.freeze({leftMass:"左のおもりの質量",leftDistance:"左の支点からの距離",rightMass:"右のおもりの質量",rightDistance:"右の支点からの距離"});
+ const keys=Object.keys(options),key="scidet_lever_lab_v1",predictions=Object.freeze({left:"左が下がる",balance:"つり合う",right:"右が下がる"}),g=9.8;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]]));
+ const id=p=>keys.map(k=>p[k]).join(":");
+ const initial=()=>({leftMass:50,leftDistance:20,rightMass:50,rightDistance:20});
+ const create=()=>({params:initial(),phase:"ready",guide:"free",base:null,prediction:null});
+ function compute(p){
+  if(!valid(p))return null;
+  const left=p.leftMass*p.leftDistance,right=p.rightMass*p.rightDistance;
+  return {left,right,leftNm:left*g/100000,rightNm:right*g/100000,result:left===right?"balance":left>right?"left":"right",tilt:left===right?0:left>right?-15:15};
+ }
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ function prepare(s){s.phase="ready";s.prediction=null;}
+ function setGuide(s,k){if(!["free",...keys].includes(k)||k===s.guide)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){
+  if(!Object.hasOwn(options,k)||!options[k].includes(v)||(s.guide!=="free"&&k!==s.guide)||s.params[k]===v)return false;
+  s.params={...s.params,[k]:v};prepare(s);return true;
+ }
+ function predict(s,value){if(s.phase!=="ready"||!Object.hasOwn(predictions,value))return false;s.prediction=value;return true;}
+ const hasBase=(s,records)=>s.guide!=="free"&&records.some(p=>same(p,s.base));
+ function canRelease(s,records){
+  if(s.phase!=="ready"||!valid(s.params)||!Object.hasOwn(predictions,s.prediction))return false;
+  return s.guide==="free"||same(s.params,s.base)||(hasBase(s,records)&&comparable(s.base,s.params,s.guide));
+ }
+ function release(s,records){if(!canRelease(s,records))return false;s.phase="released";return true;}
+ function record(s,records){if(s.phase!=="released"||!valid(s.params)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){
+  try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false,notice:""};
+   const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true,notice:"保存形式が確認できないため、元の記録を上書きしません。"};
+   const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=324)break;}
+   return {records,locked:false,notice:""};
+  }catch{return {records:[],locked:true,notice:"元の記録を読み込めないため、上書きしません。"};}
+ }
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records)if(valid(p))merged.set(id(p),clean(p));try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,reference,k){if(!valid(reference)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===reference[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ function goals(records){const r=records.filter(valid);return {balanced:r.filter(p=>compute(p).result==="balance").length,comparisons:keys.map(k=>({key:k,done:r.some((a,i)=>r.slice(i+1).some(b=>comparable(a,b,k)))}))};}
+ // Geometry is independent of visual decoration. SVG uses 5.5 units per centimetre.
+ const geometry=Object.freeze({x:240,y:95,scale:5.5,hang:25});
+ function point(side,distance,tilt=0){if(!["left","right"].includes(side)||!distances.includes(distance)||![-15,0,15].includes(tilt))return null;const x=(side==="left"?-1:1)*distance*geometry.scale,t=tilt*Math.PI/180;return {x:geometry.x+x*Math.cos(t),y:geometry.y+x*Math.sin(t)};}
+ function snapDistance(side,x){if(!["left","right"].includes(side)||!Number.isFinite(x))return null;const cm=(x-geometry.x)*(side==="left"?-1:1)/geometry.scale;return distances.reduce((best,v)=>Math.abs(v-cm)<Math.abs(best-cm)?v:best,distances[0]);}
+ return {options,names,key,keys,predictions,valid,id,initial,create,compute,comparable,same,prepare,setGuide,setBase,restoreBase,choose,predict,hasBase,canRelease,release,record,load,save,graphRows,goals,geometry,point,snapDistance};
+})();
+</script><script id="lever-controller">
+(()=>{
+ "use strict";
+ const L=LeverLab,$=id=>document.getElementById(id),s=L.create(),store={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
+ const loaded=L.load(store),records=loaded.records;let projection=false,drag=null,graphKey="rightDistance";
+ const unit=k=>k.endsWith("Mass")?"g":"cm",label=p=>"左 "+p.leftMass+"g・"+p.leftDistance+"cm ／ 右 "+p.rightMass+"g・"+p.rightDistance+"cm";
+ const notice=t=>{$("notice").textContent=t;};
+ function button(text,dataset){const b=document.createElement("button");b.type="button";b.textContent=text;Object.assign(b.dataset,dataset);return b;}
+ for(const k of L.keys)for(const value of L.options[k])$("choices-"+k).appendChild(button(value+" "+unit(k),{param:k,value:String(value)}));
+ for(const k of ["free",...L.keys])$("guideChoices").appendChild(button(k==="free"?"自由実験":L.names[k]+"だけ",{guide:k}));
+ for(const k of L.keys)$("graphChoices").appendChild(button(L.names[k],{graph:k}));
+ function allowed(k){return s.guide==="free"||s.guide===k;}
+ function paint(){
+  const p=drag?{...s.params,[drag.side+"Distance"]:drag.value}:s.params,r=s.phase==="released"?L.compute(p):null,tilt=r?r.tilt:0;
+  $("beam").setAttribute("transform","rotate("+tilt+" 240 95)");
+  for(const side of ["left","right"]){
+   const mass=p[side+"Mass"],q=L.point(side,p[side+"Distance"],tilt),width=mass===25?28:mass===50?37:48,height=mass===25?26:mass===50?35:46;
+   $(side+"Weight").setAttribute("transform","translate("+q.x+" "+q.y+")");
+   $(side+"Body").setAttribute("x",String(-width/2));$(side+"Body").setAttribute("width",String(width));$(side+"Body").setAttribute("height",String(height));
+   $(side+"MassLabel").textContent=mass+"g";$(side+"MassLabel").setAttribute("y",String(L.geometry.hang+height/2+4));
+   $(side+"Handle").setAttribute("y",String(L.geometry.hang+height/2));
+   $(side+"Handle").setAttribute("data-draggable",String(s.phase==="ready"&&allowed(side+"Distance")&&!document.hidden));
+  }
+  $("conditionLabel").textContent=label(p)+(drag?"（位置を調整中）":"");
+  $("holdLabel").textContent=s.phase==="ready"?"棒を水平に支えている状態":"支えを外した後の状態";
+  $("result").hidden=!r;
+  if(r){$("resultTitle").textContent=L.predictions[r.result];$("leftProduct").textContent=p.leftMass+" × "+p.leftDistance+" ＝ "+r.left+" g・cm";$("rightProduct").textContent=p.rightMass+" × "+p.rightDistance+" ＝ "+r.right+" g・cm";
+   $("siValues").textContent="力のモーメントの大きさ（水平時）：左 "+r.leftNm.toFixed(4)+" N·m ／ 右 "+r.rightNm.toFixed(4)+" N·m";
+   $("feedback").textContent=s.prediction===r.result?"予想と同じだったね。左右の積を比べて理由を考えよう。":"予想と違ったね。左右の積を比べ、どちらが大きいか考えよう。";
+  }
+ }
+ function refresh(){
+  document.querySelectorAll("[data-param]").forEach(b=>{const k=b.dataset.param;b.disabled=!!drag||!allowed(k);b.setAttribute("aria-pressed",String(s.params[k]===Number(b.dataset.value)));});
+  document.querySelectorAll("[data-guide]").forEach(b=>{b.disabled=!!drag;b.setAttribute("aria-pressed",String(s.guide===b.dataset.guide));});
+  document.querySelectorAll("[data-predict]").forEach(b=>{b.disabled=s.phase!=="ready"||!!drag;b.setAttribute("aria-pressed",String(s.prediction===b.dataset.predict));});
+  $("guideInfo").hidden=s.guide==="free";$("baseLabel").textContent=s.base?"基準： "+label(s.base):"";
+  $("restoreBase").disabled=!!drag||!s.base||L.same(s.params,s.base);$("setBase").disabled=!!drag||!s.base;
+  $("release").disabled=!!drag||!L.canRelease(s,records);$("prepare").disabled=s.phase==="ready"||!!drag;
+  $("record").disabled=s.phase!=="released"||records.some(p=>L.same(p,s.params));
+  $("dragHint").textContent=s.phase==="released"?"「水平に戻す」を押すと、おもりを動かせるよ。":drag?"位置を選んで放そう。":s.guide==="free"?"左右のおもりを横に引いて、支点からの距離を変えよう。":"選んだ条件だけ変更できます。距離が固定されている側のおもりは動かせません。";
+  $("gateText").textContent=s.phase==="released"?"つり合いを観察したら、記録しよう。":s.guide!=="free"&&!L.same(s.params,s.base)&&!L.hasBase(s,records)?"まず基準の条件を予想・実験して、記録しよう。":!s.prediction?"支えを外す前に予想を選ぼう。":"予想ができたね。支えを外して確かめよう。";
+ }
+ function renderGraph(){
+  const fixed=s.guide==="free"?s.params:s.base;
+  $("graphFixed").textContent="そろえる条件： "+L.keys.filter(k=>k!==graphKey).map(k=>L.names[k]+" "+fixed[k]+unit(k)).join(" ／ ");
+  document.querySelectorAll("[data-graph]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.graph===graphKey)));
+  const rows=L.graphRows(records,fixed,graphKey),box=$("graphRows");box.replaceChildren();
+  for(const row of rows){const item=document.createElement("div");item.className="graph-row";const title=document.createElement("strong");title.textContent=row.value+" "+unit(graphKey);item.appendChild(title);
+   if(!row.result){const missing=document.createElement("p");missing.textContent="未記録";item.appendChild(missing);}
+   else for(const [side,name] of [["left","左"],["right","右"]]){const line=document.createElement("div"),l=document.createElement("span"),track=document.createElement("div"),bar=document.createElement("div"),v=document.createElement("strong");
+    line.className="graph-line";l.textContent=name;track.className="track";track.setAttribute("aria-hidden","true");bar.className="bar "+side;bar.style.width=(row.result[side]/3000*100)+"%";track.appendChild(bar);v.textContent=String(row.result[side]);line.appendChild(l);line.appendChild(track);line.appendChild(v);item.appendChild(line);
+   }box.appendChild(item);
+  }
+ }
+ function renderRecords(){
+  const body=$("recordBody");body.replaceChildren();const shown=records.slice(-30);
+  shown.forEach((p,i)=>{const tr=document.createElement("tr"),r=L.compute(p);
+   for(const [j,v] of [records.length-shown.length+i+1,p.leftMass,p.leftDistance,p.rightMass,p.rightDistance,r.left,r.right,L.predictions[r.result]].entries()){const cell=document.createElement(j===0?"th":"td");if(j===0)cell.scope="row";cell.textContent=String(v);tr.appendChild(cell);}body.appendChild(tr);
+  });$("recordCount").textContent="記録 "+records.length+" / 324条件"+(records.length>30?"（直近30件を表示）":"");$("recordTable").hidden=!records.length;
+  const goal=L.goals(records);$("balanceGoal").textContent="つり合う条件： "+goal.balanced+"件（異なる条件を2つ見つけよう）";
+  const list=$("comparisonGoals");list.replaceChildren();goal.comparisons.forEach(q=>{const li=document.createElement("li");li.textContent=(q.done?"比較できた：":"未比較：")+L.names[q.key]+"だけを変えた記録";list.appendChild(li);});
+  renderGraph();
+ }
+ function update(message){paint();refresh();renderRecords();if(message)notice(message);}
+ function localPoint(e){try{const svg=$("apparatus"),m=svg.getScreenCTM();if(!m||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}catch{return null;}}
+ function endDrag(e,cancel=false){
+  if(!drag||(e&&drag.pointer!==e.pointerId))return false;const d=drag;
+  if(!cancel&&e){const point=localPoint(e);if(!point)cancel=true;else if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>=4||d.moved){d.moved=true;d.value=L.snapDistance(d.side,point.x);}}
+  drag=null;try{if($("apparatus").hasPointerCapture?.(d.pointer))$("apparatus").releasePointerCapture(d.pointer);}catch{}
+  if(cancel||!d.moved){update("位置の変更を取り消したよ。");return false;}
+  if(L.choose(s,d.side+"Distance",d.value))update("位置を変えたよ。つり合うか予想しよう。");else update("同じ位置だよ。");return true;
+ }
+ $("apparatus").addEventListener("pointerdown",e=>{
+  const side=e.target?.id==="leftHandle"?"left":e.target?.id==="rightHandle"?"right":null;
+  if(!side||drag||document.hidden||s.phase!=="ready"||!allowed(side+"Distance")||e.button!==0||e.isPrimary===false)return;
+  drag={side,pointer:e.pointerId,value:s.params[side+"Distance"],startX:e.clientX,startY:e.clientY,moved:false};
+  try{$("apparatus").setPointerCapture(e.pointerId);}catch{drag=null;return;}e.preventDefault();refresh();
+ });
+ $("apparatus").addEventListener("pointermove",e=>{if(!drag||drag.pointer!==e.pointerId)return;const p=localPoint(e);if(p&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>=4){drag.moved=true;drag.value=L.snapDistance(drag.side,p.x);paint();}e.preventDefault();});
+ $("apparatus").addEventListener("pointerup",e=>endDrag(e));
+ $("apparatus").addEventListener("pointercancel",e=>endDrag(e,true));$("apparatus").addEventListener("lostpointercapture",e=>endDrag(e,true));
+ $("conditions").addEventListener("click",e=>{const b=e.target.closest("button[data-param]");if(!b||b.disabled||drag)return;if(L.choose(s,b.dataset.param,Number(b.dataset.value)))update("条件を変えたよ。水平に支えた状態から予想しよう。");});
+ $("guideChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-guide]");if(!b||b.disabled||drag)return;if(L.setGuide(s,b.dataset.guide)){if(s.guide!=="free")graphKey=s.guide;update(s.guide==="free"?"自由実験に戻ったよ。":"今の条件を基準にしたよ。他の三つの条件は固定するよ。");}});
+ $("setBase").addEventListener("click",()=>{if(!drag&&L.setBase(s))update("基準を設定したよ。");});
+ $("restoreBase").addEventListener("click",()=>{if(!drag&&L.restoreBase(s))update("基準の条件へ戻ったよ。");});
+ $("predictions").addEventListener("click",e=>{const b=e.target.closest("button[data-predict]");if(!b||b.disabled||drag)return;if(L.predict(s,b.dataset.predict))refresh();});
+ $("release").addEventListener("click",()=>{if(!drag&&L.release(s,records))update("支えを外したよ。左右の積と傾きを確かめよう。");});
+ $("prepare").addEventListener("click",()=>{if(!drag){L.prepare(s);update("水平に戻したよ。記録は消えないよ。");}});
+ $("record").addEventListener("click",()=>{if(!drag&&L.record(s,records)){const saved=L.save(store,records);update(saved?"実験結果を記録したよ。":"画面内に記録したよ。端末に保存できませんでした。");}});
+ $("graphChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-graph]");if(b&&Object.hasOwn(L.options,b.dataset.graph)){graphKey=b.dataset.graph;renderGraph();}});
+ $("projection").addEventListener("click",()=>{if(drag)endDrag(null,true);projection=!projection;$("labMain").setAttribute("data-projection",String(projection));$("projection").setAttribute("aria-pressed",String(projection));$("projection").textContent=projection?"通常表示に戻す":"授業用の大型表示";});
+ $("print").addEventListener("click",()=>{if(drag)endDrag(null,true);window.print();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&drag)endDrag(null,true);});window.addEventListener("pagehide",()=>{if(drag)endDrag(null,true);});
+ update(loaded.notice);
+})();
+</script></body></html>
