@@ -48,7 +48,7 @@
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
-    else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
+    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState);}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
