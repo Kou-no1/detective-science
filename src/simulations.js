@@ -41,13 +41,55 @@ const Simulations=(function makeSim(){
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
  case "sim-air":return [pairs.some(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2)];case "sim-sound":case "sim-ohm":case "sim-buoyancy":case "sim-lens":case "sim-energy":case "sim-water-pressure":case "sim-density":case "sim-average-speed":case "sim-work":return m.params.map(([k])=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));default:return [];}}
- function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length)};}
+ // Optional controlled comparison. Predictions are intentionally session-only.
+ const predictionChoices=Object.freeze([["less","小さくなる"],["same","同じになる"],["more","大きくなる"]]);
+ function numericMetrics(m,base){const values=compute(m,base);return m.cols.map((_,i)=>i).filter(i=>Number.isFinite(values?.[i]));}
+ function predictionCreate(m,base){
+  if(!valid(m,base))return null;
+  const clean=Object.fromEntries(m.params.map(([id])=>[id,base[id]])),param=m.params.find(([id,,,values])=>values.some(v=>v!==clean[id])),metrics=numericMetrics(m,clean);
+  if(!param||!metrics.length)return null;
+  return {base:clean,param:param[0],target:param[3].find(v=>v!==clean[param[0]]),metric:metrics[0],choice:null,revealed:false,notice:""};
+ }
+ function predictionReset(s){s.prediction=predictionCreate(s.model,s.params);return !!s.prediction;}
+ function predictionPair(s){
+  const m=s.model,p=s.prediction;
+  if(!p||!valid(m,p.base)||!numericMetrics(m,p.base).includes(p.metric))return null;
+  const param=m.params.find(([id])=>id===p.param);
+  if(!param||!param[3].includes(p.target)||p.base[p.param]===p.target)return null;
+  return [Object.fromEntries(m.params.map(([id])=>[id,p.base[id]])),{...Object.fromEntries(m.params.map(([id])=>[id,p.base[id]])),[p.param]:p.target}];
+ }
+ function predictionChange(s,kind,value){
+  const m=s.model,p=s.prediction;if(!p||!predictionPair(s))return false;
+  if(kind==="param"){const param=m.params.find(([id])=>id===value);if(!param||p.param===value)return false;const target=param[3].find(v=>v!==p.base[value]);if(target===undefined)return false;p.param=value;p.target=target;}
+  else if(kind==="target"){const param=m.params.find(([id])=>id===p.param);if(!param[3].includes(value)||value===p.base[p.param]||value===p.target)return false;p.target=value;}
+  else if(kind==="metric"){if(!numericMetrics(m,p.base).includes(value)||p.metric===value)return false;p.metric=value;}
+  else return false;
+  p.choice=null;p.revealed=false;p.notice="";return true;
+ }
+ function predictionChoose(s,choice){const p=s.prediction;if(!p||p.revealed||!predictionPair(s)||!predictionChoices.some(([id])=>id===choice))return false;p.choice=choice;p.notice="";return true;}
+ function predictionReveal(s){const p=s.prediction;if(!p||p.revealed||!predictionPair(s)||!predictionChoices.some(([id])=>id===p.choice))return false;p.revealed=true;p.notice="";return true;}
+ function predictionResult(s){
+  const p=s.prediction,pair=predictionPair(s);
+  if(!pair||!p.revealed||!predictionChoices.some(([id])=>id===p.choice))return null;
+  const a=compute(s.model,pair[0])[p.metric],b=compute(s.model,pair[1])[p.metric];
+  if(!Number.isFinite(a)||!Number.isFinite(b))return null;
+  const direction=b>a?"more":b<a?"less":"same";
+  return {a,b,direction,matched:p.choice===direction};
+ }
+ function predictionRecord(s){
+  const result=predictionResult(s);if(!result)return 0;
+  const pair=predictionPair(s);let added=0;
+  for(const params of pair){if(!s.records.some(r=>keyOf(s.model,r)===keyOf(s.model,params))){s.records.push({...params});added++;}}
+  s.prediction.notice=added?added+"件の観察記録を追加したよ。":"この2条件は記録済みだよ。";
+  return added;
+ }
+ function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length),prediction:predictionCreate(m,defaults(m))};}
  function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;s.params={...s.params,[id]:value};s.message="";return true;}
  function measure(s){if(!valid(s.model,s.params))return false;if(s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params))){s.message="この条件は記録済み。別の条件も調べよう。";return false;}s.records.push({...s.params});s.message="観察記録を追加したよ。";return true;}
  function answer(s,n){if(!Number.isInteger(n)||s.model.options[n]===undefined)return false;s.choice=n;s.message="";return true;}
  function submit(s){if(!goals(s.model,s.records).every(Boolean)){s.message="比較するための観察記録がまだ足りないよ。調査目標を確認しよう。";return false;}if(s.choice!==s.model.correct){s.message="観察記録を比べ、結論をもう一度考えよう。";return false;}s.mastered=true;s.message="研究報告を受理しました！";return true;}
  const key=id=>"scidet_simulation_v1:"+id;
- function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
+ function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params)){s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));predictionReset(s);}const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
  function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
- return {definitions,get,byLab,byUnit,unitsFor,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
+ return {definitions,get,byLab,byUnit,unitsFor,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,predictionChoices,numericMetrics,predictionCreate,predictionReset,predictionPair,predictionChange,predictionChoose,predictionReveal,predictionResult,predictionRecord,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();

@@ -260,6 +260,17 @@
       if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();if(pos){const next=document.querySelector?.(".field-photo-viewport");if(next){next.scrollLeft=pos.left;next.scrollTop=pos.top;}}return;
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
+    if(mode==="simulation"&&simulationState&&a.startsWith("sim-predict-")){
+      const s=simulationState;let ok=false;
+      if(a==="sim-predict-reset")ok=Simulations.predictionReset(s);
+      else if(a==="sim-predict-param")ok=Simulations.predictionChange(s,"param",d.id);
+      else if(a==="sim-predict-target")ok=Simulations.predictionChange(s,"target",Number(d.id));
+      else if(a==="sim-predict-metric")ok=Simulations.predictionChange(s,"metric",Number(d.id));
+      else if(a==="sim-predict-choice")ok=Simulations.predictionChoose(s,d.id);
+      else if(a==="sim-predict-reveal")ok=Simulations.predictionReveal(s);
+      else if(a==="sim-predict-record"&&Simulations.predictionResult(s)){const count=Simulations.predictionRecord(s);ok=true;if(count&&!Simulations.save(storage,s)){s.prediction.notice="観察記録を保存できませんでした。この画面での記録は続けて使えます。";notice(s.prediction.notice);}}
+      if(ok)renderMode();return;
+    }
     if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
     if(a==="art-open"){if(!CollectionArt.get(d.id))return;activeArtId=d.id;el("artModalTitle").textContent=Collection.get(d.id)?.title||"画像資料";if(loadArtSource("primary"))el("artModal").showModal();return;}
     if(a==="art-source"){if(!el("artModal").open||!activeArtId||!loadArtSource(d.id))return;const buttons=el("artModalControls").querySelectorAll?.("button[data-action=art-source]")||[];[...buttons].find(b=>b.dataset.id===d.id)?.focus({preventScroll:true});return;}
