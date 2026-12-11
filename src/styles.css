@@ -499,3 +499,30 @@ body.high-contrast .lever-verdict,body.high-contrast .lever-moments>div{border-c
 .solution-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:7px 0}.solution-legend span:first-child{color:#a9deef}.solution-legend span:last-child{color:#f0c477}
 .solution-source{font-size:.82rem;margin-top:14px;color:var(--muted);line-height:1.6}
 .solution-source summary{cursor:pointer;padding:10px 0;color:var(--white)}.solution-source a{color:var(--glow);overflow-wrap:anywhere}
+/* v0.20: identical-scale air and water syringe workbench */
+.compression-press-label{text-align:center;background:#17283b;border:1px solid #7891a6;border-radius:8px;padding:10px;font-weight:700;color:var(--white)}
+.syringe-rig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.syringe-side{min-width:0;text-align:center}.syringe-side h4{margin:0;color:var(--white);font-size:1.12rem}
+.syringe-stage{height:278px;position:relative;margin:6px 0 8px;background:#122335;border:1px solid #4c6a80;border-radius:10px}
+.syringe-barrel{position:absolute;top:80px;bottom:36px;left:34%;width:46%;border:2px solid #c3dbe8;border-radius:0 0 6px 6px;background:#1a3548;box-sizing:content-box}
+.syringe-barrel:before{content:"";position:absolute;top:-4px;left:-14%;width:128%;height:5px;border-radius:2px;background:#d4e3ec;z-index:2}
+.syringe-fill{position:absolute;bottom:0;left:0;width:100%;transition:height .16s;background:#bbd5e433}
+.syringe-fill.water{background:linear-gradient(#6db9d9,#2c85b6)}
+.syringe-startline{position:absolute;width:100%;left:0;border-top:1px dashed #f3d58e;z-index:2}
+.syringe-piston{position:absolute;left:0;width:100%;height:8px;transform:translateY(50%);background:#a5b6c3;border:1px solid #e2ebf1;z-index:3;border-radius:2px;transition:bottom .16s}
+.syringe-rod{position:absolute;left:calc(50% - 4px);width:8px;height:54px;top:-54px;background:#c5d4de}
+.syringe-grip{position:absolute;left:50%;top:-62px;transform:translateX(-50%);width:115%;min-width:34px;height:14px;border-radius:4px;background:#bdceda;color:#173047;display:grid;place-items:center;font:700 1.1rem var(--sans);font-style:normal}
+.syringe-grip[data-compression-drag]{height:44px;top:-75px;min-width:44px;max-width:66px;background:#9bdce7;border:2px solid #e0f7ff;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.syringe-grip[data-compression-drag]:active{background:#f0c477}
+.syringe-scale{position:absolute;top:80px;bottom:36px;left:0;width:33%;font:700 .75rem var(--mono);color:var(--white)}
+.syringe-scale span{position:absolute;right:2px;transform:translateY(50%);white-space:nowrap}
+.syringe-tip{position:absolute;left:calc(57% - 3px);bottom:15px;width:10px;height:21px;border:2px solid #bfd4e3;background:#526d83;border-top:0;border-radius:0 0 3px 3px}
+.syringe-cap{position:absolute;left:calc(57% - 10px);bottom:11px;width:24px;height:8px;background:#d4b77a;border:1px solid #f5dcb1;border-radius:2px}
+.syringe-reading{display:grid;gap:6px;padding:10px 2px;background:#17283b;border:1px solid #7891a6;border-radius:8px;min-height:75px}
+.syringe-reading strong{font:700 clamp(1rem,3.4vw,1.5rem) var(--mono);color:#c9edf1;overflow-wrap:anywhere}
+.syringe-reading small{font-size:.7em}.syringe-reading span{font-size:.82rem;color:var(--white);overflow-wrap:anywhere}
+.compression-hint{min-height:2.8em;color:var(--white);font-size:.94rem;line-height:1.5}
+.compression-buttons .sim-option{font:700 .93rem var(--sans);min-height:64px;padding:7px 2px}
+.compression-buttons .sim-option small{font-size:.68rem}
+body.high-contrast .syringe-stage,body.high-contrast .syringe-reading{border-color:#fff}
+@media(max-width:400px){.syringe-rig{gap:5px}.syringe-scale{font-size:.65rem}.compression-buttons .sim-option{font-size:.84rem}.compression-buttons .sim-option small{font-size:.62rem}}
