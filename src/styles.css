@@ -526,3 +526,25 @@ body.high-contrast .lever-verdict,body.high-contrast .lever-moments>div{border-c
 .compression-buttons .sim-option small{font-size:.68rem}
 body.high-contrast .syringe-stage,body.high-contrast .syringe-reading{border-color:#fff}
 @media(max-width:400px){.syringe-rig{gap:5px}.syringe-scale{font-size:.65rem}.compression-buttons .sim-option{font-size:.84rem}.compression-buttons .sim-option small{font-size:.62rem}}
+/* v0.21: topology-correct ideal circuit workbench */
+.circuit-diagram{display:block;width:100%;height:auto;max-height:310px;overflow:visible}
+.circuit-bg{fill:#122335}.circuit-diagram text{fill:#e4edf6;font:700 12px var(--sans)}
+.circuit-diagram .circuit-polarity{font-size:15px;fill:#f4ce83}
+.circuit-wire{fill:none;stroke:#c9dce8;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.circuit-cell-positive,.circuit-cell-negative{stroke:#f5d394;stroke-width:3.4;stroke-linecap:round}
+.circuit-node{fill:#c9dce8}.circuit-terminal{fill:#132335;stroke:#c9dce8;stroke-width:2.5}
+.circuit-switch-arm{stroke:#f5d394;stroke-width:3;stroke-linecap:round}
+.circuit-halo{fill:#ffce58}.circuit-bulb{fill:#ffdf85;stroke:#c9dce8;stroke-width:2.5}
+.circuit-filament{stroke:#c9dce8;stroke-width:2;stroke-linecap:round}.circuit-lamp.lit .circuit-filament{stroke:#fff1c3}
+.circuit-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.circuit-toggle{display:grid;gap:6px;justify-items:center;min-height:72px;padding:10px 6px;background:#17283b;border:1px solid #7891a6;border-radius:9px;color:var(--white);cursor:pointer;font:inherit}
+.circuit-toggle span{font-size:.82rem;color:var(--muted)}.circuit-toggle strong{font-size:1.12rem}
+.circuit-toggle[aria-pressed=true]{border:2px solid #f0c477;background:#23515f;color:#fff}
+.circuit-config-buttons .sim-option{font:700 .98rem var(--sans);min-height:60px;overflow-wrap:anywhere}
+.circuit-verdict{border:1px solid #7891a6;border-radius:8px;padding:12px 8px;color:var(--white);font-weight:700;text-align:center;line-height:1.5}
+.circuit-verdict.is-lit{border-color:#f0c477;color:#ffe2a2}
+.circuit-brightness{display:grid;gap:8px;background:#17283b;border:1px solid #7891a6;border-radius:8px;padding:10px;margin-top:10px}
+.circuit-brightness>span{color:var(--muted);font-size:.8rem}.circuit-brightness>strong{color:var(--white);font-size:1.15rem}
+.circuit-lightbar{height:12px;border:1px solid #8fa9bc;border-radius:3px;background:#0b1929;overflow:hidden}.circuit-lightbar i{display:block;height:100%;background:#f0c477}
+body.high-contrast .circuit-toggle,body.high-contrast .circuit-verdict,body.high-contrast .circuit-brightness{border-color:#fff}
+@media(max-width:400px){.circuit-config-buttons .sim-option{font-size:.84rem}.circuit-toggle strong{font-size:1rem}}
