@@ -18,7 +18,8 @@ jobs:
       - run: npm run check
       - run: npm run check:art
   browser:
-    runs-on: ubuntu-latest
+    # Pin the supported OS to avoid latest runner migrations breaking browser installation.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
