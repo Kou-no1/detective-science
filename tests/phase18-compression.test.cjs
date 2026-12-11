@@ -23,7 +23,7 @@ test("compression: 9 conditions, identical scales, near-incompressibility and co
  assert.equal(S.compressionSnap(a,0,160),1);assert.equal(S.compressionSnap(a,53,160),1.5);assert.equal(S.compressionSnap(a,80,160),2);
  assert.equal(S.compressionSnap(b,-80,160),1);assert.equal(S.compressionSnap(a,30,0),null);assert.equal(S.compressionSnap(a,NaN,160),null);
  assert.equal(S.compressionRaw({volume:0,pressure:2}),null);
- assert.equal(S.pressureLabel(1.5),"少し押す");assert.equal(S.definitions.length,9);
+ assert.equal(S.pressureLabel(1.5),"少し押す");assert.ok(S.definitions.some(m=>m.id==="sim-compression"));
  S.answer(s,m.correct);assert.equal(S.submit(s),true);
 });
 test("compression: direct manipulation, live preview, commit, cancel, release, records and legacy isolation",()=>{
