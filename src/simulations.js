@@ -34,13 +34,29 @@ const Simulations=(function makeSim(){
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
  case "sim-air":return [pairs.some(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2)];case "sim-solubility":{const changed=(a,b,k)=>a[k]!==b[k]&&sameExcept(a,b,k)&&compute(m,a)[1]!==compute(m,b)[1];return [pairs.some(([a,b])=>a.material===1&&b.material===1&&changed(a,b,"temperature")),pairs.some(([a,b])=>changed(a,b,"water")),pairs.some(([a,b])=>changed(a,b,"material")),records.some(p=>compute(m,p)[2]>0)];}case "sim-crystal-cooling":return [pairs.some(([a,b])=>a.material===1&&b.material===1&&sameExcept(a,b,"temperature")&&Math.min(a.temperature,b.temperature)===20&&Math.max(a.temperature,b.temperature)===60),pairs.some(([a,b])=>a.temperature<60&&a.material!==b.material&&sameExcept(a,b,"material")&&compute(m,a)[2]!==compute(m,b)[2])];
  case "sim-crystal-evaporation":{const pair=(a,b,lo,hi)=>a.water===b.water&&Math.min(a.loss,b.loss)===lo&&Math.max(a.loss,b.loss)===hi;return [pairs.some(([a,b])=>pair(a,b,0,50)),pairs.some(([a,b])=>pair(a,b,25,75))];}case "sim-sound":case "sim-ohm":case "sim-buoyancy":return m.params.map(([k])=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));default:return [];}}
+
+ // Procedure state is intentionally transient: existing observation records remain authoritative.
+ const procedureData={
+  "sim-solubility":{steps:["水に加える","ガラス棒でかき混ぜる","結果を記録する"],hints:["水ととかす物の量を確認しよう。","十分にかき混ぜよう。","とけた量と、とけ残りを確かめよう。"]},
+  "sim-crystal-cooling":{steps:["60℃の水溶液を用意する","選んだ温度まで冷やす","結果を記録する"],hints:["限度までとかした水溶液を用意するよ。","水は蒸発させず、温度だけ変えよう。","出てきた結晶を確かめよう。"]},
+  "sim-crystal-evaporation":{steps:["食塩水を用意する","水だけを蒸発させる","結果を記録する"],hints:["20℃の飽和食塩水を用意するよ。","選んだ割合の水だけを減らそう。","出てきた食塩の結晶を確かめよう。"]}
+ };
+ const procedure=m=>m&&procedureData[m.id]||null;
+ const hasRecord=s=>s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params));
+ const practiceCurrent=s=>s.practice?.key===keyOf(s.model,s.params)&&Number.isInteger(s.practice.step)&&s.practice.step>=0&&s.practice.step<=3;
+ function practiceStep(s){if(!procedure(s.model))return null;return practiceCurrent(s)?s.practice.step:hasRecord(s)?3:0;}
+ const practiceFiltered=s=>practiceCurrent(s)&&s.practice.step===3&&s.practice.filtered===true;
+ function practiceAdvance(s,expected){const step=practiceStep(s);if(step===null||step!==expected||step<0||step>1||!valid(s.model,s.params))return false;s.practice={key:keyOf(s.model,s.params),step:step+1,filtered:false};s.message="";return true;}
+ function practiceRecord(s){if(practiceStep(s)!==2||!valid(s.model,s.params))return false;const ok=hasRecord(s)?(s.message="記録済みの条件をもう一度確認したよ。",true):measure(s);if(ok)s.practice={key:keyOf(s.model,s.params),step:3,filtered:false};return ok;}
+ function practiceReset(s){if(!procedure(s.model))return false;s.practice={key:keyOf(s.model,s.params),step:0,filtered:false};s.message="";return true;}
+ function practiceFilter(s){if(!["sim-crystal-cooling","sim-crystal-evaporation"].includes(s.model.id)||practiceStep(s)!==3||!hasRecord(s)||practiceFiltered(s)||!(compute(s.model,s.params)?.[2]>0))return false;s.practice={key:keyOf(s.model,s.params),step:3,filtered:true};s.message="";return true;}
  function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length)};}
- function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;s.params={...s.params,[id]:value};s.message="";return true;}
+ function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;if(s.params[id]!==value)s.practice=null;s.params={...s.params,[id]:value};s.message="";return true;}
  function measure(s){if(!valid(s.model,s.params))return false;if(s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params))){s.message="この条件は記録済み。別の条件も調べよう。";return false;}s.records.push({...s.params});s.message="観察記録を追加したよ。";return true;}
  function answer(s,n){if(!Number.isInteger(n)||s.model.options[n]===undefined)return false;s.choice=n;s.message="";return true;}
  function submit(s){if(!goals(s.model,s.records).every(Boolean)){s.message="比較するための観察記録がまだ足りないよ。調査目標を確認しよう。";return false;}if(s.choice!==s.model.correct){s.message="観察記録を比べ、結論をもう一度考えよう。";return false;}s.mastered=true;s.message="研究報告を受理しました！";return true;}
  const key=id=>"scidet_simulation_v1:"+id;
  function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
  function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
- return {definitions,get,byLab,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
+ return {definitions,get,byLab,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,procedure,practiceStep,practiceAdvance,practiceRecord,practiceReset,practiceFilter,practiceFiltered,hasRecord,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();
