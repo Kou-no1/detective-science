@@ -1,0 +1,434 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実験記録｜バーチャル理科室</title><style>*{box-sizing:border-box}body{margin:0;background:#0d1927;color:#f2f6fa;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:24px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:8px 0}h2{font-size:23px;line-height:1.3;margin:0 0 8px}h3{font-size:19px;line-height:1.3;margin:8px 0}p{margin:6px 0}.eyebrow{color:#f3cf89;font-size:13px;font-weight:800;letter-spacing:.12em}.muted{color:#c8dae7;font-size:14px}header{padding-bottom:18px;border-bottom:1px solid #66859b;margin-bottom:18px}.actions,.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.actions a,button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:9px;border:1px solid #9db6c8;background:#213b50;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;overflow-wrap:anywhere}.primary{background:#f2ce87;color:#122334;border-color:#f2ce87}.filters button[aria-pressed=true],button[aria-pressed=true]{background:#40647c;border:2px solid #f2ce87}.filters button[aria-pressed=true]::before{content:"✓ ";margin-right:4px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffdc90;outline-offset:3px}input[type=search]{min-height:50px;width:100%;font:inherit;background:#14283b;color:#fff;border:1px solid #9db6c8;border-radius:9px;padding:10px 14px}[hidden]{display:none!important}.note{background:#172c3e;border-left:3px solid #8eb8cc;padding:12px 15px;border-radius:6px}footer{margin:22px 0;color:#c8dae7;font-size:13px}@media(max-width:760px){main{padding:14px}.actions>*{flex:1 1 130px}.filters button{flex:1 1 76px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}.stat,.record-card{background:#162a3b;border:1px solid #7899ad;border-radius:10px;padding:14px;min-width:0}.stat strong{display:block;font-size:clamp(20px,5vw,34px);font-variant-numeric:tabular-nums}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-card h2{font-size:20px}.record-card .count{font-size:23px;font-weight:800;color:#f3cf89}.record-card ul{padding-left:21px;margin:10px 0}.record-card li{margin:5px 0}.record-card .actions{margin-top:10px}.record-card .actions a{flex:1 1 120px}.read-warning{color:#ffe0aa;font-weight:700}.no-record{color:#c8dae7}.note strong{color:#f3cf89}@media(max-width:600px){.record-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}@media print{@page{size:A4 portrait;margin:12mm}body{background:white;color:black;font-size:10pt}main{padding:0}.actions,footer{display:none!important}.stat,.record-card,.note{background:white;color:black;border-color:#777}.stat strong,.record-card .count,.note strong,.read-warning,.no-record,.muted{color:black}.record-card{break-inside:avoid}.record-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body><main><header><p class="eyebrow">MANABITANE SCIENCE LAB</p><h1>実験記録</h1><p>どんな条件を調べたかな？　保存した実験から、次の問いを見つけよう。</p><div class="actions"><a href="virtual-labs.html">実験室一覧へ</a><a href="../index.html">理科捜査局本部へ</a><button type="button" id="refreshRecords">記録を更新</button><button type="button" id="printRecords">印刷 / PDF保存</button></div></header><div class="stats" aria-label="端末内の実験記録の概要"><div class="stat"><p>保存条件の合計</p><strong id="recordTotal">—</strong></div><div class="stat"><p>記録がある実験室</p><strong id="recordStarted">—</strong></div><div class="stat"><p>確認できない実験室</p><strong id="recordUnavailable">—</strong></div></div><p id="readWarning" class="note read-warning" hidden>一部の保存データを確認できません。件数の合計は確認できた実験室だけです。</p><div class="record-grid"><article class="record-card"><h2>ふりこ実験室</h2><p class="muted">長さ・重さ・振れ幅のうち一つを変えて比較</p><div class="count" id="count-pendulum">確認中</div><p id="status-pendulum" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-pendulum"></ul><p id="extra-pendulum" class="muted"></p><div class="actions"><a class="primary" href="pendulum-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=pendulum">ワークシート</a></div></article><article class="record-card"><h2>てこ実験室</h2><p class="muted">重さ・位置を変えたつり合いの比較</p><div class="count" id="count-lever">確認中</div><p id="status-lever" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-lever"></ul><p id="extra-lever" class="muted"></p><div class="actions"><a class="primary" href="lever-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=lever">ワークシート</a></div></article><article class="record-card"><h2>物のとけ方実験室</h2><p class="muted">水温・水量・物の種類・投入量の比較</p><div class="count" id="count-dissolve">確認中</div><p id="status-dissolve" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-dissolve"></ul><p id="extra-dissolve" class="muted"></p><div class="actions"><a class="primary" href="dissolve-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=dissolve">ワークシート</a></div></article><article class="record-card"><h2>電磁石実験室</h2><p class="muted">通電時の巻き数・電流・極・鉄心の比較</p><div class="count" id="count-magnet">確認中</div><p id="status-magnet" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-magnet"></ul><p id="extra-magnet" class="muted"></p><div class="actions"><a class="primary" href="magnet-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=magnet">ワークシート</a></div></article><article class="record-card"><h2>凸レンズ実験室</h2><p class="muted">光学条件を変えた像の位置・向きの比較</p><div class="count" id="count-lens">確認中</div><p id="status-lens" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-lens"></ul><p id="extra-lens" class="muted"></p><div class="actions"><a class="primary" href="lens-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=lens">ワークシート</a></div></article><article class="record-card"><h2>電気回路実験室</h2><p class="muted">電圧・抵抗・スイッチ・つなぎ方を比較</p><div class="count" id="count-circuit">確認中</div><p id="status-circuit" class="muted"></p><h3>一条件比較の記録</h3><ul id="goals-circuit"></ul><p id="extra-circuit" class="muted"></p><div class="actions"><a class="primary" href="circuit-lab.html">実験室へ</a><a href="virtual-lab-worksheets.html?lab=circuit">ワークシート</a></div></article></div><p class="note"><strong>記録の見方：</strong>このページは各実験室の保存データを読み取るだけです。比較記録ありは、該当条件の比較に使える記録が存在することを表します。理解度・成績・達成判定ではありません。回路の導線のつなぎ方は一つの項目として扱い、複数の導線が変わっている場合もあります。未保存の試行、ふりこの手動計時、実際の測定記録は含まれません。端末やブラウザを変えると記録は引き継がれません。</p><footer>まなびたね｜理科捜査局 v0.23.37 開発候補</footer></main><script id="record-models">
+const PendulumLab=(()=>{
+ "use strict";
+ const options=Object.freeze({length:Object.freeze([25,50,75,100]),mass:Object.freeze([25,50,100]),angle:Object.freeze([5,10,15,30,45])});
+ const names=Object.freeze({length:"ふりこの長さ",mass:"おもりの質量",angle:"片側の振れ幅"});
+ const key="scidet_pendulum_lab_v1",keys=Object.keys(options),g=9.8,N=720,TAU=2*Math.PI;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]]));
+ const id=p=>keys.map(k=>p[k]).join(":");
+ // Exact period of a frictionless planar simple pendulum, via the arithmetic-geometric mean.
+ function period(p){
+  if(!valid(p))return null;
+  const k=Math.sin(p.angle*Math.PI/360);let x=1,y=Math.sqrt(1-k*k);
+  for(let i=0;i<40&&Math.abs(x-y)>1e-15;i++){const a=(x+y)/2,b=Math.sqrt(x*y);x=a;y=b;}
+  return TAU*Math.sqrt(p.length/100/g)/x;
+ }
+ const smallPeriod=p=>valid(p)?TAU*Math.sqrt(p.length/100/g):null;
+ // RK4 trajectory over a dimensionless cycle; samples are independent of length and mass.
+ const trajectories=new Map();
+ function trajectory(angle){
+  if(!options.angle.includes(angle))return null;
+  if(trajectories.has(angle))return trajectories.get(angle);
+  const p={length:100,mass:50,angle},initial=angle*Math.PI/180;
+  const dt=period(p)*Math.sqrt(g)/N,arr=[initial];let x=initial,v=0;
+  for(let i=0;i<N;i++){
+   const a1=v,b1=-Math.sin(x),a2=v+dt*b1/2,b2=-Math.sin(x+dt*a1/2);
+   const a3=v+dt*b2/2,b3=-Math.sin(x+dt*a2/2),a4=v+dt*b3,b4=-Math.sin(x+dt*a3);
+   x+=dt*(a1+2*a2+2*a3+a4)/6;v+=dt*(b1+2*b2+2*b3+b4)/6;arr.push(x);
+  }
+  arr[N]=initial;trajectories.set(angle,arr);return arr;
+ }
+ function angleAt(p,elapsed){
+  const t=period(p);if(!t||!Number.isFinite(elapsed)||elapsed<0)return null;
+  const phase=((elapsed/t)%1+1)%1,position=phase*N,i=Math.floor(position),f=position-i,arr=trajectory(p.angle);
+  return (arr[i]+(arr[i+1]-arr[i])*f)*180/Math.PI;
+ }
+ function create(p={length:50,mass:50,angle:10}){return {params:valid(p)?clean(p):{length:50,mass:50,angle:10},elapsed:0,phase:"ready"};}
+ const reset=s=>{s.elapsed=0;s.phase="ready";};
+ function choose(s,k,v){if(s.phase==="running"||!Object.hasOwn(options,k)||!options[k].includes(v)||s.params[k]===v)return false;s.params={...s.params,[k]:v};reset(s);return true;}
+ function start(s){if(!["ready","paused"].includes(s.phase))return false;s.phase="running";return true;}
+ function pause(s){if(s.phase!=="running")return false;s.phase="paused";return true;}
+ function cycles(s){return Math.min(10,Math.max(0,Math.floor(s.elapsed/period(s.params)+1e-9)));}
+ function advance(s,dt){if(s.phase!=="running"||!Number.isFinite(dt)||dt<=0)return false;const end=10*period(s.params);s.elapsed=Math.min(end,s.elapsed+dt);if(s.elapsed>=end){s.elapsed=end;s.phase="complete";}return true;}
+ function step(s){if(s.phase==="running"||s.phase==="complete")return false;const n=cycles(s)+1;s.elapsed=n*period(s.params);s.phase=n===10?"complete":"paused";return true;}
+ function record(s,records){
+  if(s.phase!=="complete"||cycles(s)!==10||!valid(s.params)||records.some(p=>id(p)===id(s.params)))return false;
+  records.push(clean(s.params));return true;
+ }
+ function read(storage){
+  try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false,notice:""};
+   const d=JSON.parse(raw);if(Number.isInteger(d?.version)&&d.version>1)return {records:[],locked:true,notice:"新しい版の記録は保護しています。今回の記録は画面内だけに残ります。"};
+   if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true,notice:"保存形式が確認できないため、元の記録は上書きしません。"};
+   const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=60)break;}
+   return {records,locked:false,notice:""};
+  }catch{return {records:[],locked:true,notice:"記録を読み込めません。元の保存データは上書きしません。"};}
+ }
+ function save(storage,records){
+  const existing=read(storage);if(existing.locked)return false;
+  const merged=new Map(existing.records.map(p=>[id(p),p]));
+  for(const p of records)if(valid(p))merged.set(id(p),clean(p));
+  try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}
+ }
+ function pairs(records){
+  return keys.map(k=>{for(let i=records.length-1;i>0;i--)for(let j=i-1;j>=0;j--){
+   const a=records[j],b=records[i];if(valid(a)&&valid(b)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]))return {key:k,a:j,b:i};
+  }return {key:k,a:null,b:null};});
+ }
+ // The graph uses only completed, recorded conditions; fixed conditions come from the reference.
+ const tenSeconds=p=>valid(p)?Math.round(1000*period(p))/100:null;
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ function graphRows(records,reference,k){
+  if(!valid(reference)||!keys.includes(k))return [];
+  const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===reference[x])).map(p=>[p[k],p]));
+  return options[k].map(value=>({value,seconds:found.has(value)?tenSeconds(found.get(value)):null}));
+ }
+ function predictionResult(reference,target,k,choice){
+  if(!comparable(reference,target,k)||!["shorter","same","longer"].includes(choice))return null;
+  const a=tenSeconds(reference),b=tenSeconds(target),actual=b>a?"longer":b<a?"shorter":"same";
+  return {a,b,actual,matched:choice===actual};
+ }
+ function quarterStep(s){
+  if(s.phase==="running"||s.phase==="complete")return false;
+  const t=period(s.params),quarter=Math.min(40,Math.floor(4*s.elapsed/t+1e-8)+1);
+  s.elapsed=quarter*t/4;s.phase=quarter===40?"complete":"paused";return true;
+ }
+ // Manual stopwatch practice uses actual elapsed foreground time, not the auto-completed period.
+ const manualLimit=60, manualMaxGap=.5;
+ function manualCreate(){return {phase:"ready",params:null,started:null,last:null,elapsed:0,tally:0};}
+ function manualStart(s,p,now){if(s.phase==="running"||!valid(p)||!Number.isFinite(now)||now<0)return false;Object.assign(s,{phase:"running",params:clean(p),started:now,last:now,elapsed:0,tally:0});return true;}
+ function manualAbort(s){if(s.phase!=="running")return false;s.phase="aborted";return true;}
+ function manualTick(s,now){
+  if(s.phase!=="running"||!Number.isFinite(now)||now<s.last)return false;
+  const elapsed=(now-s.started)/1000;
+  if((now-s.last)/1000>manualMaxGap||elapsed>=manualLimit){manualAbort(s);return false;}
+  s.last=now;s.elapsed=elapsed;return true;
+ }
+ function manualTally(s){if(s.phase!=="running"||s.tally>=99)return false;s.tally++;return true;}
+ function manualStop(s,now){
+  if(!manualTick(s,now))return null;
+  const seconds=Math.round(s.elapsed*100)/100;
+  if(seconds<.1||seconds>=manualLimit){manualAbort(s);return null;}
+  s.phase="complete";
+  return {params:clean(s.params),seconds,tally:s.tally};
+ }
+ function manualStats(trials,params){
+  if(!valid(params))return null;
+  const rows=trials.filter(t=>valid(t?.params)&&id(t.params)===id(params)&&Number.isFinite(t.seconds)&&t.seconds>=.1&&t.seconds<manualLimit&&Number.isInteger(t.tally)&&t.tally>=0&&t.tally<=99);
+  const last=rows.slice(-3),mean=last.length?last.reduce((sum,r)=>sum+r.seconds,0)/last.length:null,expected=10*period(params);
+  return {count:rows.length,last,mean,expected,difference:mean===null?null:mean-expected};
+ }
+ // SVG model geometry; drag selects a discrete existing amplitude, not a new model condition.
+ const geometry=Object.freeze({x:210,y:30,scale:2.15});
+ function dragTarget(x,y,p,fixedAngle=false,fallback=1){
+  if(!valid(p)||!Number.isFinite(x)||!Number.isFinite(y))return null;
+  const dx=x-geometry.x,dy=y-geometry.y;
+  if(Math.hypot(dx,dy)<8)return null;
+  const side=dx===0?(fallback===-1?-1:1):dx<0?-1:1;
+  const requested=Math.min(45,Math.abs(Math.atan2(dx,dy))*180/Math.PI);
+  const angle=fixedAngle?p.angle:options.angle.reduce((best,v)=>Math.abs(v-requested)<Math.abs(best-requested)?v:best,options.angle[0]);
+  return {angle,side};
+ }
+ function apparatusPoint(p,signedDegrees){
+  if(!valid(p)||!Number.isFinite(signedDegrees)||Math.abs(signedDegrees)>p.angle+1e-6)return null;
+  const t=signedDegrees*Math.PI/180,len=p.length*geometry.scale;
+  return {x:geometry.x+len*Math.sin(t),y:geometry.y+len*Math.cos(t)};
+ }
+ return {options,names,key,valid,id,period,smallPeriod,angleAt,create,choose,reset,start,pause,cycles,advance,step,record,read,save,pairs,tenSeconds,comparable,graphRows,predictionResult,quarterStep,manualCreate,manualStart,manualAbort,manualTick,manualTally,manualStop,manualStats,geometry,dragTarget,apparatusPoint};
+})();
+
+const LeverLab=(()=>{
+ "use strict";
+ const distances=Object.freeze([5,10,15,20,25,30]),masses=Object.freeze([25,50,100]);
+ const options=Object.freeze({leftMass:masses,leftDistance:distances,rightMass:masses,rightDistance:distances});
+ const names=Object.freeze({leftMass:"左のおもりの質量",leftDistance:"左の支点からの距離",rightMass:"右のおもりの質量",rightDistance:"右の支点からの距離"});
+ const keys=Object.keys(options),key="scidet_lever_lab_v1",predictions=Object.freeze({left:"左が下がる",balance:"つり合う",right:"右が下がる"}),g=9.8;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]]));
+ const id=p=>keys.map(k=>p[k]).join(":");
+ const initial=()=>({leftMass:50,leftDistance:20,rightMass:50,rightDistance:20});
+ const create=()=>({params:initial(),phase:"ready",guide:"free",base:null,prediction:null});
+ function compute(p){
+  if(!valid(p))return null;
+  const left=p.leftMass*p.leftDistance,right=p.rightMass*p.rightDistance;
+  return {left,right,leftNm:left*g/100000,rightNm:right*g/100000,result:left===right?"balance":left>right?"left":"right",tilt:left===right?0:left>right?-15:15};
+ }
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ function prepare(s){s.phase="ready";s.prediction=null;}
+ function setGuide(s,k){if(!["free",...keys].includes(k)||k===s.guide)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){
+  if(!Object.hasOwn(options,k)||!options[k].includes(v)||(s.guide!=="free"&&k!==s.guide)||s.params[k]===v)return false;
+  s.params={...s.params,[k]:v};prepare(s);return true;
+ }
+ function predict(s,value){if(s.phase!=="ready"||!Object.hasOwn(predictions,value))return false;s.prediction=value;return true;}
+ const hasBase=(s,records)=>s.guide!=="free"&&records.some(p=>same(p,s.base));
+ function canRelease(s,records){
+  if(s.phase!=="ready"||!valid(s.params)||!Object.hasOwn(predictions,s.prediction))return false;
+  return s.guide==="free"||same(s.params,s.base)||(hasBase(s,records)&&comparable(s.base,s.params,s.guide));
+ }
+ function release(s,records){if(!canRelease(s,records))return false;s.phase="released";return true;}
+ function record(s,records){if(s.phase!=="released"||!valid(s.params)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){
+  try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false,notice:""};
+   const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true,notice:"保存形式が確認できないため、元の記録を上書きしません。"};
+   const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=324)break;}
+   return {records,locked:false,notice:""};
+  }catch{return {records:[],locked:true,notice:"元の記録を読み込めないため、上書きしません。"};}
+ }
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records)if(valid(p))merged.set(id(p),clean(p));try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,reference,k){if(!valid(reference)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===reference[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ function goals(records){const r=records.filter(valid);return {balanced:r.filter(p=>compute(p).result==="balance").length,comparisons:keys.map(k=>({key:k,done:r.some((a,i)=>r.slice(i+1).some(b=>comparable(a,b,k)))}))};}
+ // Geometry is independent of visual decoration. SVG uses 5.5 units per centimetre.
+ const geometry=Object.freeze({x:240,y:95,scale:5.5,hang:25});
+ function point(side,distance,tilt=0){if(!["left","right"].includes(side)||!distances.includes(distance)||![-15,0,15].includes(tilt))return null;const x=(side==="left"?-1:1)*distance*geometry.scale,t=tilt*Math.PI/180;return {x:geometry.x+x*Math.cos(t),y:geometry.y+x*Math.sin(t)};}
+ function snapDistance(side,x){if(!["left","right"].includes(side)||!Number.isFinite(x))return null;const cm=(x-geometry.x)*(side==="left"?-1:1)/geometry.scale;return distances.reduce((best,v)=>Math.abs(v-cm)<Math.abs(best-cm)?v:best,distances[0]);}
+ return {options,names,key,keys,predictions,valid,id,initial,create,compute,comparable,same,prepare,setGuide,setBase,restoreBase,choose,predict,hasBase,canRelease,release,record,load,save,graphRows,goals,geometry,point,snapDistance};
+})();
+
+const DissolveLab=(()=>{
+ "use strict";
+ // Reference approximate grams of crystalline material per 100 g of initially added water.
+ // NaCl: converted from saturation solution mass % (26.39, 26.68, 27.07).
+ // Alum: KAl(SO4)2·12H2O; 11.4, 23.82, 57.36 g/100 g initially added pure water in the Saitama University 2009 project report, rounded to 0.1 g. Not anhydrous alum.
+ // Integers are tenths of a gram per 100 g of initially added water.
+ const solubility=Object.freeze({salt:Object.freeze({20:359,40:364,60:371}),alum:Object.freeze({20:114,40:238,60:574})});
+ const names=Object.freeze({salt:"食塩",alum:"ミョウバン"}),keys=["material","water","temperature","solute"];
+ const options=Object.freeze({material:Object.freeze(["salt","alum"]),water:Object.freeze([50,100,150,200]),temperature:Object.freeze([20,40,60]),solute:Object.freeze(Array.from({length:21},(_,i)=>i*5))});
+ const key="scidet_dissolve_lab_v1",valid=p=>!!p&&keys.every(k=>options[k].includes(p[k])),clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]])),id=p=>keys.map(k=>p[k]).join(":");
+ const create=()=>({params:{material:"salt",water:100,temperature:20,solute:0},phase:"ready",guide:"free",base:null,prediction:null,cooling:null});
+ // Exact integer hundredths of a gram for these discrete inputs.
+ function compute(p){
+  if(!valid(p))return null;
+  const limit=solubility[p.material][p.temperature]*p.water/10,added=p.solute*100,dissolved=Math.min(added,limit),remaining=added-dissolved;
+  return {limit,dissolved,remaining,total:p.water*100+added,solution:p.water*100+dissolved,saturated:added>=limit};
+ }
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const choices=Object.freeze({all:"全部とける",remaining:"とけ残る"});
+ const prepare=s=>{s.phase="ready";s.prediction=null;s.cooling=null;};
+ function setGuide(s,k){if(s.phase==="mixing"||!["free",...keys].includes(k)||s.guide===k)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.phase==="mixing"||s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(s.phase==="mixing"||!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){if(s.phase==="mixing"||!Object.hasOwn(options,k)||!options[k].includes(v)||(s.guide!=="free"&&s.guide!==k)||s.params[k]===v)return false;s.params={...s.params,[k]:v};prepare(s);return true;}
+ function predict(s,v){if(s.phase!=="ready"||!Object.hasOwn(choices,v))return false;s.prediction=v;return true;}
+ function canMix(s,records){return s.phase==="ready"&&valid(s.params)&&Object.hasOwn(choices,s.prediction)&&(s.guide==="free"||same(s.params,s.base)||(comparable(s.base,s.params,s.guide)&&records.some(p=>same(p,s.base))));}
+ function beginMix(s,records){if(!canMix(s,records))return false;s.phase="mixing";return true;}
+ function finishMix(s,records){if(s.phase!=="mixing"||!canMix({...s,phase:"ready"},records))return false;s.phase="observed";return true;}
+ function mix(s,records){return beginMix(s,records)&&finishMix(s,records);}
+ // Cooling starts from an actually observed equilibrium; no water or material is added or removed.
+ function cool(s,to){if(s.phase!=="observed"||!options.temperature.includes(to)||to>=s.params.temperature||(s.guide!=="free"&&s.guide!=="temperature"))return false;const before=clean(s.params);s.params={...s.params,temperature:to};prepare(s);s.cooling=before;return true;}
+ function coolingResult(s){if(s.phase!=="observed"||!comparable(s.cooling,s.params,"temperature")||s.cooling.temperature<=s.params.temperature)return null;const before=compute(s.cooling),after=compute(s.params);return {from:s.cooling.temperature,to:s.params.temperature,before:before.dissolved,after:after.dissolved,priorRemaining:before.remaining,crystals:before.dissolved-after.dissolved};}
+ function record(s,records){if(s.phase!=="observed"||!valid(s.params)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false};const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true};const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=504)break;}return {records,locked:false};}catch{return {records:[],locked:true};}}
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records)if(valid(p))merged.set(id(p),clean(p));try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,base,k){if(!valid(base)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===base[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ // Show only the initial or previously observed state before the learner reveals the result.
+ function visualMass(s){
+  const p=s.params;if(!valid(p))return null;
+  const c=coolingResult(s);
+  if(s.phase==="observed"){const r=compute(p);return {oldSolid:c?c.priorRemaining:r.remaining,newSolid:c?c.crystals:0};}
+  if(valid(s.cooling)&&comparable(s.cooling,p,"temperature")&&s.cooling.temperature>p.temperature)return {oldSolid:compute(s.cooling).remaining,newSolid:0};
+  return {oldSolid:p.solute*100,newSolid:0};
+ }
+ function grainCounts(v){
+  if(!v||![v.oldSolid,v.newSolid].every(n=>Number.isFinite(n)&&n>=0)||v.oldSolid+v.newSolid>10000)return null;
+  const total=v.oldSolid+v.newSolid;
+  if(!total)return {oldCount:0,newCount:0};
+  let n=Math.min(25,Math.ceil(total/400));
+  if(!v.newSolid)return {oldCount:n,newCount:0};
+  if(!v.oldSolid)return {oldCount:0,newCount:n};
+  n=Math.max(2,n);
+  const newCount=Math.max(1,Math.min(n-1,Math.round(n*v.newSolid/total)));
+  return {oldCount:n-newCount,newCount};
+ }
+ // The thermometer is a symbolic indicator of the selected temperature, not a measurement.
+ const thermometerTop=t=>options.temperature.includes(t)?116-(t/60)*90:null;
+ return {solubility,names,keys,options,key,valid,id,create,compute,same,comparable,choices,prepare,setGuide,setBase,restoreBase,choose,predict,canMix,beginMix,finishMix,mix,cool,coolingResult,record,load,save,graphRows,visualMass,grainCounts,thermometerTop};
+})();
+
+const MagnetLab=(()=>{
+ "use strict";
+ // Same ideal air-core cylindrical winding geometry for all turn counts.
+ // No numerical iron-core field, lifting force or clip count is inferred.
+ const options=Object.freeze({turns:Object.freeze([50,100,150,200]),current:Object.freeze([100,200,300,400]),direction:Object.freeze(["ccw","cw"]),core:Object.freeze(["iron","air"]),power:Object.freeze(["on","off"])});
+ const keys=Object.keys(options),labels=Object.freeze({turns:"巻き数",current:"設定電流",direction:"電流の向き",core:"鉄心",power:"スイッチ"});
+ const key="scidet_magnet_lab_v1",mu0=4*Math.PI*1e-7,length=.06,radius=.012;
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]));
+ const clean=p=>Object.fromEntries(keys.map(k=>[k,p[k]])),id=p=>keys.map(k=>p[k]).join(":");
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const create=()=>({params:{turns:100,current:200,direction:"ccw",core:"iron",power:"on"},phase:"ready",guide:"free",base:null,prediction:null});
+ function compute(p){
+  if(!valid(p))return null;
+  const active=p.power==="on",currentMA=active?p.current:0,ampereTurns=p.turns*currentMA/1000;
+  const left=!active?null:p.direction==="ccw"?"N":"S",right=!active?null:left==="N"?"S":"N";
+  // Finite air-core solenoid, on-axis field at its center: B = mu0 NI / sqrt(L^2+4R^2).
+  const airMilliTesla=1000*mu0*ampereTurns/Math.hypot(length,2*radius);
+  return {active,currentMA,ampereTurns,left,right,airMilliTesla:p.core==="air"?airMilliTesla:null,coreEffect:!active?"off":p.core==="iron"?"magnetized":"air-field"};
+ }
+ const prepare=s=>{s.phase="ready";s.prediction=null;};
+ function setGuide(s,k){if(!["free",...keys].includes(k)||s.guide===k)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){if(!Object.hasOwn(options,k)||!options[k].includes(v)||(s.guide!=="free"&&s.guide!==k)||s.params[k]===v)return false;s.params={...s.params,[k]:v};prepare(s);return true;}
+ const polePredictions=Object.freeze({N:"左端がN極",S:"左端がS極",off:"電流による磁界はない"});
+ function question(s,records){
+  // Ask about the quantity appropriate to each controlled comparison.
+  if(s.guide!=="free"&&valid(s.base)&&!same(s.base,s.params)&&records.some(p=>same(p,s.base))){
+   const p=s.params,b=s.base,r=compute(p),a=compute(b);
+   if(s.guide==="core"&&r.active)return {type:"core",prompt:"同じコイル・電流で鉄心を変えると？",choices:{stronger:"鉄心ありの方が一般に磁気作用が強い",same:"鉄心の有無は関係ない",weaker:"鉄心なしの方が必ず強い"},correct:"stronger"};
+   if(s.guide==="turns"||s.guide==="current"||s.guide==="power")return {type:"excitation",prompt:"巻き数×実際に流れる電流（起磁力）は基準と比べて？",choices:{more:"大きくなる",same:"同じ",less:"小さくなる"},correct:r.ampereTurns>a.ampereTurns?"more":r.ampereTurns<a.ampereTurns?"less":"same"};
+  }
+  return {type:"pole",prompt:"スイッチの設定どおりに実験すると、左端は？",choices:polePredictions,correct:s.params.power==="off"?"off":s.params.direction==="ccw"?"N":"S"};
+ }
+ function predict(s,v,records){if(s.phase!=="ready"||!Object.hasOwn(question(s,records).choices,v))return false;s.prediction=v;return true;}
+ function canObserve(s,records){return s.phase==="ready"&&valid(s.params)&&Object.hasOwn(question(s,records).choices,s.prediction)&&(s.guide==="free"||same(s.params,s.base)||(comparable(s.base,s.params,s.guide)&&records.some(p=>same(p,s.base))));}
+ function observe(s,records){if(!canObserve(s,records))return false;s.phase="observed";return true;}
+ function record(s,records){if(s.phase!=="observed"||!valid(s.params)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false};const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true};const seen=new Set(),records=[];for(const p of d.records){if(!valid(p)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=128)break;}return {records,locked:false};}catch{return {records:[],locked:true};}}
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records)if(valid(p))merged.set(id(p),clean(p));try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,b,k){if(!valid(b)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===b[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ function goals(records){const r=records.filter(valid);return keys.map(k=>({key:k,done:r.some((a,i)=>r.slice(i+1).some(b=>comparable(a,b,k)&&((k==="power")||a.power==="on")))}));}
+ return {options,keys,labels,key,mu0,length,radius,valid,id,same,comparable,create,compute,prepare,setGuide,setBase,restoreBase,choose,question,predict,canObserve,observe,record,load,save,graphRows,goals};
+})();
+
+const LensLab=(()=>{
+ "use strict";
+ const options=Object.freeze({object:Object.freeze([0,10,20]),lens:Object.freeze([30,40,50]),focal:Object.freeze([10,15,20])}),keys=Object.keys(options),key="scidet_lens_lab_v1",height=3,aperture=1.5;
+ const labels=Object.freeze({object:"光源の位置",lens:"凸レンズの位置",focal:"焦点距離"});
+ const valid=p=>!!p&&keys.every(k=>options[k].includes(p[k]))&&Number.isInteger(p.screen*2)&&p.screen>=35&&p.screen<=120&&p.screen>p.lens;
+ const clean=p=>({object:p.object,lens:p.lens,focal:p.focal,screen:p.screen});
+ const id=p=>keys.map(k=>p[k]).join(":");
+ const same=(a,b)=>valid(a)&&valid(b)&&id(a)===id(b);
+ const comparable=(a,b,k)=>valid(a)&&valid(b)&&keys.includes(k)&&a[k]!==b[k]&&keys.every(x=>x===k||a[x]===b[x]);
+ const create=()=>({params:{object:0,lens:40,focal:20,screen:95},phase:"ready",prediction:null,rays:false,guide:"free",base:null});
+ function compute(p){
+  if(!valid(p))return null;
+  const u=p.lens-p.object,f=p.focal,s=p.screen-p.lens,d=u-f;
+  const kind=d>0?"real":d<0?"virtual":"parallel",v=d===0?null:f*u/d,m=v===null?null:-v/u;
+  // Point-spread radius of an axial bundle across an ideal finite circular pupil.
+  const blur=aperture*Math.abs(1-(v===null?0:s/v));
+  return {u,f,s,kind,v,m,imageHeight:m===null?null:height*m,imageX:v===null?null:p.lens+v,blur,focused:kind==="real"&&Math.abs(s-v)<=.5+1e-9,screenHeight:-height*s/u};
+ }
+ function prepare(s){s.phase="ready";s.prediction=null;s.rays=false;}
+ function setGuide(s,k){if(!["free",...keys].includes(k)||s.guide===k)return false;s.guide=k;s.base=k==="free"?null:clean(s.params);prepare(s);return true;}
+ function setBase(s){if(s.guide==="free")return false;s.base=clean(s.params);prepare(s);return true;}
+ function restoreBase(s){if(!valid(s.base))return false;s.params=clean(s.base);prepare(s);return true;}
+ function choose(s,k,v){
+  if(![...keys,"screen"].includes(k)||s.params[k]===v||(k!=="screen"&&s.guide!=="free"&&s.guide!==k))return false;
+  const p={...s.params,[k]:v};if(!valid(p))return false;s.params=p;if(k!=="screen")prepare(s);return true;
+ }
+ const choices=Object.freeze({real:"スクリーンに実像ができる",virtual:"スクリーンには結ばないが虚像ができる",parallel:"焦点にあり有限の位置に像を結ばない"});
+ function predict(s,v){if(s.phase!=="ready"||!Object.hasOwn(choices,v))return false;s.prediction=v;return true;}
+ function canObserve(s,records){return s.phase==="ready"&&valid(s.params)&&Object.hasOwn(choices,s.prediction)&&(s.guide==="free"||same(s.params,s.base)||(comparable(s.base,s.params,s.guide)&&records.some(p=>same(p,s.base))));}
+ function observe(s,records){if(!canObserve(s,records))return false;s.phase="observed";return true;}
+ function record(s,records){const r=compute(s.params);if(s.phase!=="observed"||!r||(r.kind==="real"&&!r.focused)||records.some(p=>same(p,s.params)))return false;records.push(clean(s.params));return true;}
+ function load(storage){try{const raw=storage.getItem(key);if(raw===null)return {records:[],locked:false};const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records))return {records:[],locked:true};const seen=new Set(),records=[];for(const p of d.records){const r=compute(p);if(!r||(r.kind==="real"&&!r.focused)||seen.has(id(p)))continue;seen.add(id(p));records.push(clean(p));if(records.length>=27)break;}return {records,locked:false};}catch{return {records:[],locked:true};}}
+ function save(storage,records){const prev=load(storage);if(prev.locked)return false;const merged=new Map(prev.records.map(p=>[id(p),p]));for(const p of records){const r=compute(p);if(r&&(r.kind!=="real"||r.focused))merged.set(id(p),clean(p));}try{storage.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+ function graphRows(records,b,k){if(!valid(b)||!keys.includes(k))return [];const found=new Map(records.filter(p=>valid(p)&&keys.every(x=>x===k||p[x]===b[x])).map(p=>[p[k],p]));return options[k].map(value=>({value,result:found.has(value)?compute(found.get(value)):null}));}
+ // Two paraxial principal rays through the object tip. y is positive upwards.
+ function rays(p){const r=compute(p);if(!r)return null;const end=p.screen;
+  return {parallel:[[p.object,height],[p.lens,height],[end,height-height*(end-p.lens)/r.f]],central:[[p.object,height],[p.lens,0],[end,-height*(end-p.lens)/r.u]],extension:r.kind==="virtual"?{parallel:[[r.imageX,r.imageHeight],[p.lens,height]],central:[[r.imageX,r.imageHeight],[p.lens,0]]}:null};
+ }
+ function snap(k,x,p){if(!valid(p)||!Number.isFinite(x))return null;if(k==="screen")return Math.max(Math.max(35,p.lens+.5),Math.min(120,Math.round(x*2)/2));if(!["object","lens"].includes(k))return null;const values=options[k].filter(v=>valid({...p,[k]:v}));return values.reduce((best,v)=>Math.abs(v-x)<Math.abs(best-x)?v:best,values[0]);}
+ return {options,keys,labels,key,height,aperture,valid,id,same,comparable,create,compute,prepare,setGuide,setBase,restoreBase,choose,choices,predict,canObserve,observe,record,load,save,graphRows,rays,snap};
+})();
+
+const CircuitLab=(()=>{
+"use strict";
+const terminals=Object.freeze(["P","M","A1","A2","B1","B2","R1","R2","S1","S2"]),names=Object.freeze({P:"電源＋",M:"電源−",A1:"電球A①",A2:"電球A②",B1:"電球B①",B2:"電球B②",R1:"抵抗器①",R2:"抵抗器②",S1:"スイッチ①",S2:"スイッチ②"}),key="scidet_circuit_lab_v1",limit=100,eps=1e-10;
+const voltages=[1.5,3],resistances=[10,20,40],labels=Object.freeze({none:"どちらにも流れない",A:"Aだけに流れる",B:"Bだけに流れる",both:"AとBに流れる",short:"短絡している"});
+const presets={blank:[],single:[["P","A1"],["A2","M"]],series:[["P","A1"],["A2","B1"],["B2","M"]],parallel:[["P","A1"],["P","B1"],["A2","M"],["B2","M"]],switch:[["P","S1"],["S2","A1"],["A2","M"]],resistor:[["P","A1"],["A2","R1"],["R2","M"]]};
+const wk=(a,b)=>terminals.indexOf(a)<terminals.indexOf(b)?a+":"+b:b+":"+a;
+const validWire=w=>Array.isArray(w)&&w.length===2&&terminals.includes(w[0])&&terminals.includes(w[1])&&w[0]!==w[1];
+const valid=p=>!!p&&voltages.includes(p.voltage)&&resistances.includes(p.resistance)&&typeof p.closed==="boolean"&&Array.isArray(p.wires)&&p.wires.length<=45&&p.wires.every(validWire)&&new Set(p.wires.map(w=>wk(...w))).size===p.wires.length;
+const clean=p=>({voltage:p.voltage,resistance:p.resistance,closed:p.closed,wires:p.wires.map(w=>wk(...w).split(":")).sort((a,b)=>wk(...a).localeCompare(wk(...b)))});
+const id=p=>JSON.stringify(clean(p));
+const create=()=>({params:{voltage:1.5,resistance:20,closed:false,wires:[]},phase:"ready",prediction:null,selected:null});
+function prepare(s){s.phase="ready";s.prediction=null;s.selected=null;}
+function change(s,k,v){if(!["voltage","resistance","closed"].includes(k)||s.params[k]===v||!valid({...s.params,[k]:v}))return false;s.params={...s.params,[k]:v};prepare(s);return true;}
+function preset(s,k){if(!Object.hasOwn(presets,k))return false;s.params={...s.params,closed:false,wires:presets[k].map(w=>[...w])};prepare(s);return true;}
+function connect(s,a,b){if(!validWire([a,b])||s.params.wires.some(w=>wk(...w)===wk(a,b)))return false;s.params={...s.params,wires:[...s.params.wires,[a,b]]};prepare(s);return true;}
+function remove(s,k){const wires=s.params.wires.filter(w=>wk(...w)!==k);if(wires.length===s.params.wires.length)return false;s.params={...s.params,wires};prepare(s);return true;}
+function select(s,t){if(!terminals.includes(t))return "invalid";if(s.selected===t){s.selected=null;return "cancel";}if(s.selected===null){s.selected=t;return "selected";}const a=s.selected;s.selected=null;return connect(s,a,t)?"connected":"duplicate";}
+function predict(s,v){if(s.phase!=="ready"||!Object.hasOwn(labels,v))return false;s.prediction=v;s.selected=null;return true;}
+function linear(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let k=0;k<n;k++){let j=k;for(let i=k+1;i<n;i++)if(Math.abs(M[i][k])>Math.abs(M[j][k]))j=i;if(Math.abs(M[j][k])<1e-14)return null;[M[k],M[j]]=[M[j],M[k]];const d=M[k][k];for(let i=k;i<=n;i++)M[k][i]/=d;for(let i=0;i<n;i++)if(i!==k){const x=M[i][k];for(let q=k;q<=n;q++)M[i][q]-=x*M[k][q];}}return M.map(r=>r[n]);}
+function compute(p){
+ if(!valid(p))return null;
+ const parent=Object.fromEntries(terminals.map(t=>[t,t]));
+ function find(t){while(parent[t]!==t){parent[t]=parent[parent[t]];t=parent[t];}return t;}
+ function union(a,b){const x=find(a),y=find(b);if(x!==y)parent[y]=x;}
+ for(const [a,b] of p.wires)union(a,b);if(p.closed)union("S1","S2");
+ const pos=find("P"),neg=find("M");
+ if(pos===neg)return {status:"short",answer:"short",sourceCurrent:null,totalPower:null,equivalent:null,branches:null,potentials:null,nodes:null};
+ const edges=[["A","A1","A2",10],["B","B1","B2",10],["R","R1","R2",p.resistance]].map(([k,a,b,R])=>({k,a:find(a),b:find(b),R}));
+ const active=new Set([pos,neg]);let expanded=true;while(expanded){expanded=false;for(const e of edges){if(active.has(e.a)&&!active.has(e.b)){active.add(e.b);expanded=true;}if(active.has(e.b)&&!active.has(e.a)){active.add(e.a);expanded=true;}}}
+ const unknown=[...active].filter(t=>t!==pos&&t!==neg),idx=new Map(unknown.map((t,i)=>[t,i])),A=unknown.map(()=>unknown.map(()=>0)),b=unknown.map(()=>0);
+ for(const e of edges){if(e.a===e.b)continue;for(const [x,y] of [[e.a,e.b],[e.b,e.a]]){if(!idx.has(x))continue;const i=idx.get(x),g=1/e.R;A[i][i]+=g;if(idx.has(y))A[i][idx.get(y)]-=g;else if(y===pos)b[i]+=g*p.voltage;}}
+ const result=linear(A,b);if(!result)return null;const V=new Map([[pos,p.voltage],[neg,0],...unknown.map((t,i)=>[t,result[i]])]);
+ const branches={};let sourceCurrent=0,totalPower=0;
+ for(const e of edges){const va=V.get(e.a),vb=V.get(e.b),dv=va===undefined||vb===undefined?0:va-vb,current=Math.abs(dv/e.R)<eps?0:dv/e.R,power=current*current*e.R;branches[e.k]={resistance:e.R,voltage:Math.abs(dv)<eps?0:dv,current,power};if(e.a===pos)sourceCurrent+=current;if(e.b===pos)sourceCurrent-=current;totalPower+=power;}
+ if(Math.abs(sourceCurrent)<eps)sourceCurrent=0;
+ const a=branches.A.power>eps,z=branches.B.power>eps;
+ return {status:sourceCurrent>0?"closed":"open",answer:a&&z?"both":a?"A":z?"B":"none",sourceCurrent,totalPower,equivalent:sourceCurrent>0?p.voltage/sourceCurrent:null,branches,potentials:Object.fromEntries(terminals.map(t=>[t,V.get(find(t))??null])),nodes:Object.fromEntries(terminals.map(t=>[t,find(t)]))};
+}
+function observe(s){if(s.phase!=="ready"||!Object.hasOwn(labels,s.prediction)||!compute(s.params))return false;s.phase="observed";s.selected=null;return true;}
+function record(s,rows){const r=compute(s.params);if(s.phase!=="observed"||!r||r.status==="short"||rows.length>=limit||rows.some(p=>id(p)===id(s.params)))return false;rows.push(clean(s.params));return true;}
+function load(store){try{const raw=store.getItem(key);if(raw===null)return {rows:[],locked:false};const d=JSON.parse(raw);if(d?.version!==1||!Array.isArray(d.records)||d.records.length>limit)return {rows:[],locked:true};const seen=new Set(),rows=[];for(const p of d.records){const r=compute(p);if(!r||r.status==="short")return {rows:[],locked:true};const k=id(p);if(!seen.has(k)){seen.add(k);rows.push(clean(p));}}return {rows,locked:false};}catch{return {rows:[],locked:true};}}
+function save(store,rows){const prev=load(store);if(prev.locked)return false;const merged=new Map(prev.rows.map(p=>[id(p),p]));for(const p of rows){const r=compute(p);if(!r||r.status==="short")return false;merged.set(id(p),clean(p));}if(merged.size>limit)return false;try{store.setItem(key,JSON.stringify({version:1,records:[...merged.values()]}));return true;}catch{return false;}}
+function restore(s,p){if(!valid(p))return false;s.params=clean(p);prepare(s);return true;}
+function differences(a,b){if(!valid(a)||!valid(b))return [];const d=["voltage","resistance","closed"].filter(k=>a[k]!==b[k]);if(JSON.stringify(clean(a).wires)!==JSON.stringify(clean(b).wires))d.push("wires");return d;}
+return {terminals,names,key,limit,labels,presets,wireKey:wk,valid,clean,id,create,prepare,change,preset,connect,remove,select,predict,compute,observe,record,load,save,restore,differences};
+})();
+</script><script id="record-summary">
+const LabRecords=(()=>{
+ "use strict";
+ const models={pendulum:PendulumLab,lever:LeverLab,dissolve:DissolveLab,magnet:MagnetLab,lens:LensLab,circuit:CircuitLab};
+ const keys={pendulum:["length","mass","angle"],lever:["leftMass","leftDistance","rightMass","rightDistance"],dissolve:["material","water","temperature","solute"],magnet:["turns","current","direction","core","power"],lens:["object","lens","focal"],circuit:["voltage","resistance","closed","wires"]};
+ const labels={pendulum:{length:"長さ",mass:"重さ",angle:"振れ幅"},lever:{leftMass:"左の重さ",leftDistance:"左の距離",rightMass:"右の重さ",rightDistance:"右の距離"},dissolve:{material:"物の種類",water:"水量",temperature:"水温",solute:"入れた量"},magnet:{turns:"巻き数",current:"電流",direction:"電流の向き",core:"鉄心",power:"スイッチ"},lens:{object:"光源位置",lens:"レンズ位置",focal:"焦点距離"},circuit:{voltage:"電圧",resistance:"抵抗器",closed:"スイッチ",wires:"導線のつなぎ方"}};
+ function read(id,storage){
+  const m=models[id];if(!m)return null;
+  try{
+   // Use the very same loader and validation as the corresponding lab.
+   const data=id==="pendulum"?m.read(storage):m.load(storage),records=id==="circuit"?data.rows:data.records;
+   if(data.locked)return {state:"unreadable",count:null,comparisons:[],extra:[]};
+   if(!Array.isArray(records))return {state:"unreadable",count:null,comparisons:[],extra:[]};
+   const found=new Set();
+   if(id==="circuit"){
+    for(let i=0;i<records.length;i++)for(let j=i+1;j<records.length;j++){const d=m.differences(records[i],records[j]);if(d.length===1)found.add(d[0]);}
+   }else if(id==="pendulum"){for(const p of m.pairs(records))if(p.a!==null)found.add(p.key);}
+   else if(id==="magnet"){for(const q of m.goals(records))if(q.done)found.add(q.key);}
+   else{
+    for(const k of keys[id]){
+     // A pair is useful when it differs in exactly the requested condition.
+     const buckets=new Map();
+     for(const p of records){const fixed=JSON.stringify(keys[id].filter(x=>x!==k).map(x=>p[x]));if(buckets.has(fixed)&&buckets.get(fixed)!==p[k]){found.add(k);break;}buckets.set(fixed,p[k]);}
+    }
+   }
+   const extra=[];
+   if(id==="lever")extra.push("つり合う条件："+m.goals(records).balanced+"件");
+   if(id==="lens"){const counts={real:0,virtual:0,parallel:0};for(const p of records)counts[m.compute(p).kind]++;extra.push("実像 "+counts.real+"件／虚像 "+counts.virtual+"件／焦点上 "+counts.parallel+"件");}
+   if(id==="pendulum")extra.push("手動ストップウォッチの試行は集計しません（ページ内のみ）。");
+   if(id==="circuit")extra.push("短絡によって停止した回路は保存・集計しません。");
+   return {state:records.length?"recorded":"empty",count:records.length,comparisons:keys[id].map(k=>({key:k,label:labels[id][k],done:found.has(k)})),extra};
+  }catch{return {state:"unreadable",count:null,comparisons:[],extra:[]};}
+ }
+ function summary(storage){
+  const items=Object.keys(models).map(id=>({id,...read(id,storage)})),readable=items.filter(x=>x.count!==null);
+  return {items,total:readable.reduce((sum,x)=>sum+x.count,0),started:readable.filter(x=>x.count>0).length,unreadable:items.length-readable.length};
+ }
+ return {models,keys,read,summary};
+})();
+</script><script id="record-controller">
+(()=>{
+ const $=id=>document.getElementById(id),storage={getItem:k=>window.localStorage.getItem(k)};
+ function refresh(){
+  const r=LabRecords.summary(storage);
+  $("recordTotal").textContent=r.total+"件";$("recordStarted").textContent=r.started+" / 6";$("recordUnavailable").textContent=r.unreadable+"室";
+  $("readWarning").hidden=!r.unreadable;
+  for(const x of r.items){const count=$("count-"+x.id),status=$("status-"+x.id),list=$("goals-"+x.id),extra=$("extra-"+x.id);
+   count.textContent=x.count===null?"確認できません":x.count+"件";
+   status.textContent=x.state==="unreadable"?"保存データを確認できないため、件数を表示しません。元のデータは変更していません。":x.state==="empty"?"保存された実験記録はまだありません。":"このブラウザに保存された実験条件の記録です。";
+   list.replaceChildren();for(const g of x.comparisons){const li=document.createElement("li");li.textContent=(g.done?"比較記録あり：":"未比較：")+g.label;list.appendChild(li);}
+   extra.textContent=x.extra.join("　");
+  }
+ }
+ $("refreshRecords").addEventListener("click",refresh);$("printRecords").addEventListener("click",()=>window.print());
+ window.addEventListener("pageshow",refresh);window.addEventListener("storage",refresh);refresh();
+})();
+</script></body></html>
