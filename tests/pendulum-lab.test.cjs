@@ -120,3 +120,50 @@ test("DOM double: guided comparison gates measurement and reveals only recorded 
  assert.equal(graphValues().filter(x=>x!=="未測定").length,1);click("record");assert.equal(graphValues().filter(x=>x!=="未測定").length,2);
  choose("guideChoices","guide",b=>b.dataset.guide==="free");assert.ok(groups["[data-param]"].every(b=>!b.disabled));
 });
+
+test("manual stopwatch uses actual elapsed time, independent of the physics period",()=>{
+ for(const length of L.options.length)for(const mass of L.options.mass)for(const angle of L.options.angle){
+  const p={length,mass,angle},s=L.manualCreate(),expected=L.period(p)*10;
+  assert.ok(L.manualStart(s,p,1000));assert.equal(L.manualStart(s,p,1200),false);assert.ok(L.manualTally(s));
+  for(let t=.25;t<expected+.13;t+=.25)assert.ok(L.manualTick(s,1000+t*1000));
+  const end=1000+(expected+.13)*1000,r=L.manualStop(s,end);
+  assert.equal(r.seconds,Math.round((expected+.13)*100)/100);assert.equal(r.tally,1);assert.equal(s.phase,"complete");
+  assert.equal(L.manualStop(s,end),null);assert.deepEqual(plain(r.params),p);
+  const result=L.manualStats([r],p);assert.equal(result.count,1);assert.equal(result.mean,r.seconds);assert.ok(Math.abs(result.difference-.13)<.006);
+ }
+ const p={length:50,mass:50,angle:10},s=L.manualCreate();
+ assert.ok(L.manualStart(s,p,0));assert.equal(L.manualStop(s,50),null);assert.equal(s.phase,"aborted");
+ assert.ok(L.manualStart(s,p,1000));assert.equal(L.manualTick(s,1501),false);assert.equal(s.phase,"aborted");
+ assert.ok(L.manualStart(s,p,0));for(let t=250;t<60000;t+=250)assert.ok(L.manualTick(s,t));assert.equal(L.manualStop(s,60000),null);
+ assert.ok(L.manualStart(s,p,1000));assert.ok(L.manualAbort(s));assert.equal(L.manualStop(s,1100),null);
+ const trials=[10,11,12,13].map(seconds=>({params:p,seconds,tally:10}));trials.push({params:{...p,mass:100},seconds:50,tally:10});
+ const stats=L.manualStats(trials,p);assert.equal(stats.count,4);assert.equal(stats.mean,12);assert.deepEqual(plain(stats.last.map(x=>x.seconds)),[11,12,13]);
+ assert.equal(L.manualStats([],p).mean,null);
+});
+test("manual mode DOM double: counts are voluntary, no auto-stop, repeat averages, no writes",()=>{
+ const events={},mem=new Map(),nodes=new Map(),groups={};
+ const make=()=>({hidden:false,disabled:false,textContent:"",value:0,dataset:{},children:[],attributes:{},setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,f){this[k]=f;},replaceChildren(){this.children=[];},appendChild(v){this.children.push(v);}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+ const setup=(name,entries)=>groups["[data-"+name+"]"]=entries.map(d=>{const b=make();b.dataset=d;return b;});
+ setup("param",Object.entries(L.options).flatMap(([param,values])=>values.map(value=>({param,value:String(value)}))));
+ setup("mode",["live","manual","step"].map(mode=>({mode})));setup("guide",["free","length","mass","angle"].map(guide=>({guide})));setup("predict",["shorter","same","longer"].map(predict=>({predict})));setup("graph",["length","mass","angle"].map(graph=>({graph})));
+ const doc={getElementById:get,hidden:false,querySelectorAll:s=>groups[s]||[],createElement:make,addEventListener:(n,f)=>events[n]=f};
+ let now=0,cb=null,seq=0;
+ const win={performance:{now:()=>now},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},matchMedia:()=>({matches:false}),requestAnimationFrame:f=>{cb=f;return ++seq;},cancelAnimationFrame:()=>{cb=null;},addEventListener:(n,f)=>events[n]=f,print(){}};
+ vm.runInNewContext(source+"\n"+controller,{document:doc,window:win});
+ const click=id=>get(id).click(),mode=m=>get("modeChoices").click({target:{closest:()=>groups["[data-mode]"].find(b=>b.dataset.mode===m)}}),tick=dt=>{now+=dt;const f=cb;assert.ok(f);f(now);};
+ mode("manual");assert.equal(get("autoMeasurement").hidden,true);assert.equal(get("manualMeasurement").hidden,false);
+ for(let i=0;i<3;i++){
+  click("manualStart");assert.ok(groups["[data-param]"].every(b=>b.disabled));assert.ok(groups["[data-mode]"].every(b=>b.disabled));
+  for(let j=0;j<10;j++)click("manualCount");
+  for(let t=0;t<60+i;t++)tick(250);
+  assert.equal(get("manualStop").disabled,false);assert.equal(get("manualResult").hidden,true);
+  now+=100;click("manualStop");assert.equal(get("manualResult").hidden,false);assert.equal(cb,null);
+  assert.equal(get("trialBody").children.length,i+1);assert.equal(mem.size,0);
+ }
+ assert.ok(get("trialMean").textContent.includes("3回の平均：15.35秒"));
+ click("manualStart");tick(250);doc.hidden=true;events.visibilitychange();doc.hidden=false;assert.equal(cb,null);assert.equal(get("trialBody").children.length,3);assert.equal(get("manualResult").hidden,true);
+ click("manualStart");tick(600);assert.equal(get("trialBody").children.length,3);assert.equal(cb,null);
+ mode("step");assert.equal(get("manualMeasurement").hidden,true);assert.equal(get("autoMeasurement").hidden,false);assert.equal(mem.size,0);
+ for(let i=0;i<10;i++)click("step");click("record");assert.equal(JSON.parse(mem.get(L.key)).records.length,1);
+});
