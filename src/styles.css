@@ -427,3 +427,19 @@ body.large-text .wave-labels{font-size:.9rem}
 .report-disclaimer{font-size:.78rem;color:#344252}
 @media(max-width:480px){.report-callout .home-btn{width:100%}.report-sheet-heading{flex-wrap:wrap}.worksheet{padding:12px}}
 @media print{body.printing .report-sheet-heading{background:white;color:black;border-color:black;break-inside:avoid}body.printing .report-stamp{color:black;border-color:black}body.printing .report-links li{break-inside:avoid}body.printing .report-note{border-color:#777}body.printing .report-disclaimer{font-size:9pt;color:black}}
+/* v0.17: real-time ideal pendulum, accessible controls */
+.pendulum-string{transform-origin:50% 0;will-change:transform}
+.pendulum-live{margin-top:14px}
+.pendulum-counter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pendulum-counter>div{min-width:0;background:#17283b;border:1px solid #7891a6;border-radius:10px;padding:10px}
+.pendulum-counter>div>span{display:block;font-size:.85rem;color:var(--muted)}
+.pendulum-counter strong{display:block;font:700 clamp(1.4rem,5vw,2.3rem) var(--mono);color:var(--glow);margin-top:5px;white-space:nowrap}
+.pendulum-counter strong small{font-size:.7rem;color:var(--white)}
+.pendulum-progress{width:100%;height:12px;margin:12px 0;accent-color:#91d3e1}
+.pendulum-controls{display:grid;grid-template-columns:1fr;gap:8px}
+.pendulum-controls button{min-height:56px;width:100%}
+.sim-output .pendulum-controls .btn-submit{margin-top:0}
+.pendulum-status{min-height:2.8em;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.pendulum-string{transform:rotate(0deg)!important}}
+body.reduce-motion .pendulum-string{transform:rotate(0deg)!important}
+body.high-contrast .pendulum-counter>div{border-color:#fff}
