@@ -18,6 +18,7 @@ test("all experiment cards and workbenches share steps, evidence summary and acc
    if((m.id==="sim-circuit"&&["wire","switch"].includes(id))||(m.id==="sim-electromagnet"&&id==="switch")){assert.ok(html.includes('data-param="'+id+'"'));continue;}
    for(const value of values)assert.ok(html.includes('data-param="'+id+'" data-value="'+value+'"')||html.includes('data-param="'+id+'" data-value="'+value+'"'));
   }
+  if(S.isPlant(m)){S.advancePlant(s);S.advancePlant(s);}
   assert.equal(S.measure(s),true);assert.ok(V.view(s).includes("観察記録を追加したよ。"));assert.ok(V.view(s).includes("1件の記録"));
   assert.equal(S.measure(s),false);assert.ok(V.view(s).includes("この条件は記録済み"));
   s.uiOpen={records:true,goals:false,about:true};const expanded=V.view(s);assert.ok(expanded.includes('data-sim-disclosure="records" open'));assert.ok(expanded.includes('data-sim-disclosure="goals"><summary>'));assert.ok(expanded.includes('data-sim-disclosure="about" open'));
