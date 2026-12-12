@@ -266,6 +266,296 @@ const Simulations=(function makeSim(){
     "real": "先生と安全な場所で月の形を記録し、観察日や時刻も書こう。太陽を直接見ない。"
   }
 ]);
+ definitions.push(...[
+  {
+    "id": "sim-water-states",
+    "lab": null,
+    "title": "水のすがたの変化を追う",
+    "grade": "小4",
+    "description": "氷・水・水蒸気の間の変化を、5種類の仮想観察場面と3つの時点で追跡する。水蒸気は目に見えない気体で、白い湯気とは区別する。",
+    "params": [
+      [
+        "stateProcess",
+        "調べる変化",
+        "",
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        0
+      ],
+      [
+        "stateStep",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "観察した水のすがた",
+        ""
+      ],
+      [
+        "起こる変化",
+        ""
+      ]
+    ],
+    "tasks": [
+      "氷がとける場面と水が凍る場面を、それぞれ前・途中・後で記録する。",
+      "常温での蒸発と沸騰を、それぞれ前・途中・後で比較する。",
+      "水蒸気が冷えて水滴になる場面を前・途中・後で記録する。"
+    ],
+    "question": "水のすがたの変化について正しい説明は？",
+    "options": [
+      "水蒸気は白い湯気そのものである。",
+      "氷・液体の水・水蒸気は同じ物質の異なる状態であり、蒸発は沸騰していなくても起こる。",
+      "氷がとけると水とは別の物質になる。"
+    ],
+    "correct": 1,
+    "explain": "水は固体（氷）、液体（水）、気体（水蒸気）の間で状態を変える。蒸発は液面から起こり、沸騰は液体の内部でも気体の泡が生じる変化。水蒸気が冷えて凝結すると小さな水滴ができ、湯気として見えることがある。常圧の純水の融点は約0℃、沸点は約100℃だが、圧力や溶けている物質によって変わる。時間や実物の温度変化は再現していない。",
+    "real": "熱い水・火・加熱器具は先生が管理する学校実験で扱う。家庭で加熱を再現する必要はない。"
+  },
+  {
+    "id": "sim-metal-heat",
+    "lab": null,
+    "title": "金属の温まり方を調べる",
+    "grade": "小4",
+    "description": "同じ金属の棒の片側を温めたときの、熱源からの距離と温まり方を比較する定性的なモデル。棒の初めの温度、熱源、周囲の条件は同じ。",
+    "params": [
+      [
+        "metalHeat",
+        "温める端",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "metalTime",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "左端",
+        ""
+      ],
+      [
+        "中央",
+        ""
+      ],
+      [
+        "右端",
+        ""
+      ]
+    ],
+    "tasks": [
+      "左端を温めるときの前・途中・後を記録する。",
+      "右端を温めるときの前・途中・後を記録する。",
+      "同じ途中時点で温める端だけを変えて比べる。"
+    ],
+    "question": "金属の棒を片側から温めると、熱はどう伝わる？",
+    "options": [
+      "温めた側から離れた部分へ順に伝わる。",
+      "どの場所も必ず同時に同じ温度になる。",
+      "熱は金属を通って伝わらない。"
+    ],
+    "correct": 0,
+    "explain": "金属の中では熱伝導により温かい部分から冷たい部分へエネルギーが伝わる。片側を温めると熱源に近い部分から温度が上がり、離れた部分にも次第に熱が伝わる。この表示は定性的で、温度・時間・材質ごとの熱伝導率は計算しない。",
+    "real": "先生が管理する学校の実験で観察し、温めた金属には触れない。家庭で火を使って再現しない。"
+  },
+  {
+    "id": "sim-leaf-starch",
+    "lab": null,
+    "title": "葉のでんぷんの証拠を集める",
+    "grade": "小6・中1発展",
+    "description": "でんぷんをあらかじめ減らした同じ種類の植物の葉について、光と緑色部分の違いを比較する仮想のヨウ素液観察。水・二酸化炭素・温度などは適切な条件にそろえる。",
+    "params": [
+      [
+        "leafLight",
+        "光の条件",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "leafPart",
+        "葉の部分",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "ヨウ素液の観察例",
+        ""
+      ],
+      [
+        "でんぷんの検出",
+        ""
+      ]
+    ],
+    "tasks": [
+      "緑色の部分で光を当てる場合と当てない場合を比較する。",
+      "光を当てた同じ種類の葉で緑色の部分と葉緑素をほとんど含まない白色の部分を比べる。"
+    ],
+    "question": "この観察例から何がわかる？",
+    "options": [
+      "光を当てなくても必ずでんぷんが同じように増える。",
+      "ヨウ素液が葉を緑色にして光合成を起こす。",
+      "光を当てた緑色部分ででんぷんが検出されやすく、光合成によりつくられた養分の一部がでんぷんとしてたくわえられる。"
+    ],
+    "correct": 2,
+    "explain": "光合成では光のエネルギーを使い、水と二酸化炭素から有機物がつくられる。葉で生じた糖の一部はでんぷんとしてたくわえられる。ヨウ素液による青紫色の反応はでんぷんの検出であり、光合成の速さや糖の総量を直接測ったものではない。実際には植物の種類、時間、葉の状態、養分移動などにより結果が異なる。",
+    "real": "薬品や加熱を伴う観察は先生が安全に管理する。薬品の使用法を家庭で再現する必要はない。"
+  },
+  {
+    "id": "sim-strata",
+    "lab": null,
+    "title": "地層のでき方を調べる",
+    "grade": "小6・中1",
+    "description": "水の流れが弱まり、運ばれてきた砂と泥が堆積する仮想の堆積盆地。変形・侵食のない場所で、砂が多い供給と泥が多い供給を比べ、堆積の繰り返しを観察する。",
+    "params": [
+      [
+        "sedimentMix",
+        "運ばれてきた粒",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "depositEvents",
+        "堆積の回数（モデル）",
+        "回",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ]
+    ],
+    "cols": [
+      [
+        "できた層（モデル）",
+        "枚"
+      ],
+      [
+        "1回の層の特徴",
+        ""
+      ],
+      [
+        "新しい層の位置",
+        ""
+      ]
+    ],
+    "tasks": [
+      "同じ粒の供給で1・2・3回の堆積を比較する。",
+      "堆積回数をそろえて砂が多い場合と泥が多い場合を比較する。"
+    ],
+    "question": "変形や侵食がない場所で堆積を繰り返すと、どうなる？",
+    "options": [
+      "新しい堆積物は必ず古い地層の下へ入る。",
+      "新しい堆積物が上に重なり、運ばれてきた粒の違いが層の特徴に表れることがある。",
+      "地層はどの場所でも1年に1枚ずつできる。"
+    ],
+    "correct": 1,
+    "explain": "流れが弱まると運ばれていた粒が堆積し、繰り返すと層になることがある。このモデルは各回に砂が下、細かい泥が上にたまる単純化した観察例。実際には粒の大きさだけでなく、密度、流れ、粒の供給、泥の凝集などが影響する。地層が変形・逆転していない場合は一般に上の層が新しい。1回の堆積や1枚の層が決まった年数を表すわけではない。",
+    "real": "先生と安全な観察資料や学校の堆積モデルを利用する。崖や河川に近づかない。"
+  },
+  {
+    "id": "sim-river-process",
+    "lab": null,
+    "title": "流れる水の3つの働きを追う",
+    "grade": "小5・中1発展",
+    "description": "底の粒が削り取られる場所、運ばれる場所、流れが弱まって堆積する場所を仮想の水路で観察する。同じ密度・形状を想定した砂と小さなれきを、強弱2種類の流れの例で比較する。",
+    "params": [
+      [
+        "riverFlow",
+        "流れの条件",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "riverGrain",
+        "粒の種類",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "riverSite",
+        "観察する場所",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "粒の様子（観察例）",
+        ""
+      ],
+      [
+        "水の働き",
+        ""
+      ]
+    ],
+    "tasks": [
+      "小さなれきで場所をそろえ、弱い流れと強い流れの例を比較する。",
+      "弱い流れで流れ始めの場所をそろえ、砂と小さなれきの観察例を比較する。",
+      "強い流れの同じ粒で3つの場所を観察し、侵食・運搬・堆積のつながりを記録する。"
+    ],
+    "question": "流れる水の働きについて言えることは？",
+    "options": [
+      "流れは土地を削り、粒を運び、流れが弱まると堆積することがある。",
+      "どんな粒もどんな流れでも同じ距離だけ運ばれる。",
+      "流れが弱まると粒が必ずさらに速く運ばれる。"
+    ],
+    "correct": 0,
+    "explain": "水の流れには侵食、運搬、堆積の働きがある。どの粒が動くかは流れの速さや粒の大きさ・密度・底面の状態などに依存し、細かい泥にも凝集や粘着性がある。この例は強い流れで砂と小さなれきが動き、弱い流れでは砂だけが動くという一つの模式条件である。河川の実測値や災害予測ではない。",
+    "real": "川の増水時や水際では観察しない。学校では先生の指示に従って安全な模型・映像・資料を利用する。"
+  }
+]);
  const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
@@ -281,7 +571,7 @@ const Simulations=(function makeSim(){
  const dissolutionTable=[{20:35.9,40:36.4,60:37.1},{20:11.4,40:23.8,60:57.4}];
  function dissolveCapacity(p){return valid(get("sim-dissolve"),p)?dissolutionTable[p.substance][p.temperature]*p.water/100:null;}
  function dissolve(p){const cap=dissolveCapacity(p);if(cap===null)return null;const dissolved=round(Math.min(cap,p.amount));return [dissolved,round(p.amount-dissolved)];}
- function paramLabel(id,value){const labels={pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
+ function paramLabel(id,value){const labels={stateProcess:["氷がとける","水が凍る","常温の水が蒸発する","水が沸騰する","水蒸気が冷えて水滴になる"],stateStep:["変化の前","途中","観察後"],metalHeat:["左端","右端"],metalTime:["温める前","温めている途中","その後"],leafLight:["光を当てない","光を当てる"],leafPart:["緑色の部分","白色の部分"],sedimentMix:["砂が多い","泥が多い"],riverFlow:["弱い流れの例","強い流れの例"],riverGrain:["砂","小さなれき"],riverSite:["流れ始め・底の粒","運ばれる区間","流れが弱まる区間"],pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
  // Isothermal ideal gas, and approximate liquid compressibility around atmospheric pressure.
  // Water: OpenStax University Physics 1, §12.3, 4.64e-5 per atm.
  const waterCompressibility=4.64e-5;
@@ -368,7 +658,34 @@ const Simulations=(function makeSim(){
   if(m.id==="sim-moon-phase")return [[0,90,180],[45,315],[90,270]].map(values=>values.every(v=>has("moonAngle",v)));
   return [];
  }
- function compute(m,p){if(!valid(m,p))return null;if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
+
+ const scienceIds=["sim-water-states","sim-metal-heat","sim-leaf-starch","sim-strata","sim-river-process"];
+ const stateRows=[
+  [["固体（氷）","変化前"],["氷と液体の水","融解が進む"],["液体（水）","融解"]],
+  [["液体（水）","変化前"],["水と氷","凝固が進む"],["固体（氷）","凝固"]],
+  [["液体（水）","観察前"],["水が少しずつ減る","液面から蒸発"],["液体の水が減った","見えない水蒸気が空気中へ"]],
+  [["液体（水）","加熱前"],["液体内にも泡が生じる","沸騰"],["液体の水が減った","水蒸気が空気中へ"]],
+  [["気体（水蒸気・見えない）","冷却前"],["小さな水滴ができる","凝結"],["液体の水滴が見える","凝結"]]
+ ];
+ function scienceValues(m,p){
+  if(!valid(m,p))return null;
+  if(m.id==="sim-water-states")return stateRows[p.stateProcess][p.stateStep].slice();
+  if(m.id==="sim-metal-heat"){const base=p.metalTime===0?["はじめの温度","はじめの温度","はじめの温度"]:p.metalTime===1?["温かい","温まり始める","変化が小さい"]:["温かい","温かくなる","温まり始める"];return p.metalHeat===0?base:base.reverse();}
+  if(m.id==="sim-leaf-starch"){const found=p.leafLight===1&&p.leafPart===0;return [found?"青紫色になる":"青紫色にならない",found?"でんぷんが検出された":"この観察では検出されない"];}
+  if(m.id==="sim-strata")return [p.depositEvents*2,p.sedimentMix===0?"砂の層が厚め・泥の層が薄め":"砂の層が薄め・泥の層が厚め",p.depositEvents===1?"底から堆積":"古い層の上に重なる"];
+  if(m.id==="sim-river-process"){const moves=p.riverFlow===1||p.riverGrain===0;if(!moves)return ["この例では底の粒は動かない","目立った移動なし"];return [["底から粒が離れる","侵食"],["粒が水とともに移動する","運搬"],["粒が底にたまる","堆積"]][p.riverSite];}
+  return null;
+ }
+ function scienceGoals(m,records){
+  const rows=records.filter(p=>valid(m,p)),has=(k,v,extra={})=>rows.some(p=>p[k]===v&&Object.entries(extra).every(([key,value])=>p[key]===value)),times=(k,value,step)=>[0,1,2].every(v=>has(step,v,{[k]:value}));
+  if(m.id==="sim-water-states")return [[0,1],[2,3],[4]].map(group=>group.every(value=>times("stateProcess",value,"stateStep")));
+  if(m.id==="sim-metal-heat")return [times("metalHeat",0,"metalTime"),times("metalHeat",1,"metalTime"),[0,1].every(v=>has("metalHeat",v,{metalTime:1}))];
+  if(m.id==="sim-leaf-starch")return [[0,1].every(v=>has("leafLight",v,{leafPart:0})),[0,1].every(v=>has("leafPart",v,{leafLight:1}))];
+  if(m.id==="sim-strata")return [[0,1].some(sedimentMix=>[1,2,3].every(v=>has("depositEvents",v,{sedimentMix}))),[1,2,3].some(depositEvents=>[0,1].every(v=>has("sedimentMix",v,{depositEvents})))];
+  if(m.id==="sim-river-process")return [[0,1].every(v=>has("riverFlow",v,{riverGrain:1,riverSite:0})),[0,1].every(v=>has("riverGrain",v,{riverFlow:0,riverSite:0})),[0,1].some(riverGrain=>[0,1,2].every(v=>has("riverSite",v,{riverFlow:1,riverGrain})))];
+  return [];
+ }
+ function compute(m,p){if(!valid(m,p))return null;if(scienceIds.includes(m.id))return scienceValues(m,p);if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
  case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
@@ -385,7 +702,7 @@ const Simulations=(function makeSim(){
  case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
  case "sim-buoyancy":return [round(p.volume/1000*9.8),round(p.mass/1000*9.8),p.volume===p.mass?"つり合う":p.volume>p.mass?"上向き":"下向き"];
  default:return null;}}
- function goals(m,records){if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
+ function goals(m,records){if(scienceIds.includes(m.id))return scienceGoals(m,records);if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];

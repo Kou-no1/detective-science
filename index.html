@@ -1617,6 +1617,13 @@ body.large-text :is(.sim-compare-table,.sim-compare-record>span,.sim-filter-resu
 .ext-water-stage{display:grid;place-items:center;min-height:230px;padding:22px}.ext-water-vessel{position:relative;width:min(240px,100%);border:3px solid #cedded;border-top:0;border-radius:0 0 12px 12px;overflow:hidden;padding-top:8px;background:#162840}.ext-water-layer{height:54px;display:flex;align-items:center;padding-left:10px;color:#142335;font-weight:bold}.ext-water-layer.heat-0{background:#a7d7ec}.ext-water-layer.heat-1{background:#eadbb0}.ext-water-layer.heat-2{background:#f6bd7f}.ext-convection-arrows{position:absolute;inset:18px 20px;display:flex;justify-content:center;gap:30px;align-items:center;color:#142335;font-size:3rem;font-weight:bold;text-shadow:0 1px #fff;pointer-events:none}.ext-heat-source{position:absolute;right:3px;padding:4px 7px;background:#863720;color:#fff;border-radius:4px;font-size:.8rem}.ext-heat-source.top{top:9px}.ext-heat-source.bottom{bottom:4px}
 .ext-moon-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;text-align:center;align-items:center}.ext-moon-stage h4{font-size:.92rem;color:#fff;margin:0 0 8px}.ext-moon-stage svg{display:block;width:100%;height:auto}.ext-moon-stage .ext-moon-disc{width:min(100%,150px);margin:auto}.ext-moon-stage strong{display:block;font-size:.95rem;overflow-wrap:anywhere}
 @media(max-width:480px){.ext-moon-stage{grid-template-columns:1fr}.ext-moon-stage>div:first-child svg{max-width:300px;margin:auto}.ext-magnet-stage{padding:10px}.ext-magnet{min-width:66px}.ext-pole{padding:10px 6px}}
+/* v0.34–0.38: responsive, labelled scientific observation diagrams. */
+.science-extension-model{min-width:0}.sci-water-stage,.sci-metal-stage,.sci-leaf-stage,.sci-strata-stage,.sci-river-stage{background:#12243a;color:#f7fbff;border:1px solid #56738d;border-radius:14px;padding:16px;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}.sci-water-illustration{position:relative;height:170px;width:min(210px,100%);margin:0 auto 12px;display:flex;justify-content:center;align-items:flex-end}.sci-cup{position:relative;width:150px;height:110px;overflow:hidden;border:3px solid #dceaf4;border-top:0;border-radius:0 0 16px 16px;background:#243b50}.sci-liquid{position:absolute;bottom:0;left:0;right:0;background:#70bfe9;border-top:2px solid #d2f2ff}.sci-vapor{position:absolute;top:0;left:0;right:0;font-size:.8rem;color:#f4f8ff}.sci-vapor span{display:block;font-size:1.2rem;letter-spacing:4px}.sci-ice{position:absolute;bottom:3px;left:12px;right:12px;display:flex;justify-content:center;gap:3px}.sci-ice i{display:block;width:32px;height:32px;transform:rotate(7deg);background:#d7f6ff;border:2px solid #79b6d3;border-radius:5px}.sci-bubbles{position:absolute;bottom:7px;left:25px;right:25px;display:flex;align-items:flex-end;justify-content:space-around;height:60px}.sci-bubbles i{border:2px solid #e6f7ff;border-radius:50%;height:12px;width:12px;margin-bottom:10px}.sci-bubbles i:nth-child(2n){margin-bottom:30px}.sci-drop-surface{position:absolute;top:12px;left:10px;right:10px;border-top:4px solid #c6d4df;display:flex;justify-content:space-around}.sci-drop-surface i{height:16px;width:12px;border-radius:50% 50% 55% 55%;background:#a6dcf3;transform:rotate(12deg)}
+.sci-metal-labels,.sci-metal-rod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.sci-metal-labels{margin:12px 0 8px;font-weight:bold}.sci-metal-rod{overflow:hidden;border:2px solid #d7e3ec;border-radius:12px;min-height:46px}.sci-metal-segment.level-0{background:#9ec7dc}.sci-metal-segment.level-1{background:#efdc9d}.sci-metal-segment.level-2{background:#f3a46c}.sci-metal-direction{display:flex;margin-top:12px;color:#ffdf9a}.sci-metal-direction.left{justify-content:flex-start}.sci-metal-direction.right{justify-content:flex-end}.sci-stage-key{font-size:.8rem;color:#c6e4f4;margin-top:12px}.sci-stage-key span{color:#f5e4a7}.sci-stage-key b{color:#ffbd87}
+.sci-leaf-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sci-leaf-stage h4{color:#fff;font-size:.85rem;margin:0 0 4px}.sci-leaf-stage svg{display:block;width:min(100%,160px);margin:auto}.sci-leaf-stage strong{font-size:.9rem}
+.sci-strata-stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.sci-age-labels{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:.8rem;font-weight:bold;padding:3px 0 24px}.sci-strata-stack{border:2px solid #d9d4bb;border-radius:7px;overflow:hidden}.sci-stratum-pair{display:flex;flex-direction:column;position:relative;min-height:76px;border-bottom:2px dashed #483a32;color:#1f252c;font-weight:bold}.sci-mud,.sci-sand{display:grid;place-items:center;min-height:22px;font-size:.8rem;padding:2px 2px 2px 38px}.sci-mud{background:#c5b0a5}.sci-sand{background:#e8cc87}.sci-layer-number{position:absolute;left:4px;top:6px;border-radius:4px;background:#273e53;color:white;font-size:.7rem;padding:3px}.sci-bedrock{padding:8px;background:#586674;color:#fff;font-size:.8rem}
+.sci-river-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 12px;font-size:.75rem}.sci-river-sites span{padding:5px 3px;border:1px solid #69879b;border-radius:6px}.sci-river-sites .active{background:#ffdf9a;color:#253140;font-weight:bold;border-color:#ffdf9a}.sci-river-stage svg{width:100%;height:auto;display:block;margin-bottom:8px}
+@media(max-width:420px){.sci-water-stage,.sci-metal-stage,.sci-leaf-stage,.sci-strata-stage,.sci-river-stage{padding:10px}.sci-strata-stage{grid-template-columns:1fr}.sci-age-labels{flex-direction:row;padding:0}.sci-leaf-stage{gap:5px}}
 </style>
 <meta name="theme-color" content="#07121d">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2274,6 +2281,296 @@ const Simulations=(function makeSim(){
     "real": "先生と安全な場所で月の形を記録し、観察日や時刻も書こう。太陽を直接見ない。"
   }
 ]);
+ definitions.push(...[
+  {
+    "id": "sim-water-states",
+    "lab": null,
+    "title": "水のすがたの変化を追う",
+    "grade": "小4",
+    "description": "氷・水・水蒸気の間の変化を、5種類の仮想観察場面と3つの時点で追跡する。水蒸気は目に見えない気体で、白い湯気とは区別する。",
+    "params": [
+      [
+        "stateProcess",
+        "調べる変化",
+        "",
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        0
+      ],
+      [
+        "stateStep",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "観察した水のすがた",
+        ""
+      ],
+      [
+        "起こる変化",
+        ""
+      ]
+    ],
+    "tasks": [
+      "氷がとける場面と水が凍る場面を、それぞれ前・途中・後で記録する。",
+      "常温での蒸発と沸騰を、それぞれ前・途中・後で比較する。",
+      "水蒸気が冷えて水滴になる場面を前・途中・後で記録する。"
+    ],
+    "question": "水のすがたの変化について正しい説明は？",
+    "options": [
+      "水蒸気は白い湯気そのものである。",
+      "氷・液体の水・水蒸気は同じ物質の異なる状態であり、蒸発は沸騰していなくても起こる。",
+      "氷がとけると水とは別の物質になる。"
+    ],
+    "correct": 1,
+    "explain": "水は固体（氷）、液体（水）、気体（水蒸気）の間で状態を変える。蒸発は液面から起こり、沸騰は液体の内部でも気体の泡が生じる変化。水蒸気が冷えて凝結すると小さな水滴ができ、湯気として見えることがある。常圧の純水の融点は約0℃、沸点は約100℃だが、圧力や溶けている物質によって変わる。時間や実物の温度変化は再現していない。",
+    "real": "熱い水・火・加熱器具は先生が管理する学校実験で扱う。家庭で加熱を再現する必要はない。"
+  },
+  {
+    "id": "sim-metal-heat",
+    "lab": null,
+    "title": "金属の温まり方を調べる",
+    "grade": "小4",
+    "description": "同じ金属の棒の片側を温めたときの、熱源からの距離と温まり方を比較する定性的なモデル。棒の初めの温度、熱源、周囲の条件は同じ。",
+    "params": [
+      [
+        "metalHeat",
+        "温める端",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "metalTime",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "左端",
+        ""
+      ],
+      [
+        "中央",
+        ""
+      ],
+      [
+        "右端",
+        ""
+      ]
+    ],
+    "tasks": [
+      "左端を温めるときの前・途中・後を記録する。",
+      "右端を温めるときの前・途中・後を記録する。",
+      "同じ途中時点で温める端だけを変えて比べる。"
+    ],
+    "question": "金属の棒を片側から温めると、熱はどう伝わる？",
+    "options": [
+      "温めた側から離れた部分へ順に伝わる。",
+      "どの場所も必ず同時に同じ温度になる。",
+      "熱は金属を通って伝わらない。"
+    ],
+    "correct": 0,
+    "explain": "金属の中では熱伝導により温かい部分から冷たい部分へエネルギーが伝わる。片側を温めると熱源に近い部分から温度が上がり、離れた部分にも次第に熱が伝わる。この表示は定性的で、温度・時間・材質ごとの熱伝導率は計算しない。",
+    "real": "先生が管理する学校の実験で観察し、温めた金属には触れない。家庭で火を使って再現しない。"
+  },
+  {
+    "id": "sim-leaf-starch",
+    "lab": null,
+    "title": "葉のでんぷんの証拠を集める",
+    "grade": "小6・中1発展",
+    "description": "でんぷんをあらかじめ減らした同じ種類の植物の葉について、光と緑色部分の違いを比較する仮想のヨウ素液観察。水・二酸化炭素・温度などは適切な条件にそろえる。",
+    "params": [
+      [
+        "leafLight",
+        "光の条件",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "leafPart",
+        "葉の部分",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "ヨウ素液の観察例",
+        ""
+      ],
+      [
+        "でんぷんの検出",
+        ""
+      ]
+    ],
+    "tasks": [
+      "緑色の部分で光を当てる場合と当てない場合を比較する。",
+      "光を当てた同じ種類の葉で緑色の部分と葉緑素をほとんど含まない白色の部分を比べる。"
+    ],
+    "question": "この観察例から何がわかる？",
+    "options": [
+      "光を当てなくても必ずでんぷんが同じように増える。",
+      "ヨウ素液が葉を緑色にして光合成を起こす。",
+      "光を当てた緑色部分ででんぷんが検出されやすく、光合成によりつくられた養分の一部がでんぷんとしてたくわえられる。"
+    ],
+    "correct": 2,
+    "explain": "光合成では光のエネルギーを使い、水と二酸化炭素から有機物がつくられる。葉で生じた糖の一部はでんぷんとしてたくわえられる。ヨウ素液による青紫色の反応はでんぷんの検出であり、光合成の速さや糖の総量を直接測ったものではない。実際には植物の種類、時間、葉の状態、養分移動などにより結果が異なる。",
+    "real": "薬品や加熱を伴う観察は先生が安全に管理する。薬品の使用法を家庭で再現する必要はない。"
+  },
+  {
+    "id": "sim-strata",
+    "lab": null,
+    "title": "地層のでき方を調べる",
+    "grade": "小6・中1",
+    "description": "水の流れが弱まり、運ばれてきた砂と泥が堆積する仮想の堆積盆地。変形・侵食のない場所で、砂が多い供給と泥が多い供給を比べ、堆積の繰り返しを観察する。",
+    "params": [
+      [
+        "sedimentMix",
+        "運ばれてきた粒",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "depositEvents",
+        "堆積の回数（モデル）",
+        "回",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ]
+    ],
+    "cols": [
+      [
+        "できた層（モデル）",
+        "枚"
+      ],
+      [
+        "1回の層の特徴",
+        ""
+      ],
+      [
+        "新しい層の位置",
+        ""
+      ]
+    ],
+    "tasks": [
+      "同じ粒の供給で1・2・3回の堆積を比較する。",
+      "堆積回数をそろえて砂が多い場合と泥が多い場合を比較する。"
+    ],
+    "question": "変形や侵食がない場所で堆積を繰り返すと、どうなる？",
+    "options": [
+      "新しい堆積物は必ず古い地層の下へ入る。",
+      "新しい堆積物が上に重なり、運ばれてきた粒の違いが層の特徴に表れることがある。",
+      "地層はどの場所でも1年に1枚ずつできる。"
+    ],
+    "correct": 1,
+    "explain": "流れが弱まると運ばれていた粒が堆積し、繰り返すと層になることがある。このモデルは各回に砂が下、細かい泥が上にたまる単純化した観察例。実際には粒の大きさだけでなく、密度、流れ、粒の供給、泥の凝集などが影響する。地層が変形・逆転していない場合は一般に上の層が新しい。1回の堆積や1枚の層が決まった年数を表すわけではない。",
+    "real": "先生と安全な観察資料や学校の堆積モデルを利用する。崖や河川に近づかない。"
+  },
+  {
+    "id": "sim-river-process",
+    "lab": null,
+    "title": "流れる水の3つの働きを追う",
+    "grade": "小5・中1発展",
+    "description": "底の粒が削り取られる場所、運ばれる場所、流れが弱まって堆積する場所を仮想の水路で観察する。同じ密度・形状を想定した砂と小さなれきを、強弱2種類の流れの例で比較する。",
+    "params": [
+      [
+        "riverFlow",
+        "流れの条件",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "riverGrain",
+        "粒の種類",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "riverSite",
+        "観察する場所",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "粒の様子（観察例）",
+        ""
+      ],
+      [
+        "水の働き",
+        ""
+      ]
+    ],
+    "tasks": [
+      "小さなれきで場所をそろえ、弱い流れと強い流れの例を比較する。",
+      "弱い流れで流れ始めの場所をそろえ、砂と小さなれきの観察例を比較する。",
+      "強い流れの同じ粒で3つの場所を観察し、侵食・運搬・堆積のつながりを記録する。"
+    ],
+    "question": "流れる水の働きについて言えることは？",
+    "options": [
+      "流れは土地を削り、粒を運び、流れが弱まると堆積することがある。",
+      "どんな粒もどんな流れでも同じ距離だけ運ばれる。",
+      "流れが弱まると粒が必ずさらに速く運ばれる。"
+    ],
+    "correct": 0,
+    "explain": "水の流れには侵食、運搬、堆積の働きがある。どの粒が動くかは流れの速さや粒の大きさ・密度・底面の状態などに依存し、細かい泥にも凝集や粘着性がある。この例は強い流れで砂と小さなれきが動き、弱い流れでは砂だけが動くという一つの模式条件である。河川の実測値や災害予測ではない。",
+    "real": "川の増水時や水際では観察しない。学校では先生の指示に従って安全な模型・映像・資料を利用する。"
+  }
+]);
  const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
@@ -2289,7 +2586,7 @@ const Simulations=(function makeSim(){
  const dissolutionTable=[{20:35.9,40:36.4,60:37.1},{20:11.4,40:23.8,60:57.4}];
  function dissolveCapacity(p){return valid(get("sim-dissolve"),p)?dissolutionTable[p.substance][p.temperature]*p.water/100:null;}
  function dissolve(p){const cap=dissolveCapacity(p);if(cap===null)return null;const dissolved=round(Math.min(cap,p.amount));return [dissolved,round(p.amount-dissolved)];}
- function paramLabel(id,value){const labels={pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
+ function paramLabel(id,value){const labels={stateProcess:["氷がとける","水が凍る","常温の水が蒸発する","水が沸騰する","水蒸気が冷えて水滴になる"],stateStep:["変化の前","途中","観察後"],metalHeat:["左端","右端"],metalTime:["温める前","温めている途中","その後"],leafLight:["光を当てない","光を当てる"],leafPart:["緑色の部分","白色の部分"],sedimentMix:["砂が多い","泥が多い"],riverFlow:["弱い流れの例","強い流れの例"],riverGrain:["砂","小さなれき"],riverSite:["流れ始め・底の粒","運ばれる区間","流れが弱まる区間"],pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
  // Isothermal ideal gas, and approximate liquid compressibility around atmospheric pressure.
  // Water: OpenStax University Physics 1, §12.3, 4.64e-5 per atm.
  const waterCompressibility=4.64e-5;
@@ -2376,7 +2673,34 @@ const Simulations=(function makeSim(){
   if(m.id==="sim-moon-phase")return [[0,90,180],[45,315],[90,270]].map(values=>values.every(v=>has("moonAngle",v)));
   return [];
  }
- function compute(m,p){if(!valid(m,p))return null;if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
+
+ const scienceIds=["sim-water-states","sim-metal-heat","sim-leaf-starch","sim-strata","sim-river-process"];
+ const stateRows=[
+  [["固体（氷）","変化前"],["氷と液体の水","融解が進む"],["液体（水）","融解"]],
+  [["液体（水）","変化前"],["水と氷","凝固が進む"],["固体（氷）","凝固"]],
+  [["液体（水）","観察前"],["水が少しずつ減る","液面から蒸発"],["液体の水が減った","見えない水蒸気が空気中へ"]],
+  [["液体（水）","加熱前"],["液体内にも泡が生じる","沸騰"],["液体の水が減った","水蒸気が空気中へ"]],
+  [["気体（水蒸気・見えない）","冷却前"],["小さな水滴ができる","凝結"],["液体の水滴が見える","凝結"]]
+ ];
+ function scienceValues(m,p){
+  if(!valid(m,p))return null;
+  if(m.id==="sim-water-states")return stateRows[p.stateProcess][p.stateStep].slice();
+  if(m.id==="sim-metal-heat"){const base=p.metalTime===0?["はじめの温度","はじめの温度","はじめの温度"]:p.metalTime===1?["温かい","温まり始める","変化が小さい"]:["温かい","温かくなる","温まり始める"];return p.metalHeat===0?base:base.reverse();}
+  if(m.id==="sim-leaf-starch"){const found=p.leafLight===1&&p.leafPart===0;return [found?"青紫色になる":"青紫色にならない",found?"でんぷんが検出された":"この観察では検出されない"];}
+  if(m.id==="sim-strata")return [p.depositEvents*2,p.sedimentMix===0?"砂の層が厚め・泥の層が薄め":"砂の層が薄め・泥の層が厚め",p.depositEvents===1?"底から堆積":"古い層の上に重なる"];
+  if(m.id==="sim-river-process"){const moves=p.riverFlow===1||p.riverGrain===0;if(!moves)return ["この例では底の粒は動かない","目立った移動なし"];return [["底から粒が離れる","侵食"],["粒が水とともに移動する","運搬"],["粒が底にたまる","堆積"]][p.riverSite];}
+  return null;
+ }
+ function scienceGoals(m,records){
+  const rows=records.filter(p=>valid(m,p)),has=(k,v,extra={})=>rows.some(p=>p[k]===v&&Object.entries(extra).every(([key,value])=>p[key]===value)),times=(k,value,step)=>[0,1,2].every(v=>has(step,v,{[k]:value}));
+  if(m.id==="sim-water-states")return [[0,1],[2,3],[4]].map(group=>group.every(value=>times("stateProcess",value,"stateStep")));
+  if(m.id==="sim-metal-heat")return [times("metalHeat",0,"metalTime"),times("metalHeat",1,"metalTime"),[0,1].every(v=>has("metalHeat",v,{metalTime:1}))];
+  if(m.id==="sim-leaf-starch")return [[0,1].every(v=>has("leafLight",v,{leafPart:0})),[0,1].every(v=>has("leafPart",v,{leafLight:1}))];
+  if(m.id==="sim-strata")return [[0,1].some(sedimentMix=>[1,2,3].every(v=>has("depositEvents",v,{sedimentMix}))),[1,2,3].some(depositEvents=>[0,1].every(v=>has("sedimentMix",v,{depositEvents})))];
+  if(m.id==="sim-river-process")return [[0,1].every(v=>has("riverFlow",v,{riverGrain:1,riverSite:0})),[0,1].every(v=>has("riverGrain",v,{riverFlow:0,riverSite:0})),[0,1].some(riverGrain=>[0,1,2].every(v=>has("riverSite",v,{riverFlow:1,riverGrain})))];
+  return [];
+ }
+ function compute(m,p){if(!valid(m,p))return null;if(scienceIds.includes(m.id))return scienceValues(m,p);if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
  case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
@@ -2393,7 +2717,7 @@ const Simulations=(function makeSim(){
  case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
  case "sim-buoyancy":return [round(p.volume/1000*9.8),round(p.mass/1000*9.8),p.volume===p.mass?"つり合う":p.volume>p.mass?"上向き":"下向き"];
  default:return null;}}
- function goals(m,records){if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
+ function goals(m,records){if(scienceIds.includes(m.id))return scienceGoals(m,records);if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
@@ -2426,6 +2750,7 @@ const SimulationViews=(function makeViews(){
   "sim-growth":["🪴","生き物","苗を育てて比べる","同じくらいの苗で、光と肥料の働きを比較。",["光だけ変えて比べる","肥料だけ変えて比べる"]]
  });
  Object.assign(meta,{"sim-permanent-magnet":["🧲","運動と力","磁石を近づける","鉄や別の磁石を近づけて、引力と反発を調べる。",["鉄とアルミニウムを比べる","鉄と銅・木・プラスチックを比べる","4通りの極の組み合わせを比べる"]],"sim-combustion":["🔥","物質と水","燃焼の記録を調べる","空気の条件と観察の時点を切り替える。",["空気の供給を比べる","酸素が少ない条件を比べる","前・途中・後を比べる"]],"sim-water-convection":["🌡️","物質と水","水の温まり方を見る","温める位置を切り替え、水の動きを観察。",["下部を温めて変化を追う","上部を温めて変化を追う","温める位置を比べる"]],"sim-moon-phase":["🌙","地球と宇宙","月を動かす","月を8つの位置に移動し、地球からの見え方を確認。",["新月・上弦・満月を比べる","細い月を2通り比べる","上弦・下弦を比べる"]]});
+ Object.assign(meta,{"sim-water-states":["🧊","物質と水","水のすがたを変える","氷・水・水蒸気の5つの変化を観察。",["氷がとける・水が凍る","蒸発・沸騰を比べる","冷えて水滴になる様子を追う"]],"sim-metal-heat":["🌡️","物質と水","金属の温まり方を追う","温める端と時間を変えて、熱の伝わり方を比較。",["左から温める","右から温める","途中の温まり方を比べる"]],"sim-leaf-starch":["🍃","生き物","葉の証拠を集める","光と葉の部分を変えて、でんぷんの反応を比較。",["緑色の部分で光の有無を比べる","光を当てて緑色・白色を比べる"]],"sim-strata":["🪨","地球と宇宙","堆積をくり返す","堆積回数と粒の種類を変えて、地層の重なりを調べる。",["堆積1・2・3回を比べる","砂と泥の割合を比べる"]],"sim-river-process":["🌊","地球と宇宙","水の働きを追う","流れ・粒・場所を選び、侵食・運搬・堆積を比較。",["れきに働く流れを比べる","弱い流れで砂とれきを比べる","3つの場所を調べる"]]});
  const info=m=>meta[m.id]||["🔎","そのほか",m.title,"条件を変えて調べよう。",m.tasks];
  const groups=[["all","すべて"],["matter","物質と水"],["force","運動と力"],["electric","電気"],["light","音と光"],["living","生き物"],["earth","地球と宇宙"],["other","そのほか"]];
  const states=[["all","すべて"],["new","これから"],["progress","研究中"],["done","研究完了"]];
@@ -2538,7 +2863,39 @@ const SimulationViews=(function makeViews(){
   }
   return '<div class="sim-model extension-model">'+diagram+readings(r,m)+'</div>';
  }
+
+ function scienceInstrument(s){
+  const m=s.model,p=s.params,r=Simulations.compute(m,p);let diagram="",caption="";
+  if(m.id==="sim-water-states"){
+   const process=p.stateProcess,step=p.stateStep;
+   const ice=process===0?step<2:process===1?step>0:false,liquid=process===0?step>0:process===1?step<2:process===4?step>0:true,vapor=process===2||process===3?step>0:process===4&&step<2,bubble=process===3&&step===1;
+   const waterLevel=process===2||process===3?(step===0?68:step===1?52:34):process===0||process===1?50:55;
+   const drops=process===4&&step>0;
+   diagram='<div class="sci-water-stage" aria-hidden="true"><div class="sci-water-illustration">'+(vapor?'<div class="sci-vapor">水蒸気（見えない）<span>・　・　・</span></div>':'')+'<div class="sci-cup">'+(liquid&&!drops?'<div class="sci-liquid" style="height:'+waterLevel+'%"></div>':'')+(ice?'<div class="sci-ice"><i></i><i></i><i></i></div>':'')+(bubble?'<div class="sci-bubbles"><i></i><i></i><i></i><i></i></div>':'')+(drops?'<div class="sci-drop-surface"><i></i><i></i><i></i></div>':'')+'</div></div><strong>'+esc(Simulations.paramLabel("stateProcess",process))+'</strong></div>';
+   caption="粒・水蒸気の点線・容器は説明用の模式図。水蒸気そのものは目に見えない。量や時間は実測ではない。";
+  }else if(m.id==="sim-metal-heat"){
+   const levels=p.metalTime===0?[0,0,0]:p.metalTime===1?[2,1,0]:[2,2,1];if(p.metalHeat===1)levels.reverse();
+   diagram='<div class="sci-metal-stage" aria-hidden="true"><div class="sci-metal-labels"><span>左端</span><span>中央</span><span>右端</span></div><div class="sci-metal-rod">'+levels.map(n=>'<div class="sci-metal-segment level-'+n+'"></div>').join("")+'</div><div class="sci-metal-direction '+(p.metalHeat===1?'right':'left')+'"><strong>'+ (p.metalTime===0?'温める位置':p.metalHeat===0?'熱源　→　→':'←　←　熱源')+'</strong></div><div class="sci-stage-key">■ 初めの温度　<span>■ 温まり始める</span>　<b>■ 温かい</b></div></div>';
+   caption="色は温まり方の目安。金属の実際の温度・時間・熱源の強さは表していない。";
+  }else if(m.id==="sim-leaf-starch"){
+   const found=p.leafLight===1&&p.leafPart===0;
+   const leaf=(result)=>'<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 145 C22 111 8 35 82 12 C151 37 151 110 80 145Z" fill="'+(result?(found?"#443b92":"#c8a46b"):"#3e9262")+'"/><path d="M82 12 C116 34 122 76 105 107 C99 121 91 133 80 145" fill="'+(result?(found?"#443b92":"#e5d5a7"):"#eee9cf")+'" opacity=".9"/><path d="M80 145 L82 18 M81 111 L40 75 M82 82 L120 48" stroke="#344a42" stroke-width="2" fill="none"/><circle cx="'+(p.leafPart===0?54:109)+'" cy="81" r="17" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="5 3"/></svg>';
+   diagram='<div class="sci-leaf-stage"><div><h4>観察する葉の部分</h4>'+leaf(false)+'<strong>'+esc(Simulations.paramLabel("leafPart",p.leafPart))+'</strong></div><div><h4>ヨウ素液の反応例</h4>'+leaf(true)+'<strong>'+esc(r[0])+'</strong></div></div>';
+   caption="葉の色・反応は説明用。ヨウ素液の反応はでんぷんの検出で、薬品の操作は行わない。";
+  }else if(m.id==="sim-strata"){
+   const stack=Array.from({length:p.depositEvents},(_,i)=>{const n=p.depositEvents-i;return '<div class="sci-stratum-pair"><div class="sci-mud" style="flex:'+ (p.sedimentMix===0?1:3)+'">泥</div><div class="sci-sand" style="flex:'+ (p.sedimentMix===0?3:1)+'">砂</div><span class="sci-layer-number">'+n+'回目</span></div>';}).join("");
+   diagram='<div class="sci-strata-stage"><div class="sci-age-labels"><span>上：新しい</span><span>下：古い</span></div><div class="sci-strata-stack">'+stack+'<div class="sci-bedrock">もとの地面</div></div></div>';
+   caption="各回に砂と泥が順にたまる一例。層の厚さ・回数・時間は実際の地層を再現していない。";
+  }else if(m.id==="sim-river-process"){
+   const moves=p.riverFlow===1||p.riverGrain===0,site=p.riverSite,stage=["侵食する場所","運ぶ場所","流れが弱まる場所"];
+   const particles=Array.from({length:8},(_,i)=>{const size=p.riverGrain===0?5:9,x=15+(i*23)%260,y=!moves||site===2?83+(i%3)*5:site===1?40+(i*17)%36:56+(i%4)*10;return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="#d5aa70" stroke="#724d35" stroke-width="1"/>';}).join("");
+   diagram='<div class="sci-river-stage"><div class="sci-river-sites">'+stage.map((x,i)=>'<span class="'+(i===site?"active":"")+'">'+esc(x)+'</span>').join("")+'</div><svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="90" rx="8" fill="#69a9cf"/><path d="M0 90 L300 90 L300 120 L0 120Z" fill="#b58b65"/>'+particles+'<path d="M12 25 H'+(p.riverFlow===1?270:120)+'" stroke="#163f68" stroke-width="5" stroke-linecap="round"/><path d="M'+(p.riverFlow===1?270:120)+' 25 l-15 -8 m15 8 l-15 8" stroke="#163f68" stroke-width="4" fill="none" stroke-linecap="round"/></svg><strong>'+esc(r[1])+'</strong></div>';
+   caption="模式条件の観察例。粒の動き・流れの強さ・堆積量を測定または予測する図ではない。";
+  }
+  return '<div class="sim-model science-extension-model">'+diagram+'<p class="ext-caption">'+esc(caption)+'</p>'+readings(r,m)+'</div>';
+ }
  function instrument(s){const m=s.model,p=s.params,r=Simulations.compute(m,p);let diagram="";
+ if(["sim-water-states","sim-metal-heat","sim-leaf-starch","sim-strata","sim-river-process"].includes(m.id))return scienceInstrument(s);
  if(["sim-permanent-magnet","sim-combustion","sim-water-convection","sim-moon-phase"].includes(m.id))return extensionInstrument(s);
  if(m.id==="sim-circuit")return circuitInstrument(p);
  if(m.id==="sim-optics")return opticsInstrument(p);
