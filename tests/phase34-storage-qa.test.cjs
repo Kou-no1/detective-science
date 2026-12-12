@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
 const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
 const {Simulations:S,SimulationViews:V,Inquiry:I,InquiryViews:IV}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews,Inquiry,InquiryViews};\n})();");
-test("all 30 models merge sequential stale-tab observations without losing prior rows",()=>{
+test("all 32 models merge sequential stale-tab observations without losing prior rows",()=>{
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  for(const m of S.definitions){const one=S.load(store,m.id),two=S.load(store,m.id),base={...one.params},k=m.params[0][0],other={...base,[k]:m.params[0][3].find(x=>x!==base[k])};
   for(const [st,p] of [[one,base],[two,other]]){S.applyPreset(st,p);if(S.isPlant(m)){S.restartPlant(st);S.advancePlant(st);S.advancePlant(st);}assert.ok(S.measure(st));assert.ok(S.save(store,st));}
