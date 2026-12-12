@@ -1040,7 +1040,32 @@ const Simulations=(function makeSim(){
  function answer(s,n){if(!Number.isInteger(n)||s.model.options[n]===undefined)return false;s.choice=n;s.message="";return true;}
  function submit(s){if(!goals(s.model,s.records).every(Boolean)){s.message="比較するための観察記録がまだ足りないよ。調査目標を確認しよう。";return false;}if(s.choice!==s.model.correct){s.message="観察記録を比べ、結論をもう一度考えよう。";return false;}s.mastered=true;s.message="研究報告を受理しました！";return true;}
  const key=id=>"scidet_simulation_v1:"+id;
- function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
- function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
+ function storedRecordIssue(m,d){
+  if(!d||d.version!==1)return "未対応の形式の研究記録を保護しています。";
+  if(!Array.isArray(d.records)||d.records.length>100||d.records.some(p=>!valid(m,p))||!valid(m,d.params))return "研究記録の一部が破損しています。元のデータを上書きせず、保存を停止します。";
+  return "";
+ }
+ function cleanRows(m,rows){const seen=new Set(),out=[];for(const p of rows){if(!valid(m,p))continue;const k=keyOf(m,p);if(seen.has(k))continue;seen.add(k);out.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}return out;}
+ function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version!==1){s.storageIssue=storedRecordIssue(m,d);s.message=s.storageIssue;return s;}
+  s.storageIssue=storedRecordIssue(m,d);if(s.storageIssue)s.message=s.storageIssue;
+  if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));
+  s.records=cleanRows(m,Array.isArray(d.records)?d.records.slice(0,100):[]);
+  if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;
+  s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;
+ }catch{s.storageIssue="研究記録を読み込めません。元のデータを上書きせず、保存を停止します。";s.message=s.storageIssue;return s;}}
+ function save(storage,s){
+  const m=s.model,k=key(m.id),fail=msg=>{s.storageIssue=msg;return false;};
+  if(!valid(m,s.params)||!Array.isArray(s.records)||s.records.some(p=>!valid(m,p)))return fail("現在の観察条件が不正なため保存できません。");
+  try{
+   const raw=storage.getItem(k);let previous=null;
+   if(raw!==null){try{previous=JSON.parse(raw);}catch{return fail("研究記録を読み込めません。元のデータを上書きせず、保存を停止します。");}const issue=storedRecordIssue(m,previous);if(issue)return fail(issue);}
+   const records=cleanRows(m,[...(previous?.records||[]),...s.records]);if(records.length>100)return fail("保存できる観察記録数を超えています。元の記録は変更しません。");
+   const mastered=(s.mastered===true||previous?.mastered===true)&&goals(m,records).every(Boolean),choice=Number.isInteger(s.choice)&&m.options[s.choice]!==undefined?s.choice:null;
+   const reordered=s.records.some((p,i)=>!records[i]||keyOf(m,p)!==keyOf(m,records[i]));
+   const result=JSON.stringify({...previous,version:1,params:s.params,records,choice,mastered});
+   storage.setItem(k,result);
+   s.records=records;s.mastered=mastered;s.storageIssue="";if(reordered)delete s.uiCompare;return true;
+  }catch{return fail("研究記録を保存できませんでした。画面上では学習を続けられます。");}
+ }
  return {definitions,get,byLab,valid,keyOf,compute,starPosition,pendulumPeriod,pendulumSample,leverPosition,leverSnap,leverAngle,dissolveCapacity,dissolve,paramLabel,compressionRaw,compressionValues,compressionSnap,pressureLabel,circuitRaw,circuitValues,opticsRaw,opticsValues,opticsRay,lensRaw,lensValues,lensRays,magnetRaw,magnetValues,indicatorRaw,indicatorValues,indicatorEvidence,isPlant,plantObservation,plantValues,plantEvidence,advancePlant,restartPlant,goals,create,choose,applyPreset,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();

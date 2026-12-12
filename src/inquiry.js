@@ -14,7 +14,7 @@ const Inquiry=(function(){
   }catch{s.locked=true;s.message="探究ノートを読み込めないため元の記録を保護しています。";return s;}
  }
  function save(storage,s){if(s.locked)return false;
-  try{if(storage.getItem(key(s.model.id))!==s.raw){s.locked=true;s.message="別の画面で記録が更新されたため上書きしません。ノート一覧から開き直してください。";return false;}
+  try{if(storage.getItem(key(s.model.id))!==s.raw){s.locked=true;s.message="別の画面で記録が更新されたため上書きしません。必要ならこの画面を印刷してから、ノート一覧から開き直してください。";return false;}
    const raw=JSON.stringify({version:1,signature:signature(s.model),...Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]])),evidence:s.evidence,a:s.a,b:s.b,complete:s.complete});
    storage.setItem(key(s.model.id),raw);s.raw=raw;return true;
   }catch{s.message="この端末に保存できませんでした。画面を閉じる前に印刷などで控えてください。";return false;}
