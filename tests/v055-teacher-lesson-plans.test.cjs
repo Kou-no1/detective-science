@@ -1,0 +1,28 @@
+const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
+const {S,V,C,CV,R}=vm.runInNewContext(prefix+"\nreturn {S:Simulations,V:SimulationViews,C:CrossMissions,CV:CrossViews,R:Routes};\n})();");
+function verify(S,V,C,CV,R,ck){
+ const count=(s,re)=>(s.match(re)||[]).length;
+ ck(V.lessonTiming.reduce((n,x)=>n+x.minutes,0)===45,"45 minute plan");ck(V.lessonTiming.length===5,"five stages");
+ ck([1,2].every(p=>CV.teachingTiming.filter(x=>x.period===p).reduce((n,x)=>n+x.minutes,0)===45),"two 45 minute periods");
+ const sims=new Set(),cases=new Set();
+ for(let g=3;g<=9;g++){for(const m of V.forGrade(String(g))){sims.add(m.id);ck(V.lessonCards(g).includes('data-action="sim-lesson-plan" data-id="'+m.id+'"'),"teacher plan link");}for(const m of CV.forGrade(String(g))){cases.add(m.id);const cards=CV.lessonCards(g);for(const action of ["cross-open","cross-share","cross-worksheet","cross-lesson-plan"])ck(cards.includes('data-action="'+action+'" data-id="'+m.id+'"'),"cross action");}}
+ ck(sims.size===32&&cases.size===9,"all grade coverage");
+ for(const m of S.definitions){const plan=V.lessonPlan(m),rows=V.exampleEvidence(m);ck(plan.includes("教師用指導資料（45分の授業案）"),"teacher label");ck(plan.includes("事前準備・安全")&&plan.includes("形成的評価"),"plan sections");ck(plan.includes("45分の展開例"),"timing");ck(rows.length>0&&S.goals(m,rows).every(Boolean),"example goals");ck(count(plan,/class="plan-model-value"/g)===rows.length*m.cols.length,"computed cells");ck(!V.worksheet(m,false).includes('data-teacher-plan='),"student separated");}
+ for(const m of C.definitions){const student=CV.worksheet(m),teacher=CV.lessonPlan(m);ck(count(student,/data-cross-sheet="/g)===4,"four student sheets");ck(count(teacher,/data-cross-plan="/g)===5,"teacher sections");ck(count(student,/class="cross-blank-value"/g)===m.stages.reduce((n,st)=>n+2*S.get(st.model).cols.length,0),"blank observations");ck(!student.includes("cross-plan-answer")&&!student.includes("観察結果（モデル）"),"no teacher results");ck(count(teacher,/class="cross-plan-answer"/g)===4,"three stage and final answers");for(const st of m.stages){ck(teacher.includes("実物で確かめる際の注意"),"safety");ck(teacher.includes(st.title),"stage title");ck(S.get(st.model)&&st.rows.every(p=>S.valid(S.get(st.model),p)),"valid model evidence");}ck(R.parseCross(R.crossHash(m.id))===m.id,"share route");}
+ ck(V.lessonPlan(null)===""&&CV.lessonPlan(null)===""&&CV.worksheet(null)==="","invalid input");
+}
+function smoke(js,C,ck){
+ const els=new Map(),events={},mem=new Map(),writes=[],dummy=()=>({innerHTML:"",textContent:"",hidden:false,disabled:false,value:"",focus(){},select(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},setAttribute(){},classList:{toggle(){},add(){},remove(){}}});
+ const doc={getElementById:id=>{if(!els.has(id))els.set(id,dummy());return els.get(id)},querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,body:dummy()},loc={href:"https://example.test/",hash:"",protocol:"https:"};let printed=0;
+ const win={location:loc,localStorage:{getItem:k=>mem.get(k)??null,setItem(k,v){writes.push(k);mem.set(k,v)}},history:{replaceState(a,b,url){loc.href=url;loc.hash=url.includes("#")?"#"+url.split("#")[1]:""}},addEventListener(){},innerWidth:390,scrollTo(){},isSecureContext:true,print(){printed++}};
+ new Function("document","window","navigator","location",js)(doc,win,{},loc);const click=(action,d={})=>events.click({target:{closest:()=>({dataset:{action,...d},disabled:false})}}),el=doc.getElementById,html=()=>el("academyPanel").innerHTML,sheet=()=>el("printSheet").innerHTML;
+ click("mode",{mode:"teacher"});click("grade",{grade:"5"});ck(html().includes("総合捜査・探究授業教材"),"teacher page");ck(html().includes('data-action="sim-lesson-plan" data-id="sim-dissolve"'),"simulation link");
+ click("sim-lesson-plan",{id:"sim-dissolve"});ck(el("worksheetModal").open&&sheet().includes("45分の展開例")&&el("answerToggle").hidden,"teacher plan");let prior=sheet();click("worksheet-answers");ck(sheet()===prior,"cannot toggle teacher plan");click("worksheet-print");ck(printed===1,"print action");click("worksheet-close");
+ click("cross-worksheet",{id:"cross-crystal"});ck(el("worksheetModal").open&&sheet().includes("最終捜査報告")&&!sheet().includes("cross-plan-answer"),"student packet");prior=sheet();click("worksheet-answers");ck(sheet()===prior,"no answer leakage");click("worksheet-close");
+ click("cross-lesson-plan",{id:"cross-crystal"});ck(sheet().includes("教師用・最終報告")&&el("answerToggle").hidden,"teacher key");click("worksheet-close");click("cross-share",{id:"cross-crystal"});ck(el("shareModal").open&&el("shareUrl").value==="https://example.test/#cross=cross-crystal","private-free URL");click("close-share");
+ click("sim-worksheet",{id:"sim-dissolve"});ck(!el("answerToggle").hidden&&!sheet().includes("教師用解答付き"),"existing worksheet still works");click("worksheet-answers");ck(sheet().includes("教師用解答付き"),"existing answer toggle");click("worksheet-close");ck(writes.length===0,"read only");
+ click("cross-open",{id:"cross-crystal"});ck(loc.hash==="#cross=cross-crystal","open case");click("cross-lesson-plan",{id:"cross-crystal"});ck(!el("worksheetModal").open,"teacher only view guard");ck(writes.length===0,"no storage writes");
+}
+test("32 simulation lesson plans, 9 cross worksheets and 9 teacher guides",()=>verify(S,V,C,CV,R,(ok,msg)=>assert.ok(ok,msg)));
+test("teacher materials and sharing do not mutate learning records",()=>smoke(out.js,C,(ok,msg)=>assert.ok(ok,msg)));
