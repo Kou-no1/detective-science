@@ -1,0 +1,11 @@
+const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
+const {S,V}=vm.runInNewContext(prefix+"\nreturn {S:Simulations,V:SimulationViews};\n})();");
+function verify(S,V,ck){
+ const specs=[["sim-dissolve",1,[{substance:0,water:50,temperature:20,amount:90},{substance:0,water:100,temperature:20,amount:90},{substance:0,water:100,temperature:60,amount:90},{substance:1,water:100,temperature:20,amount:90},{substance:1,water:100,temperature:60,amount:90}]],["sim-crystal-cooling",2,[{material:1,water:100,temperature:60},{material:1,water:100,temperature:20},{material:0,water:100,temperature:20}]],["sim-crystal-evaporation",3,[{water:100,loss:0},{water:100,loss:50},{water:100,loss:25},{water:100,loss:75}]]];
+ ck(S.definitions.length===32,"32 models");
+ for(const m of S.definitions){const s=V.worksheet(m,false),t=V.worksheet(m,true);ck(s.includes("条件A")&&s.includes("考察・振り返り"),m.id+" student");ck(!s.includes("研究報告の正答・解説")&&!s.includes("教師用：授業の進め方"),m.id+" no answer");ck(t.includes("研究報告の正答・解説")&&t.includes("調査目標を満たす記録例"),m.id+" teacher");const rows=V.exampleEvidence(m);ck(rows.length>0&&S.goals(m,rows).every(Boolean),m.id+" original evidence");}
+ for(const [id,n,rows] of specs){const m=S.get(id),s=V.worksheet(m),t=V.worksheet(m,true);ck(s.includes('data-solution-sheet="'+n+'"'),id+" dedicated sheet");ck(rows.every(p=>S.valid(m,p)),id+" valid rows");ck(S.goals(m,rows).every(Boolean),id+" all goals covered");const actual=(s.match(/class="solution-observation-blank"/g)||[]).length;ck(actual===rows.length*m.cols.length,id+" blank cell count");ck(!s.includes('class="solution-model-answer"'),id+" answers hidden");const expected=rows.flatMap(p=>S.compute(m,p)).map(String),got=[...t.matchAll(/class="solution-model-answer">([^<]*)<\/td>/g)].map(x=>x[1]);ck(JSON.stringify(got)===JSON.stringify(expected),id+" answers from live model");ck(t.startsWith(s.slice(0,s.indexOf("　実験ワークシート")))||t.includes("教師用解答付き"),id+" teacher label");}
+ ck(!V.worksheet(S.get("sim-pendulum")).includes("solution-lesson-sheet"),"other sheets unchanged");
+}
+test("solubility dedicated classroom sheets use blank student cells and model-derived teacher values",()=>verify(S,V,(ok,msg)=>assert.ok(ok,msg)));
