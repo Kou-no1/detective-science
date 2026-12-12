@@ -7,7 +7,7 @@ const all=m=>m.params.reduce((xs,[k,,,vs])=>xs.flatMap(p=>vs.map(v=>({...p,[k]:v
 test("all 49 conditions and 13 goals, worksheets and storage isolation",()=>{
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  for(const id of ["sim-pendulum","sim-leaf-starch","sim-moon-phase"]){const s=S.create(S.get(id));S.measure(s);S.save(store,s);}
- const before=[...mem];let conditions=0,targets=0;assert.equal(S.definitions.length,30);
+ const before=[...mem];let conditions=0,targets=0;assert.equal(S.definitions.length,32);
  for(const id of ids){const m=S.get(id),s=S.create(m),rows=all(m);conditions+=rows.length;targets+=m.tasks.length;S.answer(s,m.correct);assert.equal(S.submit(s),false);
   for(const p of rows){for(const [k,val] of Object.entries(p))assert.ok(S.choose(s,k,val));const r=S.compute(m,p);assert.equal(r.length,m.cols.length);assert.ok(r.every(x=>typeof x==="string"||Number.isFinite(x)));assert.ok(S.measure(s));assert.equal(S.measure(s),false);const html=V.view(s);assert.ok(html.includes("study-extension-model"));assert.ok(html.includes("実験ワークシート"));}
   assert.ok(S.goals(m,s.records).every(Boolean));S.answer(s,(m.correct+1)%m.options.length);assert.equal(S.submit(s),false);S.answer(s,m.correct);assert.ok(S.submit(s));assert.ok(V.comparison(s).includes("2つの記録をくらべる"));assert.ok(S.save(store,s));assert.equal(S.load(store,id).records.length,rows.length);assert.equal(S.load(store,id).mastered,true);

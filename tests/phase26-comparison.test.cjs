@@ -5,12 +5,12 @@ const {Simulations:S,SimulationViews:V}=vm.runInNewContext(prefix+"\nreturn {Sim
 test("catalog: every model appears, grade groups and progress filters intersect without writes",()=>{
  const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},m=S.get("sim-pendulum"),s=S.create(m);
  S.measure(s);S.save(storage,s);const before=JSON.stringify([...mem]),count=h=>(h.match(/class="sim-entry sim-entry-card"/g)||[]).length;
- assert.equal(count(V.list(storage)),30);assert.equal(count(V.list(storage,{state:"progress"})),1);assert.equal(count(V.list(storage,{state:"new"})),29);assert.equal(count(V.list(storage,{state:"done"})),0);
+ assert.equal(count(V.list(storage)),32);assert.equal(count(V.list(storage,{state:"progress"})),1);assert.equal(count(V.list(storage,{state:"new"})),31);assert.equal(count(V.list(storage,{state:"done"})),0);
  assert.equal(count(V.list(storage,{group:"living"})),5);assert.equal(count(V.list(storage,{group:"living",state:"progress"})),0);assert.ok(V.list(storage,{group:"living",state:"progress"}).includes("すべての実験を表示"));
  assert.equal(V.filterCatalog({},"group","living").group,"living");assert.equal(V.filterCatalog({},"unknown","living").group,undefined);
  assert.equal((V.list(storage).match(/<img src="[^"]*tool-lab-/g)||[]).length,4);assert.equal(JSON.stringify([...mem]),before);
 });
-test("comparison: all 30 models use recorded data, correct units and differences, and do not affect saved state",()=>{
+test("comparison: all 32 models use recorded data, correct units and differences, and do not affect saved state",()=>{
  for(const m of S.definitions){const s=S.create(m),base={...s.params},id=m.params[0][0],value=m.params[0][3].find(x=>x!==base[id]),other={...base,[id]:value};s.records=[base,other];
   const before=JSON.stringify({params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}),pair=V.comparePair(m,base,other);
   assert.equal(pair.changed,1);assert.equal(pair.params.length,m.params.length);assert.equal(pair.results.length,m.cols.length);assert.equal(V.comparePair(m,base,base),null);
@@ -31,7 +31,7 @@ test("comparison and filters are non-writing app actions and comparison does not
  const loc={href:"https://example.test/",hash:"",protocol:"https:"},win={location:loc,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},history:{replaceState:(a,b,u)=>{loc.href=u;loc.hash=u.includes("#")?"#"+u.split("#")[1]:""}},addEventListener(){},innerWidth:390,scrollTo(){},isSecureContext:true};
  new Function("document","window","navigator","location",out.js)(doc,win,{},loc);
  const el=doc.getElementById,click=(action,d={})=>events.click({target:{closest:()=>({dataset:{action,...d},disabled:false})}}),html=()=>el("academyPanel").innerHTML;
- const old=JSON.stringify([...mem]);click("mode",{mode:"simulations"});click("sim-filter",{kind:"group",value:"living",id:"group-living"});assert.ok(html().includes("5 / 30 実験を表示"));assert.equal(JSON.stringify([...mem]),old);click("sim-filter-reset");assert.ok(html().includes("30 / 30 実験を表示"));
+ const old=JSON.stringify([...mem]);click("mode",{mode:"simulations"});click("sim-filter",{kind:"group",value:"living",id:"group-living"});assert.ok(html().includes("5 / 32 実験を表示"));assert.equal(JSON.stringify([...mem]),old);click("sim-filter-reset");assert.ok(html().includes("32 / 32 実験を表示"));
  click("sim-open",{id:"sim-optics"});click("sim-measure");click("sim-param",{param:"angle",value:"45"});click("sim-measure");assert.ok(html().includes("変えた条件は1つ！"));
  const before=JSON.stringify([...mem]),beforeHtml=html();click("sim-compare-slot",{id:"b"});click("sim-compare-pick",{id:"0"});assert.ok(el("simCompareContent").innerHTML.includes("B：記録 1"));assert.equal(html(),beforeHtml);assert.equal(JSON.stringify([...mem]),before);
  click("home");click("sim-open",{id:"sim-optics"});assert.ok(html().includes("B：記録 2"));
