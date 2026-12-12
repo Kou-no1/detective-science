@@ -1,0 +1,24 @@
+name: Science lab QA
+
+on:
+  push:
+    branches:
+      - dev/v029-experiment-evidence-20261212
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify generated files and run all tests
+        run: npm run check
