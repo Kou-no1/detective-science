@@ -3,11 +3,11 @@ const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slic
 const {Simulations:S,SimulationViews:V,CrossMissions:C,CrossViews:CV,ResearchArt:A}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews,CrossMissions,CrossViews,ResearchArt};\n})();");
 test("reference artwork uses only existing precached assets and clear captions",()=>{
  const storage={getItem:()=>null,setItem:()=>{throw Error("unexpected write");}};
- assert.equal(A.coverage().labs,11);assert.equal(A.coverage().cases,4);
+ assert.equal(A.coverage().labs,11);assert.equal(A.coverage().cases,9);
  let count=0;
  for(const m of S.definitions){const a=A.get(m.id);if(a){count++;assert.ok(out.sw.includes(a.path));assert.ok(A.figure(m.id).includes("既存の生成画像"));assert.ok(A.figure(m.id).includes('data-action="art-open"'));assert.ok(V.view(S.create(m)).includes("参考画像・器具を見る"));}else assert.equal(A.figure(m.id),"");}
  assert.equal(count,11);for(const m of C.definitions){const a=A.get(m.id);assert.ok(a);assert.ok(out.sw.includes(a.path));assert.ok(CV.view(C.create(m),storage).includes("既存の生成画像"));}
- assert.equal((CV.list(storage).match(/research-art-card/g)||[]).length,4);assert.equal(A.get("unknown"),null);
+ assert.equal((CV.list(storage).match(/research-art-card/g)||[]).length,9);assert.equal(A.get("unknown"),null);
 });
 test("preset is validated, preserves observations and resets transient observation only if changed",()=>{
  for(const m of S.definitions){const s=S.create(m),base={...s.params},id=m.params[0][0],other=m.params[0][3].find(v=>v!==base[id]);

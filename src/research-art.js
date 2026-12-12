@@ -75,7 +75,12 @@ const ResearchArt=(function(){
     "archive-mission-liquid",
     "関連資料室の参考",
     "科学資料室の背景。今回の回路・電磁石・音の装置そのものではない。"
-  ]
+  ],
+  "cross-crystal": ["archive-mission-liquid","関連資料室の参考","水溶液の架空資料室。結晶の量や形は今回の実験結果ではない。"],
+  "cross-heat": ["archive-mission-liquid","関連資料室の参考","理科実験の資料室イメージ。熱の伝わり方や水滴は実験モデルで確認する。"],
+  "cross-oxygen": ["archive-mission-liquid","関連資料室の参考","架空の科学資料室。人体や燃焼の実測資料ではない。"],
+  "cross-light": ["archive-mission-moon","関連資料室の参考","架空の天体観測資料室。光線の経路や月の見え方は実験モデルで確認する。"],
+  "cross-water-lab": ["archive-mission-river","関連資料室の参考","架空の河川観測センター。今回の物体・圧力・質量の測定結果ではない。"]
 };
  function get(id){const item=labs[id]||cases[id];if(!item||typeof CollectionArt==="undefined")return null;const [sourceId,label,note]=item,asset=CollectionArt.get(sourceId);return asset?{...asset,sourceId,label,note}:null;}
  function imageTag(a,decorative=false){const e=Views.esc;return '<img src="'+e(a.path)+'" width="'+a.width+'" height="'+a.height+'" alt="'+(decorative?"":e(a.alt))+'" loading="lazy" decoding="async" onerror="this.hidden=true">';}
