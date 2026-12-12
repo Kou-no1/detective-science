@@ -6,6 +6,7 @@
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null,crossState=null,crossContext=null,inquiryState=null,inquiryContext=false;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
+  const dashboardMarkup=()=>{const desk=LearningDesk.summarize(storage);return AcademyViews.dashboard(stats(),collectionStatus(),desk.groups[0].done,Field.completed(storage),desk);};
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
   const collectionLoaded=Collection.load(storage);let favorites=collectionLoaded.favorites,collectionId=null;
   const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter(),simulationFilter={};
@@ -56,7 +57,7 @@
     else if(mode==="inquiry-list")panel.innerHTML=InquiryViews.list(storage);
     else if(mode==="inquiry"&&inquiryState)panel.innerHTML=InquiryViews.view(inquiryState,storage);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
-    else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
+    else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress,LearningDesk.summarize(storage));
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
     else if(mode==="collection")collectionPage();
@@ -83,7 +84,7 @@
   function routeCross(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.crossHash(id));}catch{}}
   function routeInquiry(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.inquiryHash(id));}catch{}}
   function home(focus=false,writeRoute=true){crossContext=null;inquiryContext=false;clearCompressionDrag();clearLeverDrag();clearPendulum();
-    Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
+    Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=dashboardMarkup();
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
     const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;
@@ -137,6 +138,12 @@
     if(a==="inquiry-return"){if(mode==="simulation"&&inquiryContext&&inquiryState&&d.id===inquiryState.model.id)openMode("inquiry");return;}
     if(a==="inquiry-print"){if(mode==="inquiry"&&inquiryState){answers=false;worksheetModel=null;el("worksheetTitle").textContent="自由探究報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=InquiryViews.report(inquiryState);el("worksheetModal").showModal();}return;}
     if(["inquiry-add","inquiry-remove","inquiry-select-a","inquiry-select-b","inquiry-finish","inquiry-page"].includes(a)){if(mode==="inquiry"&&inquiryState){const s=inquiryState;if(a==="inquiry-page"){if(["prev","next"].includes(d.id)){const max=Math.max(0,Math.ceil(Inquiry.source(storage,s).length/6)-1);s.page=Math.max(0,Math.min(max,s.page+(d.id==="next"?1:-1)));renderMode();}return;}const changed=a==="inquiry-add"?Inquiry.add(s,storage,d.id):a==="inquiry-remove"?Inquiry.remove(s,d.id):a==="inquiry-select-a"?Inquiry.select(s,"a",d.id):a==="inquiry-select-b"?Inquiry.select(s,"b",d.id):Inquiry.finish(s);if(changed&&!Inquiry.save(storage,s))notice(s.message);renderMode();}return;}
+    if(a==="cross-share"||a==="inquiry-share"){
+      const cross=a==="cross-share",valid=cross?CrossMissions.get(d.id):Simulations.get(d.id);if(!valid)return;
+      const label=cross?"総合科学捜査":"自由探究ノート";
+      el("shareTitle").textContent=label+"へのリンク";el("shareDescription").textContent="同じ教材を開くためのURLです。個人の学習記録・記述・解答は含まれません。";el("shareUrl").setAttribute("aria-label",label+"URL");el("copyStatus").textContent="";
+      el("shareUrl").value=window.location.href.split("#")[0]+(cross?Routes.crossHash(d.id):Routes.inquiryHash(d.id));el("shareModal").showModal();return;
+    }
     if(a==="cross-hub"){openMode("cross-list");return;}
     if(a==="cross-open"){const s=CrossMissions.load(storage,d.id);if(s){crossState=s;openMode("cross");}return;}
     if(a==="cross-preset"){if(mode==="simulation"&&simulationState&&crossContext&&crossContext.stage.model===simulationState.model.id&&["0","1"].includes(d.id)){const p=crossContext.stage.rows[Number(d.id)];if(Simulations.valid(simulationState.model,p)){clearCompressionDrag();clearLeverDrag();clearPendulum();Simulations.applyPreset(simulationState,p);renderMode();}}return;}
@@ -245,8 +252,9 @@
   if(typeof window.ResizeObserver==="function"&&el("siteHeader"))new window.ResizeObserver(measureHeader).observe(el("siteHeader"));
   function restoreRoute(){crossContext=null;inquiryContext=false;const hash=window.location.hash,id=Routes.parse(hash),item=id&&catalog.get(id),simId=Routes.parseSimulation(hash),sim=simId&&Simulations.load(storage,simId),crossId=Routes.parseCross(hash),cross=crossId&&CrossMissions.load(storage,crossId),inquiryId=Routes.parseInquiry(hash),inquiry=inquiryId&&Inquiry.load(storage,inquiryId);if(item){openCase(item,false);}else if(sim){simulationState=sim;openMode("simulation");}else if(cross){crossState=cross;openMode("cross");}else if(inquiry){inquiryState=inquiry;openMode("inquiry");}else{home(false,false);if(hash)notice(inquiryId?"指定された探究ノートが見つかりません。ノート一覧から選んでください。":simId?"指定された実験が見つかりません。実験一覧から選んでください。":crossId?"指定された総合捜査が見つかりません。総合捜査一覧から選んでください。":"指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
-  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
-  window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
+  window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=dashboardMarkup();el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
+  window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Collection.key||e.key===Collection.backup){favorites=Collection.load(storage).favorites;refreshCollection();}});
+  window.addEventListener("storage",e=>{if(typeof e.key!=="string"||!["scidet_simulation_v1:","scidet_cross_v1:","scidet_inquiry_v1:"].some(prefix=>e.key.startsWith(prefix)))return;if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(["records","simulations","cross-list","inquiry-list"].includes(mode))renderMode();});
   if(progress.issues.length)notice(progress.issues.join(" "));restoreRoute();
 })(UNITS,PACKS);

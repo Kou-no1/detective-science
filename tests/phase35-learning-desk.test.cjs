@@ -1,0 +1,31 @@
+const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
+const {Simulations:S,SimulationViews:V,CrossMissions:C,Inquiry:I,LearningDesk:D,Routes:R}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews,CrossMissions,Inquiry,LearningDesk,Routes};\n})();");
+test("read-only integrated learning desk, accurate counts, resume and protected records",()=>{
+ const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
+ const m=S.get("sim-pendulum"),s=S.create(m);S.measure(s);S.save(storage,s);
+ const finished=S.create(S.get("sim-mass-volume"));for(const p of V.exampleEvidence(finished.model)){S.applyPreset(finished,p);S.measure(finished);}S.answer(finished,finished.model.correct);S.submit(finished);S.save(storage,finished);
+ mem.set(S.key("sim-air"),'{"version":99}');
+ const note=I.load(storage,m.id);I.edit(note,"question","<script>private</script>");I.save(storage,note);
+ const cross=C.get("cross-museum"),st=cross.stages[0],lab=S.create(S.get(st.model));for(const p of st.rows){S.applyPreset(lab,p);S.measure(lab);}S.save(storage,lab);
+ const cm=C.load(storage,cross.id);assert.ok(C.collect(cm,storage,st.id));assert.ok(C.save(storage,cm));
+ const before=JSON.stringify([...mem]),readOnly={getItem:storage.getItem,setItem(){throw Error("must not write")}};
+ const desk=D.summarize(readOnly),[labs,cases,notes]=desk.groups;
+ assert.equal(labs.total,30);assert.equal(labs.done,1);assert.equal(labs.active,2);assert.equal(labs.protected,1);
+ assert.equal(cases.total,4);assert.equal(cases.active,1);assert.equal(notes.total,30);assert.equal(notes.active,1);assert.equal(desk.protected,1);
+ const html=D.render(desk);assert.ok(html.includes("学習デスク"));assert.ok(html.includes('data-action="sim-open" data-id="sim-pendulum"'));assert.ok(html.includes('data-action="inquiry-open" data-id="sim-pendulum"'));assert.ok(html.includes('data-action="cross-open" data-id="cross-museum"'));assert.ok(!html.includes("private"));assert.ok(html.includes("保護中の記録"));assert.equal(JSON.stringify([...mem]),before);
+ const teacher=D.teacher(5);assert.ok(teacher.includes('data-action="inquiry-share" data-id="sim-pendulum"'));assert.ok(!teacher.includes('data-action="inquiry-share" data-id="sim-lever"'));assert.ok(teacher.includes('data-action="cross-share" data-id="cross-museum"'));
+});
+test("home/record resume and teacher links share only public IDs; list updates do not write storage",()=>{
+ const els=new Map(),events={},winEvents={},mem=new Map(),writes=[],dummy=()=>({innerHTML:"",textContent:"",hidden:false,disabled:false,value:"",focus(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},setAttribute(){},classList:{toggle(){},add(){},remove(){}}});
+ const doc={getElementById:id=>{if(!els.has(id))els.set(id,dummy());return els.get(id)},querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,body:dummy()};
+ const loc={href:"https://example.test/",hash:"",protocol:"https:"},win={location:loc,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>{writes.push(k);mem.set(k,v)}},history:{replaceState:(a,b,url)=>{loc.href=url;loc.hash=url.includes("#")?"#"+url.split("#")[1]:""}},addEventListener:(n,f)=>{(winEvents[n]??=[]).push(f)},innerWidth:390,scrollTo(){},isSecureContext:true};
+ const m=S.get("sim-pendulum"),s=S.create(m);S.measure(s);S.save(win.localStorage,s);const before=writes.length;
+ new Function("document","window","navigator","location",out.js)(doc,win,{},loc);const el=doc.getElementById,html=()=>el("academyPanel").innerHTML,click=(action,d={})=>events.click({target:{closest:()=>({dataset:{action,...d},disabled:false})}});
+ assert.ok(el("academyDashboard").innerHTML.includes("学習デスク"));assert.ok(el("academyDashboard").innerHTML.includes('data-action="sim-open" data-id="sim-pendulum"'));
+ click("mode",{mode:"records"});assert.ok(html().includes("学習デスク"));click("mode",{mode:"teacher"});assert.ok(html().includes("考察・探究で使う教材"));
+ click("cross-share",{id:"cross-museum"});assert.equal(el("shareUrl").value,"https://example.test/#cross=cross-museum");assert.ok(el("shareModal").open);click("close-share");click("inquiry-share",{id:m.id});assert.equal(el("shareUrl").value,"https://example.test/#inquiry=sim-pendulum");assert.ok(el("shareDescription").textContent.includes("記述"));click("close-share");assert.equal(writes.length,before);
+ click("inquiry-open",{id:m.id});assert.equal(loc.hash,R.inquiryHash(m.id));assert.ok(html().includes("教材URLを共有"));click("cross-open",{id:"cross-river"});assert.equal(loc.hash,R.crossHash("cross-river"));assert.ok(html().includes("事件URLを共有"));click("home");
+ const note=I.load(win.localStorage,m.id);I.edit(note,"question","新しい問い");I.save(win.localStorage,note);const n=writes.length;for(const cb of winEvents.storage||[])cb({key:I.key(m.id)});assert.ok(el("academyDashboard").innerHTML.includes('data-action="inquiry-open" data-id="sim-pendulum"'));assert.equal(writes.length,n);
+ click("mode",{mode:"inquiry-list"});assert.ok(html().includes("新しい問い"));
+});
