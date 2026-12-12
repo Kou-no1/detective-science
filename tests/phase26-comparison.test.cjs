@@ -8,7 +8,7 @@ test("catalog: every model appears, grade groups and progress filters intersect 
  assert.equal(count(V.list(storage)),30);assert.equal(count(V.list(storage,{state:"progress"})),1);assert.equal(count(V.list(storage,{state:"new"})),29);assert.equal(count(V.list(storage,{state:"done"})),0);
  assert.equal(count(V.list(storage,{group:"living"})),5);assert.equal(count(V.list(storage,{group:"living",state:"progress"})),0);assert.ok(V.list(storage,{group:"living",state:"progress"}).includes("すべての実験を表示"));
  assert.equal(V.filterCatalog({},"group","living").group,"living");assert.equal(V.filterCatalog({},"unknown","living").group,undefined);
- assert.equal((V.list(storage).match(/<img src="[^"]*tool-lab-/g)||[]).length,4);assert.equal(JSON.stringify([...mem]),before);
+ assert.equal((V.list(storage).match(/<img src="[^"]*tool-lab-/g)||[]).length,6);assert.equal(JSON.stringify([...mem]),before);
 });
 test("comparison: all 30 models use recorded data, correct units and differences, and do not affect saved state",()=>{
  for(const m of S.definitions){const s=S.create(m),base={...s.params},id=m.params[0][0],value=m.params[0][3].find(x=>x!==base[id]),other={...base,[id]:value};s.records=[base,other];

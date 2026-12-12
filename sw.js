@@ -1,5 +1,5 @@
-// Generated release: e1e5c8ac
-const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"e1e5c8ac";
+// Generated release: ad8b25a8
+const scope=new URL(self.registration.scope),PREFIX="scidet-shell:"+scope.href+":",CACHE=PREFIX+"ad8b25a8";
 const shell=new URL("./index.html",scope).href;
 const assets=["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/field/mission-liquid.webp?v=910c61fbee34","./assets/field/mission-pond.webp?v=62de68126c6b","./assets/field/mission-river.webp?v=9ac4165e407c","./assets/field/mission-fossil.webp?v=17798707ec9d","./assets/field/mission-moon.webp?v=c9a0bc144062","./assets/collection/tool-lab-mass.webp?v=59a0fbcfe8c5","./assets/collection/tool-lab-pendulum.webp?v=1e4502e389e2","./assets/collection/tool-lab-germination.webp?v=59b7a89f45aa","./assets/collection/tool-lab-litmus.webp?v=5c99fae65283","./assets/hero/scidet-poster.webp"].map(p=>new URL(p,scope).href);
 // The optional videos stay on the network; the poster remains available offline.
