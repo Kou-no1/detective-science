@@ -8,7 +8,7 @@
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
   const collectionLoaded=Collection.load(storage);let favorites=collectionLoaded.favorites,collectionId=null;
-  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter();
+  const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter(),simulationFilter={};
   function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
   function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
   function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
@@ -57,7 +57,7 @@
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
-    else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
+    else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage,simulationFilter);
     else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState);}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
@@ -130,6 +130,8 @@
       const s=fieldState,viewport=a==="field-find"?document.querySelector?.(".field-photo-viewport"):null,pos=viewport?{left:viewport.scrollLeft,top:viewport.scrollTop}:null;if(a==="field-find")Field.find(s,d.id);else if(a==="field-select")Field.choose(s,d.id);else if(a==="field-answer")Field.answer(s,d.id);else if(a==="field-loss")Field.selectLoss(s,Number(d.id));else if(a==="field-measure")Field.measure(s);else if(a==="field-submit")Field.submit(s);else if(a==="field-next"){if(Field.advance(s)&&s.done&&!academy.missions.includes(s.mission.id)){academy.missions.push(s.mission.id);saveAcademy();}}
       if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();if(pos){const next=document.querySelector?.(".field-photo-viewport");if(next){next.scrollLeft=pos.left;next.scrollTop=pos.top;}}return;
     }
+    if(a==="sim-filter"||a==="sim-filter-reset"){if(mode==="simulations"){simulationFilter=a==="sim-filter-reset"?{}:SimulationViews.filterCatalog(simulationFilter,d.kind,d.value);renderMode();}return;}
+    if(["sim-compare-slot","sim-compare-page","sim-compare-pick","sim-compare-reset"].includes(a)){if(mode==="simulation"&&simulationState&&SimulationViews.compareAction(simulationState,a,d.id)){const panel=el("simCompareContent");if(panel){const picker=panel.querySelector?.(".sim-compare-picker");simulationState.uiOpen={...simulationState.uiOpen,comparePicker:picker?.open??false};panel.innerHTML=SimulationViews.comparison(simulationState);const buttons=[...panel.querySelectorAll?.("button[data-action]")||[]],target=buttons.find(x=>x.dataset.action===a&&x.dataset.id===d.id&&!x.disabled)||buttons.find(x=>!x.disabled&&x.dataset.action==="sim-compare-pick")||buttons.find(x=>!x.disabled);target?.focus({preventScroll:true});}}return;}
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
     if(a==="sim-plant-next"||a==="sim-plant-restart"){if(mode==="simulation"&&Simulations.isPlant(simulationState?.model)){if(a==="sim-plant-next")Simulations.advancePlant(simulationState);else Simulations.restartPlant(simulationState);renderMode();if(simulationState.plantStep===2)el("simMeasure")?.focus({preventScroll:true});else if(a==="sim-plant-restart")el("academyPanel").querySelector?.('[data-action="sim-plant-next"]')?.focus({preventScroll:true});}return;}
     if(a==="sim-indicator-test"){if(mode==="simulation"&&simulationState?.model.id==="sim-indicator"){simulationState.indicatorObserved=true;renderMode();}return;}
