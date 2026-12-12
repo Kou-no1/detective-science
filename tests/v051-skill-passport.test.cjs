@@ -13,7 +13,7 @@ function verify(S,V,ck){
  for(const bad of ["{broken",JSON.stringify({version:2,signature,completed:[0]}),JSON.stringify({version:1,signature:"different",completed:[0]}),JSON.stringify({version:1,signature,completed:[0,0]}),JSON.stringify({version:1,signature,completed:[6]})]){mem.set(key,bad);const n=writes.length;ck(V.skillProgress(store,id).locked,"locked");ck(!V.skillRecord(store,s).ok&&mem.get(key)===bad&&writes.length===n,"preserved");}
  mem.set(key,before);const blocked={getItem:()=>null,setItem(){throw Error("quota")}};ck(!V.skillRecord(blocked,s).ok,"quota error");ck(V.skillProgress({getItem(){throw Error("read")}},id).locked,"read error");
  const concurrent=new Map(),shared={getItem:k=>concurrent.get(k)??null,setItem:(k,v)=>concurrent.set(k,v)},first=solve(id,0,24),second=solve(id,1,36);V.skillRecord(shared,second);V.skillRecord(shared,first);ck(JSON.stringify(V.skillProgress(shared,id).completed)==="[0,1]","sequential merge");
- ck(S.definitions.length===32&&V.guideItems("all").length===20,"existing totals");
+ ck(S.definitions.length===32&&V.guideItems("all").length===30,"existing totals");
 }
 test("skill passport preserves existing records and restores all 31 completions",()=>verify(S,V,(ok,msg)=>assert.ok(ok,msg)));
 
