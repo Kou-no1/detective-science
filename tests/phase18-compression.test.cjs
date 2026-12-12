@@ -1,0 +1,55 @@
+const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true);
+const prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
+const {Simulations:S,SimulationViews:V}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews};\n})();");
+test("compression: 9 conditions, identical scales, near-incompressibility and controlled comparison",()=>{
+ const m=S.get("sim-compression"),s=S.create(m);
+ for(const volume of [20,30,40])for(const pressure of [1,1.5,2]){
+  const p={volume,pressure},x=S.compressionRaw(p),r=S.compute(m,p);s.params=p;
+  assert.ok(Math.abs(x.air-volume/pressure)<1e-10);
+  assert.ok(Math.abs(x.waterLoss-volume*4.64e-5*(pressure-1))<1e-10);
+  assert.ok(Math.abs(x.water+x.waterLoss-volume)<1e-10);
+  assert.ok(Math.abs(x.air+x.airLoss-volume)<1e-10);
+  assert.ok(Math.abs(r[1]+r[3]-volume)<.00011);
+  assert.ok(pressure===1?x.waterLoss===0:x.airLoss>x.waterLoss*1000);
+  assert.ok(V.view(s).includes('height:'+x.air/40*100+'%'));
+  assert.ok(V.view(s).includes('height:'+x.water/40*100+'%'));
+  assert.equal(S.measure(s),true);
+ }
+ assert.ok(S.goals(m,s.records).every(Boolean));
+ const a={volume:40,pressure:1},b={volume:40,pressure:2};
+ assert.equal(S.goals(m,[a,b])[0],true);assert.equal(S.goals(m,[a,b])[1],false);
+ assert.ok(S.goals(m,[a,{volume:20,pressure:2}]).every(x=>!x));
+ assert.equal(S.compressionSnap(a,0,160),1);assert.equal(S.compressionSnap(a,53,160),1.5);assert.equal(S.compressionSnap(a,80,160),2);
+ assert.equal(S.compressionSnap(b,-80,160),1);assert.equal(S.compressionSnap(a,30,0),null);assert.equal(S.compressionSnap(a,NaN,160),null);
+ assert.equal(S.compressionRaw({volume:0,pressure:2}),null);
+ assert.equal(S.pressureLabel(1.5),"少し押す");assert.ok(S.definitions.some(m=>m.id==="sim-compression"));
+ S.answer(s,m.correct);assert.equal(S.submit(s),true);
+});
+test("compression: direct manipulation, live preview, commit, cancel, release, records and legacy isolation",()=>{
+ const els=new Map(),events={},mem=new Map(),dummy=()=>({innerHTML:"",textContent:"",hidden:false,disabled:false,value:"",style:{},focus(){},scrollIntoView(){},setAttribute(){},classList:{toggle(){},add(){},remove(){}},getBoundingClientRect:()=>({height:160}),querySelectorAll:()=>[]});
+ const doc={hidden:false,getElementById:id=>{if(!els.has(id))els.set(id,dummy());return els.get(id)},querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,body:dummy()};
+ const loc={href:"https://example.test/",hash:"",protocol:"https:"},win={location:loc,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},history:{replaceState:(a,b,u)=>{loc.href=u;loc.hash=u.includes("#")?"#"+u.split("#")[1]:""}},addEventListener(){},innerWidth:390,scrollTo(){},isSecureContext:true};
+ const prior=JSON.stringify({version:1,params:{volume:20,pressure:2},records:[{volume:20,pressure:1},{volume:20,pressure:2}],choice:0,mastered:true});mem.set(S.key("sim-air"),prior);
+ new Function("document","window","navigator","location",out.js)(doc,win,{},loc);
+ const el=doc.getElementById,click=(action,d={})=>events.click({target:{closest:()=>({dataset:{action,...d},disabled:false})}});
+ const pointer=(y,id=1)=>({target:{closest:()=>({setPointerCapture(){}})},button:0,isPrimary:true,clientY:y,pointerId:id,cancelable:true,preventDefault(){}});
+ const saved=()=>JSON.parse(mem.get(S.key("sim-compression"))||"null");
+ click("sim-open",{id:"sim-compression"});assert.ok(el("academyPanel").innerHTML.includes('data-compression-drag="true"'));
+ click("sim-measure");assert.equal(saved().records.length,1);
+ events.pointerdown(pointer(100));assert.equal(el("simMeasure").disabled,true);
+ events.pointermove(pointer(180));assert.equal(el("airFill").style.height,"50%");assert.ok(parseFloat(el("waterFill").style.height)>99.99);
+ assert.equal(saved().params.pressure,1);click("sim-measure");assert.equal(saved().records.length,1);
+ events.pointercancel(pointer(180));assert.equal(el("airFill").style.height,"100%");assert.equal(el("simMeasure").disabled,false);
+ events.pointerdown(pointer(100));events.pointermove(pointer(180,2));assert.equal(el("airFill").style.height,"100%");
+ events.pointerup(pointer(180));assert.equal(saved().params.pressure,2);click("sim-measure");
+ click("sim-answer",{id:"0"});click("sim-submit");assert.equal(saved().mastered,false);
+ click("sim-param",{param:"volume",value:"20"});click("sim-measure");
+ events.pointerdown(pointer(180));events.pointerup(pointer(140));assert.equal(saved().params.pressure,1);click("sim-measure");
+ click("sim-submit");assert.equal(saved().mastered,true);assert.equal(saved().records.length,4);
+ assert.equal(mem.get(S.key("sim-air")),prior);
+ events.pointerdown(pointer(100));events.pointermove(pointer(180));doc.hidden=true;events.visibilitychange();events.pointerup(pointer(180));assert.equal(saved().params.pressure,1);doc.hidden=false;
+ events.pointerdown(pointer(100));events.pointermove(pointer(180));click("home");events.pointerup(pointer(180));assert.equal(saved().params.pressure,1);
+ click("sim-open",{id:"sim-compression"});assert.ok(el("academyPanel").innerHTML.includes("4件の記録"));
+ click("sim-open",{id:"sim-air"});assert.ok(el("academyPanel").innerHTML.includes("空気と水の注射器で比べる"));assert.ok(el("academyPanel").innerHTML.includes("2件の記録"));
+});

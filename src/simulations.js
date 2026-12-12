@@ -6,16 +6,119 @@ const Simulations=(function makeSim(){
  {id:"sim-air",lab:"lab-air",title:"空気の体積を変える",grade:"小4・発展",description:"一定温度・一定量の理想気体モデル。初めの体積と絶対圧力の倍率を選んで変化を調べる。実際の密閉容器を押したり加熱したりする操作ではない。",params:[["volume","初めの体積","mL",[20,30,40],20],["pressure","絶対圧力","倍",[1,1.5,2],1]],cols:[["圧縮後の体積","mL"],["減った体積","mL"]],tasks:["同じ初めの体積で、圧力1倍と2倍の記録を集める。"],question:"一定温度で同じ量の空気を圧縮すると？",options:["圧力が大きくなると体積が小さくなる。","圧力が大きくなると空気が消滅する。","圧力を変えても体積は必ず同じ。"],correct:0,explain:"一定温度・一定量の理想気体では圧力と体積の積が一定（ボイルの法則）。絶対圧力を2倍にすると体積は半分になる。水は空気より非常に圧縮されにくい。",real:"先生が用意した安全な専用器具の観察記録を比べよう。硬い密閉容器を無理に押したり加熱したりしない。"} ,
  {"id":"sim-sound","lab":"lab-sound","title":"音の波形を読み解く","grade":"小3・中1発展","description":"正弦波のモデルで、1秒間にふるえる回数（周波数）とふれの大きさ（振幅）を別々に調べよう。音は再生しない。","params":[["frequency","周波数","Hz",[100,200,400],200],["amplitude","振幅（相対値）","倍",[1,2,3],1]],"cols":[["1回のふるえ","ms"],["振幅（相対値）","倍"]],"tasks":["振幅を同じにし、周波数だけ変えた2つの記録を集める。","周波数を同じにし、振幅だけ変えた2つの記録を集める。"],"question":"音の高さと振幅を別々に考えると？","options":["振幅だけで音の高さが決まる。","周波数が大きいほど高い音に対応し、振幅だけ変えるとふれの大きさが変わる。","周波数と振幅は必ず同時に変わる。"],"correct":1,"explain":"正弦波の周期は周波数の逆数。周波数は音の高さに関係する。ほかの条件が同じなら振幅が大きい波は一般に強い音に対応するが、感じる音の大きさは周波数などにも依存する。振幅は相対値で、実測した音圧ではない。","real":"学校では先生と小さな楽器の振動を観察する。音を耳に近づけず、大きな音を出さない。"},
  {"id":"sim-ohm","lab":null,"title":"電流と抵抗の謎を解く","grade":"中2","description":"一定温度で抵抗値が一定の理想抵抗器を考える。電圧と抵抗を選び、電流の変化を計算で比較しよう。実際の配線はしない。","params":[["voltage","電圧","V",[1.5,3,6],3],["resistance","抵抗","Ω",[10,20,30],20]],"cols":[["電流","mA"],["電流","A"]],"tasks":["抵抗を同じにし、電圧だけ変えた2つの記録を集める。","電圧を同じにし、抵抗だけ変えた2つの記録を集める。"],"question":"この理想抵抗器を流れる電流について言えることは？","options":["抵抗が同じなら、電圧を2倍にすると電流は2倍。電圧が同じなら、抵抗を2倍にすると電流は半分になる。","抵抗を大きくするほど電流も必ず大きくなる。","電流は電圧や抵抗によらず一定である。"],"correct":0,"explain":"オームの法則 I = V/R。Iは電流（A）、Vは電圧（V）、Rは抵抗（Ω）。1A＝1000mA。抵抗が一定の理想モデルであり、すべての実物がどんな条件でも同様に振る舞うわけではない。","real":"実験は先生が用意する低電圧の教材用電源・抵抗器・測定器で、指示に従って行う。コンセントや電源の短絡を試さない。"},
- {"id":"sim-buoyancy","lab":null,"title":"浮く・沈むの証拠を集める","grade":"中3","description":"密度1.0g/cm³の水の中で、物体が完全に水中にある瞬間を計算する。水の抵抗や物体の変形を無視し、重力と浮力を比べよう。","params":[["volume","物体の体積","cm³",[20,40,60],40],["mass","物体の質量","g",[20,40,80],40]],"cols":[["浮力","N"],["重力","N"],["放した直後の傾向",""]],"tasks":["質量を同じにし、体積だけ変えた2つの記録を集める。","体積を同じにし、質量だけ変えた2つの記録を集める。"],"question":"完全に水中にある物体の浮力と重力について言えることは？","options":["同じ体積でも物体が重いほど浮力が大きくなる。","浮力と重力は必ず同じになる。","同じ水では、浮力は押しのけた水の体積に関係し、物体の質量が増すと重力が大きくなる。"],"correct":2,"explain":"アルキメデスの原理：浮力は押しのけた水に働く重力に等しい。完全に水中にあるなら浮力は水の密度×物体の体積×重力加速度。浮力が重力より大きい物体は上向きに動き始め、小さい物体は下向きに動き始める。水面に達した後のつり合いとは区別する。重力加速度は9.8m/s²とする。","real":"先生と軽い安全な教材、水槽、ばねばかりを用いて、同じ物体が空気中と水中で示す力を比較する。深い水場で試さない。"}
+ {"id":"sim-buoyancy","lab":null,"title":"浮く・沈むの証拠を集める","grade":"中3","description":"密度1.0g/cm³の水の中で、物体が完全に水中にある瞬間を計算する。水の抵抗や物体の変形を無視し、重力と浮力を比べよう。","params":[["volume","物体の体積","cm³",[20,40,60],40],["mass","物体の質量","g",[20,40,80],40]],"cols":[["浮力","N"],["重力","N"],["放した直後の傾向",""]],"tasks":["質量を同じにし、体積だけ変えた2つの記録を集める。","体積を同じにし、質量だけ変えた2つの記録を集める。"],"question":"完全に水中にある物体の浮力と重力について言えることは？","options":["同じ体積でも物体が重いほど浮力が大きくなる。","浮力と重力は必ず同じになる。","同じ水では、浮力は押しのけた水の体積に関係し、物体の質量が増すと重力が大きくなる。"],"correct":2,"explain":"アルキメデスの原理：浮力は押しのけた水に働く重力に等しい。完全に水中にあるなら浮力は水の密度×物体の体積×重力加速度。浮力が重力より大きい物体は上向きに動き始め、小さい物体は下向きに動き始める。水面に達した後のつり合いとは区別する。重力加速度は9.8m/s²とする。","real":"先生と軽い安全な教材、水槽、ばねばかりを用いて、同じ物体が空気中と水中で示す力を比較する。深い水場で試さない。"},
+ {"id":"sim-dissolve","lab":null,"title":"物のとけ方を調べる","grade":"小5・中1","description":"食塩とみょうばんを水に入れて混ぜよう。水の量や温度で、とける量はどう変わるかな？","params":[["substance","とかす物","",[0,1],0],["water","水の量","g",[50,100,150],100],["temperature","水の温度","℃",[20,40,60],20],["amount","入れる量","g",[5,15,30,60,90],30]],"cols":[["とけた量","g"],["とけ残り","g"]],"tasks":["同じ物・温度・入れる量で、水の量だけ変え、どちらにもとけ残りがある記録を比べる。","食塩で水の量・入れる量をそろえ、20℃と60℃でどちらにもとけ残りがある記録を集める。","みょうばんでも同じように20℃と60℃を比べる。"],"question":"水の量と温度によって、物がとける限度はどう変わる？","options":["水を増やすと多くとける。温度の影響は物によって異なり、みょうばんは食塩より大きく変化する。","水の量は関係なく、温度だけで決まる。","どの物も温度を上げると必ず同じ割合でたくさんとける。"],"correct":0,"explain":"一定の温度では、同じ物がとける限度は水の量に比例する。食塩は20〜60℃でとける限度が少し増え、カリウムみょうばん（12水和物）は大きく増える。とけた物は消滅しない。かき混ぜる速さと、とける限度は別のもの。","real":"先生の指示で食塩とカリウムみょうばん（12水和物）を使い、同じ量ずつ加えて十分に混ぜる。温かい水の扱い・やけどに注意。焼きみょうばんは別の物質量になる。"},
+ {"id":"sim-compression","lab":null,"title":"空気と水を押し縮める","grade":"小4・中学発展","description":"同じ量の空気と水を入れた注射器に、同じ圧力をかけて比べよう。","params":[["volume","初めの体積","mL",[20,30,40],40],["pressure","絶対圧力","倍",[1,1.5,2],1]],"cols":[["空気の体積","mL"],["水の体積（近似）","mL"],["空気の減少量","mL"],["水の減少量（近似）","mL"]],"tasks":["初めの体積をそろえ、押さないとき（1倍）と強く押したとき（2倍）の記録を比べる。","別の初めの体積でも、押さないときと強く押したときを比べる。"],"question":"同じ量の空気と水に同じ圧力をかけると？","options":["空気のほうが大きく縮む。水はほとんど縮まない。","水のほうが大きく縮む。","空気と水は必ず同じ割合で縮む。"],"correct":0,"explain":"空気は圧縮されやすく、水は圧縮されにくい。空気の量と温度を一定にした理想気体では、絶対圧力を2倍にすると体積は半分。水もわずかに縮むが、この条件では目盛りで区別できないほど小さい。","real":"学校では先生が用意した安全な教材用の注射器（針なし）で観察しよう。空気を含まない水で比較し、無理に押したり、先端を人に向けたりしない。"},
+ {"id":"sim-circuit","lab":null,"title":"電気の通り道をつくる","grade":"小3・4／中2発展","description":"乾電池と豆電球を選び、導線をつないでスイッチを入れよう。つなぎ方で明るさはどう変わるかな？","params":[["battery","乾電池","",[1,2,3],1],["lamps","豆電球","",[1,2,3],1],["wire","導線","",[0,1],0],["switch","スイッチ","",[0,1],0]],"cols":[["点灯",""],["全体の電流","mA"],["豆電球1個の電流","mA"],["1個の電力（モデル）","W"]],"tasks":["乾電池・豆電球をそろえ、スイッチを入れたまま導線を外した状態とつないだ状態を比べる。","導線をつないだままスイッチの入・切を比べる。","同じ豆電球で、乾電池1個・2個直列・2個並列の点灯を比べる。","同じ乾電池で、豆電球2個を直列・並列につないだ点灯を比べる。"],"question":"電流が流れる条件と、つなぎ方の違いを考えよう。","options":["回路が閉じると電流が流れる。同じ乾電池を直列にすると電圧が加わり、並列では1個と同じ電圧になる。","導線が途中で切れていても、スイッチを入れれば必ず点灯する。","乾電池や豆電球の直列・並列は、いつも同じ結果になる。"],"correct":0,"explain":"回路を一周する導線がつながり、スイッチが閉じると電流が流れる。理想的な同じ乾電池を同じ向きに直列につなぐと電圧が加わり、並列では1個と同じ電圧になる。豆電球の直列では全体の抵抗が増え、並列では各豆電球に電源と同じ電圧がかかる。このモデルでは抵抗一定と仮定し、1個あたりの電力で明るさを比較する。実物の豆電球は温度で抵抗が変わり、乾電池には内部抵抗がある。","real":"実際の実験は先生の指示で、同じ種類の教材用乾電池と定格に合う豆電球を使う。乾電池の両端を導線だけでつながない。違う種類・残量の乾電池を並列につながない。コンセントは使わない。"},
+ {"id":"sim-optics","lab":null,"title":"光の進み方を追跡する","grade":"小3・中1","description":"鏡、水、ガラスの境目に光を当てよう。光の進む角度を変えると、どこへ進むかな？","params":[["boundary","光が進む場所","",[0,1,2,3,4],0],["angle","入射角","°",[0,15,30,45,60,75],30]],"cols":[["反射角","°"],["屈折角",""],["光の進み方",""]],"tasks":["鏡で異なる2つの入射角を記録し、反射角と比べる。","同じ0°より大きい入射角で、空気から水・ガラスへ進む光を比べる。","水から空気へ進む光で、屈折する場合と全反射する場合を記録する。"],"question":"光が境目に当たるときの進み方は？","options":["反射角は入射角と等しい。屈折の角度は物質の組み合わせで変わり、全反射が起こる場合もある。","光はどんな境目でも必ず直進する。","入射角は境目の面から測り、反射角は入射角の2倍になる。"],"correct":0,"explain":"入射角・反射角・屈折角は、境目に垂直な法線から測る。反射では入射角と反射角が等しい。屈折はスネルの法則 n₁sinθ₁=n₂sinθ₂ で表せる。光が屈折率の大きい物質から小さい物質へ進むとき、入射角が臨界角を超えると全反射する。空気1.00、水1.33、ガラス1.50の近似値を使う。","real":"学校では先生の指示で光源・鏡・透明な教材を使い、光の道すじを観察しよう。太陽や強い光源、レーザーを直接見たり、人に向けたりしない。"},
+ {"id":"sim-lens","lab":null,"title":"凸レンズで像を映す","grade":"中1","description":"焦点距離10cmの凸レンズを使い、物体とスクリーンの位置を変えて像を調べよう。","params":[["objectDistance","物体からレンズまで","cm",[5,10,15,20,30],15],["screenDistance","レンズからスクリーンまで","cm",[10,15,20,30,40],20]],"cols":[["像の種類",""],["像の位置",""],["像の大きさ",""],["スクリーン",""]],"tasks":["物体の位置を同じにし、スクリーンを動かして鮮明に映る場合と映らない場合を比べる。","スクリーンに鮮明な像を映し、拡大・等倍・縮小の3種類の記録を集める。","同じスクリーン位置で、物体を焦点上と焦点の内側に置いた記録を集める。"],"question":"凸レンズでできる像について、正しい説明は？","options":["焦点の外側では倒立した実像ができる。焦点の内側では正立した拡大虚像が見え、スクリーンには鮮明な像を映せない。","物体の位置に関係なく、スクリーンをどこに置いても同じ大きさの像が映る。","焦点上では、必ず焦点距離と同じ位置に実像ができる。"],"correct":0,"explain":"薄い凸レンズの近軸モデルでは 1/f=1/u+1/v。fは焦点距離、uは物体距離、vは像距離。u>fではレンズの反対側に倒立実像ができ、スクリーンをその位置に置くと鮮明に映る。u=2fで等倍、f<u<2fで拡大、u>2fで縮小。u=fでは光が平行に進み、有限距離に像が結ばれない。u<fでは物体側に正立拡大虚像ができる。虚像はレンズ越しに見るものでスクリーンには映せない。","real":"先生が用意した光学台・教材用光源・凸レンズ・スクリーンで実験しよう。凸レンズで太陽を見たり、太陽光を集めたりしない。強い光源を直接見ない。"},
+ {"id":"sim-electromagnet","lab":null,"title":"電磁石の強さを調べる","grade":"小5・中2","description":"コイルの巻き数・電流・鉄心・電流の向きを変え、電磁石の働きを比べよう。","params":[["turns","コイルの巻き数","回",[50,100,200],100],["current","通電時の電流","A",[0.1,0.2,0.3],0.2],["core","コイルの中","",[0,1],1],["direction","電流の向き","",[0,1],0],["switch","スイッチ","",[0,1],0]],"cols":[["実際の電流","A"],["巻き数×電流","A・回"],["左端",""],["右端",""],["磁界の状態",""]],"tasks":["鉄心・電流・向きをそろえて通電し、巻き数だけを変えた記録を比べる。","鉄心・巻き数・向きをそろえて通電し、電流だけを変えた記録を比べる。","巻き数・電流・向きをそろえて通電し、鉄心がある場合とない場合を比べる。","同じ条件で、スイッチを入れた場合と切った場合を比べる。","同じ巻き数・電流・鉄心で通電し、電流の向きだけを逆にした記録を比べる。"],"question":"電磁石の働きについて正しい説明は？","options":["同じコイルの形なら巻き数や電流を増やすと磁界が強くなる傾向がある。鉄心で強まりやすく、電流の向きを逆にすると極が逆になる。","巻き数と電流は関係なく、電流の向きを逆にしても極は変わらない。","電流を切ってもコイルが作る磁界の強さは必ず同じである。"],"correct":0,"explain":"一定の形状のコイルでは巻き数Nと電流Iの積（アンペアターン）が励磁の指標になる。鉄心は磁界を強める働きがあるが、実際の磁束密度は材質、形状、空隙、飽和などにも依存する。電流の向きが逆になるとコイルのN極・S極も逆になる。電流を切るとコイルが作る磁界はなくなるが、鉄心には残留磁化が残ることがある。","real":"先生が用意した定格に合う教材用コイルと低電圧電源で実験しよう。長時間の通電や短絡を避け、発熱に注意する。モデルの電流値は実物の安全な設定を示さない。"},
+ {"id":"sim-indicator","lab":"lab-litmus","title":"謎の水溶液を鑑定する","grade":"小6・中3","description":"基準試料A・B・Cで指示薬の働きを確かめ、謎の試料D・E・Fの性質を調べよう。すべて無色透明の仮想試料だよ。","params":[["sample","水溶液","",[0,1,2,3,4,5],0],["indicator","指示薬","",[0,1,2],0]],"cols":[["調べた後の色",""],["色の変化",""]],"tasks":["基準試料A・B・Cを青色と赤色のリトマス紙で調べ、6件の記録を集める。","基準試料A・B・CをBTB溶液で調べ、3件の記録を集める。","謎の試料D・E・FをそれぞれBTB溶液と少なくとも1種類のリトマス紙で調べ、2種類以上の証拠を集める。"],"question":"謎の試料D・E・Fはそれぞれ何性かな？ 観察記録を比べて鑑定しよう。","options":["Dはアルカリ性、Eは中性、Fは酸性。","Dは酸性、Eはアルカリ性、Fは中性。","Dは中性、Eは酸性、Fはアルカリ性。"],"correct":0,"explain":"このモデルでは、酸性の試料は青色リトマス紙を赤色にし、アルカリ性の試料は赤色リトマス紙を青色にする。中性の基準試料はどちらも変化しない。BTB溶液は酸性の代表試料で黄色、中性で緑色、アルカリ性の代表試料で青色になる。D・E・Fを複数の指示薬で比べるとDがアルカリ性、Eが中性、Fが酸性と分かる。実際の指示薬には変色域があり、弱い酸性・アルカリ性は判別が難しい場合がある。色だけで正確なpHや物質名は分からない。","real":"学校では先生が用意した試料を、指示と保護具のもとで調べよう。正体の分からない液体や家庭の洗剤を混ぜない。試料をなめたり直接触ったりしない。"}
+ ,{
+  id:"sim-germination",lab:"lab-germination",title:"種子が発芽する条件を調べる",grade:"小5",
+  description:"同じ種類の健康なインゲンマメの種子で、根が出るまでを比べる模式実験。水・空気・温度・光・肥料のうち、1つだけ条件を変えて調べよう。",
+  params:[["moisture","水","",[0,1],1],["oxygen","空気","",[0,1],1],["warmth","温度","",[0,1],1],["light","光","",[0,1],1],["fertilizer","肥料","",[0,1],0]],
+  cols:[["発芽の観察",""],["種子の様子",""]],
+  tasks:["空気と温度を発芽に適した条件にそろえ、水だけを変えた記録を比べる。光と肥料もそろえる。","水と温度を発芽に適した条件にそろえ、空気だけを変えた記録を比べる。光と肥料もそろえる。","水と空気を発芽に適した条件にそろえ、温度だけを変えた記録を比べる。光と肥料もそろえる。","水・空気・温度を発芽に適した条件にそろえ、光だけを変えて比べる。肥料もそろえる。","水・空気・温度を発芽に適した条件にそろえ、肥料だけを変えて比べる。光もそろえる。"],
+  question:"このインゲンマメの実験で、発芽に必要だった条件は？",
+  options:["水・空気・適した温度。光や肥料がなくても、種子の中の養分を使って発芽できる。","水だけあれば、空気や温度には関係なく発芽する。","光と肥料が両方なければ、インゲンマメは発芽できない。"],correct:0,
+  explain:"インゲンマメの発芽には水・空気・適した温度が必要で、種子にたくわえられた養分が使われる。この実験では光や肥料がなくても根が出る。発芽できることと、その後よく育つことは分けて考えよう。光に対する発芽の性質は植物の種類で異なり、すべての種子に同じ結果を当てはめることはできない。",
+  real:"先生と同じ種類の種子を複数ずつ用意し、調べる条件だけを変えて比べよう。低温の比較では明るさもそろえる。1粒の結果だけで決めず、観察後は育てられる条件に戻して大切に育てよう。"
+ },{
+  id:"sim-growth",lab:null,title:"発芽した苗の成長を比べる",grade:"小5",
+  description:"同じくらいに育ったインゲンマメの苗から始める模式実験。肥料分を含まない栽培用の砂を使い、水・空気・温度・観察期間をそろえて、光と肥料の働きを比べよう。",
+  params:[["light","光","",[0,1],1],["fertilizer","肥料","",[0,1],0]],
+  cols:[["葉の様子",""],["育ち方",""]],
+  tasks:["適量の肥料を与えて、光だけを変えた苗の記録を比べる。","光に当てて、肥料だけを変えた苗の記録を比べる。"],
+  question:"この実験の苗が、その後よく育つために関係する条件は？",
+  options:["光だけが関係し、肥料を与えても育ち方は変わらない。","水・空気・温度をそろえると、光や適量の肥料が育ち方に関係する。肥料がなくても、しばらくは成長する。","肥料さえあれば、光がなくても同じように緑色で丈夫に育つ。"],correct:1,
+  explain:"同じくらいの苗を同じ期間育てると、光に当てて適量の肥料を与えた苗はよく育つ。肥料分のない砂でも、肥料を与えない苗がすぐに成長を止めるわけではないが、葉の数や色などに違いが見られる。光を遮ると、肥料があっても葉が黄色っぽく、茎が細くなる例がある。茎の長さだけで育ちのよさを決めず、葉の色や広がりも比べよう。",
+  real:"先生が用意した同じくらいの苗を使い、水の量・温度・鉢・栽培用の砂・期間をそろえる。肥料は指定された量を守る。光を遮る箱は通気と温度にも配慮し、観察後は苗を育てやすい場所に戻そう。"
+ }
  ];
  const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
  const defaults=m=>Object.fromEntries(m.params.map(([id,,,,d])=>[id,d]));
+ const pendulumPeriod=length=>2*Math.PI*Math.sqrt(length/100/9.8);
+ function pendulumSample(p,elapsed){if(!valid(get("sim-pendulum"),p)||!Number.isFinite(elapsed)||elapsed<0)return null;const period=pendulumPeriod(p.length),duration=period*10,time=Math.min(elapsed,duration),done=elapsed>=duration;return {time,period,count:done?10:Math.min(9,Math.floor(time/period+1e-9)),angle:done?10:10*Math.cos(2*Math.PI*time/period),done};}
+ function leverPosition(distance){return (distance+40)/80*100;}
+ function leverSnap(clientX,left,width){if(![clientX,left,width].every(Number.isFinite)||width<=0)return null;const d=(clientX-left)/width*80-40;return d<15?10:d<30?20:40;}
+ function leverAngle(p){return valid(get("sim-lever"),p)?Math.sign(p.mass*p.distance-2000)*8:null;}
+ // Approximate equilibrium capacities, grams of solid per 100 g of initially added water.
+ // Salt: https://www.shiotokurashi.com/shionokoto (saturated solution mass % converted to water basis).
+ // Potassium alum dodecahydrate: https://r7-kagaku.gakuto-plus.jp/1-2/2-2/
+ const dissolutionTable=[{20:35.9,40:36.4,60:37.1},{20:11.4,40:23.8,60:57.4}];
+ function dissolveCapacity(p){return valid(get("sim-dissolve"),p)?dissolutionTable[p.substance][p.temperature]*p.water/100:null;}
+ function dissolve(p){const cap=dissolveCapacity(p);if(cap===null)return null;const dissolved=round(Math.min(cap,p.amount));return [dissolved,round(p.amount-dissolved)];}
+ function paramLabel(id,value){const labels={moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
+ // Isothermal ideal gas, and approximate liquid compressibility around atmospheric pressure.
+ // Water: OpenStax University Physics 1, §12.3, 4.64e-5 per atm.
+ const waterCompressibility=4.64e-5;
+ function compressionRaw(p){if(!valid(get("sim-compression"),p))return null;const air=p.volume/p.pressure,waterLoss=p.volume*waterCompressibility*(p.pressure-1);return {air,water:p.volume-waterLoss,airLoss:p.volume-air,waterLoss};}
+ function compressionValues(p){const x=compressionRaw(p);return x?[round(x.air),Number(x.water.toFixed(4)),round(x.airLoss),Number(x.waterLoss.toFixed(4))]:null;}
+ function compressionSnap(p,deltaY,height){if(!compressionRaw(p)||![deltaY,height].every(Number.isFinite)||height<=0)return null;const target=p.volume/p.pressure-40*deltaY/height;return [1,1.5,2].reduce((best,v)=>Math.abs(p.volume/v-target)<Math.abs(p.volume/best-target)?v:best,1);}
+ function pressureLabel(p){return p===1?"押さない":p===1.5?"少し押す":p===2?"強く押す":"";}
+ // Ideal identical cells (1.5 V each) and fixed 15-ohm loads; not a real bulb rating.
+ function circuitRaw(p){if(!valid(get("sim-circuit"),p))return null;const voltage=p.battery===2?3:1.5,resistance=p.lamps===2?30:p.lamps===3?7.5:15,closed=p.wire===1&&p.switch===1,total=closed?voltage/resistance:0,perLamp=p.lamps===3?total/2:total,power=perLamp*perLamp*15;return {voltage,resistance,closed,total,perLamp,power,brightness:power/.15};}
+ function circuitValues(p){const x=circuitRaw(p);return x?[x.closed?"点灯":"消灯",round(x.total*1000),round(x.perLamp*1000),Number(x.power.toFixed(4))]:null;}
+ // Geometrical optics: ideal planar mirror and transparent, homogeneous media.
+ const opticsMedia=[["空気","鏡",1,null],["空気","水",1,1.33],["空気","ガラス",1,1.5],["水","空気",1.33,1],["ガラス","空気",1.5,1]];
+ function opticsRaw(p){if(!valid(get("sim-optics"),p))return null;const [from,to,n1,n2]=opticsMedia[p.boundary],incident=p.angle,reflected=incident;if(n2===null)return {from,to,n1,n2,incident,reflected,refracted:null,critical:null,kind:"mirror"};const q=n1/n2*Math.sin(incident*Math.PI/180),critical=n1>n2?Math.asin(n2/n1)*180/Math.PI:null;if(q>1+1e-12)return {from,to,n1,n2,incident,reflected,refracted:null,critical,kind:"tir"};return {from,to,n1,n2,incident,reflected,refracted:Math.asin(Math.min(1,q))*180/Math.PI,critical,kind:"refract"};}
+ function opticsValues(p){const x=opticsRaw(p);return x?[x.reflected,x.refracted===null?"—":round(x.refracted)+"°",x.kind==="mirror"?"反射":x.kind==="tir"?"全反射":"反射・屈折"]:null;}
+ // Ray endpoints: angles are measured from the normal; screen y increases downwards.
+ function opticsRay(angle,side){if(!Number.isFinite(angle)||angle<0||angle>90||!["in","reflect","through"].includes(side))return null;const r=angle*Math.PI/180,dx=Math.sin(r)*99,dy=Math.cos(r)*99;return {x:180+(side==="in"?-dx:dx),y:135+(side==="through"?dy:-dy)};}
+ // Thin convex lens, paraxial approximation. Signed image distance: negative = object side.
+ function lensRaw(p){if(!valid(get("sim-lens"),p))return null;const f=10,u=p.objectDistance,screen=p.screenDistance;if(u===f)return {f,u,screen,v:null,magnification:null,kind:"infinity",focused:false};const v=f*u/(u-f),magnification=-v/u;return {f,u,screen,v,magnification,kind:v>0?"real":"virtual",focused:v>0&&Math.abs(v-screen)<1e-9};}
+ function lensValues(p){const x=lensRaw(p);if(!x)return null;return [x.kind==="real"?"倒立実像":x.kind==="virtual"?"正立虚像":"有限距離に像なし",x.v===null?"—":round(Math.abs(x.v))+"cm（"+(x.v<0?"物体側":"反対側")+"）",x.magnification===null?"—":round(Math.abs(x.magnification))+"倍",x.focused?"鮮明":x.kind==="real"?"ぼやける":"鮮明な像なし"];}
+ // Principal-ray lines in cm, with positive height upwards.
+ function lensRays(p){const x=lensRaw(p);if(!x)return null;const h=2;return {object:{x:-x.u,y:h},parallel:{x:0,y:h},center:{x:0,y:0},image:x.v===null?null:{x:x.v,y:h*x.magnification},parallelAt:d=>({x:d,y:h*(1-d/x.f)}),centralAt:d=>({x:d,y:-h*d/x.u})};}
+ // Ampere-turns are excitation, not a measured magnetic field or lifting force.
+ function magnetRaw(p){if(!valid(get("sim-electromagnet"),p))return null;const current=p.switch===1?p.current:0,on=current>0,excitation=round(p.turns*current),left=on?(p.direction===0?"S":"N"):"—",right=on?(p.direction===0?"N":"S"):"—";return {current,on,excitation,left,right,core:p.core===1,field:!on?"コイルの磁界なし":p.core===1?"鉄心で強まりやすい":"空気中のコイルの磁界"};}
+ function magnetValues(p){const x=magnetRaw(p);return x?[x.current,x.excitation,x.left,x.right,x.field]:null;}
+ // Representative samples clearly outside indicator transition ranges; not an analytical pH measurement.
+ // Reference: MEXT grade 6 science editing material, p.60.
+ const indicatorKinds=["acid","alkali","neutral","alkali","neutral","acid"],indicatorColors={blue:"青色",red:"赤色",yellow:"黄色",green:"緑色"};
+ function indicatorRaw(p){if(!valid(get("sim-indicator"),p))return null;const kind=indicatorKinds[p.sample],before=["blue","red","green"][p.indicator],after=p.indicator===0?(kind==="acid"?"red":"blue"):p.indicator===1?(kind==="alkali"?"blue":"red"):kind==="acid"?"yellow":kind==="alkali"?"blue":"green";return {before,after,beforeLabel:indicatorColors[before],afterLabel:indicatorColors[after],changed:before!==after};}
+ function indicatorValues(p){const x=indicatorRaw(p);return x?[x.afterLabel,x.changed?x.beforeLabel+" → "+x.afterLabel:"変化なし（"+x.afterLabel+"）"]:null;}
+ function indicatorEvidence(records){const seen=new Set(records.filter(p=>valid(get("sim-indicator"),p)).map(p=>p.sample+":"+p.indicator));return Array.from({length:6},(_,i)=>[0,1,2].map(j=>seen.has(i+":"+j)));}
+ // Qualitative bean observations, not a prediction of days, height or germination rate.
+ // MEXT primary science guidance (2017), pp.68–69; observation handbook, pp.121–123.
+ const isPlant=m=>m?.id==="sim-germination"||m?.id==="sim-growth";
+ function plantObservation(m,p,step=2){
+  if(!isPlant(m)||!valid(m,p)||!Number.isInteger(step)||step<0||step>2)return null;
+  if(m.id==="sim-germination"){
+   if(step===0)return {kind:"seed",title:"種子を置いた",detail:"同じ種類の健康なインゲンマメ。根が出ているか、時間を進めて観察しよう。"};
+   if(step===1)return p.moisture===1?{kind:"swollen",title:"水を吸ってふくらんだ",detail:"まだ根は見えない。ふくらむことと、発芽することを分けて見よう。"}:{kind:"seed",title:"乾いた種子のまま",detail:"今の観察では根は見えない。同じ条件で、もう少し時間を進めよう。"};
+   if(p.moisture===1&&p.oxygen===1&&p.warmth===1)return {kind:"sprout",title:"発芽した",detail:"種子から根が出た。葉が大きく育つ前の、発芽の観察だよ。"};
+   return {kind:p.moisture===1?"swollen":"seed",title:"発芽は確認できない",detail:p.moisture===1?"種子はふくらんでいるが、この観察の終わりまでには根は出ていない。":"乾いた種子のままで、この観察の終わりまでには根は出ていない。"};
+  }
+  if(step===0)return {kind:"seedling",title:"同じくらいの苗からスタート",detail:"出発するときの大きさと葉の状態をそろえた苗。光と肥料以外の条件も同じにしよう。"};
+  if(step===1)return p.light===1?{kind:"growing",title:"葉が育ってきた",detail:"もう少し時間を進めて、葉の色や広がりを観察しよう。"}:{kind:"pale",title:"葉の色がうすくなってきた",detail:"茎は伸びても細い。長さだけでなく、葉の色や広がりも観察しよう。"};
+  if(p.light===0)return {kind:"pale",title:"葉が黄色っぽく、茎が細い",detail:"光を遮った苗の観察例。肥料があっても、光に当てた苗と同じ育ち方にはならない。"};
+  return p.fertilizer===1?{kind:"robust",title:"緑色の葉がよく育った",detail:"葉が増え、大きく広がった。光に当て、適量の肥料を与えた苗の観察例だよ。"}:{kind:"modest",title:"育ったが、葉は少なめ",detail:"適量の肥料を与えた苗と比べ、葉が少なく緑色がややうすい。肥料なしでも成長は見られるよ。"};
+ }
+ function plantValues(m,p){const x=plantObservation(m,p);if(!x)return null;return m.id==="sim-germination"?[x.title,x.kind==="sprout"?"根が出た":x.kind==="swollen"?"ふくらんだ種子":"乾いた種子"]:[x.kind==="robust"?"緑色の葉が増えた":x.kind==="modest"?"葉は少なく、緑色はややうすい":"黄色っぽい葉",x.kind==="robust"?"葉が大きく広がった":x.kind==="modest"?"成長は見られる":"茎が細い"];
+ }
+ function plantEvidence(m,records){
+  if(!isPlant(m))return [];
+  const rows=records.filter(p=>valid(m,p)),pairs=rows.flatMap((a,i)=>rows.slice(i+1).map(b=>[a,b])),core=["moisture","oxygen","warmth"],keys=m.id==="sim-germination"?[...core,"light","fertilizer"]:["light","fertilizer"];
+  return keys.map(k=>pairs.find(([a,b])=>a[k]!==b[k]&&m.params.every(([id])=>id===k||a[id]===b[id])&&(m.id==="sim-germination"?core.every(id=>id===k||a[id]===1&&b[id]===1):k==="light"?a.fertilizer===1&&b.fertilizer===1:a.light===1&&b.light===1))||null);
+ }
+ function advancePlant(s){if(!isPlant(s?.model)||!valid(s.model,s.params)||!Number.isInteger(s.plantStep)||s.plantStep<0||s.plantStep>=2)return false;s.plantStep++;s.message="";return true;}
+ function restartPlant(s){if(!isPlant(s?.model))return false;s.plantStep=0;s.message="";return true;}
  function compute(m,p){if(!valid(m,p))return null;switch(m.id){
- case "sim-pendulum":{const t=2*Math.PI*Math.sqrt(p.length/100/9.8);return [round(t),round(t*10)];}
+ case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
+ case "sim-dissolve":return dissolve(p);
+ case "sim-compression":return compressionValues(p);
+ case "sim-circuit":return circuitValues(p);
+ case "sim-optics":return opticsValues(p);
+ case "sim-lens":return lensValues(p);
+ case "sim-electromagnet":return magnetValues(p);
+ case "sim-indicator":return indicatorValues(p);
+ case "sim-germination":case "sim-growth":return plantValues(m,p);
  case "sim-air":return [round(p.volume/p.pressure),round(p.volume-p.volume/p.pressure)];
  case "sim-sound":return [round(1000/p.frequency),p.amplitude];
  case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
@@ -25,14 +128,22 @@ const Simulations=(function makeSim(){
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
+ case "sim-dissolve":{const saturated=p=>dissolve(p)?.[1]>0;const usable=pairs.filter(([a,b])=>saturated(a)&&saturated(b));return [usable.some(([a,b])=>a.water!==b.water&&sameExcept(a,b,"water")), ...[0,1].map(solute=>usable.some(([a,b])=>a.substance===solute&&sameExcept(a,b,"temperature")&&Math.min(a.temperature,b.temperature)===20&&Math.max(a.temperature,b.temperature)===60))];}
+ case "sim-indicator":{const a=indicatorEvidence(records);return [a.slice(0,3).every(r=>r[0]&&r[1]),a.slice(0,3).every(r=>r[2]),a.slice(3).every(r=>r[2]&&(r[0]||r[1]))];}
+ case "sim-germination":case "sim-growth":return plantEvidence(m,records).map(Boolean);
+ case "sim-electromagnet":return ["turns","current","core","switch","direction"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)&&(k==="switch"||a.switch===1&&b.switch===1)));
+ case "sim-lens":{const sharp=records.map(lensRaw).filter(x=>x&&x.focused);return [pairs.some(([a,b])=>a.objectDistance===b.objectDistance&&a.screenDistance!==b.screenDistance&&lensRaw(a).focused!==lensRaw(b).focused),[x=>Math.abs(x.magnification)>1,x=>Math.abs(x.magnification)===1,x=>Math.abs(x.magnification)<1].every(test=>sharp.some(test)),pairs.some(([a,b])=>a.screenDistance===b.screenDistance&&Math.min(a.objectDistance,b.objectDistance)===5&&Math.max(a.objectDistance,b.objectDistance)===10)];}
+ case "sim-optics":return [pairs.some(([a,b])=>a.boundary===0&&b.boundary===0&&a.angle!==b.angle),pairs.some(([a,b])=>a.angle===b.angle&&a.angle>0&&Math.min(a.boundary,b.boundary)===1&&Math.max(a.boundary,b.boundary)===2),pairs.some(([a,b])=>a.boundary===3&&b.boundary===3&&opticsRaw(a).kind!==opticsRaw(b).kind)];
+ case "sim-circuit":{const closed=records.filter(p=>p.wire===1&&p.switch===1);return [pairs.some(([a,b])=>a.switch===1&&a.wire!==b.wire&&sameExcept(a,b,"wire")),pairs.some(([a,b])=>a.wire===1&&a.switch!==b.switch&&sameExcept(a,b,"switch")),[1,2,3].some(lamps=>[1,2,3].every(battery=>closed.some(p=>p.lamps===lamps&&p.battery===battery))),pairs.some(([a,b])=>a.wire===1&&a.switch===1&&sameExcept(a,b,"lamps")&&Math.min(a.lamps,b.lamps)===2&&Math.max(a.lamps,b.lamps)===3)];}
+ case "sim-compression":{const matched=new Set(pairs.filter(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2).map(([a])=>a.volume));return [matched.size>=1,matched.size>=2];}
  case "sim-air":return [pairs.some(([a,b])=>a.volume===b.volume&&Math.min(a.pressure,b.pressure)===1&&Math.max(a.pressure,b.pressure)===2)];case "sim-sound":case "sim-ohm":case "sim-buoyancy":return m.params.map(([k])=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));default:return [];}}
- function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length)};}
- function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;s.params={...s.params,[id]:value};s.message="";return true;}
- function measure(s){if(!valid(s.model,s.params))return false;if(s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params))){s.message="この条件は記録済み。別の条件も調べよう。";return false;}s.records.push({...s.params});s.message="観察記録を追加したよ。";return true;}
+ function create(m){return {model:m,params:defaults(m),records:[],choice:null,mastered:false,message:"",order:Scoring.shuffle(m.options.length),...(isPlant(m)?{plantStep:0}:{})};}
+ function choose(s,id,value){const p=s.model.params.find(x=>x[0]===id);if(!p||!p[3].includes(value))return false;if(isPlant(s.model)&&s.params[id]!==value)s.plantStep=0;s.params={...s.params,[id]:value};s.message="";return true;}
+ function measure(s){if(!valid(s.model,s.params))return false;if(isPlant(s.model)&&s.plantStep!==2){s.message="時間を進めて、観察後の様子を確かめよう。";return false;}if(s.records.some(p=>keyOf(s.model,p)===keyOf(s.model,s.params))){s.message="この条件は記録済み。別の条件も調べよう。";return false;}s.records.push({...s.params});s.message="観察記録を追加したよ。";return true;}
  function answer(s,n){if(!Number.isInteger(n)||s.model.options[n]===undefined)return false;s.choice=n;s.message="";return true;}
  function submit(s){if(!goals(s.model,s.records).every(Boolean)){s.message="比較するための観察記録がまだ足りないよ。調査目標を確認しよう。";return false;}if(s.choice!==s.model.correct){s.message="観察記録を比べ、結論をもう一度考えよう。";return false;}s.mastered=true;s.message="研究報告を受理しました！";return true;}
  const key=id=>"scidet_simulation_v1:"+id;
  function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
  function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
- return {definitions,get,byLab,valid,keyOf,compute,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
+ return {definitions,get,byLab,valid,keyOf,compute,pendulumPeriod,pendulumSample,leverPosition,leverSnap,leverAngle,dissolveCapacity,dissolve,paramLabel,compressionRaw,compressionValues,compressionSnap,pressureLabel,circuitRaw,circuitValues,opticsRaw,opticsValues,opticsRay,lensRaw,lensValues,lensRays,magnetRaw,magnetValues,indicatorRaw,indicatorValues,indicatorEvidence,isPlant,plantObservation,plantValues,plantEvidence,advancePlant,restartPlant,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();

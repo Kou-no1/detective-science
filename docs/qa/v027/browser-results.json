@@ -1,0 +1,109 @@
+{
+  "browser": "141.0.7390.37",
+  "test_origin": "https://scidet.test",
+  "service_workers": "blocked",
+  "germination_records": 6,
+  "growth_records": 3,
+  "legacy_storage_unchanged": true,
+  "reload_preserved_records": true,
+  "keyboard_and_focus": true,
+  "layouts": [
+    {
+      "width": 320,
+      "model": "sim-germination",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "model": "sim-germination",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "model": "sim-growth",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "model": "sim-growth",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "model": "sim-germination",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "model": "sim-germination",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "model": "sim-growth",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "model": "sim-growth",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "model": "sim-germination",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "model": "sim-germination",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "model": "sim-growth",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "model": "sim-growth",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "model": "sim-germination",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "model": "sim-germination",
+      "accessible": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "model": "sim-growth",
+      "accessible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "model": "sim-growth",
+      "accessible": true,
+      "overflow": false
+    }
+  ],
+  "page_errors": []
+}

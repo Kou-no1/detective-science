@@ -14,8 +14,41 @@
   function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
   function refreshCollection(){if(mode==="collection"){collectionResults();}else if(mode==="collection-detail")collectionDetail();}
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
-  const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);};
-  function renderMode(focus=false){const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
+  let shellReady=false;
+  const applySettings=()=>{for(const [k,cls] of [["contrast","high-contrast"],["large","large-text"],["motion","reduce-motion"]])document.body?.classList.toggle(cls,academy.settings[k]);if(shellReady)HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});};
+  function measureHeader(){const height=el("siteHeader")?.offsetHeight;if(height)document.documentElement?.style?.setProperty("--site-header-height",height+"px");}
+  function sidebarState(open){state.sidebar=Boolean(open);const sidebar=el("sidebar"),button=el("sidebarToggle");sidebar.classList.toggle("collapsed",!state.sidebar);sidebar.inert=!state.sidebar;button.setAttribute("aria-expanded",String(state.sidebar));button.textContent=state.sidebar?"単元を閉じる":"単元を選ぶ";}
+  function syncShell(){
+    shellReady=true;
+    document.body?.setAttribute?.("data-mode",mode);
+    const current=mode==="case"||mode==="home"?"standard":({simulation:"simulations",field:"field-list",mission:"missions",lab:"labs","collection-detail":"collection"}[mode]||mode);
+    document.querySelectorAll(".site-nav [data-mode], .header-utilities [data-mode]").forEach(button=>{const active=button.dataset.mode===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute?.("aria-current");});
+    HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});measureHeader();
+  }
+  let pendulumRun=null;
+  function clearPendulum(){if(!pendulumRun)return;const run=pendulumRun;pendulumRun=null;if(run.frame!==null)window.cancelAnimationFrame?.(run.frame);if(run.nodes.measure)run.nodes.measure.disabled=false;}
+  function pendulumNodes(){return {rod:el("pendulumRod"),count:el("pendulumCount"),time:el("pendulumTime"),progress:el("pendulumProgress"),status:el("pendulumStatus"),measure:el("simMeasure")};}
+  function paintPendulum(nodes,sample){const quiet=academy.settings.motion||window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;nodes.rod.style.transform="rotate("+(quiet?0:sample.angle)+"deg)";nodes.count.textContent=String(sample.count);nodes.time.textContent=sample.time.toFixed(2);nodes.progress.value=sample.count;}
+  function stopPendulum(message="実験を中止しました。もう一度スタートできるよ。"){clearPendulum();if(mode!=="simulation"||simulationState?.model.id!=="sim-pendulum")return;const nodes=pendulumNodes();if(!Object.values(nodes).every(Boolean))return;paintPendulum(nodes,Simulations.pendulumSample(simulationState.params,0));nodes.status.textContent=message;}
+  function startPendulum(){if(mode!=="simulation"||simulationState?.model.id!=="sim-pendulum")return;clearPendulum();const nodes=pendulumNodes();if(!Object.values(nodes).every(Boolean))return;if(typeof window.requestAnimationFrame!=="function"){nodes.status.textContent="このブラウザでは動きを再生できません。計算値を使って調べよう。";return;}if(document.hidden){nodes.status.textContent="画面を表示してからスタートしよう。";return;}const run={nodes,state:simulationState,params:{...simulationState.params},start:null,frame:null};pendulumRun=run;paintPendulum(nodes,Simulations.pendulumSample(run.params,0));nodes.status.textContent="実験中：10往復するまで観察しよう。";nodes.measure.disabled=true;
+    function tick(now){if(pendulumRun!==run)return;if(mode!=="simulation"||simulationState!==run.state||el("pendulumRod")!==nodes.rod){clearPendulum();return;}if(document.hidden){stopPendulum("画面が非表示になったため実験を中止しました。");return;}if(run.start===null)run.start=now;const sample=Simulations.pendulumSample(run.params,Math.max(0,(now-run.start)/1000));paintPendulum(nodes,sample);if(sample.done){run.frame=null;clearPendulum();nodes.status.textContent="10往復完了！ この条件を記録して比べよう。";}else run.frame=window.requestAnimationFrame(tick);}
+    run.frame=window.requestAnimationFrame(tick);
+  }
+  let leverDrag=null;
+  function clearLeverDrag(){if(!leverDrag)return;const run=leverDrag;leverDrag=null;run.ghost.hidden=true;run.preview.textContent="おもりを横にドラッグするか、距離を押そう。";}
+  function leverPointerDown(e){if(mode!=="simulation"||simulationState?.model.id!=="sim-lever"||e.button!==0||e.isPrimary===false||leverDrag)return;const weight=e.target?.closest?.('[data-lever-drag="true"]'),axis=el("leverAxis"),ghost=el("leverGhost"),preview=el("leverPreview");if(!weight||!axis||!ghost||!preview)return;const rect=axis.getBoundingClientRect();if(rect.width<=0)return;const offset=e.clientX-(rect.left+rect.width*Simulations.leverPosition(simulationState.params.distance)/100);leverDrag={id:e.pointerId,state:simulationState,axis,ghost,preview,offset,startX:e.clientX,distance:simulationState.params.distance};e.preventDefault();try{weight.setPointerCapture?.(e.pointerId);}catch{}}
+  function leverPointerMove(e){const run=leverDrag;if(!run||e.pointerId!==run.id)return;if(mode!=="simulation"||simulationState!==run.state||el("leverAxis")!==run.axis){clearLeverDrag();return;}const rect=run.axis.getBoundingClientRect(),distance=Simulations.leverSnap(e.clientX-run.offset,rect.left,rect.width);if(distance===null)return;run.distance=distance;run.ghost.hidden=false;run.ghost.style.left=Simulations.leverPosition(distance)+"%";run.preview.textContent="ここに移動： "+distance+"cm";if(e.cancelable)e.preventDefault();}
+  function leverPointerEnd(e,commit){const run=leverDrag;if(!run||e.pointerId!==run.id)return;if(commit&&Math.abs(e.clientX-run.startX)>=4)leverPointerMove(e);const distance=run.distance,valid=mode==="simulation"&&simulationState===run.state&&el("leverAxis")===run.axis;clearLeverDrag();if(!commit||!valid||distance===simulationState.params.distance)return;if(Simulations.choose(simulationState,"distance",distance)){if(!Simulations.save(storage,simulationState))notice("研究記録を保存できませんでした。");renderMode();const button=[...el("academyPanel").querySelectorAll?.('[data-action="sim-param"]')||[]].find(x=>x.dataset.id==="distance-"+distance);button?.focus({preventScroll:true});}}
+  let compressionDrag=null;
+  function paintCompression(p){const x=Simulations.compressionRaw(p);if(!x)return;const fmt=n=>String(Number(n.toFixed(2)));
+    for(const [id,vol] of [["air",x.air],["water",x.water]]){const fill=el(id+"Fill"),piston=el(id+"Piston"),reading=el(id+"Volume"),loss=el(id+"Loss");if(!fill||!piston||!reading||!loss)return;fill.style.height=vol/40*100+"%";piston.style.bottom=vol/40*100+"%";reading.textContent=(id==="water"?"約"+p.volume:fmt(vol))+" mL";loss.textContent=p.pressure===1?"変化なし":id==="water"?"ほぼ変わらない":fmt(x.airLoss)+" mL 減った";}
+    const label=el("compressionPressure"),detail=el("compressionDetail"),result=el("compressionResult");if(label)label.textContent="同じ力で比較："+Simulations.pressureLabel(p.pressure);if(detail)detail.textContent="空気："+fmt(x.air)+" mL ／ 水："+x.water.toFixed(4)+" mL（水の減少量："+x.waterLoss.toFixed(4)+" mL）";if(result)result.textContent=p.pressure===1?"押していない状態を記録しよう。":"空気は縮んだ。水はほとんど縮まない。";
+  }
+  function clearCompressionDrag(){if(!compressionDrag)return;const run=compressionDrag;compressionDrag=null;run.measure.disabled=false;if(mode==="simulation"&&simulationState===run.state&&el("airBarrel")===run.barrel){paintCompression(run.params);run.hint.textContent="空気側の押し棒を上下にドラッグするか、下のボタンを押そう。";}}
+  function compressionPointerDown(e){if(mode!=="simulation"||simulationState?.model.id!=="sim-compression"||e.button!==0||e.isPrimary===false||compressionDrag)return;const handle=e.target?.closest?.('[data-compression-drag="true"]'),barrel=el("airBarrel"),hint=el("compressionHint"),measure=el("simMeasure");if(!handle||!barrel||!hint||!measure)return;const height=barrel.getBoundingClientRect().height;if(!(height>0)||!Number.isFinite(e.clientY))return;compressionDrag={id:e.pointerId,state:simulationState,params:{...simulationState.params},pressure:simulationState.params.pressure,startY:e.clientY,height,barrel,hint,measure};measure.disabled=true;hint.textContent="上下に動かして、両方の体積を比べよう。";e.preventDefault();try{handle.setPointerCapture?.(e.pointerId);}catch{}}
+  function compressionPointerMove(e){const run=compressionDrag;if(!run||e.pointerId!==run.id)return;if(mode!=="simulation"||simulationState!==run.state||el("airBarrel")!==run.barrel){clearCompressionDrag();return;}const pressure=Simulations.compressionSnap(run.params,e.clientY-run.startY,run.height);if(pressure===null||pressure===run.pressure)return;run.pressure=pressure;paintCompression({...run.params,pressure});run.hint.textContent="移動先："+Simulations.pressureLabel(pressure)+"。指を離すと確定。";if(e.cancelable)e.preventDefault();}
+  function compressionPointerEnd(e,commit){const run=compressionDrag;if(!run||e.pointerId!==run.id)return;if(commit&&Math.abs(e.clientY-run.startY)>=4)compressionPointerMove(e);const pressure=run.pressure,valid=mode==="simulation"&&simulationState===run.state&&el("airBarrel")===run.barrel;clearCompressionDrag();if(!commit||!valid||pressure===simulationState.params.pressure)return;if(Simulations.choose(simulationState,"pressure",pressure)){if(!Simulations.save(storage,simulationState))notice("研究記録を保存できませんでした。");renderMode();const button=[...el("academyPanel").querySelectorAll?.('[data-action="sim-param"]')||[]].find(x=>x.dataset.id==="pressure-"+pressure);button?.focus({preventScroll:true});}}
+  function renderMode(focus=false){clearCompressionDrag();clearLeverDrag();clearPendulum();const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
@@ -25,35 +58,35 @@
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage);
-    else if(mode==="simulation"&&simulationState)panel.innerHTML=SimulationViews.view(simulationState);
+    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState);}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
-    if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
+    if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
     if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field"].includes(next))return;
-    Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;renderGrade();renderSidebar();renderMode(true);
+    Investigation.clear(state);route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
 
-  function renderSidebar(){el("sidebar").innerHTML=Views.sidebar(UNITS,state,progress);}
+  function renderSidebar(){el("sidebar").innerHTML=`<div class="sidebar-grade-picker"><h2>学年を選び直す</h2><p>学年を変えると、その学年の事件一覧へ移動します。</p><div class="grade-tabs" id="sidebarGradeTabs" aria-label="単元メニューの学年">${Views.gradeTabs(PACKS,state.grade)}</div></div>`+Views.sidebar(UNITS,state,progress);}
   function renderGrade(){const markup=Views.gradeTabs(PACKS,state.grade);el("gradeTabs").innerHTML=markup;const local=el("standardGradeTabs");if(local)local.innerHTML=markup;}
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
-  function home(focus=false,writeRoute=true){
+  function home(focus=false,writeRoute=true){clearCompressionDrag();clearLeverDrag();clearPendulum();
     Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
     const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;
-    renderGrade();renderSidebar();if(focus)el("homeTitle").focus();
+    renderGrade();renderSidebar();syncShell();if(focus){el("homeTitle").focus({preventScroll:true});window.scrollTo?.(0,0);}
   }
-  function openCase(item,writeRoute=true){
+  function openCase(item,writeRoute=true){clearCompressionDrag();clearLeverDrag();clearPendulum();
     if(!item||item.access!=="free")return;
     Investigation.start(state,item);state.boardDraft=Drafts.board(storage,item);state.mapDraft=Drafts.mapLoad(storage,item);state.mapMode="connect";state.mapRelation="compare";state.mapFocus=null;state.mapMessage="";mode="case";el("academyPanel").hidden=true;runHints=0;runAttempts=0;runReviewed=false;progress.lastCase=item.id;persist(item.id);if(writeRoute)route(item.id);
-    el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();
-    el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;if(window.innerWidth<=768)window.scrollTo(0,0);
+    el("welcomeScreen").hidden=true;el("caseScreen").hidden=false;renderGrade();renderCase();renderSidebar();sidebarState(window.innerWidth>768);syncShell();
+    el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);
   }
   function pick(unit,node,diff=1){openCase(catalog.pick(state.grade,unit,node,diff));}
   function renderCase(){el("caseScreen").innerHTML=Views.casePage(state,progress);sync();}
@@ -82,10 +115,12 @@
       showResult(`<section class="result ng"><h3 id="resultTitle" tabindex="-1" class="res-ttl">推理をもう一度見直そう</h3><div class="res-exp">${messages.map(m=>`<p>${esc(m)}</p>`).join("")}</div><div class="btn-row"><button type="button" class="btn-next" data-action="retry">選び直す</button><button type="button" class="btn-hint" data-action="hint">ヒント</button><button type="button" class="btn-hint" data-action="review">解説を見る</button></div></section>`);
     }
   }
-  function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});home(!fromStandard);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});}
+  function selectGrade(g,fromStandard=false){if(!UNITS[g])return;state.grade=g;document.querySelectorAll("[data-action=grade]").forEach(b=>{const active=Number(b.dataset.grade)===g;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));});if(mode==="teacher"){renderGrade();renderMode();measureHeader();return;}home(false);if(fromStandard)el("standardGradeTabs")?.querySelector?.('[aria-pressed="true"]')?.focus({preventScroll:true});else{el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});}}
   function handle(e){
+    const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="hero-toggle"){HeroMedia.toggle();return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
@@ -96,7 +131,12 @@
       if(!Field.save(storage,s))notice("現場捜査の記録を保存できませんでした。この画面では学習を続けられます。");renderMode();if(pos){const next=document.querySelector?.(".field-photo-viewport");if(next){next.scrollLeft=pos.left;next.scrollTop=pos.top;}}return;
     }
     if(a==="sim-open"){simulationState=Simulations.load(storage,d.id);if(simulationState)openMode("simulation");return;}
-    if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){const s=simulationState;if(a==="sim-param")Simulations.choose(s,d.param,Number(d.value));else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
+    if(a==="sim-plant-next"||a==="sim-plant-restart"){if(mode==="simulation"&&Simulations.isPlant(simulationState?.model)){if(a==="sim-plant-next")Simulations.advancePlant(simulationState);else Simulations.restartPlant(simulationState);renderMode();if(simulationState.plantStep===2)el("simMeasure")?.focus({preventScroll:true});else if(a==="sim-plant-restart")el("academyPanel").querySelector?.('[data-action="sim-plant-next"]')?.focus({preventScroll:true});}return;}
+    if(a==="sim-indicator-test"){if(mode==="simulation"&&simulationState?.model.id==="sim-indicator"){simulationState.indicatorObserved=true;renderMode();}return;}
+    if(a==="sim-dissolve"){if(mode==="simulation"&&simulationState?.model.id==="sim-dissolve"){simulationState.solutionObserved=true;renderMode();}return;}
+    if(a==="sim-pendulum-start"){startPendulum();return;}
+    if(a==="sim-pendulum-stop"){stopPendulum();return;}
+    if(mode==="simulation"&&simulationState&&["sim-param","sim-measure","sim-answer","sim-submit"].includes(a)){if(a==="sim-measure"&&((Simulations.isPlant(simulationState.model)&&simulationState.plantStep!==2)||compressionDrag||pendulumRun||(simulationState.model.id==="sim-dissolve"&&!simulationState.solutionObserved)||(simulationState.model.id==="sim-indicator"&&!simulationState.indicatorObserved)))return;const s=simulationState;if(a==="sim-param"){if(Simulations.choose(s,d.param,Number(d.value))){if(s.model.id==="sim-dissolve")s.solutionObserved=false;if(s.model.id==="sim-indicator")s.indicatorObserved=false;}}else if(a==="sim-measure")Simulations.measure(s);else if(a==="sim-answer")Simulations.answer(s,Number(d.id));else if(a==="sim-submit"&&s.choice!==null)Simulations.submit(s);if(!Simulations.save(storage,s))notice("研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();return;}
     if(a==="art-open"){const art=CollectionArt.get(d.id);if(!art)return;const card=Collection.get(d.id),img=el("artModalImage");el("artModalTitle").textContent=card?.title||"画像資料";el("artModalCaption").textContent=art.caption+"。拡大表示は元画像の拡大です。";el("artModalStatus").textContent="";img.hidden=false;img.alt=art.alt;img.src=art.path;img.width=art.width;img.height=art.height;el("artModal").showModal();return;}
     if(a==="art-close"){el("artModal").close();return;}
     if(a==="collection-open"){if(Collection.get(d.id)){collectionId=d.id;openMode("collection-detail");}return;}
@@ -127,7 +167,7 @@
       if(!l.passed&&!Drafts.labSave(storage,l))notice("途中の鑑定を保存できませんでした。");
       renderMode();return;
     }
-    if(a==="sidebar"){state.sidebar=!state.sidebar;el("sidebar").classList.toggle("collapsed",!state.sidebar);el("sidebar").inert=!state.sidebar;btn.setAttribute("aria-expanded",String(state.sidebar));btn.textContent=state.sidebar?"◀":"▶";return;}
+    if(a==="sidebar"){sidebarState(!state.sidebar);return;}
     if(a==="expand"){state.expanded=state.expanded===d.unit?null:d.unit;renderSidebar();const replacement=[...el("sidebar").querySelectorAll("[data-action=expand]")].find(x=>x.dataset.unit===d.unit);replacement?.focus();return;}
     if(a==="unit"||a==="node"){pick(d.unit,d.node);return;}
     if(a==="resume"){openCase(catalog.get(progress.lastCase));return;}
@@ -167,9 +207,18 @@
     if(a==="submit")submit();else if(Investigation.choose(state,a,a==="reason"?Number(d.choice):d.choice))sync();
   }
   document.addEventListener("click",handle);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode==="case"&&state.sidebar&&window.innerWidth<=768){sidebarState(false);el("sidebarToggle").focus({preventScroll:true});}});
+  document.addEventListener("pointerdown",e=>{leverPointerDown(e);compressionPointerDown(e);});
+  document.addEventListener("pointermove",e=>{leverPointerMove(e);compressionPointerMove(e);},{passive:false});
+  document.addEventListener("pointerup",e=>{leverPointerEnd(e,true);compressionPointerEnd(e,true);});
+  document.addEventListener("pointercancel",e=>{leverPointerEnd(e,false);compressionPointerEnd(e,false);});
+  document.addEventListener("lostpointercapture",e=>{leverPointerEnd(e,false);compressionPointerEnd(e,false);});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){clearCompressionDrag();clearLeverDrag();}if(document.hidden&&pendulumRun)stopPendulum("画面が非表示になったため実験を中止しました。");});
   document.addEventListener("error",e=>{const t=e.target;if(t?.dataset?.fieldImage==="true"){const section=t.closest(".field-art");if(section){section.hidden=true;notice("現場画像を表示できません。下の調査カードから捜査できます。");}}else if(t?.dataset?.artImage==="true"){const figure=t.closest("[data-art-preview]");if(figure)figure.hidden=true;}else if(t?.id==="artModalImage"){t.hidden=true;el("artModalStatus").textContent="画像を表示できませんでした。図鑑の本文は引き続き利用できます。";}},true);
   document.addEventListener("input",e=>{const target=e.target;if(target?.id==="collectionSearch"&&mode==="collection"){collectionFilter.query=String(target.value).slice(0,80);collectionResults();return;}if(target?.id!=="boardNote"||!state.current||mode!=="case")return;state.boardDraft.note=String(target.value).slice(0,800);el("boardNoteStatus").textContent=Drafts.boardSave(storage,state.current,state.boardDraft)?"メモをこの端末に保存しました。":"メモを保存できませんでした。";});
-  applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
+  HeroMedia.init();applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
+  window.addEventListener("resize",measureHeader);
+  if(typeof window.ResizeObserver==="function"&&el("siteHeader"))new window.ResizeObserver(measureHeader).observe(el("siteHeader"));
   function restoreRoute(){const id=Routes.parse(window.location.hash),item=id&&catalog.get(id);if(item){openCase(item,false);}else{home(false,false);if(window.location.hash)notice("指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
