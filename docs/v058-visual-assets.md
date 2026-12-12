@@ -6,3 +6,5 @@
 - JS環境で 49 チェック成功。生成HTML・SWキャッシュ 38b00c4f 更新。全npm check・実ブラウザは別途CIで確認。v0.57.1の全120テスト、Chromium32画面、PDF・オフライン再訪は成功済み。本番mainは未変更。
 
 - `node scripts/register-visual.cjs --kind guide --target cylinder --file /path/to/approved.webp --gen-id <生成ID> --alt <代替文> --note <注記> --reviewed` で実ファイルを登録する。レビュー済みであることを明示する。生成ファイルは事前に内容を目視確認し、登録後に `npm run build && npm run check` を実行する。未承認・不明な教材ID・不整合なファイルは公開しない。既存素材の拡張を妨げないよう件数固定のテストを変更した。
+
+- 初回CIでは既存の生SWテンプレート実行テストと、参考画像件数固定テストの2件が失敗した。Chromiumジョブは成功。SW差込マーカーをコメント構文に変更し、画像件数の期待値を実際の参考画像台帳に基づく形に修正した。再CIで確認する。

@@ -1,14 +1,14 @@
 const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
 const {build}=require("../scripts/build.cjs"),out=build(true);
 const prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
-const {Simulations:S,SimulationViews:V}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews};\n})();");
+const {Simulations:S,SimulationViews:V,ResearchArt:A}=vm.runInNewContext(prefix+"\nreturn {Simulations,SimulationViews,ResearchArt};\n})();");
 test("catalog: every model appears, grade groups and progress filters intersect without writes",()=>{
  const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},m=S.get("sim-pendulum"),s=S.create(m);
  S.measure(s);S.save(storage,s);const before=JSON.stringify([...mem]),count=h=>(h.match(/class="sim-entry sim-entry-card"/g)||[]).length;
  assert.equal(count(V.list(storage)),32);assert.equal(count(V.list(storage,{state:"progress"})),1);assert.equal(count(V.list(storage,{state:"new"})),31);assert.equal(count(V.list(storage,{state:"done"})),0);
  assert.equal(count(V.list(storage,{group:"living"})),5);assert.equal(count(V.list(storage,{group:"living",state:"progress"})),0);assert.ok(V.list(storage,{group:"living",state:"progress"}).includes("すべての実験を表示"));
  assert.equal(V.filterCatalog({},"group","living").group,"living");assert.equal(V.filterCatalog({},"unknown","living").group,undefined);
- assert.equal((V.list(storage).match(/<img src="[^"]*tool-lab-/g)||[]).length,6);assert.equal(JSON.stringify([...mem]),before);
+ assert.equal((V.list(storage).match(/<img src="[^"]*tool-lab-/g)||[]).length,S.definitions.filter(m=>A.get(m.id)?.sourceId.startsWith("tool-lab-")).length);assert.equal(JSON.stringify([...mem]),before);
 });
 test("comparison: all 32 models use recorded data, correct units and differences, and do not affect saved state",()=>{
  for(const m of S.definitions){const s=S.create(m),base={...s.params},id=m.params[0][0],value=m.params[0][3].find(x=>x!==base[id]),other={...base,[id]:value};s.records=[base,other];
