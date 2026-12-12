@@ -123,9 +123,11 @@ try:
         click("tool-guide-close")
         navigate("#sim=sim-dissolve")
         page.locator(".research-art-disclosure summary").click()
-        click("art-open", '[data-id="tool-lab-mass"]')
+        reference = page.locator(".research-art-disclosure img").first
+        dimensions = reference.get_attribute("width") + " × " + reference.get_attribute("height") + " px"
+        page.locator(".research-art-disclosure button[data-action=art-open]").first.click()
         expect(page.locator("#artModal")).to_be_visible()
-        expect(page.locator("#artDimensions")).to_have_text("768 × 512 px")
+        expect(page.locator("#artDimensions")).to_have_text(dimensions)
         click("art-zoom", '[data-id="200"]')
         expect(page.locator("#artModalImage")).to_have_attribute("data-zoom", "200")
         click("art-close")

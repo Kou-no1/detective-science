@@ -6,6 +6,7 @@ on:
       - dev/v029-experiment-evidence-20261212
       - dev/v0571-unified-release-20261212
       - dev/v058-visual-asset-pipeline-20261213
+      - dev/v059-release-content-qa-20261213
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,7 @@ jobs:
         run: npm run check
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,3 +45,20 @@ jobs:
             "$PY" -m playwright install chromium
             "$PY" scripts/verify-release-browser.py
           fi
+
+      - name: All-content Chromium and classroom print audit
+        run: |
+          PY="$RUNNER_TEMP/scidet-qa/bin/python"
+          if command -v google-chrome >/dev/null 2>&1; then
+            "$PY" scripts/verify-content-browser.py --chromium "$(command -v google-chrome)" --output "$RUNNER_TEMP/scidet-content-audit"
+          else
+            "$PY" scripts/verify-content-browser.py --output "$RUNNER_TEMP/scidet-content-audit"
+          fi
+      - name: Store synthetic QA report and sample PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scidet-content-audit
+          path: ${{ runner.temp }}/scidet-content-audit/
+          if-no-files-found: warn
+          retention-days: 7
