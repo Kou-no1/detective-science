@@ -1639,6 +1639,10 @@ body.large-text :is(.sim-compare-table,.sim-compare-record>span,.sim-filter-resu
 .study-scale-visual{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:165px}.study-sample-block{max-width:100%;box-sizing:border-box;border:2px solid #b5c5d1;border-radius:5px;box-shadow:inset -8px -6px 0 #0002}.study-scale-pan{width:min(220px,100%);height:9px;border-radius:6px;background:#c8d5df}.study-scale-base{box-sizing:border-box;width:min(205px,100%);background:#2d4357;border:1px solid #a1b8c8;padding:10px;border-radius:0 0 10px 10px;display:grid;gap:4px}.study-scale-base span{font-size:.72rem}.study-scale-base strong{background:#d2ebda;color:#163a33;padding:6px;font-size:1.45rem;font-variant-numeric:tabular-nums}.study-mass p{font-size:.85rem;margin-bottom:0}
 .study-star svg{display:block;width:min(100%,290px);margin:auto;height:auto}.study-star h4{font-size:.87rem}.study-weather-tag{display:inline-block;padding:4px 8px;border:1px solid #91b1c6;border-radius:5px;font-size:.78rem;color:#e4edf5}.study-weather-temp{font-size:2.4rem;color:#ffdf9e;font-weight:bold;font-variant-numeric:tabular-nums}.study-weather-temp small{font-size:1.1rem}.study-cloud-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:300px;margin:12px auto}.study-cloud-grid span{display:grid;place-items:center;min-height:35px;border-radius:5px;border:1px solid #7998b1;font-size:1.4rem}.study-cloud-grid .covered{background:#d2dce5;color:#28495f}.study-cloud-grid .clear{background:#2b5f86;color:#e7f5fd}.study-rain-label{padding:7px;border:1px solid #8eacbf;border-radius:7px}
 .high-contrast .study-stage{background:#000!important;color:#fff!important;border-color:#fff!important}.high-contrast .study-flow-node.selected{outline-color:#ffde66}.large-text .study-flow-node,.large-text .study-gas-row{font-size:1rem}@media(max-width:420px){.study-stage{padding:10px}.study-gas-row{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 50px}.study-flow-pair{gap:3px}.study-flow-node{font-size:.75rem}}
+/* v0.45 cross-disciplinary evidence cases */
+.cross-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px;margin:18px 0;border:1px solid #9bb3b9;border-radius:14px;background:linear-gradient(120deg,#103244,#142336);color:#f5f9fc}.cross-entry h3{margin:6px 0;color:#fff}.cross-entry p{margin:0;color:#d1e7ed;line-height:1.7}.cross-entry .btn-submit{min-height:52px;margin:0}.cross-hub-status{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;border:1px solid #7495a5;border-radius:12px;background:#102c3e;color:#fff;margin-bottom:16px}.cross-hub-status progress{flex:1;min-width:100px;accent-color:#9fe1df}.cross-hub-status small{color:#d2e6ed}
+.cross-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.cross-card{display:flex;flex-direction:column;gap:10px;background:#112b3b;color:#f2f8fb;border:1px solid #7393a2;border-radius:15px;padding:20px;min-width:0}.cross-card-symbol{display:grid;place-items:center;font-size:2.5rem;border-radius:10px;background:radial-gradient(ellipse,#315d6f,#10263a);min-height:92px}.cross-card h3{margin:0;color:#fff;line-height:1.45}.cross-card p{flex:1;margin:0;line-height:1.7;color:#dbe8ee}.cross-card .btn-submit{min-height:52px;margin:0}.cross-case-head,.cross-stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cross-case-head{margin:0 0 12px}.cross-stage-status{border:1px solid #a3bcc9;border-radius:7px;padding:4px 8px;font-size:.8rem}.cross-stage h3{margin:10px 0}.cross-table-wrap{overflow-x:auto;margin:12px 0}.cross-evidence-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem}.cross-evidence-table th,.cross-evidence-table td{border:1px solid #728d9f;padding:9px 6px;text-align:left;overflow-wrap:anywhere}.cross-evidence-table th{background:#203c4f;color:#f1f8fb}.cross-evidence-table td{background:#102a3b;color:#f3f9fc}.cross-evidence-table th:first-child{width:34%}.cross-stage-actions{display:flex;gap:8px;flex-wrap:wrap}.cross-stage-actions button{flex:1 1 145px;min-height:48px;margin:0}.cross-correct{border:1px solid #8fcdbd;border-radius:10px;padding:12px;background:#163d40;color:#effcf7}.cross-correct p{margin:6px 0 0}.cross-return{border:2px solid #f3d08d;background:#172e3d;color:#fff;border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:8px}.cross-return strong{display:block;line-height:1.5}.cross-return p{margin:5px 0;color:#e1eef2}.cross-return .btn-submit{margin:0;min-height:48px}.high-contrast .cross-entry,.high-contrast .cross-card,.high-contrast .cross-return,.high-contrast .cross-hub-status,.high-contrast .cross-evidence-table :is(th,td),.high-contrast .cross-correct{background:#000!important;color:#fff!important;border-color:#fff!important}.large-text .cross-evidence-table,.large-text .cross-stage-status{font-size:1rem}
+@media(max-width:420px){.cross-entry,.cross-card,.cross-return{padding:12px}.cross-evidence-table{font-size:.8rem}.cross-evidence-table th,.cross-evidence-table td{padding:6px 4px}.cross-stage-actions button{flex-basis:100%}}
 </style>
 <meta name="theme-color" content="#07121d">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1842,7 +1846,9 @@ const Routes=(function(){
   function hash(id){if(typeof id!=="string"||!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid case ID");return "#case="+id;}
   function parseSimulation(value){const m=/^#sim=(sim-[a-z0-9-]+)$/.exec(value);return m?m[1]:null;}
   function simulationHash(id){if(typeof id!=="string"||!/^sim-[a-z0-9-]+$/.test(id))throw Error("Invalid simulation ID");return "#sim="+id;}
-  return {parse,hash,parseSimulation,simulationHash};
+  function parseCross(value){const m=/^#cross=(cross-[a-z0-9-]+)$/.exec(value);return m?m[1]:null;}
+  function crossHash(id){if(typeof id!=="string"||!/^cross-[a-z0-9-]+$/.test(id))throw Error("Invalid cross mission ID");return "#cross="+id;}
+  return {parse,hash,parseSimulation,simulationHash,parseCross,crossHash};
 })();
 
 // Pure presentation; escape all content.
@@ -1972,9 +1978,9 @@ const AcademyViews=(function makeAcademyViews(){
  ];
  const card=([id,n,title,sub,stat,label,art])=>`<button type="button" class="mode-card hq-mode${id==="standard"?" hq-primary":""}" data-action="mode" data-mode="${id}"><span class="hq-visual" aria-hidden="true">${art?`<img src="${esc(art.path)}" width="${art.width}" height="${art.height}" alt="" decoding="async" ${n==="01"||n==="02"?"":"loading=\"lazy\""}>`:""}<span class="hq-file-tag">FILE ${n}</span></span><span class="hq-card-body"><span class="hq-kicker">${esc(label)}</span><span class="mode-title">${esc(title)}</span><span class="mode-sub">${esc(sub)}</span><span class="mode-foot"><span class="mode-progress">${esc(stat)}</span><span class="mode-open">開く <span aria-hidden="true">→</span></span></span></span></button>`;
  const utility=[["records","捜査記録を振り返る",`${s.badges.filter(b=>b.earned).length} / ${s.badges.length} 勲章・学年ごとの記録`],["teacher","授業で使う","ワークシートを印刷・事件を共有"],["settings","読みやすく調整する","文字の大きさ・色・画面の動き"]];
- return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><div class="section-heading"><div><p class="section-kicker">学び方を選ぶ</p><h3 id="hqEntryTitle">次は、どんな謎に挑む？</h3></div><p>気になる入口から、科学の世界を広げよう。</p></div><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容のイメージです。</p></section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><div class="section-heading"><div><p class="section-kicker">あなたの学び</p><h3 id="hqUtilityTitle">捜査官のデスク</h3></div><p>これまでの発見を振り返って、次の挑戦へ。</p></div>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+ return `<section class="hq-entry" aria-labelledby="hqEntryTitle"><div class="section-heading"><div><p class="section-kicker">学び方を選ぶ</p><h3 id="hqEntryTitle">次は、どんな謎に挑む？</h3></div><p>気になる入口から、科学の世界を広げよう。</p></div><div class="academy-modes hq-modes">${modes.map(card).join("")}</div><p class="hq-image-note">画像は学習内容のイメージです。</p>${typeof CrossViews!=="undefined"?CrossViews.entry():""}</section><section class="hq-utility" aria-labelledby="hqUtilityTitle"><div class="section-heading"><div><p class="section-kicker">あなたの学び</p><h3 id="hqUtilityTitle">捜査官のデスク</h3></div><p>これまでの発見を振り返って、次の挑戦へ。</p></div>${rankCard(s)}<div class="hq-tools">${utility.map(([id,title,sub])=>`<button type="button" class="hq-tool" data-action="mode" data-mode="${id}"><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
  }
- function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"証拠をひとつずつ確かめ、推理をつないで事件を解決しよう。":"条件の異なる実験記録を見比べ、証拠から結論を導こう。",`<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
+ function list(kind,x,drafts={}){const isMission=kind==="missions",items=isMission?Academy.data.missions:Academy.data.labs,done=isMission?x.missions:x.labs;return section(isMission?"特別捜査":"科学鑑定室",isMission?"証拠をひとつずつ確かめ、推理をつないで事件を解決しよう。":"条件の異なる実験記録を見比べ、証拠から結論を導こう。",`${isMission&&typeof CrossViews!=="undefined"?CrossViews.entry():""}<div class="academy-list">${items.map((m,i)=>`<article class="academy-file"><span class="eyebrow">${isMission?"CASE":"LAB"} ${String(i+1).padStart(2,"0")} ・ ${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(isMission?m.brief:m.description)}</p><div class="file-footer"><span>${esc(m.grade)} ・ ${done.includes(m.id)?"解決済み":"未解決"}${isMission?` ・ ${m.stages.length}段階`:""}</span>${drafts[m.id]?`<span class="draft-status">途中記録：${esc(drafts[m.id])}</span>${btn(isMission?"mission-start":"lab-start","つづきから",`data-id="${esc(m.id)}"`)}${btn(isMission?"mission-reset":"lab-reset","最初から",`data-id="${esc(m.id)}"`,"text-btn")}`:btn(isMission?"mission-start":"lab-start",done.includes(m.id)?"もう一度":"開始",`data-id="${esc(m.id)}"`)}</div></article>`).join("")}</div>`);}
  function choices(kind,items,selected,disabled){return `<div class="academy-choices">${items.map(o=>`<button type="button" class="academy-choice ${selected(o.id)?"chosen":""}" data-action="${kind}" data-id="${esc(o.id)}" aria-pressed="${selected(o.id)}" ${disabled?"disabled":""}><span class="choice-mark" aria-hidden="true">${selected(o.id)?"✓":"○"}</span><span>${esc(o.text)}</span></button>`).join("")}</div>`;}
  function mission(s){const m=s.mission,stage=m.stages[s.index];if(s.done)return section(m.title,"特別事件 解決",`<div class="result ok"><h3>捜査報告を提出しました！</h3><p>すべての段階を解決。捜査記録に登録されたよ。</p><div class="collection-unlock"><strong>特別捜査記録カード</strong>${btn("collection-open","図鑑で見る",`data-id="archive-${esc(m.id)}"`)}</div>${btn("mode","特別捜査一覧へ",'data-mode="missions"')}</div>`);
  return section(m.title,`捜査段階 ${s.index+1} / ${m.stages.length} ・ ${m.tag}`,`<div class="stage-steps">${m.stages.map((v,i)=>`<span class="${i<s.index?"complete":i===s.index?"active":""}">${i+1}. ${esc(v.title)}</span>`).join("")}</div><div class="academy-file"><h3>${esc(stage.title)}</h3><p>${esc(stage.question)}</p><h4>必要な証拠をすべて選ぶ</h4>${choices("mission-evidence",stage.records,id=>s.selected.has(id),s.passed)}<h4>結論を選ぶ</h4>${choices("mission-answer",s.optionOrder.map(i=>stage.options[i]),id=>s.answer===id,s.passed)}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.passed?`<div class="result ok">${esc(stage.explanation)}</div>${btn("mission-next",s.index+1===m.stages.length?"捜査を完了":"次の捜査段階へ","","btn-submit")}`:btn("mission-submit","推理を提出",!s.selected.size||!s.answer?"disabled":"","btn-submit")}</div><p class="choice-help">途中の捜査はこの端末に自動保存。全段階の解決で完了記録になる。</p>`);}
@@ -3094,7 +3100,7 @@ const SimulationViews=(function makeViews(){
 
  function list(storage,filter={}){const all=Simulations.definitions.map(m=>({m,s:Simulations.load(storage,m.id),group:info(m)[1]})),completed=all.filter(x=>x.s.mastered).length,group=groups.find(x=>x[0]===filter.group)||groups[0],status=states.find(x=>x[0]===filter.state)||states[0],grade=grades.find(x=>x[0]===filter.grade)||grades[0],matchGrade=x=>grade[0]==="all"||(gradeMap[x.m.id]||[]).includes(Number(grade[0])),matchState=x=>status[0]==="all"||(status[0]==="done"?x.s.mastered:status[0]==="progress"?!x.s.mastered&&x.s.records.length>0:!x.s.mastered&&x.s.records.length===0),matchGroup=x=>group[0]==="all"||x.group===group[1],visible=all.filter(x=>matchState(x)&&matchGroup(x)&&matchGrade(x));
   const filters=(kind,choices,selected,count)=>`<div class="sim-filter-buttons" role="group" aria-label="${kind==="group"?"実験の分野":kind==="grade"?"対象学年":"研究の進み具合"}">${choices.map(([id,label])=>`<button type="button" class="sim-filter" data-action="sim-filter" data-kind="${kind}" data-id="${kind}-${id}" data-value="${id}" aria-pressed="${id===selected}">${esc(label)} <small>${count(id,label)}</small></button>`).join("")}</div>`;
-  return section("体験型科学鑑定","実験を選んで、さわって、比べよう！",`<div class="sim-lab-hero"><div><span class="eyebrow">EXPERIMENT LAB</span><h3>${all.length}の実験から、証拠を見つけよう。</h3><p>条件を変え、観察した結果から説明を組み立てる科学実験室。</p></div><div class="sim-lab-hero-count"><strong>${completed} / ${all.length}</strong><span>研究完了</span><progress value="${completed}" max="${all.length}" aria-label="研究完了数"></progress><small>記録はこの端末に保存</small></div></div><div class="sim-filter-panel"><h3>学年から探す</h3>${filters("grade",grades,grade[0],id=>all.filter(x=>matchState(x)&&matchGroup(x)&&(id==="all"||(gradeMap[x.m.id]||[]).includes(Number(id)))).length)}<p class="choice-help">学年は対象の目安。発展内容を含みます。</p><h3>分野から探す</h3>${filters("group",groups.filter(([id,label])=>id==="all"||all.some(x=>x.group===label)),group[0],(id,label)=>all.filter(x=>matchGrade(x)&&matchState(x)&&(id==="all"||x.group===label)).length)}<h3>研究の進み具合</h3>${filters("state",states,status[0],id=>all.filter(x=>matchGrade(x)&&matchGroup(x)&&(id==="all"||(id==="done"?x.s.mastered:id==="progress"?!x.s.mastered&&x.s.records.length>0:!x.s.mastered&&!x.s.records.length))).length)}<p class="sim-filter-result" role="status">${visible.length} / ${all.length} 実験を表示</p></div>${groups.slice(1).map(([,g])=>{const models=visible.filter(x=>x.group===g);return models.length?`<section class="sim-catalog-group"><h3>${esc(g)}</h3><div class="sim-catalog-grid">${models.map(({m,s})=>catalogCard(m,s)).join("")}</div></section>`:"";}).join("")}${visible.length?"":`<div class="academy-file"><p>この条件に合う実験はまだないよ。</p>${btn("sim-filter-reset","すべての実験を表示",'data-id="filter-reset"')}</div>`}<div class="sim-teacher-cta"><span>先生へ：授業教材を学年別に確認できます。</span>${btn("mode","授業・教材へ",'data-mode="teacher"')}</div><p class="choice-help">実験は学習用のモデルです。器具画像はイメージです。実物の実験は先生の指示に従ってください。</p>`);}
+  return section("体験型科学鑑定","実験を選んで、さわって、比べよう！",`<div class="sim-lab-hero"><div><span class="eyebrow">EXPERIMENT LAB</span><h3>${all.length}の実験から、証拠を見つけよう。</h3><p>条件を変え、観察した結果から説明を組み立てる科学実験室。</p></div><div class="sim-lab-hero-count"><strong>${completed} / ${all.length}</strong><span>研究完了</span><progress value="${completed}" max="${all.length}" aria-label="研究完了数"></progress><small>記録はこの端末に保存</small></div></div>${typeof CrossViews!=="undefined"?CrossViews.entry():""}<div class="sim-filter-panel"><h3>学年から探す</h3>${filters("grade",grades,grade[0],id=>all.filter(x=>matchState(x)&&matchGroup(x)&&(id==="all"||(gradeMap[x.m.id]||[]).includes(Number(id)))).length)}<p class="choice-help">学年は対象の目安。発展内容を含みます。</p><h3>分野から探す</h3>${filters("group",groups.filter(([id,label])=>id==="all"||all.some(x=>x.group===label)),group[0],(id,label)=>all.filter(x=>matchGrade(x)&&matchState(x)&&(id==="all"||x.group===label)).length)}<h3>研究の進み具合</h3>${filters("state",states,status[0],id=>all.filter(x=>matchGrade(x)&&matchGroup(x)&&(id==="all"||(id==="done"?x.s.mastered:id==="progress"?!x.s.mastered&&x.s.records.length>0:!x.s.mastered&&!x.s.records.length))).length)}<p class="sim-filter-result" role="status">${visible.length} / ${all.length} 実験を表示</p></div>${groups.slice(1).map(([,g])=>{const models=visible.filter(x=>x.group===g);return models.length?`<section class="sim-catalog-group"><h3>${esc(g)}</h3><div class="sim-catalog-grid">${models.map(({m,s})=>catalogCard(m,s)).join("")}</div></section>`:"";}).join("")}${visible.length?"":`<div class="academy-file"><p>この条件に合う実験はまだないよ。</p>${btn("sim-filter-reset","すべての実験を表示",'data-id="filter-reset"')}</div>`}<div class="sim-teacher-cta"><span>先生へ：授業教材を学年別に確認できます。</span>${btn("mode","授業・教材へ",'data-mode="teacher"')}</div><p class="choice-help">実験は学習用のモデルです。器具画像はイメージです。実物の実験は先生の指示に従ってください。</p>`);}
 
  function readings(r,m){return `<div class="sim-readings">${r.map((v,i)=>`<div><span>${esc(m.cols[i][0])}</span><strong>${esc(v)} <small>${esc(m.cols[i][1])}</small></strong></div>`).join("")}</div>`;}
  function circuitInstrument(p){
@@ -3307,10 +3313,10 @@ const SimulationViews=(function makeViews(){
   const teacher=answers?'<section class="teacher-answer sim-answer-sheet"><h2>教師用：授業の進め方（45分の例）</h2><p>導入5分 → 予想5分 → 操作・記録20分 → 比較・考察10分 → 振り返り5分。学年と授業時数に応じて調整してください。</p><h3>研究報告の正答・解説</h3><p>'+esc(m.options[m.correct])+'</p><p>'+esc(m.explain)+'</p><h3>調査目標を満たす記録例（モデル値）</h3><ol class="sim-sample-rows">'+exampleEvidence(m).map(p=>'<li><span>'+m.params.map(([id,name,unit])=>esc(name)+"："+esc(Simulations.paramLabel(id,p[id]))+(unit?" "+esc(unit):"")).join(" ／ ")+'</span><strong>→ '+Simulations.compute(m,p).map((value,i)=>esc(m.cols[i][0])+"："+esc(value)+(m.cols[i][1]?" "+esc(m.cols[i][1]):"")).join(" ／ ")+'</strong></li>').join("")+'</ol><h3>実際の観察・実験での留意点</h3><p>'+esc(m.real)+'</p><p>記録例は唯一の正解条件ではありません。モデル値は実測値ではありません。</p></section>':"";
   return '<article class="worksheet sim-worksheet"><p class="sheet-label">理科捜査局　実験ワークシート'+(answers?"　教師用解答付き":"")+'</p><h1>'+esc(m.title)+'</h1><p>名前：　　　　　　　　　日付：　　　　　　　　</p><h2>1　調べること・予想</h2><p>'+esc(m.question)+'</p><div class="writing-lines"></div><h2>2　調査目標</h2><ol>'+m.tasks.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol><h2>3　観察を比べる</h2><p>比べる2つの記録を書こう。必要に応じて別紙に追加の記録を残そう。</p><table class="sim-lesson-table"><thead><tr><th scope="col">記録</th><th scope="col">条件A</th><th scope="col">条件B</th></tr></thead><tbody><tr class="sim-sheet-subhead"><th colspan="3" scope="rowgroup">実験の条件</th></tr>'+fields.map(blank).join("")+'</tbody><tbody><tr class="sim-sheet-subhead"><th colspan="3" scope="rowgroup">観察した結果（モデル）</th></tr>'+outputs.map(blank).join("")+'</tbody></table><p>変えた条件・そろえた条件：</p><div class="writing-lines"></div><h2>4　考察・振り返り</h2><p>証拠をもとに、何がわかったかを書こう。</p><div class="writing-lines"></div><p>もっと調べたいこと：</p><div class="writing-lines"></div><p>実験は学習用のモデルです。実物の実験は先生の指示に従いましょう。</p>'+teacher+'</article>';
  }
- function view(s){
+ function view(s,cross=null){
   const m=s.model,plant=Simulations.isPlant(m),plantReady=!plant||s.plantStep===2,checks=Simulations.goals(m,s.records),done=checks.filter(Boolean).length,taskIndex=checks.findIndex(x=>!x),[symbol,group,verb,summary,shortTasks]=info(m),open=(id,initial=false)=>((s.uiOpen&&Object.hasOwn(s.uiOpen,id))?s.uiOpen[id]:initial)?" open":"",recorded=s.records.some(p=>Simulations.keyOf(m,p)===Simulations.keyOf(m,s.params)),recordMessage=!plantReady?"時間を進めて、観察後まで確かめよう。":s.message.startsWith("観察記録")||s.message.startsWith("この条件")?s.message:recorded?"この条件は記録済み。別の条件も試そう。":"条件を決めたら記録しよう。";
   const progress=`<div class="sim-mission" aria-label="調査の進み具合"><div class="sim-mission-text"><span class="sim-mission-label">${s.mastered?"研究完了":taskIndex<0?"すべての調査目標を達成":"次の調査"}</span><strong>${s.mastered?"✓ 解決済み":taskIndex<0?"研究報告を提出しよう":esc(shortTasks[taskIndex]||m.tasks[taskIndex])}</strong></div><div class="sim-mission-count"><b>${done}/${checks.length}</b><progress max="${checks.length}" value="${done}" aria-label="調査目標の達成数"></progress></div></div>`;
-  return section(m.title,summary,`<div class="sim-workbench" data-sim-model="${esc(m.id)}"><div class="sim-topline">${btn("mode","← 研究一覧へ",'data-mode="simulations"')}<span>${s.mastered?"✓ 研究完了":"研究中"} ・ ${s.records.length}件の記録</span></div>${labTools(m)}${researchSteps(s)}${progress}<div class="sim-layout"><div class="academy-file sim-setup"><h3><span class="sim-step" aria-hidden="true">1</span> 条件を選ぶ</h3>${m.params.filter(([id])=>(m.id!=="sim-lever"||id!=="distance")&&(m.id!=="sim-compression"||id!=="pressure")&&(m.id!=="sim-circuit"||!["wire","switch"].includes(id))&&(m.id!=="sim-optics"||id!=="angle")&&(m.id!=="sim-lens"||id!=="screenDistance")&&(m.id!=="sim-electromagnet"||id!=="switch")&&(m.id!=="sim-indicator"||id!=="indicator")).map(([id,name,unit,values])=>`<div class="sim-param"><h4>${esc(name)}</h4><div class="sim-buttons ${plant?"plant-condition-buttons":id==="substance"?"solution-substance-buttons":id==="amount"?"solution-amount-buttons":["battery","lamps"].includes(id)?"circuit-config-buttons":id==="boundary"?"optics-material-buttons":id==="objectDistance"?"lens-position-buttons":["core","direction"].includes(id)?"magnet-pair-buttons":id==="sample"?"indicator-sample-buttons":""}" role="group" aria-label="${esc(name)}">${values.map(v=>`<button type="button" class="sim-option" aria-pressed="${s.params[id]===v}" data-action="sim-param" data-param="${id}" data-value="${v}" data-id="${id}-${v}">${esc(Simulations.paramLabel(id,v))}${unit?`<small> ${esc(unit)}</small>`:""}</button>`).join("")}</div></div>`).join("")}<p class="sim-setup-note">${esc(verb)}：実験台で結果を確かめよう。</p></div><div class="academy-file sim-output"><h3><span class="sim-step" aria-hidden="true">2</span> 実験する</h3>${instrument(s)}<div class="sim-record-action">${btn("sim-measure","この条件を記録する",'id="simMeasure" data-id="measure"'+((!plantReady||m.id==="sim-dissolve"&&!s.solutionObserved||m.id==="sim-indicator"&&!s.indicatorObserved)?" disabled":""),"btn-submit")}<p class="sim-record-status" role="status">${esc(recordMessage)}</p></div></div></div><div class="academy-file sim-review"><h3><span class="sim-step" aria-hidden="true">3</span> 観察を比べる</h3>${plant?plantEvidence(s):""}<div id="simCompareContent" class="sim-compare-panel">${comparison(s)}</div><details class="sim-disclosure" data-sim-disclosure="goals"${open("goals",true)}><summary><span>調査目標</span><b>${done}/${checks.length}</b></summary><div class="sim-goals">${m.tasks.map((t,i)=>`<div class="${checks[i]?"achieved":""}"><strong>${checks[i]?"✓ 達成":"○ 未達成"}</strong><span>${esc(t)}</span></div>`).join("")}</div></details><details class="sim-disclosure" data-sim-disclosure="records"${open("records")}><summary><span>観察記録（モデル値）</span><b>${s.records.length}件</b></summary>${s.records.length?`<div class="record-table-wrap"><table class="record-table sim-table"><thead><tr>${m.params.map(([,name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}${m.cols.map(([name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}</tr></thead><tbody>${s.records.map(p=>`<tr>${m.params.map(([id])=>`<td>${esc(Simulations.paramLabel(id,p[id]))}</td>`).join("")}${Simulations.compute(m,p).map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p>まだ記録がないよ。条件を選んで記録しよう。</p>"}</details></div><div class="academy-file sim-report"><h3><span class="sim-step" aria-hidden="true">4</span> 研究報告</h3><p>${esc(m.question)}</p><div class="academy-choices">${s.order.map(i=>`<button type="button" class="academy-choice ${s.choice===i?"chosen":""}" data-action="sim-answer" data-id="${i}" aria-pressed="${s.choice===i}"><span class="choice-mark" aria-hidden="true">${s.choice===i?"✓":"○"}</span><span>${esc(m.options[i])}</span></button>`).join("")}</div>${btn("sim-submit","研究報告を提出",s.choice===null?'disabled data-id="submit"':'data-id="submit"',"btn-submit")}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.mastered?`<div class="result ok"><h3>研究達成</h3><p>${esc(m.explain)}</p><div class="real-note"><h4>学校で確かめるなら</h4><p>${esc(m.real)}</p></div>${m.lab?btn("lab-start","関連する科学鑑定へ",`data-id="${esc(m.lab)}"`):btn("mode","ほかの鑑定に挑戦する",'data-mode="simulations"')}</div>`:""}</div><details class="sim-disclosure sim-about" data-sim-disclosure="about"${open("about")}><summary>この実験について・学校で確かめるなら</summary><p>${esc(m.description)}</p><p>${esc(m.real)}</p><p>${plant?"条件と時間の変化を学ぶ模式モデルで、実際の日数や発芽率を予測するものではありません。":"数値・観察例・模式表示は学習用のモデルで、実測値ではありません。"}</p></details></div>`);
+  return section(m.title,summary,`<div class="sim-workbench" data-sim-model="${esc(m.id)}"><div class="sim-topline">${btn("mode","← 研究一覧へ",'data-mode="simulations"')}<span>${s.mastered?"✓ 研究完了":"研究中"} ・ ${s.records.length}件の記録</span></div>${cross&&typeof CrossViews!=="undefined"?CrossViews.returnBar(cross.mission,cross.stage):""}${labTools(m)}${researchSteps(s)}${progress}<div class="sim-layout"><div class="academy-file sim-setup"><h3><span class="sim-step" aria-hidden="true">1</span> 条件を選ぶ</h3>${m.params.filter(([id])=>(m.id!=="sim-lever"||id!=="distance")&&(m.id!=="sim-compression"||id!=="pressure")&&(m.id!=="sim-circuit"||!["wire","switch"].includes(id))&&(m.id!=="sim-optics"||id!=="angle")&&(m.id!=="sim-lens"||id!=="screenDistance")&&(m.id!=="sim-electromagnet"||id!=="switch")&&(m.id!=="sim-indicator"||id!=="indicator")).map(([id,name,unit,values])=>`<div class="sim-param"><h4>${esc(name)}</h4><div class="sim-buttons ${plant?"plant-condition-buttons":id==="substance"?"solution-substance-buttons":id==="amount"?"solution-amount-buttons":["battery","lamps"].includes(id)?"circuit-config-buttons":id==="boundary"?"optics-material-buttons":id==="objectDistance"?"lens-position-buttons":["core","direction"].includes(id)?"magnet-pair-buttons":id==="sample"?"indicator-sample-buttons":""}" role="group" aria-label="${esc(name)}">${values.map(v=>`<button type="button" class="sim-option" aria-pressed="${s.params[id]===v}" data-action="sim-param" data-param="${id}" data-value="${v}" data-id="${id}-${v}">${esc(Simulations.paramLabel(id,v))}${unit?`<small> ${esc(unit)}</small>`:""}</button>`).join("")}</div></div>`).join("")}<p class="sim-setup-note">${esc(verb)}：実験台で結果を確かめよう。</p></div><div class="academy-file sim-output"><h3><span class="sim-step" aria-hidden="true">2</span> 実験する</h3>${instrument(s)}<div class="sim-record-action">${btn("sim-measure","この条件を記録する",'id="simMeasure" data-id="measure"'+((!plantReady||m.id==="sim-dissolve"&&!s.solutionObserved||m.id==="sim-indicator"&&!s.indicatorObserved)?" disabled":""),"btn-submit")}<p class="sim-record-status" role="status">${esc(recordMessage)}</p></div></div></div><div class="academy-file sim-review"><h3><span class="sim-step" aria-hidden="true">3</span> 観察を比べる</h3>${plant?plantEvidence(s):""}<div id="simCompareContent" class="sim-compare-panel">${comparison(s)}</div><details class="sim-disclosure" data-sim-disclosure="goals"${open("goals",true)}><summary><span>調査目標</span><b>${done}/${checks.length}</b></summary><div class="sim-goals">${m.tasks.map((t,i)=>`<div class="${checks[i]?"achieved":""}"><strong>${checks[i]?"✓ 達成":"○ 未達成"}</strong><span>${esc(t)}</span></div>`).join("")}</div></details><details class="sim-disclosure" data-sim-disclosure="records"${open("records")}><summary><span>観察記録（モデル値）</span><b>${s.records.length}件</b></summary>${s.records.length?`<div class="record-table-wrap"><table class="record-table sim-table"><thead><tr>${m.params.map(([,name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}${m.cols.map(([name,unit])=>`<th scope="col">${esc(name)}${unit?"（"+esc(unit)+"）":""}</th>`).join("")}</tr></thead><tbody>${s.records.map(p=>`<tr>${m.params.map(([id])=>`<td>${esc(Simulations.paramLabel(id,p[id]))}</td>`).join("")}${Simulations.compute(m,p).map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p>まだ記録がないよ。条件を選んで記録しよう。</p>"}</details></div><div class="academy-file sim-report"><h3><span class="sim-step" aria-hidden="true">4</span> 研究報告</h3><p>${esc(m.question)}</p><div class="academy-choices">${s.order.map(i=>`<button type="button" class="academy-choice ${s.choice===i?"chosen":""}" data-action="sim-answer" data-id="${i}" aria-pressed="${s.choice===i}"><span class="choice-mark" aria-hidden="true">${s.choice===i?"✓":"○"}</span><span>${esc(m.options[i])}</span></button>`).join("")}</div>${btn("sim-submit","研究報告を提出",s.choice===null?'disabled data-id="submit"':'data-id="submit"',"btn-submit")}<p class="academy-feedback" role="status">${esc(s.message)}</p>${s.mastered?`<div class="result ok"><h3>研究達成</h3><p>${esc(m.explain)}</p><div class="real-note"><h4>学校で確かめるなら</h4><p>${esc(m.real)}</p></div>${m.lab?btn("lab-start","関連する科学鑑定へ",`data-id="${esc(m.lab)}"`):btn("mode","ほかの鑑定に挑戦する",'data-mode="simulations"')}</div>`:""}</div><details class="sim-disclosure sim-about" data-sim-disclosure="about"${open("about")}><summary>この実験について・学校で確かめるなら</summary><p>${esc(m.description)}</p><p>${esc(m.real)}</p><p>${plant?"条件と時間の変化を学ぶ模式モデルで、実際の日数や発芽率を予測するものではありません。":"数値・観察例・模式表示は学習用のモデルで、実測値ではありません。"}</p></details></div>`);
  }
  return {list,view,filterCatalog,comparePair,compareState,compareAction,comparison,forGrade,lessonCards,worksheet,exampleEvidence,moonPhaseDisc};
 })();
@@ -3804,12 +3810,419 @@ const HeroMedia=(function makeHeroMedia(){
  return {init,update,toggle};
 })();
 
+const CrossMissions=(function(){
+ const definitions=[
+  {
+    "id": "cross-greenhouse",
+    "title": "植物研究室の発芽・成長の謎",
+    "grade": "小5・6",
+    "tag": "生き物",
+    "icon": "🌱",
+    "brief": "架空の植物研究室で、水を与えなかった種子は根が出ず、光を遮った苗は葉が黄色っぽかった。発芽と成長を区別し、光の働きも調べよう。",
+    "stages": [
+      {
+        "id": "seed",
+        "title": "種子の発芽",
+        "model": "sim-germination",
+        "rows": [
+          {
+            "moisture": 0,
+            "oxygen": 1,
+            "warmth": 1,
+            "light": 1,
+            "fertilizer": 0
+          },
+          {
+            "moisture": 1,
+            "oxygen": 1,
+            "warmth": 1,
+            "light": 1,
+            "fertilizer": 0
+          }
+        ],
+        "prompt": "水以外をそろえ、観察後の種子を記録する。",
+        "question": "この比較から何が言える？",
+        "options": [
+          "水以外の必要条件もすべて証明できる。",
+          "空気・温度などをそろえたこの条件では、水を与えた種子に根が出た。",
+          "光だけが発芽を決めた。"
+        ],
+        "correct": 1,
+        "explain": "水だけを変えた比較。発芽には適した温度と空気も必要だが、この2件は水の影響を調べたもの。"
+      },
+      {
+        "id": "seedling",
+        "title": "苗の成長",
+        "model": "sim-growth",
+        "rows": [
+          {
+            "light": 0,
+            "fertilizer": 1
+          },
+          {
+            "light": 1,
+            "fertilizer": 1
+          }
+        ],
+        "prompt": "肥料を与える条件をそろえ、光の有無を比べる。",
+        "question": "苗の違いを説明するには？",
+        "options": [
+          "この例では光の有無が成長の様子に関係する。",
+          "光を遮っても葉は必ず同じ色になる。",
+          "肥料の量を変えた実験である。"
+        ],
+        "correct": 0,
+        "explain": "肥料をそろえた対照比較なので、光の有無による違いを調べている。"
+      },
+      {
+        "id": "starch",
+        "title": "葉の養分",
+        "model": "sim-leaf-starch",
+        "rows": [
+          {
+            "leafLight": 0,
+            "leafPart": 0
+          },
+          {
+            "leafLight": 1,
+            "leafPart": 0
+          }
+        ],
+        "prompt": "緑色の部分をそろえ、光の有無を比べる。",
+        "question": "証拠に合う説明は？",
+        "options": [
+          "ヨウ素液が光合成を起こした。",
+          "でんぷんの検出は光合成速度を直接測った結果だ。",
+          "光を当てた緑色部分からでんぷんが検出された。"
+        ],
+        "correct": 2,
+        "explain": "でんぷんの検出は光合成を考える証拠の一つ。速度そのものではない。"
+      }
+    ],
+    "finalQuestion": "研究室への報告として適切なのは？",
+    "options": [
+      "発芽と成長を分けず、肥料だけを増やす。",
+      "発芽には水などの必要条件をそろえ、成長には光などの条件を考える。葉の反応は光合成を考える証拠になる。",
+      "すべての植物は光がないと発芽しない。"
+    ],
+    "correct": 1,
+    "explain": "発芽・成長・葉のでんぷんという3つの証拠を関連付けた。実際の植物には他の条件も関係する。"
+  },
+  {
+    "id": "cross-river",
+    "title": "川の砂とれきはどこへ行った？",
+    "grade": "小5・6",
+    "tag": "地球と宇宙",
+    "icon": "🌊",
+    "brief": "架空の河川調査で、流れが強くなった区間のれきが移動し、下流には砂と泥の層が見つかった。天気・粒の移動・堆積を調べよう。",
+    "stages": [
+      {
+        "id": "sky",
+        "title": "気象資料",
+        "model": "sim-weather-record",
+        "rows": [
+          {
+            "weatherDay": 1,
+            "weatherHour": 12
+          },
+          {
+            "weatherDay": 2,
+            "weatherHour": 12
+          }
+        ],
+        "prompt": "日Bと日Cの12時を比較する。",
+        "question": "同じ雲量10の記録から何が分かる？",
+        "options": [
+          "雲量だけから降水の有無は決められない。",
+          "雲量10なら必ず降水がある。",
+          "同じ日の朝と夜だ。"
+        ],
+        "correct": 0,
+        "explain": "観察時刻と雲量が同じでも降水の有無は異なる。架空の資料であり、本当の川の増水の原因を証明するものではない。"
+      },
+      {
+        "id": "gravel",
+        "title": "粒の移動",
+        "model": "sim-river-process",
+        "rows": [
+          {
+            "riverFlow": 0,
+            "riverGrain": 1,
+            "riverSite": 0
+          },
+          {
+            "riverFlow": 1,
+            "riverGrain": 1,
+            "riverSite": 0
+          }
+        ],
+        "prompt": "小さなれきと流れ始めの場所をそろえ、流れの強さを変える。",
+        "question": "この模式例では？",
+        "options": [
+          "どんな流れでもれきは同じように動く。",
+          "弱い流れで必ずれきが浮かぶ。",
+          "強い流れではれきが底から離れる。"
+        ],
+        "correct": 2,
+        "explain": "流れの強さが粒の動きに関係する例。粒の形・密度・底面なども関係する。"
+      },
+      {
+        "id": "layers",
+        "title": "堆積の繰り返し",
+        "model": "sim-strata",
+        "rows": [
+          {
+            "sedimentMix": 0,
+            "depositEvents": 1
+          },
+          {
+            "sedimentMix": 0,
+            "depositEvents": 3
+          }
+        ],
+        "prompt": "砂が多い条件で1回と3回の堆積を比べる。",
+        "question": "層が増えた理由は？",
+        "options": [
+          "地層はどこでも1年で1枚できる。",
+          "堆積を繰り返すと新しい堆積物が上に重なる例だから。",
+          "新しい層は必ず下にできる。"
+        ],
+        "correct": 1,
+        "explain": "変形や侵食のない単純な堆積モデル。現地の地層の年代はこれだけでは特定できない。"
+      }
+    ],
+    "finalQuestion": "報告書ではどのように説明する？",
+    "options": [
+      "流れが強くなると粒が動く場合があり、弱まると堆積し得る。層は堆積の繰り返しの手掛かりになる。天気だけで現地の川の状態は断定できない。",
+      "雲量が同じなら水量も堆積も必ず同じ。",
+      "層の枚数から雨の日数が正確に分かる。"
+    ],
+    "correct": 0,
+    "explain": "侵食・運搬・堆積と気象資料を関連付けた。現地の原因・量・年代には追加資料が必要。"
+  },
+  {
+    "id": "cross-museum",
+    "title": "科学博物館の正体不明の試料",
+    "grade": "小3〜6",
+    "tag": "物質と力",
+    "icon": "⚖️",
+    "brief": "架空の展示で同じ体積の鉄とアルミニウムの見本が取り違えられた。磁石と質量で区別し、てこの展示にも記録を追加しよう。",
+    "stages": [
+      {
+        "id": "magnet",
+        "title": "磁石への反応",
+        "model": "sim-permanent-magnet",
+        "rows": [
+          {
+            "pole": 0,
+            "testPiece": 0
+          },
+          {
+            "pole": 0,
+            "testPiece": 1
+          }
+        ],
+        "prompt": "N極をそろえ、鉄とアルミニウムを比較する。",
+        "question": "この比較から何が言える？",
+        "options": [
+          "どちらも同じように強く引き付けられる。",
+          "鉄は引き付けられ、アルミニウムには目立った動きがない。",
+          "金属はすべて同じ反応をする。"
+        ],
+        "correct": 1,
+        "explain": "普通の棒磁石での模式観察では2試料を区別できる。"
+      },
+      {
+        "id": "mass",
+        "title": "同じ体積の質量",
+        "model": "sim-mass-volume",
+        "rows": [
+          {
+            "massMaterial": 0,
+            "sampleVolume": 10,
+            "sampleShape": 0
+          },
+          {
+            "massMaterial": 1,
+            "sampleVolume": 10,
+            "sampleShape": 0
+          }
+        ],
+        "prompt": "10cm³・立方体をそろえて材質を比べる。",
+        "question": "鉄の質量が大きい理由は？",
+        "options": [
+          "鉄の体積が大きいから。",
+          "形だけが違うから。",
+          "同じ体積で鉄の密度が大きいから。"
+        ],
+        "correct": 2,
+        "explain": "モデルではアルミニウム27g、鉄78.7g。"
+      },
+      {
+        "id": "lever",
+        "title": "てこのつり合い",
+        "model": "sim-lever",
+        "rows": [
+          {
+            "mass": 100,
+            "distance": 10
+          },
+          {
+            "mass": 100,
+            "distance": 20
+          }
+        ],
+        "prompt": "右のおもり100gで距離10cmと20cmを比較する。",
+        "question": "つり合いが変わった原因は？",
+        "options": [
+          "おもりの位置が変わり、重さと距離の積が変わった。",
+          "おもりの質量を変えた。",
+          "距離は関係ない。"
+        ],
+        "correct": 0,
+        "explain": "左100g×20cmに対して右100g×20cmはつり合う。10cmでは積が小さい。"
+      }
+    ],
+    "finalQuestion": "展示の説明をどう直す？",
+    "options": [
+      "磁石だけで未知の物質をすべて特定できる。",
+      "同じ体積なら質量は同じ、てこは重さだけで決まる。",
+      "指定された2試料は磁石への反応と質量で区別できる。てこのつり合いは重さと距離で考える。"
+    ],
+    "correct": 2,
+    "explain": "材質の違いとてこの条件を別々の証拠で説明できた。未知の試料を一般に同定できるという意味ではない。"
+  },
+  {
+    "id": "cross-signal",
+    "title": "消えた光と音の展示装置",
+    "grade": "小3〜6・中学発展",
+    "tag": "電気と音",
+    "icon": "💡",
+    "brief": "架空の科学展示には豆電球、電磁石、音の3つの別々の学習装置がある。それぞれの観察結果を説明しよう。",
+    "stages": [
+      {
+        "id": "light",
+        "title": "豆電球の回路",
+        "model": "sim-circuit",
+        "rows": [
+          {
+            "battery": 1,
+            "lamps": 1,
+            "wire": 0,
+            "switch": 1
+          },
+          {
+            "battery": 1,
+            "lamps": 1,
+            "wire": 1,
+            "switch": 1
+          }
+        ],
+        "prompt": "電池1個・豆電球1個・スイッチ入で導線の接続を比較する。",
+        "question": "点灯する条件は？",
+        "options": [
+          "スイッチを入れれば導線が外れていても点灯する。",
+          "導線がつながり回路が閉じると点灯する。",
+          "豆電球の個数を変えたため点灯する。"
+        ],
+        "correct": 1,
+        "explain": "このモデルでは導線をつなぐことが条件の違い。回路が閉じて電流が流れる。"
+      },
+      {
+        "id": "coil",
+        "title": "電磁石の通電",
+        "model": "sim-electromagnet",
+        "rows": [
+          {
+            "turns": 100,
+            "current": 0.2,
+            "core": 1,
+            "direction": 0,
+            "switch": 0
+          },
+          {
+            "turns": 100,
+            "current": 0.2,
+            "core": 1,
+            "direction": 0,
+            "switch": 1
+          }
+        ],
+        "prompt": "100回・0.2A・鉄心あり・向きAで入切を比較する。",
+        "question": "コイルがつくる磁界は？",
+        "options": [
+          "通電すると生じ、切るとコイルがつくる磁界はなくなる。",
+          "通電に関係なく必ず同じ。",
+          "巻き数が変わった実験である。"
+        ],
+        "correct": 0,
+        "explain": "同じコイルで通電の有無を比較。鉄心に残留磁化が残ることはある。"
+      },
+      {
+        "id": "tone",
+        "title": "音の高さ",
+        "model": "sim-sound",
+        "rows": [
+          {
+            "frequency": 100,
+            "amplitude": 1
+          },
+          {
+            "frequency": 400,
+            "amplitude": 1
+          }
+        ],
+        "prompt": "振幅1倍をそろえ100Hzと400Hzを比べる。",
+        "question": "音の高さに関係するのは？",
+        "options": [
+          "変えたのは振幅だけ。",
+          "周波数が大きいほど周期が長くなる。",
+          "周波数が大きい波は周期が短く、高い音に対応する。"
+        ],
+        "correct": 2,
+        "explain": "周期は周波数の逆数。振幅はそろえてある。"
+      }
+    ],
+    "finalQuestion": "3つの装置の記録をまとめると？",
+    "options": [
+      "音の高さが変わると別の回路も必ず点灯する。",
+      "点灯は回路の接続、電磁石の磁界は通電、音の高さは周波数という別々の条件で説明できる。",
+      "全装置の変化は振幅だけで決まる。"
+    ],
+    "correct": 1,
+    "explain": "現象ごとに条件を区別した。実物の電源や装置の修理方法ではない。"
+  }
+];
+ const get=id=>definitions.find(m=>m.id===id)||null,key=id=>"scidet_cross_v1:"+id,signature=m=>JSON.stringify(m),stage=(m,id)=>m.stages.find(x=>x.id===id)||null;
+ const create=m=>({mission:m,collected:new Set(),solved:new Set(),choice:null,finalChoice:null,done:false,locked:false,message:""});
+ function ready(storage,st){const model=Simulations.get(st.model);if(!model||!st.rows.every(p=>Simulations.valid(model,p)))return false;const data=Simulations.load(storage,model.id),seen=new Set(data.records.map(p=>Simulations.keyOf(model,p)));return st.rows.every(p=>seen.has(Simulations.keyOf(model,p)));}
+ function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version!==1||d.signature!==signature(m)){s.locked=true;s.message="別の版の捜査記録を保護しています。";return s;}const ids=new Set(m.stages.map(st=>st.id));s.collected=new Set(Array.isArray(d.collected)?d.collected.filter(id=>ids.has(id)):[]);s.solved=new Set(Array.isArray(d.solved)?d.solved.filter(id=>s.collected.has(id)):[]);s.done=d.done===true&&s.solved.size===ids.size;return s;}catch{s.locked=true;s.message="捜査記録を読み込めないため元の記録を保護します。";return s;}}
+ function save(storage,s){if(s.locked)return false;try{const previous=load(storage,s.mission.id);if(!previous||previous.locked){s.locked=true;return false;}for(const id of previous.collected)s.collected.add(id);for(const id of previous.solved)s.solved.add(id);s.done=s.done||previous.done;storage.setItem(key(s.mission.id),JSON.stringify({version:1,signature:signature(s.mission),collected:[...s.collected],solved:[...s.solved],done:s.done}));return true;}catch{return false;}}
+ function collect(s,storage,id){const st=stage(s.mission,id);if(s.locked||s.done||!st||s.collected.has(id))return false;if(!ready(storage,st)){s.message="指定された2つの観察記録を実験ラボで集めよう。";return false;}s.collected.add(id);s.message="証拠を登録したよ。次は証拠の意味を考えよう。";return true;}
+ function infer(s,id,index){const st=stage(s.mission,id);if(s.locked||s.done||!st||!s.collected.has(id)||s.solved.has(id)||!Number.isInteger(index)||!st.options[index])return false;s.choice={id,index};if(index!==st.correct){s.message="条件と結果をもう一度比べてみよう。";return false;}s.solved.add(id);s.choice=null;s.message="証拠の意味を説明できた！";return true;}
+ function finish(s,index){if(s.locked||s.done||!Number.isInteger(index)||!s.mission.options[index])return false;if(s.solved.size!==s.mission.stages.length){s.message="3つの証拠を集め、意味を説明してから報告しよう。";return false;}s.finalChoice=index;if(index!==s.mission.correct){s.message="3つの調査結果に合う報告を考え直そう。";return false;}s.done=true;s.message="総合捜査報告を受理しました！";return true;}
+ function validate(){const issues=[],ids=new Set();for(const m of definitions){if(ids.has(m.id))issues.push(m.id+" duplicate");ids.add(m.id);if(!m.options[m.correct]||m.stages.length!==3)issues.push(m.id+" schema");const stages=new Set();for(const st of m.stages){const model=Simulations.get(st.model);if(stages.has(st.id)||!model||!st.options[st.correct]||st.rows.length!==2||!st.rows.every(p=>Simulations.valid(model,p))||model.params.filter(([k])=>st.rows[0][k]!==st.rows[1][k]).length!==1)issues.push(m.id+"/"+st.id+" invalid");stages.add(st.id);}}return issues;}
+ return {definitions,get,key,stage,create,ready,load,save,collect,infer,finish,validate};
+})();
+
+const CrossViews=(function(){
+ const esc=Views.esc,btn=(action,label,id="",extra="",cls="home-btn")=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-id="'+esc(id)+'" '+extra+'>'+esc(label)+'</button>';
+ const section=(title,sub,body)=>'<section class="academy-page cross-page"><div class="academy-heading"><div><span class="eyebrow">SCIENCE DETECTIVE / CROSS CASES</span><h2 id="academyTitle" tabindex="-1">'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+btn("home","捜査局本部")+'</div>'+body+'</section>';
+ function entry(){return '<div class="cross-entry"><div><span class="eyebrow">CROSS CASES</span><h3>総合科学捜査ミッション</h3><p>複数の実験から証拠を集め、難事件の報告を完成させよう。</p></div>'+btn("cross-hub","総合捜査を開く","","","btn-submit")+'</div>';}
+ function list(storage){const rows=CrossMissions.definitions.map(m=>CrossMissions.load(storage,m.id)),n=rows.filter(s=>s.done).length;return section("総合科学捜査ミッション","実験ラボの観察記録を組み合わせて考えよう。",'<div class="cross-hub-status"><strong>解決 '+n+' / '+rows.length+' 件</strong><progress max="'+rows.length+'" value="'+n+'" aria-label="総合捜査の解決数"></progress><small>総合捜査の記録はこの端末に保存</small></div><div class="cross-cards">'+rows.map((s,i)=>{const m=s.mission;return '<article class="cross-card"><span class="eyebrow">CASE '+String(i+1).padStart(2,"0")+' ・ '+esc(m.tag)+'</span><div class="cross-card-symbol" aria-hidden="true">'+m.icon+'</div><h3>'+esc(m.title)+'</h3><p>'+esc(m.brief)+'</p><span>'+esc(m.grade)+' ・ '+(s.done?"✓ 解決済み":"証拠の説明 "+s.solved.size+"/"+m.stages.length)+'</span>'+btn("cross-open",s.done?"捜査報告を見る":s.collected.size?"つづきから":"捜査開始",m.id,"","btn-submit")+'</article>';}).join("")+'</div><p class="choice-help">事件・観察は学習用の架空資料やモデル。既存実験の記録を利用するが、総合捜査の進捗は別に保存する。</p>');}
+ function evidenceTable(st,reveal){const m=Simulations.get(st.model),rows=st.rows,fields=m.params.map(([id,name,unit])=>[name,...rows.map(p=>Simulations.paramLabel(id,p[id])+(unit?" "+unit:""))]),values=reveal?m.cols.map(([name,unit],i)=>[name,...rows.map(p=>String(Simulations.compute(m,p)[i])+(unit?" "+unit:""))]):[];const row=x=>'<tr><th scope="row">'+esc(x[0])+'</th><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>';return '<div class="cross-table-wrap"><table class="cross-evidence-table"><thead><tr><th scope="col">比較項目</th><th scope="col">証拠A</th><th scope="col">証拠B</th></tr></thead><tbody>'+fields.map(row).join("")+(reveal?'<tr><th colspan="3" scope="rowgroup">観察結果（モデル）</th></tr>'+values.map(row).join(""):"")+'</tbody></table></div>';}
+ function choices(action,options,stageId,selected){return '<div class="academy-choices">'+options.map((o,i)=>'<button type="button" class="academy-choice'+(selected===i?" chosen":"")+'" data-action="'+action+'" data-id="'+esc(stageId)+'" data-index="'+i+'" aria-pressed="'+(selected===i)+'"><span class="choice-mark" aria-hidden="true">'+(selected===i?"✓":"○")+'</span><span>'+esc(o)+'</span></button>').join("")+'</div>';}
+ function view(s,storage){const m=s.mission,done=s.done,all=s.solved.size===m.stages.length;return section(m.title,m.grade+" ・ "+m.tag,'<div class="cross-case-head">'+btn("cross-hub","← 総合捜査一覧")+'<span>'+(done?"✓ 事件解決":"証拠の説明 "+s.solved.size+" / "+m.stages.length)+'</span></div><div class="academy-file"><h3>事件ファイル</h3><p>'+esc(m.brief)+'</p><p class="choice-help">各調査の指定条件A・Bを記録し、証拠を取り込んで説明を選ぼう。</p><p role="status">'+esc(s.message)+'</p></div>'+m.stages.map((st,i)=>{const collected=s.collected.has(st.id),solved=s.solved.has(st.id),can=!collected&&CrossMissions.ready(storage,st);return '<article class="academy-file cross-stage"><div class="cross-stage-head"><span class="eyebrow">証拠 '+(i+1)+'</span><span class="cross-stage-status">'+(solved?"✓ 説明済み":collected?"証拠登録済み":can?"取込可能":"未収集")+'</span></div><h3>'+esc(st.title)+'</h3><p>'+esc(st.prompt)+'</p>'+evidenceTable(st,collected)+(!collected?'<div class="cross-stage-actions">'+btn("cross-experiment","実験ラボで記録する",st.id)+btn("cross-collect","記録を証拠にする",st.id,can&&!s.locked?"":"disabled","btn-submit")+'</div>':solved?'<div class="cross-correct"><strong>✓ 説明成功</strong><p>'+esc(st.explain)+'</p></div>':'<h4>'+esc(st.question)+'</h4>'+(s.locked?'<p>元の記録を保護しているため提出できません。</p>':choices("cross-infer",st.options,st.id,s.choice?.id===st.id?s.choice.index:null))+(s.choice?.id===st.id?'<p class="academy-feedback" role="status">'+esc(s.message)+'</p>':""))+'</article>';}).join("")+'<div class="academy-file cross-final"><h3>最終報告</h3>'+(done?'<div class="result ok"><h4>総合捜査 解決！</h4><p>'+esc(m.options[m.correct])+'</p><p>'+esc(m.explain)+'</p></div>'+btn("cross-hub","次の事件へ"):all&&!s.locked?'<p>'+esc(m.finalQuestion)+'</p>'+choices("cross-finish",m.options,m.id,s.finalChoice)+'<p class="academy-feedback" role="status">'+esc(s.message)+'</p>':'<p>すべての証拠の意味を説明すると、最終報告に進めるよ。</p>')+'</div><p class="choice-help">架空の学習場面です。モデル値だけで現実の事件の原因を断定するものではありません。</p>');}
+ function returnBar(m,st){return '<aside class="cross-return"><div><span class="eyebrow">総合捜査中</span><strong>'+esc(m.title)+' ・ '+esc(st.title)+'</strong><p>'+esc(st.prompt)+' 指定の条件を記録してから戻ろう。</p>'+evidenceTable(st,false)+'</div>'+btn("cross-return","← 証拠ファイルに戻る",m.id,"","btn-submit")+'</aside>';}
+ return {entry,list,view,returnBar,evidenceTable};
+})();
+
 (function app(UNITS,PACKS){
   const el=id=>document.getElementById(id),esc=Views.esc;
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null,crossState=null,crossContext=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -3827,7 +4240,7 @@ const HeroMedia=(function makeHeroMedia(){
   function syncShell(){
     shellReady=true;
     document.body?.setAttribute?.("data-mode",mode);
-    const current=mode==="case"||mode==="home"?"standard":({simulation:"simulations",field:"field-list",mission:"missions",lab:"labs","collection-detail":"collection"}[mode]||mode);
+    const current=mode==="case"||mode==="home"?"standard":({simulation:"simulations",cross:"missions","cross-list":"missions",field:"field-list",mission:"missions",lab:"labs","collection-detail":"collection"}[mode]||mode);
     document.querySelectorAll(".site-nav [data-mode], .header-utilities [data-mode]").forEach(button=>{const active=button.dataset.mode===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute?.("aria-current");});
     HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});measureHeader();
   }
@@ -3857,6 +4270,8 @@ const HeroMedia=(function makeHeroMedia(){
   function renderMode(focus=false){clearCompressionDrag();clearLeverDrag();clearPendulum();const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
+    else if(mode==="cross-list")panel.innerHTML=CrossViews.list(storage);
+    else if(mode==="cross"&&crossState)panel.innerHTML=CrossViews.view(crossState,storage);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
@@ -3864,15 +4279,15 @@ const HeroMedia=(function makeHeroMedia(){
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage,simulationFilter);
-    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState);}
+    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState,crossContext);}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field"].includes(next))return;
-    Investigation.clear(state);if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
+    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross"].includes(next))return;
+    Investigation.clear(state);if(next!=="simulation")crossContext=null;if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else if(next==="cross"&&crossState)routeCross(crossState.mission.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
@@ -3882,7 +4297,8 @@ const HeroMedia=(function makeHeroMedia(){
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
   function routeSimulation(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.simulationHash(id));}catch{}}
-  function home(focus=false,writeRoute=true){clearCompressionDrag();clearLeverDrag();clearPendulum();
+  function routeCross(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.crossHash(id));}catch{}}
+  function home(focus=false,writeRoute=true){crossContext=null;clearCompressionDrag();clearLeverDrag();clearPendulum();
     Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
@@ -3931,6 +4347,11 @@ const HeroMedia=(function makeHeroMedia(){
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="cross-hub"){openMode("cross-list");return;}
+    if(a==="cross-open"){const s=CrossMissions.load(storage,d.id);if(s){crossState=s;openMode("cross");}return;}
+    if(a==="cross-return"){if(mode==="simulation"&&crossState&&crossContext&&d.id===crossState.mission.id)openMode("cross");return;}
+    if(a==="cross-experiment"){if(mode==="cross"&&crossState){const st=CrossMissions.stage(crossState.mission,d.id),s=st&&Simulations.load(storage,st.model);if(s){simulationState=s;crossContext={mission:crossState.mission,stage:st};openMode("simulation");}}return;}
+    if(["cross-collect","cross-infer","cross-finish"].includes(a)){if(mode==="cross"&&crossState){const s=crossState,index=/^(0|[1-9][0-9]*)$/.test(d.index||"")?Number(d.index):-1;const changed=a==="cross-collect"?CrossMissions.collect(s,storage,d.id):a==="cross-infer"?CrossMissions.infer(s,d.id,index):d.id===s.mission.id&&CrossMissions.finish(s,index);if(changed&&!CrossMissions.save(storage,s))notice("総合捜査の記録を保存できませんでした。");renderMode();}return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
     if(mode==="field"&&fieldState&&a==="field-zoom"){fieldState.artZoom=!fieldState.artZoom;renderMode();return;}
     if(mode==="field"&&fieldState&&["field-find","field-select","field-answer","field-loss","field-measure","field-submit","field-next"].includes(a)){
@@ -3939,7 +4360,7 @@ const HeroMedia=(function makeHeroMedia(){
     }
     if(a==="sim-filter"||a==="sim-filter-reset"){if(mode==="simulations"){simulationFilter=a==="sim-filter-reset"?{}:SimulationViews.filterCatalog(simulationFilter,d.kind,d.value);renderMode();}return;}
     if(["sim-compare-slot","sim-compare-page","sim-compare-pick","sim-compare-reset"].includes(a)){if(mode==="simulation"&&simulationState&&SimulationViews.compareAction(simulationState,a,d.id)){const panel=el("simCompareContent");if(panel){const picker=panel.querySelector?.(".sim-compare-picker");simulationState.uiOpen={...simulationState.uiOpen,comparePicker:picker?.open??false};panel.innerHTML=SimulationViews.comparison(simulationState);const buttons=[...panel.querySelectorAll?.("button[data-action]")||[]],target=buttons.find(x=>x.dataset.action===a&&x.dataset.id===d.id&&!x.disabled)||buttons.find(x=>!x.disabled&&x.dataset.action==="sim-compare-pick")||buttons.find(x=>!x.disabled);target?.focus({preventScroll:true});}}return;}
-    if(a==="sim-open"){const loaded=Simulations.load(storage,d.id);if(loaded){simulationState=loaded;openMode("simulation");}return;}
+    if(a==="sim-open"){const loaded=Simulations.load(storage,d.id);if(loaded){crossContext=null;simulationState=loaded;openMode("simulation");}return;}
     if(a==="sim-share"){const model=Simulations.get(d.id);if(!model)return;el("shareTitle").textContent="実験へのリンク";el("shareDescription").textContent="このURLを共有すると同じ実験を開けます。個人の学習記録や解答は含まれません。";el("shareUrl").setAttribute("aria-label","実験URL");el("copyStatus").textContent="";el("shareUrl").value=window.location.href.split("#")[0]+Routes.simulationHash(model.id);el("shareModal").showModal();return;}
     if(a==="sim-worksheet"){const model=Simulations.get(d.id);if(!model)return;worksheetModel=model;answers=false;el("worksheetTitle").textContent="実験ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=SimulationViews.worksheet(model,false);el("worksheetModal").showModal();return;}
     if(a==="sim-plant-next"||a==="sim-plant-restart"){if(mode==="simulation"&&Simulations.isPlant(simulationState?.model)){if(a==="sim-plant-next")Simulations.advancePlant(simulationState);else Simulations.restartPlant(simulationState);renderMode();if(simulationState.plantStep===2)el("simMeasure")?.focus({preventScroll:true});else if(a==="sim-plant-restart")el("academyPanel").querySelector?.('[data-action="sim-plant-next"]')?.focus({preventScroll:true});}return;}
@@ -4030,7 +4451,7 @@ const HeroMedia=(function makeHeroMedia(){
   HeroMedia.init();applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   window.addEventListener("resize",measureHeader);
   if(typeof window.ResizeObserver==="function"&&el("siteHeader"))new window.ResizeObserver(measureHeader).observe(el("siteHeader"));
-  function restoreRoute(){const hash=window.location.hash,id=Routes.parse(hash),item=id&&catalog.get(id),simId=Routes.parseSimulation(hash),sim=simId&&Simulations.load(storage,simId);if(item){openCase(item,false);}else if(sim){simulationState=sim;openMode("simulation");}else{home(false,false);if(hash)notice(simId?"指定された実験が見つかりません。実験一覧から選んでください。":"指定された事件が見つかりません。事件一覧から選んでください。");}}
+  function restoreRoute(){crossContext=null;const hash=window.location.hash,id=Routes.parse(hash),item=id&&catalog.get(id),simId=Routes.parseSimulation(hash),sim=simId&&Simulations.load(storage,simId),crossId=Routes.parseCross(hash),cross=crossId&&CrossMissions.load(storage,crossId);if(item){openCase(item,false);}else if(sim){simulationState=sim;openMode("simulation");}else if(cross){crossState=cross;openMode("cross");}else{home(false,false);if(hash)notice(simId?"指定された実験が見つかりません。実験一覧から選んでください。":crossId?"指定された総合捜査が見つかりません。総合捜査一覧から選んでください。":"指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});

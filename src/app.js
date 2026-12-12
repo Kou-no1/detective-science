@@ -3,7 +3,7 @@
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
-  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null;
+  const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null,crossState=null,crossContext=null;
   const saveAcademy=()=>{const result=Academy.save(storage,academy);academy=result.data;if(!result.ok)notice("捜査記録を保存できませんでした。この画面では学習できます。");return result.ok;};
   const stats=()=>Academy.stats(progress,academy,catalog);
   const collectionStatus=()=>Collection.stats(progress,academy,catalog);
@@ -21,7 +21,7 @@
   function syncShell(){
     shellReady=true;
     document.body?.setAttribute?.("data-mode",mode);
-    const current=mode==="case"||mode==="home"?"standard":({simulation:"simulations",field:"field-list",mission:"missions",lab:"labs","collection-detail":"collection"}[mode]||mode);
+    const current=mode==="case"||mode==="home"?"standard":({simulation:"simulations",cross:"missions","cross-list":"missions",field:"field-list",mission:"missions",lab:"labs","collection-detail":"collection"}[mode]||mode);
     document.querySelectorAll(".site-nav [data-mode], .header-utilities [data-mode]").forEach(button=>{const active=button.dataset.mode===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute?.("aria-current");});
     HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});measureHeader();
   }
@@ -51,6 +51,8 @@
   function renderMode(focus=false){clearCompressionDrag();clearLeverDrag();clearPendulum();const panel=el("academyPanel"),active=document.activeElement,previous=active?.dataset?{action:active.dataset.action,id:active.dataset.id}:null;
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
+    else if(mode==="cross-list")panel.innerHTML=CrossViews.list(storage);
+    else if(mode==="cross"&&crossState)panel.innerHTML=CrossViews.view(crossState,storage);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress);
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
@@ -58,15 +60,15 @@
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage,simulationFilter);
-    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState);}
+    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&current?.dataset.simModel===simulationState.model.id){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState,crossContext);}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field"].includes(next))return;
-    Investigation.clear(state);if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
+    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross"].includes(next))return;
+    Investigation.clear(state);if(next!=="simulation")crossContext=null;if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else if(next==="cross"&&crossState)routeCross(crossState.mission.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
   const score=()=>{el("scoreNum").textContent=progress.solved.size;};
@@ -76,7 +78,8 @@
   function persist(lastCase){const result=ProgressStore.save(storage,progress.solved,lastCase);if(!result.saved)notice(result.locked?"新しい版の記録を保護するため保存しません。":"記録を保存できませんでした。この画面では学習できます。");else if(!result.backedUp)notice("記録は保存しましたが、予備の保存に失敗しました。");}
   function route(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+(id?Routes.hash(id):""));}catch{}}
   function routeSimulation(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.simulationHash(id));}catch{}}
-  function home(focus=false,writeRoute=true){clearCompressionDrag();clearLeverDrag();clearPendulum();
+  function routeCross(id){try{window.history.replaceState(null,"",window.location.href.split("#")[0]+Routes.crossHash(id));}catch{}}
+  function home(focus=false,writeRoute=true){crossContext=null;clearCompressionDrag();clearLeverDrag();clearPendulum();
     Investigation.clear(state);mode="home";if(writeRoute)route(null);el("academyPanel").hidden=true;el("academyPanel").innerHTML="";el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));
     el("welcomeScreen").hidden=false;el("caseScreen").hidden=true;el("caseScreen").innerHTML="";
     el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);
@@ -125,6 +128,11 @@
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
     if(a==="mode"){openMode(d.mode);return;}
+    if(a==="cross-hub"){openMode("cross-list");return;}
+    if(a==="cross-open"){const s=CrossMissions.load(storage,d.id);if(s){crossState=s;openMode("cross");}return;}
+    if(a==="cross-return"){if(mode==="simulation"&&crossState&&crossContext&&d.id===crossState.mission.id)openMode("cross");return;}
+    if(a==="cross-experiment"){if(mode==="cross"&&crossState){const st=CrossMissions.stage(crossState.mission,d.id),s=st&&Simulations.load(storage,st.model);if(s){simulationState=s;crossContext={mission:crossState.mission,stage:st};openMode("simulation");}}return;}
+    if(["cross-collect","cross-infer","cross-finish"].includes(a)){if(mode==="cross"&&crossState){const s=crossState,index=/^(0|[1-9][0-9]*)$/.test(d.index||"")?Number(d.index):-1;const changed=a==="cross-collect"?CrossMissions.collect(s,storage,d.id):a==="cross-infer"?CrossMissions.infer(s,d.id,index):d.id===s.mission.id&&CrossMissions.finish(s,index);if(changed&&!CrossMissions.save(storage,s))notice("総合捜査の記録を保存できませんでした。");renderMode();}return;}
     if(a==="field-open"||a==="field-replay"){fieldState=a==="field-replay"?Field.replay(storage,d.id):Field.load(storage,d.id);if(fieldState){if(a==="field-replay"&&!Field.save(storage,fieldState))notice("途中記録を保存できませんでした。");if(fieldState.mastered&&!academy.missions.includes(d.id)){academy.missions.push(d.id);saveAcademy();}openMode("field");}return;}
     if(mode==="field"&&fieldState&&a==="field-zoom"){fieldState.artZoom=!fieldState.artZoom;renderMode();return;}
     if(mode==="field"&&fieldState&&["field-find","field-select","field-answer","field-loss","field-measure","field-submit","field-next"].includes(a)){
@@ -133,7 +141,7 @@
     }
     if(a==="sim-filter"||a==="sim-filter-reset"){if(mode==="simulations"){simulationFilter=a==="sim-filter-reset"?{}:SimulationViews.filterCatalog(simulationFilter,d.kind,d.value);renderMode();}return;}
     if(["sim-compare-slot","sim-compare-page","sim-compare-pick","sim-compare-reset"].includes(a)){if(mode==="simulation"&&simulationState&&SimulationViews.compareAction(simulationState,a,d.id)){const panel=el("simCompareContent");if(panel){const picker=panel.querySelector?.(".sim-compare-picker");simulationState.uiOpen={...simulationState.uiOpen,comparePicker:picker?.open??false};panel.innerHTML=SimulationViews.comparison(simulationState);const buttons=[...panel.querySelectorAll?.("button[data-action]")||[]],target=buttons.find(x=>x.dataset.action===a&&x.dataset.id===d.id&&!x.disabled)||buttons.find(x=>!x.disabled&&x.dataset.action==="sim-compare-pick")||buttons.find(x=>!x.disabled);target?.focus({preventScroll:true});}}return;}
-    if(a==="sim-open"){const loaded=Simulations.load(storage,d.id);if(loaded){simulationState=loaded;openMode("simulation");}return;}
+    if(a==="sim-open"){const loaded=Simulations.load(storage,d.id);if(loaded){crossContext=null;simulationState=loaded;openMode("simulation");}return;}
     if(a==="sim-share"){const model=Simulations.get(d.id);if(!model)return;el("shareTitle").textContent="実験へのリンク";el("shareDescription").textContent="このURLを共有すると同じ実験を開けます。個人の学習記録や解答は含まれません。";el("shareUrl").setAttribute("aria-label","実験URL");el("copyStatus").textContent="";el("shareUrl").value=window.location.href.split("#")[0]+Routes.simulationHash(model.id);el("shareModal").showModal();return;}
     if(a==="sim-worksheet"){const model=Simulations.get(d.id);if(!model)return;worksheetModel=model;answers=false;el("worksheetTitle").textContent="実験ワークシート";el("answerToggle").hidden=false;el("answerToggle").textContent="教師用解答：非表示";el("answerToggle").setAttribute("aria-pressed","false");el("printSheet").innerHTML=SimulationViews.worksheet(model,false);el("worksheetModal").showModal();return;}
     if(a==="sim-plant-next"||a==="sim-plant-restart"){if(mode==="simulation"&&Simulations.isPlant(simulationState?.model)){if(a==="sim-plant-next")Simulations.advancePlant(simulationState);else Simulations.restartPlant(simulationState);renderMode();if(simulationState.plantStep===2)el("simMeasure")?.focus({preventScroll:true});else if(a==="sim-plant-restart")el("academyPanel").querySelector?.('[data-action="sim-plant-next"]')?.focus({preventScroll:true});}return;}
@@ -224,7 +232,7 @@
   HeroMedia.init();applySettings();if(loaded.warning||collectionLoaded.warning)notice([loaded.warning,collectionLoaded.warning].filter(Boolean).join(" "));score();
   window.addEventListener("resize",measureHeader);
   if(typeof window.ResizeObserver==="function"&&el("siteHeader"))new window.ResizeObserver(measureHeader).observe(el("siteHeader"));
-  function restoreRoute(){const hash=window.location.hash,id=Routes.parse(hash),item=id&&catalog.get(id),simId=Routes.parseSimulation(hash),sim=simId&&Simulations.load(storage,simId);if(item){openCase(item,false);}else if(sim){simulationState=sim;openMode("simulation");}else{home(false,false);if(hash)notice(simId?"指定された実験が見つかりません。実験一覧から選んでください。":"指定された事件が見つかりません。事件一覧から選んでください。");}}
+  function restoreRoute(){crossContext=null;const hash=window.location.hash,id=Routes.parse(hash),item=id&&catalog.get(id),simId=Routes.parseSimulation(hash),sim=simId&&Simulations.load(storage,simId),crossId=Routes.parseCross(hash),cross=crossId&&CrossMissions.load(storage,crossId);if(item){openCase(item,false);}else if(sim){simulationState=sim;openMode("simulation");}else if(cross){crossState=cross;openMode("cross");}else{home(false,false);if(hash)notice(simId?"指定された実験が見つかりません。実験一覧から選んでください。":crossId?"指定された総合捜査が見つかりません。総合捜査一覧から選んでください。":"指定された事件が見つかりません。事件一覧から選んでください。");}}
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=AcademyViews.dashboard(stats(),collectionStatus(),Simulations.completed(storage),Field.completed(storage));else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
