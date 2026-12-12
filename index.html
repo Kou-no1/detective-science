@@ -1707,6 +1707,9 @@ body.lab-projection .sim-heading h2{font-size:clamp(1.7rem,3vw,3rem)}body.lab-pr
 .teacher-plan-sheet,.cross-lesson-sheet{background:#fff;color:#17242c;line-height:1.55;overflow-wrap:anywhere}.teacher-plan-sheet h2,.cross-lesson-sheet h2{margin:12px 0 5px}.teacher-plan-sheet p,.cross-lesson-sheet p{margin:5px 0}.teacher-plan-sheet li,.cross-lesson-sheet li{margin:4px 0}.teacher-plan-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0;font-size:.82rem}.teacher-plan-table th,.teacher-plan-table td{border:1px solid #74808a;padding:6px 4px;text-align:left;vertical-align:top;color:#17242c;background:#fff;overflow-wrap:anywhere}.teacher-plan-table th{background:#edf2f4}.teacher-timing th:first-child,.teacher-timing td:first-child{width:12%}.teacher-timing th:nth-child(2){width:16%}.cross-lesson-set{display:grid;gap:16px}.cross-lesson-sheet{border:1px solid #a7b4be;border-radius:6px}.cross-lesson-sheet .cross-evidence-table{width:100%;table-layout:fixed}.cross-lesson-sheet .cross-evidence-table th,.cross-lesson-sheet .cross-evidence-table td{background:#fff!important;color:#17242c!important;border:1px solid #74808a;overflow-wrap:anywhere}.cross-lesson-person{border-bottom:1px solid #88959e;padding-bottom:6px}.cross-lesson-line{height:26px;border-bottom:1px solid #88959e}.cross-blank-value{height:28px}.cross-lesson-note{font-size:.85em}.cross-plan-answer{font-weight:bold;border-left:3px solid #344e60;padding-left:8px}.cross-teacher-section .sim-lesson-tools button{min-height:44px}
 @media(max-width:480px){.teacher-plan-table{font-size:.72rem}.teacher-plan-table th,.teacher-plan-table td{padding:4px 2px}}
 @media print{body.printing .teacher-plan-sheet,body.printing .cross-lesson-sheet{font-size:10pt;line-height:1.4;background:#fff!important;color:#000!important;border:0;padding:0}body.printing .teacher-plan-sheet h2,body.printing .cross-lesson-sheet h2{break-after:avoid;margin:3mm 0 1mm}body.printing .teacher-plan-table{font-size:8.5pt}body.printing .teacher-plan-table th,body.printing .teacher-plan-table td{color:#000!important;background:#fff!important;padding:1.5mm 1mm}body.printing .teacher-plan-table tr,body.printing .cross-lesson-sheet .cross-evidence-table tr{break-inside:avoid}body.printing .cross-lesson-set{display:block}body.printing .cross-lesson-sheet{break-after:page;page-break-after:always}body.printing .cross-lesson-sheet:last-child{break-after:auto;page-break-after:auto}body.printing .cross-lesson-line,body.printing .cross-blank-value{height:6mm}body.printing .cross-lesson-sheet .cross-evidence-table th,body.printing .cross-lesson-sheet .cross-evidence-table td{font-size:9pt;padding:1.5mm}}
+/* Topic links are collapsed by default and do not expose answer text. */
+.learning-links{margin:18px 0;padding:14px;border:1px solid #7796a7;border-radius:12px;background:#122638;color:#eaf5fa;overflow-wrap:anywhere}.learning-links summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;list-style:none}.learning-links summary::-webkit-details-marker{display:none}.learning-links summary:before{content:"+";font-weight:700;flex:none}.learning-links[open] summary:before{content:"−"}.learning-links summary span{flex:1}.learning-links summary small{white-space:nowrap;color:#c4dce3}.learning-links>p{margin:8px 0 16px;font-size:.85em;line-height:1.6;color:#c4dce3}.learning-link-group{margin:14px 0}.learning-link-group h4{margin:0 0 8px}.learning-link-group h4 small{font-weight:400;margin-left:8px}.learning-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}.learning-link-card{min-width:0;min-height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 10px;text-align:left;color:inherit;background:#18384d;border:1px solid #7195a8;border-radius:9px;padding:10px;font:inherit;cursor:pointer;overflow-wrap:anywhere}.learning-link-card .learning-link-type{grid-column:1/-1;font-size:.78em;color:#c4dce3}.learning-link-card strong{line-height:1.45}.learning-link-card:focus-visible,.learning-links summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}.high-contrast .learning-links,.high-contrast .learning-link-card{background:#000;color:#fff;border-color:#fff}.high-contrast .learning-links small,.high-contrast .learning-links>p,.high-contrast .learning-link-type{color:#fff}
+@media(max-width:480px){.learning-link-grid{grid-template-columns:1fr}.learning-links{padding:10px}}
 </style>
 <meta name="theme-color" content="#07121d">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -5213,9 +5216,76 @@ const InquiryViews=(function(){
  return {entry,list,view,returnBar,comparison,report};
 })();
 
+// Explicit topic index, not a claim of complete curriculum coverage.
+const LearningLinks=(function(){
+ const unitModels={
+ g3_01:["sim-permanent-magnet"],g3_02:["sim-optics"],g3_03:["sim-sound"],g3_06:["sim-growth"],g3_08:["sim-mass-volume"],g3_09:["sim-circuit"],
+ g4_01:["sim-compression","sim-air"],g4_03:["sim-circuit"],g4_04:["sim-water-states"],g4_08:["sim-weather-record"],g4_09:["sim-star-motion","sim-moon-phase"],g4_10:["sim-metal-heat","sim-water-convection"],
+ g5_01:["sim-weather-record"],g5_02:["sim-germination","sim-growth"],g5_06:["sim-river-process"],g5_07:["sim-dissolve","sim-crystal-cooling","sim-crystal-evaporation","sim-mass"],g5_09:["sim-electromagnet"],g5_10:["sim-pendulum"],
+ g6_01:["sim-combustion"],g6_02:["sim-breathing","sim-circulation"],g6_03:["sim-leaf-starch"],g6_05:["sim-moon-phase"],g6_06:["sim-strata"],g6_08:["sim-lever"],g6_09:["sim-circuit"],g6_10:["sim-indicator"],
+ g7_01:["sim-optics","sim-sound"],g7_02:["sim-mass-volume","sim-dissolve","sim-water-states","sim-crystal-cooling","sim-crystal-evaporation"],g7_04:["sim-strata"],g7_05:["sim-lever"],g7_06:["sim-lens"],g7_07:["sim-combustion"],g7_08:["sim-strata","sim-river-process"],
+ g8_01:["sim-ohm","sim-circuit"],g8_03:["sim-breathing","sim-circulation"],g8_04:["sim-weather-record"],g8_05:["sim-leaf-starch"],g8_07:["sim-ohm","sim-circuit"],g8_08:["sim-electromagnet"],
+ g9_02:["sim-indicator"],g9_04:["sim-moon-phase","sim-star-motion"],g9_05:["sim-buoyancy"]};
+ const labModels={"lab-mass":["sim-mass","sim-mass-volume"],"lab-pendulum":["sim-pendulum"],"lab-germination":["sim-germination","sim-growth"],"lab-litmus":["sim-indicator"],"lab-lever":["sim-lever"],"lab-magnet":["sim-permanent-magnet"],"lab-sound":["sim-sound"],"lab-air":["sim-air","sim-compression"]};
+ const archiveUnits={"mission-liquid":["g5_07","g6_10","g7_02","g9_02"],"mission-pond":["g3_07","g6_04","g9_08"],"mission-river":["g4_07","g5_01","g5_05","g5_06","g8_04"],"mission-fossil":["g6_06","g6_07","g7_04","g7_08"],"mission-moon":["g4_09","g6_05","g9_04"]};
+ const archiveModels={"mission-liquid":["sim-dissolve","sim-crystal-cooling","sim-crystal-evaporation","sim-indicator"],"mission-pond":[],"mission-river":["sim-weather-record","sim-river-process","sim-strata"],"mission-fossil":["sim-strata"],"mission-moon":["sim-moon-phase","sim-star-motion"]};
+ const guideUnits={microscope:["g8_03","g9_06"]};
+ const uniq=xs=>[...new Set(xs)],get=(o,k)=>Object.hasOwn(o,k)?o[k]:[];
+ const labels={card:"科学捜査図鑑",sim:"体験型実験",guide:"器具・観察資料",cross:"総合科学捜査",case:"関連単元の事件"};
+ function create(catalog){
+  const all=catalog.all().filter(c=>c.access==="free"),units=new Map();
+  for(const c of all){if(!units.has(c.unit.id))units.set(c.unit.id,[]);units.get(c.unit.id).push(c);}
+  const byUnit=id=>units.get(id)||[],modelsFor=ids=>uniq(ids.flatMap(id=>get(unitModels,id))),unitsFor=models=>[...units.keys()].filter(id=>get(unitModels,id).some(m=>models.includes(m)));
+  const crossFor=models=>CrossMissions.definitions.filter(m=>m.stages.some(st=>models.includes(st.model))).map(m=>m.id);
+  const cardsFor=(u,m)=>Collection.cards.filter(c=>c.kind==="knowledge"?u.includes(c.ref):c.kind==="instrument"?get(labModels,c.ref).some(id=>m.includes(id)):get(archiveUnits,c.ref).some(id=>u.includes(id))||get(archiveModels,c.ref).some(id=>m.includes(id))).map(c=>c.id);
+  const guidesFor=(m,u)=>uniq([...m.flatMap(id=>SimulationViews.guideItems(id).map(g=>g.id)),...Object.keys(guideUnits).filter(id=>guideUnits[id].some(x=>u.includes(x)))]);
+  function resolve(kind,id){
+   if(typeof id!=="string")return null;
+   if(kind==="case"){const c=catalog.get(id);return c?.access==="free"?{kind,id,title:c.unit.unit.replace(/^\d+\.\s*/,"")+" ・ "+c.node.label,sub:Views.gradeLabel(c.grade)+" ・ "+Views.difficulty[c.case.diff]}:null;}
+   if(kind==="card"){const c=Collection.get(id);return c?{kind,id,title:c.title,sub:Collection.labels[c.kind]}:null;}
+   if(kind==="sim"){const m=Simulations.get(id);return m?{kind,id,title:m.title,sub:m.grade}:null;}
+   if(kind==="cross"){const m=CrossMissions.get(id);return m?{kind,id,title:m.title,sub:m.grade+" ・ 3調査"}:null;}
+   if(kind==="guide"){const g=SimulationViews.guideGet(id);return g?{kind,id,title:g.title,sub:g.category}:null;}
+   return null;
+  }
+  function related(kind,id,solved=new Set()){
+   if(!resolve(kind,id))return [];
+   let u=[],models=[];
+   if(kind==="case"){u=[catalog.get(id).unit.id];models=modelsFor(u);}
+   else if(kind==="card"){const c=Collection.get(id);if(c.kind==="knowledge"){u=[c.ref];models=modelsFor(u);}else if(c.kind==="instrument"){models=get(labModels,c.ref);u=unitsFor(models);}else{u=get(archiveUnits,c.ref);models=get(archiveModels,c.ref);}}
+   else if(kind==="sim"){models=[id];u=unitsFor(models);}
+   else if(kind==="cross"){models=uniq(CrossMissions.get(id).stages.map(st=>st.model));u=unitsFor(models);}
+   else if(kind==="guide"){models=SimulationViews.guideRelated(id).map(m=>m.id);u=uniq([...unitsFor(models),...get(guideUnits,id)]);}
+   const candidate={card:cardsFor(u,models),sim:models,guide:guidesFor(models,u),cross:crossFor(models),case:u.map(unit=>{const rows=byUnit(unit).filter(c=>c.id!==id);return (rows.find(c=>!solved.has(c.id))||rows[0])?.id;}).filter(Boolean)};
+   if(kind==="case")candidate.case=[];
+   if(kind==="sim")candidate.sim=modelsFor(u);
+   return Object.entries(candidate).map(([type,ids])=>({kind:type,label:labels[type],items:uniq(ids).filter(x=>!(type===kind&&x===id)).map(x=>resolve(type,x)).filter(Boolean)})).filter(g=>g.items.length);
+  }
+  function panel(kind,id,solved){
+   const groups=related(kind,id,solved);if(!groups.length)return "";
+   const esc=Views.esc,total=groups.reduce((n,g)=>n+g.items.length,0);
+   const cards=groups.map(g=>'<section class="learning-link-group"><h4>'+esc(g.label)+' <small>'+g.items.length+'件</small></h4><div class="learning-link-grid">'+g.items.map(x=>'<button type="button" class="learning-link-card" data-action="learn-link" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.id)+'"><span class="learning-link-type">'+esc(x.sub)+'</span><strong>'+esc(x.title)+'</strong><span aria-hidden="true">→</span></button>').join("")+'</div></section>').join("");
+   return '<details class="learning-links"><summary><span>関連する学びへ広げよう</span><small>'+total+'件</small></summary><p>同じ単元・科学のテーマに関係する教材です。発展学年や内容の一部を含みます。別の教材に移動すると未記録の操作や推理の選択は終了します。保存済みの記録は残ります。</p>'+cards+'</details>';
+  }
+  function validate(){
+   const issues=[];
+   for(const [id,models] of Object.entries(unitModels)){if(!units.has(id))issues.push("unknown unit "+id);for(const m of models)if(!Simulations.get(m))issues.push("unknown model "+m);}
+   for(const [id,models] of Object.entries(labModels)){if(!Collection.cards.some(c=>c.kind==="instrument"&&c.ref===id))issues.push("unknown lab "+id);for(const m of models)if(!Simulations.get(m))issues.push("unknown model "+m);}
+   for(const [id,refs] of Object.entries(archiveUnits)){if(!Collection.cards.some(c=>c.kind==="archive"&&c.ref===id))issues.push("unknown archive "+id);for(const u of refs)if(!units.has(u))issues.push("unknown unit "+u);}
+   for(const [id,models] of Object.entries(archiveModels)){if(!Object.hasOwn(archiveUnits,id))issues.push("unknown archive "+id);for(const m of models)if(!Simulations.get(m))issues.push("unknown model "+m);}
+   for(const [id,refs] of Object.entries(guideUnits)){if(!SimulationViews.guideGet(id))issues.push("unknown guide "+id);for(const u of refs)if(!units.has(u))issues.push("unknown unit "+u);}
+   for(const m of Simulations.definitions)if(!unitsFor([m.id]).length)issues.push("unlinked model "+m.id);
+   for(const c of all)if(!Collection.get("knowledge-"+c.unit.id))issues.push("missing unit card "+c.unit.id);
+   return issues;
+  }
+  return {related,panel,resolve,validate,coverage:()=>({cases:all.length,units:units.size,unitsWithExperiments:[...units.keys()].filter(id=>modelsFor([id]).length).length,simulations:Simulations.definitions.length,cards:Collection.cards.length,guides:SimulationViews.guideItems("all").length,cross:CrossMissions.definitions.length})};
+ }
+ return {create};
+})();
+
 (function app(UNITS,PACKS){
   const el=id=>document.getElementById(id),esc=Views.esc;
-  const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id));
+  const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id)),learningLinks=LearningLinks.create(catalog);
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null,crossState=null,crossContext=null,inquiryState=null,inquiryContext=false,guideScope="all",guideFilter={},guideId=null,guideAnswer=null,skillState=null,projecting=false,projectTab="experiment",projectReveal=false;
@@ -5226,7 +5296,9 @@ const InquiryViews=(function(){
   const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter(),simulationFilter={};
   function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
   function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
-  function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites);}
+  function relatedPanel(kind,id){return learningLinks.panel(kind,id,progress.solved);}
+  function guideDetailHTML(g){return SimulationViews.guideDetail(g,guideAnswer,storage)+(g?relatedPanel("guide",g.id):"");}
+  function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites)+relatedPanel("card",card.id);}
   function refreshCollection(){if(mode==="collection"){collectionResults();}else if(mode==="collection-detail")collectionDetail();}
   function updateFavorite(id){if(!Collection.get(id))return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);if(!Collection.save(storage,favorites))notice("お気に入りを保存できませんでした。");refreshCollection();const focus=[...document.querySelectorAll('[data-action="collection-favorite"]')].find(b=>b.dataset.id===id);focus?.focus({preventScroll:true});}
   let shellReady=false;
@@ -5268,7 +5340,7 @@ const InquiryViews=(function(){
     if(mode==="missions"||mode==="labs")panel.innerHTML=AcademyViews.list(mode,academy,Drafts.labels(storage,mode));
     else if(mode==="mission")panel.innerHTML=AcademyViews.mission(missionState);
     else if(mode==="cross-list")panel.innerHTML=CrossViews.list(storage);
-    else if(mode==="cross"&&crossState)panel.innerHTML=CrossViews.view(crossState,storage);
+    else if(mode==="cross"&&crossState)panel.innerHTML=CrossViews.view(crossState,storage)+relatedPanel("cross",crossState.mission.id);
     else if(mode==="inquiry-list")panel.innerHTML=InquiryViews.list(storage);
     else if(mode==="inquiry"&&inquiryState)panel.innerHTML=InquiryViews.view(inquiryState,storage);
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
@@ -5278,7 +5350,7 @@ const InquiryViews=(function(){
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
     else if(mode==="simulations")panel.innerHTML=SimulationViews.list(storage,simulationFilter);
-    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&!projecting&&current?.dataset.simModel===simulationState.model.id&&!current.classList?.contains?.("projected-workbench")){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState,crossContext,inquiryContext,projecting?{tab:projectTab,reveal:projectReveal}:null);}
+    else if(mode==="simulation"&&simulationState){const current=panel.querySelector?.(".sim-workbench");if(!focus&&!projecting&&current?.dataset.simModel===simulationState.model.id&&!current.classList?.contains?.("projected-workbench")){simulationState.uiOpen=Object.fromEntries([...current.querySelectorAll("details[data-sim-disclosure]")].map(d=>[d.dataset.simDisclosure,d.open]));}panel.innerHTML=SimulationViews.view(simulationState,crossContext,inquiryContext,projecting?{tab:projectTab,reveal:projectReveal}:null)+(!projecting&&!crossContext&&!inquiryContext?relatedPanel("sim",simulationState.model.id):"");}
     else if(mode==="field-list")panel.innerHTML=FieldViews.list(storage);
     else if(mode==="field"&&fieldState)panel.innerHTML=FieldViews.view(fieldState);
     if(focus){el("academyTitle")?.focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);}else if(previous?.action&&panel.querySelectorAll){const next=[...panel.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===previous.action&&b.dataset.id===previous.id&&!b.disabled);if(next)next.focus({preventScroll:true});else el("academyTitle")?.focus({preventScroll:true});}
@@ -5312,7 +5384,7 @@ const InquiryViews=(function(){
     el("caseTitle").focus({preventScroll:true});el("mainContent").scrollTop=0;window.scrollTo?.(0,0);
   }
   function pick(unit,node,diff=1){openCase(catalog.pick(state.grade,unit,node,diff));}
-  function renderCase(){el("caseScreen").innerHTML=Views.casePage(state,progress);sync();}
+  function renderCase(){el("caseScreen").innerHTML=Views.casePage(state,progress)+relatedPanel("case",state.current.id);sync();}
   function sync(){
     if(!state.current)return;
     document.querySelectorAll("#caseScreen [data-choice]").forEach(btn=>{
@@ -5343,11 +5415,23 @@ const InquiryViews=(function(){
     const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="learn-link"){
+      const modal=el("instrumentGuideModal");
+      if(projecting||(modal.open&&skillState)||el("worksheetModal").open||el("shareModal").open)return;
+      const target=learningLinks.resolve(d.kind,d.id);if(!target)return;
+      if(target.kind==="guide"){guideScope="all";guideFilter={};guideId=target.id;guideAnswer=null;skillState=null;el("instrumentGuideBody").innerHTML=guideDetailHTML(SimulationViews.guideGet(guideId));if(!modal.open)modal.showModal();el("guideDetailTitle")?.focus();return;}
+      if(modal.open){modal.close();guideId=null;guideAnswer=null;skillState=null;}
+      if(target.kind==="case"){if(mode!=="case"||state.current?.id!==target.id)openCase(catalog.get(target.id));return;}
+      if(target.kind==="card"){if(mode!=="collection-detail"||collectionId!==target.id){collectionId=target.id;openMode("collection-detail");}return;}
+      if(target.kind==="sim"){if(mode==="simulation"&&simulationState?.model.id===target.id)return;const next=Simulations.load(storage,target.id);if(!next)return;clearProjection();crossContext=null;inquiryContext=false;simulationState=next;openMode("simulation");return;}
+      if(target.kind==="cross"){if(mode==="cross"&&crossState?.mission.id===target.id)return;const next=CrossMissions.load(storage,target.id);if(next){crossState=next;openMode("cross");}return;}
+      return;
+    }
     if(a==="tool-guide-open"){if(el("instrumentGuideModal").open)return;guideScope=SimulationViews.guideScope(d.id);guideFilter={};guideId=null;guideAnswer=null;skillState=null;el("instrumentGuideBody").innerHTML=SimulationViews.guideList(guideScope,storage,guideFilter);el("instrumentGuideModal").showModal();return;}
-    if(["tool-skill-start","tool-skill-action","tool-skill-back","tool-skill-level"].includes(a)){if(!el("instrumentGuideModal").open)return;if(a==="tool-skill-start"){if(d.id!==guideId)return;skillState=SimulationViews.skillResume(storage,d.id);if(!skillState)return;}else if(a==="tool-skill-back"){if(!skillState)return;skillState=null;el("instrumentGuideBody").innerHTML=SimulationViews.guideDetail(SimulationViews.guideGet(guideId),guideAnswer,storage);el("guideDetailTitle")?.focus();return;}else if(a==="tool-skill-level"){if(!skillState||!/^\d+$/.test(String(d.id)))return;const level=Number(d.id),p=SimulationViews.skillProgress(storage,skillState.id);if(level>=p.total)return;skillState=SimulationViews.skillCreate(skillState.id,level);}else{if(!skillState)return;const wasDone=skillState.done;if(!SimulationViews.skillAction(skillState,d.id,String(d.value??"")))return;skillState.saveMessage="";if(!wasDone&&skillState.done){const result=SimulationViews.skillRecord(storage,skillState);skillState.saveMessage=result.message;}}el("instrumentGuideBody").innerHTML=SimulationViews.skillView(skillState,storage);if(a==="tool-skill-action"){const controls=el("instrumentGuideBody").querySelectorAll?.('button[data-action="tool-skill-action"]');const next=controls&&[...controls].find(b=>b.dataset.id===d.id&&b.dataset.value===String(d.value??"")&&!b.disabled);if(next)next.focus();else el("guideDetailTitle")?.focus();}else el("guideDetailTitle")?.focus();return;}
+    if(["tool-skill-start","tool-skill-action","tool-skill-back","tool-skill-level"].includes(a)){if(!el("instrumentGuideModal").open)return;if(a==="tool-skill-start"){if(d.id!==guideId)return;skillState=SimulationViews.skillResume(storage,d.id);if(!skillState)return;}else if(a==="tool-skill-back"){if(!skillState)return;skillState=null;el("instrumentGuideBody").innerHTML=guideDetailHTML(SimulationViews.guideGet(guideId));el("guideDetailTitle")?.focus();return;}else if(a==="tool-skill-level"){if(!skillState||!/^\d+$/.test(String(d.id)))return;const level=Number(d.id),p=SimulationViews.skillProgress(storage,skillState.id);if(level>=p.total)return;skillState=SimulationViews.skillCreate(skillState.id,level);}else{if(!skillState)return;const wasDone=skillState.done;if(!SimulationViews.skillAction(skillState,d.id,String(d.value??"")))return;skillState.saveMessage="";if(!wasDone&&skillState.done){const result=SimulationViews.skillRecord(storage,skillState);skillState.saveMessage=result.message;}}el("instrumentGuideBody").innerHTML=SimulationViews.skillView(skillState,storage);if(a==="tool-skill-action"){const controls=el("instrumentGuideBody").querySelectorAll?.('button[data-action="tool-skill-action"]');const next=controls&&[...controls].find(b=>b.dataset.id===d.id&&b.dataset.value===String(d.value??"")&&!b.disabled);if(next)next.focus();else el("guideDetailTitle")?.focus();}else el("guideDetailTitle")?.focus();return;}
     if(["tool-guide-filter","tool-guide-filter-reset"].includes(a)){if(!el("instrumentGuideModal").open||guideId||skillState)return;if(a==="tool-guide-filter-reset")guideFilter={};else if(d.filter==="category"&&["all",...SimulationViews.guideCategories(guideScope)].includes(d.id))guideFilter={...guideFilter,category:d.id};else if(d.filter==="state"&&["all","practice","unfinished","complete","image"].includes(d.id))guideFilter={...guideFilter,state:d.id};else return;el("instrumentGuideBody").innerHTML=SimulationViews.guideList(guideScope,storage,guideFilter);const buttons=el("instrumentGuideBody").querySelectorAll?.('button[data-action="tool-guide-filter"]');const focus=buttons&&[...buttons].find(b=>b.dataset.filter===d.filter&&b.dataset.id===d.id);if(focus)focus.focus();else el("instrumentGuideSearch")?.focus();return;}
     if(a==="tool-guide-experiment"){if(!el("instrumentGuideModal").open||skillState||!guideId||!SimulationViews.guideRelated(guideId).some(m=>m.id===d.id))return;const same=mode==="simulation"&&simulationState?.model.id===d.id,loaded=same?simulationState:Simulations.load(storage,d.id);if(!loaded)return;el("instrumentGuideModal").close();guideId=null;guideAnswer=null;skillState=null;if(same)return;clearProjection();crossContext=null;inquiryContext=false;simulationState=loaded;openMode("simulation");return;}
-    if(["tool-guide-all","tool-guide-list","tool-guide-detail","tool-guide-answer","tool-guide-close"].includes(a)){if(!el("instrumentGuideModal").open)return;if(a==="tool-guide-close"){el("instrumentGuideModal").close();guideId=null;guideAnswer=null;skillState=null;return;}if(skillState)return;if(a==="tool-guide-all"){guideScope="all";guideFilter={};guideId=null;guideAnswer=null;}else if(a==="tool-guide-list"){guideId=null;guideAnswer=null;}else if(a==="tool-guide-detail"){if(!SimulationViews.guideFilter(guideScope,guideFilter,storage).some(g=>g.id===d.id))return;guideId=d.id;guideAnswer=null;}else if(a==="tool-guide-answer"){const g=SimulationViews.guideGet(guideId),i=Number(d.id);if(!g||!["0","1","2"].includes(String(d.id))||i>=g.options.length)return;guideAnswer=i;}const g=SimulationViews.guideGet(guideId);el("instrumentGuideBody").innerHTML=g?SimulationViews.guideDetail(g,guideAnswer,storage):SimulationViews.guideList(guideScope,storage,guideFilter);if(a==="tool-guide-answer"){el("instrumentGuideBody").querySelector?.('button[data-action="tool-guide-answer"][aria-pressed="true"]')?.focus();}else if(g)el("guideDetailTitle")?.focus();else el("instrumentGuideTitle")?.focus();return;}
+    if(["tool-guide-all","tool-guide-list","tool-guide-detail","tool-guide-answer","tool-guide-close"].includes(a)){if(!el("instrumentGuideModal").open)return;if(a==="tool-guide-close"){el("instrumentGuideModal").close();guideId=null;guideAnswer=null;skillState=null;return;}if(skillState)return;if(a==="tool-guide-all"){guideScope="all";guideFilter={};guideId=null;guideAnswer=null;}else if(a==="tool-guide-list"){guideId=null;guideAnswer=null;}else if(a==="tool-guide-detail"){if(!SimulationViews.guideFilter(guideScope,guideFilter,storage).some(g=>g.id===d.id))return;guideId=d.id;guideAnswer=null;}else if(a==="tool-guide-answer"){const g=SimulationViews.guideGet(guideId),i=Number(d.id);if(!g||!["0","1","2"].includes(String(d.id))||i>=g.options.length)return;guideAnswer=i;}const g=SimulationViews.guideGet(guideId);el("instrumentGuideBody").innerHTML=g?guideDetailHTML(g):SimulationViews.guideList(guideScope,storage,guideFilter);if(a==="tool-guide-answer"){el("instrumentGuideBody").querySelector?.('button[data-action="tool-guide-answer"][aria-pressed="true"]')?.focus();}else if(g)el("guideDetailTitle")?.focus();else el("instrumentGuideTitle")?.focus();return;}
     if(a==="hero-toggle"){HeroMedia.toggle();return;}
     if(a==="grade"){selectGrade(Number(d.grade),Boolean(btn.closest?.("#standardGradeTabs")));return;}
     if(a==="home"){home(true);return;}
