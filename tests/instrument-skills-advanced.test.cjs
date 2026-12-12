@@ -1,0 +1,8 @@
+const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));
+const V=vm.runInNewContext(prefix+"\nreturn SimulationViews;\n})();");
+const A=(s,k,v="")=>V.skillAction(s,k,String(v));
+test("four thermometers require placement, steady value and correct viewing position",()=>{[18,26,36,42].forEach((v,i)=>{const s=V.skillCreate("thermometer",i);assert.equal(A(s,"read",v),false);A(s,"place","bottom");assert.equal(s.phase,0);A(s,"place","water");A(s,"settle");A(s,"eye","above");assert.equal(A(s,"read",v),false);A(s,"eye","level");A(s,"read",v);assert.equal(s.done,true);});});
+test("four spring scales require zero check before attaching",()=>{[1.5,2.5,3,4.5].forEach((v,i)=>{const s=V.skillCreate("spring",i);assert.equal(A(s,"attach"),false);A(s,"zero");A(s,"attach");A(s,"read",v);assert.equal(s.done,true);});});
+test("six electrical readings require matching series or parallel concept",()=>{[30,150,2,1.5,6,20].forEach((v,i)=>{const s=V.skillCreate("meters",i);A(s,"connect",i<3?"parallel":"series");assert.equal(s.phase,0);A(s,"connect",i<3?"series":"parallel");A(s,"measure");A(s,"read",v);assert.equal(s.done,true);});});
+test("four microscope directions require low magnification and centering",()=>{["left","right","up","down"].forEach((v,i)=>{const s=V.skillCreate("microscope",i);A(s,"low");A(s,"prepare");A(s,"focus");A(s,"high");assert.equal(s.phase,3);A(s,"move",v);assert.equal(s.x,0);assert.equal(s.y,0);A(s,"high");A(s,"finish");assert.equal(s.done,true);});});
