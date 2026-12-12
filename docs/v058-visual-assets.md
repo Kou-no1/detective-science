@@ -4,3 +4,5 @@
 - 新規専用画像は `data/visual-assets.json` に承認済み項目だけ登録。1536×1024を制作目安とし、3:2・1200×800以上、1.5MB以下のWebP、生成ID、代替テキスト、説明、承認、SHA-256、バイト数を要求。ビルド時に実ファイルの寸法・バイト数・ハッシュを照合。登録素材をPWAプリキャッシュに加える。未知の教材IDはテストで検出する。新規生成画像は未搭載で登録0件。
 - 未制作の依頼 53 件を `docs/v058-artwork-production.md` に記載。既存画像は維持。保存・採点は変更しない。
 - JS環境で 49 チェック成功。生成HTML・SWキャッシュ 38b00c4f 更新。全npm check・実ブラウザは別途CIで確認。v0.57.1の全120テスト、Chromium32画面、PDF・オフライン再訪は成功済み。本番mainは未変更。
+
+- `node scripts/register-visual.cjs --kind guide --target cylinder --file /path/to/approved.webp --gen-id <生成ID> --alt <代替文> --note <注記> --reviewed` で実ファイルを登録する。レビュー済みであることを明示する。生成ファイルは事前に内容を目視確認し、登録後に `npm run build && npm run check` を実行する。未承認・不明な教材ID・不整合なファイルは公開しない。既存素材の拡張を妨げないよう件数固定のテストを変更した。

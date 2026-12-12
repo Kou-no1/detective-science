@@ -41,6 +41,6 @@ const compile=function compile(read){
   return {html,sw:template.replaceAll("__CACHE_VERSION__",version),version,data,manifest,academy,collection,visual,js};
 };
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
-function build(check=false){const out=compile(read);checkVisualFiles(out.visual,file=>fs.readFileSync(path.join(root,file)));for(const [file,content] of Object.entries({"index.html":out.html,"sw.js":out.sw})){const dest=path.join(root,file);if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,"utf8")!==content)throw Error(file+" is stale; run npm run build");}else fs.writeFileSync(dest,content);}return out;}
+function build(check=false){const out=compile(read);checkVisualFiles(out.visual,file=>fs.readFileSync(path.join(root,file)));const prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){"));const unknown=require("node:vm").runInNewContext(prefix+"\nreturn VisualAssets.validate();\n})();");if(unknown.length)throw Error("Unknown visual asset targets: "+unknown.join(", "));for(const [file,content] of Object.entries({"index.html":out.html,"sw.js":out.sw})){const dest=path.join(root,file);if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,"utf8")!==content)throw Error(file+" is stale; run npm run build");}else fs.writeFileSync(dest,content);}return out;}
 if(require.main===module){try{console.log("Release:",build(process.argv.includes("--check")).version);}catch(e){console.error(e.message);process.exitCode=1;}}
 module.exports={compile,build,validateVisual,webpSize,checkVisualFiles};
