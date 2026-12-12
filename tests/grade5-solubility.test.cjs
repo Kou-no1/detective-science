@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const unit=require('../data/grade5.json').find(x=>x.id==='g5_07');
+const get=(n,d)=>unit.cases.find(x=>x.nodeId===n&&x.diff===d);
+const correct=c=>c.hypotheses.find(x=>x.correct).text;
+const clue=(c,id)=>c.clues.find(x=>x.id===id).text;
+test('g5_07 keeps nine unique cases and coherent evidence keys',()=>{assert.equal(unit.cases.length,9);assert.equal(new Set(unit.cases.map(c=>c.nodeId+':'+c.diff)).size,9);for(const c of unit.cases){assert.deepEqual(c.correctClues.slice().sort(),c.clues.filter(x=>x.real).map(x=>x.id).sort());assert.equal(c.hypotheses.filter(x=>x.correct).length,1);assert.equal(c.linkerOptions.filter(x=>x.correct).length,1);}});
+test('dissolution does not make salt disappear or particles visible',()=>{assert.match(clue(get('n1',1),'c1'),/105g/);assert.match(clue(get('n1',1),'c3'),/色のある物/);assert.doesNotMatch(JSON.stringify(get('n1',1)),/粒が光って見え/);assert.match(get('n1',2).story,/同じ重さの水/);});
+test('control one variable at a time and acknowledge saturation',()=>{const c=get('n2',2);assert.match(clue(c,'c1'),/40℃の水100g.*24g.*とけ残/);assert.match(clue(c,'c2'),/60℃の水100g.*57g/);assert.match(clue(c,'c3'),/40℃の水200g.*48g/);assert.match(c.linkerOptions.find(x=>x.correct).text,/A・Bで温度.*A・Cで水の量/);});
+test('avoid unsupported identification and separation claims',()=>{assert.match(correct(get('n2',3)),/正体は断定できない/);assert.match(get('n3',1).explanation,/ろ過だけでは/);assert.match(get('n3',3).explanation,/追加データ/);assert.match(get('n1',3).story,/密閉容器は絶対に加熱しない/);});
