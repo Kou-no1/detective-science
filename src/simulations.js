@@ -36,6 +36,236 @@ const Simulations=(function makeSim(){
   real:"先生が用意した同じくらいの苗を使い、水の量・温度・鉢・栽培用の砂・期間をそろえる。肥料は指定された量を守る。光を遮る箱は通気と温度にも配慮し、観察後は苗を育てやすい場所に戻そう。"
  }
  ];
+ definitions.push(...[
+  {
+    "id": "sim-permanent-magnet",
+    "lab": null,
+    "title": "磁石のひみつを調べる",
+    "grade": "小3",
+    "description": "棒磁石のN極・S極を、鉄やアルミニウムなどの物、別の磁石の極に近づけて比べる模式実験。",
+    "params": [
+      [
+        "pole",
+        "手元の磁石の極",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "testPiece",
+        "近づける物・極",
+        "",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "観察した動き",
+        ""
+      ]
+    ],
+    "tasks": [
+      "同じ極で鉄とアルミニウムを比べる。",
+      "同じ極で鉄と銅・プラスチック・木を比べる。",
+      "N極とS極をそれぞれ同じ極・違う極に近づけて比べる。"
+    ],
+    "question": "この実験から、磁石について言えることは？",
+    "options": [
+      "鉄はどちらの極にも引き付けられる。磁石同士は同じ極でしりぞけ合い、違う極で引き合う。",
+      "金属ならすべて同じように引き付けられる。",
+      "N極は何でも引き付け、S極は何でもしりぞける。"
+    ],
+    "correct": 0,
+    "explain": "鉄は磁石のどちらの極にも引き付けられる。アルミニウムや銅は普通の棒磁石を近づける学校の観察では鉄のような強い引力が見られない。磁石同士は同極で反発、異極で引き合う。物の形や距離による力の大きさは扱わない。",
+    "real": "学校では先生が用意した教材用磁石と安全な試料を使う。小さな磁石は口に入れない。電子機器や医療機器に近づけない。"
+  },
+  {
+    "id": "sim-combustion",
+    "lab": null,
+    "title": "ものの燃え方と空気を調べる",
+    "grade": "小6",
+    "description": "同じろうそくの燃焼を、酸素を含む空気の供給が異なる仮想観察記録で比較する。実際に火は使わない。",
+    "params": [
+      [
+        "gasSupply",
+        "空気の条件",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        "burnStep",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "炎の観察",
+        ""
+      ],
+      [
+        "酸素の変化",
+        ""
+      ],
+      [
+        "二酸化炭素の変化",
+        ""
+      ]
+    ],
+    "tasks": [
+      "空気の供給が続く条件と限られる条件の観察後を比較する。",
+      "酸素が非常に少ない条件と供給が続く条件を観察後に比較する。",
+      "供給が限られる同じ条件で、前・途中・後の記録を集める。"
+    ],
+    "question": "ろうそくの燃焼と空気について言えることは？",
+    "options": [
+      "空気中の窒素だけが使われ、酸素は変化しない。",
+      "燃焼には酸素が必要で、ろうそくが燃えると酸素が使われ、二酸化炭素などができる。",
+      "酸素がなくても、ろうそくは同じように燃え続ける。"
+    ],
+    "correct": 1,
+    "explain": "ろうそくの主成分である炭化水素が燃えると酸素が使われ、十分な酸素がある燃焼では二酸化炭素と水が生じる。酸素の供給が限られると燃焼は続かなくなる。このモデルは定性的な観察例で、燃焼時間、消火に至る酸素濃度、室内の安全性は予測しない。",
+    "real": "火を使う実験は先生が安全を管理する学校でのみ行う。家庭で再現する必要はない。"
+  },
+  {
+    "id": "sim-water-convection",
+    "lab": null,
+    "title": "水の温まり方を追跡する",
+    "grade": "小4",
+    "description": "はじめは同じ温度の静かな水。片側の下部または上部を温める仮想モデルで、温かい水の移動と温まり方を比べる。",
+    "params": [
+      [
+        "heatLocation",
+        "温める位置",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "heatStep",
+        "観察の時点",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "上部",
+        ""
+      ],
+      [
+        "中部",
+        ""
+      ],
+      [
+        "下部",
+        ""
+      ],
+      [
+        "水の動き",
+        ""
+      ]
+    ],
+    "tasks": [
+      "下部を温める同じ条件で、はじめ・途中・観察後を比べる。",
+      "上部を温める同じ条件で、はじめ・途中・観察後を比べる。",
+      "同じ観察後の時点で温める位置だけを変えて比べる。"
+    ],
+    "question": "普通の室温の水を下から温めると、どのように全体が温まる？",
+    "options": [
+      "温かい水は必ず下へ沈み続ける。",
+      "水は動かず、すべての場所が同時に同じ温度になる。",
+      "温められた水が上がり、周りの水も動いて熱が運ばれる。"
+    ],
+    "correct": 2,
+    "explain": "室温付近の水は温まると密度が小さくなるため、周囲より温かい水が上がり、周囲の比較的冷たい水が下がる自然対流が起きる。上から温めると温かい水が上にとどまりやすく、下への熱の移動は比較的ゆっくり。熱伝導も起きる。水の4℃付近の例外、容器・熱源・時間の定量予測は扱わない。",
+    "real": "学校では先生が管理する実験器具で観察する。加熱や熱い水を家庭で再現しない。"
+  },
+  {
+    "id": "sim-moon-phase",
+    "lab": null,
+    "title": "月と太陽の位置関係を調べる",
+    "grade": "小6・中3発展",
+    "description": "太陽を右に固定した地球中心の模式図で月の位置を変え、地球から見える明るい部分を比べよう。距離や大きさは実寸比ではない。",
+    "params": [
+      [
+        "moonAngle",
+        "地球から見た月の位置（太陽の方向が0°）",
+        "°",
+        [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        90
+      ]
+    ],
+    "cols": [
+      [
+        "月の見え方",
+        ""
+      ],
+      [
+        "明るく見える面積（概算）",
+        "%"
+      ],
+      [
+        "太陽との離角",
+        "°"
+      ]
+    ],
+    "tasks": [
+      "0°・90°・180°の3つの位置を記録する。",
+      "45°と315°を比べて、光る割合が同じでも見える側が異なることを確認する。",
+      "90°と270°を比べる。"
+    ],
+    "question": "月の形が変わって見える主な理由は？",
+    "options": [
+      "月は球で、太陽に照らされる半分のうち地球から見える明るい部分が、位置関係で変わるから。",
+      "いつも地球の影が月にかかるから。",
+      "月が自分で光をつけたり消したりするから。"
+    ],
+    "correct": 0,
+    "explain": "月は太陽の光を反射する。太陽・地球・月の位置関係で、地球から見える明るい面の割合が変わる。通常の満ち欠けは地球の影ではなく、月食とは別。模式図は軌道面の北側から見た配置で、月面の見え方は北を上にした説明用。実際の空での傾きは時刻・場所で変わる。月の軌道の傾きや日食・月食は省略する。",
+    "real": "先生と安全な場所で月の形を記録し、観察日や時刻も書こう。太陽を直接見ない。"
+  }
+]);
  const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
@@ -51,7 +281,7 @@ const Simulations=(function makeSim(){
  const dissolutionTable=[{20:35.9,40:36.4,60:37.1},{20:11.4,40:23.8,60:57.4}];
  function dissolveCapacity(p){return valid(get("sim-dissolve"),p)?dissolutionTable[p.substance][p.temperature]*p.water/100:null;}
  function dissolve(p){const cap=dissolveCapacity(p);if(cap===null)return null;const dissolved=round(Math.min(cap,p.amount));return [dissolved,round(p.amount-dissolved)];}
- function paramLabel(id,value){const labels={moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
+ function paramLabel(id,value){const labels={pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
  // Isothermal ideal gas, and approximate liquid compressibility around atmospheric pressure.
  // Water: OpenStax University Physics 1, §12.3, 4.64e-5 per atm.
  const waterCompressibility=4.64e-5;
@@ -107,7 +337,38 @@ const Simulations=(function makeSim(){
  }
  function advancePlant(s){if(!isPlant(s?.model)||!valid(s.model,s.params)||!Number.isInteger(s.plantStep)||s.plantStep<0||s.plantStep>=2)return false;s.plantStep++;s.message="";return true;}
  function restartPlant(s){if(!isPlant(s?.model))return false;s.plantStep=0;s.message="";return true;}
- function compute(m,p){if(!valid(m,p))return null;switch(m.id){
+
+ const extensionIds=["sim-permanent-magnet","sim-combustion","sim-water-convection","sim-moon-phase"];
+ const moonNames=["新月","細い月（満ちていく）","上弦の月","満月に近づく月","満月","満月を過ぎた月","下弦の月","細い月（欠けていく）"];
+ function extensionValues(m,p){
+  if(!valid(m,p))return null;
+  if(m.id==="sim-permanent-magnet")return [p.testPiece===0?"引き付けられる":p.testPiece<5?"目立った動きなし":p.testPiece-5===p.pole?"しりぞけ合う":"引き合う"];
+  if(m.id==="sim-combustion"){
+   if(p.burnStep===0)return ["燃焼前","変化なし","変化なし"];
+   if(p.gasSupply===2)return ["燃焼が続かない","明確な変化を扱わない","明確な変化を扱わない"];
+   if(p.gasSupply===0)return ["燃え続ける","燃焼で使われる","燃焼で生じる"];
+   return [p.burnStep===1?"燃えている":"消える","減った","増えた"];
+  }
+  if(m.id==="sim-water-convection"){
+   if(p.heatStep===0)return ["はじめの温度","はじめの温度","はじめの温度","大きな流れなし"];
+   if(p.heatLocation===0)return p.heatStep===1?["温まり始める","温まり始める","熱源の近くが温かい","温かい水が上がる"]:["温かい","温まる","温まる","水が循環して熱を運ぶ"];
+   return p.heatStep===1?["熱源の近くが温かい","変化が小さい","変化が小さい","温かい水が上にとどまりやすい"]:["温かい","ゆっくり温まる","変化が比較的小さい","大きな上下の対流は起こりにくい"];
+  }
+  if(m.id==="sim-moon-phase")return [moonNames[p.moonAngle/45],Math.round((1-Math.cos(p.moonAngle*Math.PI/180))*50),Math.min(p.moonAngle,360-p.moonAngle)];
+  return null;
+ }
+ function extensionGoals(m,records){
+  const rows=records.filter(p=>valid(m,p)),has=(k,v,extra={})=>rows.some(p=>p[k]===v&&Object.entries(extra).every(([key,value])=>p[key]===value));
+  if(m.id==="sim-permanent-magnet")return [
+   [0,1].some(pole=>[0,1].every(x=>has("testPiece",x,{pole}))),
+   [0,1].some(pole=>[0,2,3,4].every(x=>has("testPiece",x,{pole}))),
+   [0,1].every(pole=>[5,6].every(x=>has("testPiece",x,{pole})))];
+  if(m.id==="sim-combustion")return [[0,1].every(v=>has("gasSupply",v,{burnStep:2})),[0,2].every(v=>has("gasSupply",v,{burnStep:2})),[0,1,2].every(v=>has("burnStep",v,{gasSupply:1}))];
+  if(m.id==="sim-water-convection")return [0,1].map(heatLocation=>[0,1,2].every(v=>has("heatStep",v,{heatLocation}))).concat([ [0,1].every(v=>has("heatLocation",v,{heatStep:2})) ]);
+  if(m.id==="sim-moon-phase")return [[0,90,180],[45,315],[90,270]].map(values=>values.every(v=>has("moonAngle",v)));
+  return [];
+ }
+ function compute(m,p){if(!valid(m,p))return null;if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
  case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
@@ -124,7 +385,7 @@ const Simulations=(function makeSim(){
  case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
  case "sim-buoyancy":return [round(p.volume/1000*9.8),round(p.mass/1000*9.8),p.volume===p.mass?"つり合う":p.volume>p.mass?"上向き":"下向き"];
  default:return null;}}
- function goals(m,records){const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
+ function goals(m,records){if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
