@@ -7,11 +7,11 @@ const all=m=>m.params.reduce((xs,[k,,,vs])=>xs.flatMap(p=>vs.map(v=>({...p,[k]:v
 test("new models: all 37 conditions, 12 evidence goals, independent saves and comparisons",()=>{
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  mem.set(S.key("sim-pendulum"),'{"version":1,"params":{"length":50,"mass":50},"records":[{"length":50,"mass":50}],"choice":null,"mastered":false}');const old=mem.get(S.key("sim-pendulum"));
- assert.equal(S.definitions.length,25);let total=0,goals=0;
+ assert.equal(S.definitions.length,30);let total=0,goals=0;
  for(const id of ids){const m=S.get(id),s=S.create(m),rows=all(m);total+=rows.length;goals+=m.tasks.length;assert.equal(S.answer(s,m.correct),true);assert.equal(S.submit(s),false);
  for(const p of rows){for(const [k,v] of Object.entries(p))assert.equal(S.choose(s,k,v),true);assert.ok(S.compute(m,p).every(v=>typeof v==="string"||Number.isFinite(v)));assert.equal(S.measure(s),true);assert.equal(S.measure(s),false);assert.ok(V.view(s).includes("extension-model"));}
  assert.ok(S.goals(m,s.records).every(Boolean));assert.equal(S.submit(s),true);assert.equal(S.save(store,s),true);assert.equal(S.load(store,id).mastered,true);assert.equal(S.load(store,id).records.length,rows.length);assert.ok(V.comparison(s).includes("2つの記録をくらべる"));mem.set(S.key(id),'{"version":2}');assert.equal(S.save(store,s),false);assert.equal(mem.get(S.key(id)),'{"version":2}');}
- assert.equal(total,37);assert.equal(goals,12);assert.equal(mem.get(S.key("sim-pendulum")),old);assert.ok(V.list(store,{group:"earth"}).includes("3 / 25 実験を表示"));
+ assert.equal(total,37);assert.equal(goals,12);assert.equal(mem.get(S.key("sim-pendulum")),old);assert.ok(V.list(store,{group:"earth"}).includes("5 / 30 実験を表示"));
 });
 test("science checks and confounded observations",()=>{
  const calc=(id,p)=>S.compute(S.get(id),p),goals=(id,rows)=>S.goals(S.get(id),rows);

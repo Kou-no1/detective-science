@@ -556,6 +556,286 @@ const Simulations=(function makeSim(){
     "real": "川の増水時や水際では観察しない。学校では先生の指示に従って安全な模型・映像・資料を利用する。"
   }
 ]);
+ definitions.push(...[
+  {
+    "id": "sim-breathing",
+    "lab": null,
+    "title": "呼吸で空気がどう変わるか調べる",
+    "grade": "小6・中2発展",
+    "description": "安静時の吸う空気と吐く空気の代表的な組成を比べる模式モデル。水蒸気を除いた気体の体積割合の概数を用いる。個人の呼吸測定ではない。",
+    "params": [
+      [
+        "breathSample",
+        "調べる空気",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "酸素（概数）",
+        "%"
+      ],
+      [
+        "二酸化炭素（概数）",
+        "%"
+      ]
+    ],
+    "tasks": [
+      "吸う空気と吐く空気を記録し、酸素と二酸化炭素の割合を比べる。"
+    ],
+    "question": "呼吸で体に出入りする空気を比較すると？",
+    "options": [
+      "吐く空気には酸素が全く含まれない。",
+      "吐く空気は吸う空気より酸素の割合が小さく、二酸化炭素の割合が大きい。",
+      "吐く空気では酸素の割合が増える。"
+    ],
+    "correct": 1,
+    "explain": "肺の肺胞付近で、酸素が血液に取り込まれ、二酸化炭素が血液から空気側に移る。吐く空気にも酸素は含まれる。代表値は吸気の酸素約21%、二酸化炭素約0.04%、呼気の酸素約16%、二酸化炭素約4%とした。呼吸の深さや速さ、測定条件により値は異なり、人体の状態を判定できるモデルではない。",
+    "real": "先生が準備した資料や学校の安全な観察方法で比較しよう。息を長く止めたり、袋をかぶったり、呼気を繰り返し吸ったりしない。"
+  },
+  {
+    "id": "sim-circulation",
+    "lab": null,
+    "title": "血液の通り道を追跡する",
+    "grade": "小6・中2",
+    "description": "心臓、肺、全身を巡る血液の流れを6つの位置で観察する模式モデル。肺と全身の毛細血管での気体の受け渡しに注目する。",
+    "params": [
+      [
+        "bloodSite",
+        "血液を調べる場所",
+        "",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "血液が次に向かう場所",
+        ""
+      ],
+      [
+        "酸素の相対的な量",
+        ""
+      ],
+      [
+        "二酸化炭素の相対的な量",
+        ""
+      ]
+    ],
+    "tasks": [
+      "肺動脈と肺静脈を記録して肺の前後を比較する。",
+      "全身へ向かう動脈と全身から戻る静脈を比較する。",
+      "右側と左側の心臓を記録して血液の巡る向きを確認する。"
+    ],
+    "question": "血液の巡りと気体の受け渡しについて正しい説明は？",
+    "options": [
+      "肺では血液から酸素がすべて失われる。",
+      "動脈にはどの場所でも必ず酸素の多い血液が流れる。",
+      "心臓から肺へ向かった血液は酸素を受け取り、心臓に戻った後、全身に酸素を運ぶ。"
+    ],
+    "correct": 2,
+    "explain": "右心系から肺動脈を通って肺へ行き、肺静脈を通って左心系へ戻る。左心系から全身の動脈を通って全身へ行き、全身の静脈から右心系へ戻る。肺で酸素を受け取り、二酸化炭素を放出し、全身の組織では酸素を渡し二酸化炭素を受け取る。動脈・静脈は心臓から出るか戻るかで区別する。血液は酸素が少ない場合も赤色系で、図の色は分類記号にすぎない。",
+    "real": "人体図や安全な教材を用いて先生と学ぼう。採血や体に負担をかける実験は行わない。"
+  },
+  {
+    "id": "sim-mass-volume",
+    "lab": null,
+    "title": "ものの重さと体積を比べる",
+    "grade": "小3・中1発展",
+    "description": "均質なアルミニウム、鉄、一定の密度を仮定した樹脂について、同じ体積の試料や形の違う試料を比べる理想モデル。電子てんびんが示す質量を計算する。",
+    "params": [
+      [
+        "massMaterial",
+        "試料の材質",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        "sampleVolume",
+        "試料の体積",
+        "cm³",
+        [
+          5,
+          10,
+          20
+        ],
+        10
+      ],
+      [
+        "sampleShape",
+        "試料の形",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "質量（計算値）",
+        "g"
+      ],
+      [
+        "体積",
+        "cm³"
+      ]
+    ],
+    "tasks": [
+      "体積と形をそろえて3種類の材質を比べる。",
+      "材質と形をそろえ、体積だけ変えた記録を集める。",
+      "材質と体積をそろえ、形だけ異なる試料を比べる。"
+    ],
+    "question": "このモデルの試料について言えることは？",
+    "options": [
+      "同じ体積でも材質によって質量は異なる。同じ材質・体積なら形だけが違っても質量は同じ。",
+      "同じ体積ならどの材質も必ず同じ質量になる。",
+      "材質・体積が同じでも細長い形にすると必ず軽くなる。"
+    ],
+    "correct": 0,
+    "explain": "質量は密度と体積の積。均質な同じ材質・同じ体積なら、形だけで質量は変わらない。このモデルではアルミニウム2.70、鉄7.87、仮想樹脂1.20 g/cm³を使用する。実物の材質や温度、空洞、合金などで密度は変わる。小学校でいう『重さ』を電子てんびんの質量の値（g）として扱う。",
+    "real": "先生と安全な固体の試料や粘土を電子てんびんで比較する。金属を切断・加工する必要はない。"
+  },
+  {
+    "id": "sim-star-motion",
+    "lab": null,
+    "title": "星の1日の動きを追跡する",
+    "grade": "小4・中3発展",
+    "description": "北緯35°の観測地点で、赤緯0°と北天の極に近い赤緯80°の架空の星を比較する天球モデル。南中または上方通過の時点を0として、地球の自転による見かけの動きを調べる。時刻は恒星時の相対時間。",
+    "params": [
+      [
+        "starType",
+        "調べる星",
+        "",
+        [
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "starHour",
+        "上方通過からの時間",
+        "恒星時の時間",
+        [
+          -12,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          12
+        ],
+        0
+      ]
+    ],
+    "cols": [
+      [
+        "地平線からの高度",
+        "°"
+      ],
+      [
+        "方位（概略）",
+        ""
+      ],
+      [
+        "観察できる位置",
+        ""
+      ]
+    ],
+    "tasks": [
+      "赤緯0°の星を−6・0・6時間で記録し、東から西への見かけの動きを比べる。",
+      "赤緯0°の星を−12時間でも記録し、地平線下になることを確認する。",
+      "北天の極に近い星の−12・−6・0・6時間を記録し、地平線上を回る様子を比べる。"
+    ],
+    "question": "星の1日の見かけの動きについて正しい説明は？",
+    "options": [
+      "星が動くように見えるのは主に地球の自転のためで、観測地点や星の位置によって見える動きが異なる。",
+      "すべての星は必ず真東から昇り、真西に沈む。",
+      "北天の極に近い星も必ず毎日地平線の下に沈む。"
+    ],
+    "correct": 0,
+    "explain": "地球は西から東へ自転するため、星は天球上を東から西へ動くように見える。北緯35°で赤緯0°の星は真東の地平線を通り、南の高度55°まで上がり真西へ向かう。赤緯80°の星はこの地点で周極星となり、北天の極の周囲を地平線より上で回る。実際の観察は日時・緯度・天候・地形・大気差などに左右される。モデルは地球自転のみの近似で、月の公転による日々の移動や実際の日付の予報は扱わない。",
+    "real": "夜の観察は保護者や先生と安全な場所で行う。太陽を直接見たり、望遠鏡を太陽へ向けたりしない。"
+  },
+  {
+    "id": "sim-weather-record",
+    "lab": null,
+    "title": "天気の変化と観察記録を調べる",
+    "grade": "小5・中2発展",
+    "description": "架空の3日分の9時・12時・15時の観察記録を比較する。気温、雲量、降水の有無を、実際の予報ではなく資料として読む。",
+    "params": [
+      [
+        "weatherDay",
+        "観察した日（架空）",
+        "",
+        [
+          0,
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        "weatherHour",
+        "観察時刻",
+        "時",
+        [
+          9,
+          12,
+          15
+        ],
+        9
+      ]
+    ],
+    "cols": [
+      [
+        "気温（架空の記録）",
+        "℃"
+      ],
+      [
+        "雲量（10分比）",
+        ""
+      ],
+      [
+        "観察時の降水",
+        ""
+      ]
+    ],
+    "tasks": [
+      "日Aの9時・12時・15時を記録し、気温と雲量の変化を比べる。",
+      "同じ12時の日B・日Cを比較し、雲量が同じでも降水の有無が違うことを調べる。",
+      "日Bの9時・15時を比較して、同じ日の変化を説明する。"
+    ],
+    "question": "天気の観察記録を読むとき、どの考え方が適切？",
+    "options": [
+      "雲量が10なら必ず雨が降っている。",
+      "気温、雲量、降水など複数の記録を比べる。雲量だけから雨の有無や今後の天気を決められない。",
+      "1回の気温の記録だけで次の日の天気が決まる。"
+    ],
+    "correct": 1,
+    "explain": "雲量は空全体に対する雲の占める割合を表す。雲が空全体を覆っていても降水がないことはある。気温や雲量、降水の記録は時間とともに変わる。実際の予報には広い範囲の観測や気圧、風、気象モデルなどが必要で、この架空の資料は予報や警報を提供しない。",
+    "real": "先生と安全な場所で観察し、雨や雷、強風、暑さには注意する。実際の天気や警報は気象庁などの情報を確認する。"
+  }
+]);
  const get=id=>definitions.find(m=>m.id===id)||null,byLab=id=>typeof id==="string"?definitions.find(m=>m.lab===id)||null:null,round=n=>Number(n.toFixed(2));
  const valid=(m,p)=>!!m&&!!p&&m.params.every(([id,,,values])=>values.includes(p[id]));
  const keyOf=(m,p)=>m.params.map(([id])=>p[id]).join(":");
@@ -571,7 +851,7 @@ const Simulations=(function makeSim(){
  const dissolutionTable=[{20:35.9,40:36.4,60:37.1},{20:11.4,40:23.8,60:57.4}];
  function dissolveCapacity(p){return valid(get("sim-dissolve"),p)?dissolutionTable[p.substance][p.temperature]*p.water/100:null;}
  function dissolve(p){const cap=dissolveCapacity(p);if(cap===null)return null;const dissolved=round(Math.min(cap,p.amount));return [dissolved,round(p.amount-dissolved)];}
- function paramLabel(id,value){const labels={stateProcess:["氷がとける","水が凍る","常温の水が蒸発する","水が沸騰する","水蒸気が冷えて水滴になる"],stateStep:["変化の前","途中","観察後"],metalHeat:["左端","右端"],metalTime:["温める前","温めている途中","その後"],leafLight:["光を当てない","光を当てる"],leafPart:["緑色の部分","白色の部分"],sedimentMix:["砂が多い","泥が多い"],riverFlow:["弱い流れの例","強い流れの例"],riverGrain:["砂","小さなれき"],riverSite:["流れ始め・底の粒","運ばれる区間","流れが弱まる区間"],pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
+ function paramLabel(id,value){const labels={breathSample:["吸う空気","吐く空気"],bloodSite:["右側の心臓","肺動脈（肺へ）","肺静脈（肺から）","左側の心臓","全身へ向かう動脈","全身から戻る静脈"],massMaterial:["アルミニウム","鉄","仮想樹脂"],sampleShape:["立方体","直方体"],starType:["赤緯0°の星","北天の極に近い星（赤緯80°）"],weatherDay:["日A","日B","日C"],stateProcess:["氷がとける","水が凍る","常温の水が蒸発する","水が沸騰する","水蒸気が冷えて水滴になる"],stateStep:["変化の前","途中","観察後"],metalHeat:["左端","右端"],metalTime:["温める前","温めている途中","その後"],leafLight:["光を当てない","光を当てる"],leafPart:["緑色の部分","白色の部分"],sedimentMix:["砂が多い","泥が多い"],riverFlow:["弱い流れの例","強い流れの例"],riverGrain:["砂","小さなれき"],riverSite:["流れ始め・底の粒","運ばれる区間","流れが弱まる区間"],pole:["N極","S極"],testPiece:["鉄","アルミニウム","銅","プラスチック","木","別の磁石・N極","別の磁石・S極"],gasSupply:["空気の供給が続く","空気の供給が限られる","酸素が非常に少ない"],burnStep:["燃える前","観察の途中","観察後"],heatLocation:["下部","上部"],heatStep:["はじめ","途中","観察後"],moisture:["与えない","適量を与える"],oxygen:["ほとんど触れない","十分に触れる"],warmth:["低い温度","発芽に適した温度"],light:["光を当てない","光に当てる"],fertilizer:["与えない","適量を与える"],substance:["食塩","みょうばん"],battery:[null,"1個","2個・直列","2個・並列"],lamps:[null,"1個","2個・直列","2個・並列"],wire:["はずす","つなぐ"],switch:["切","入"],core:["鉄心なし","鉄心あり"],direction:["向きA","向きB（逆）"],sample:["基準A（酸性）","基準B（アルカリ性）","基準C（中性）","謎の試料D","謎の試料E","謎の試料F"],indicator:["青色リトマス紙","赤色リトマス紙","BTB溶液"],boundary:["鏡","空気 → 水","空気 → ガラス","水 → 空気","ガラス → 空気"]};return labels[id]?.[value]??String(value);}
  // Isothermal ideal gas, and approximate liquid compressibility around atmospheric pressure.
  // Water: OpenStax University Physics 1, §12.3, 4.64e-5 per atm.
  const waterCompressibility=4.64e-5;
@@ -685,7 +965,39 @@ const Simulations=(function makeSim(){
   if(m.id==="sim-river-process")return [[0,1].every(v=>has("riverFlow",v,{riverGrain:1,riverSite:0})),[0,1].every(v=>has("riverGrain",v,{riverFlow:0,riverSite:0})),[0,1].some(riverGrain=>[0,1,2].every(v=>has("riverSite",v,{riverFlow:1,riverGrain})))];
   return [];
  }
- function compute(m,p){if(!valid(m,p))return null;if(scienceIds.includes(m.id))return scienceValues(m,p);if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
+
+ const studyIds=["sim-breathing","sim-circulation","sim-mass-volume","sim-star-motion","sim-weather-record"];
+ const breathingRows=[[21,0.04],[16,4]];
+ const circulationRows=[["肺動脈へ","少ない","多い"],["肺へ","少ない","多い"],["左側の心臓へ","多い","少ない"],["全身の動脈へ","多い","少ない"],["全身の組織へ","多い","少ない"],["右側の心臓へ","少ない","多い"]];
+ const sampleDensities=[2.7,7.87,1.2];
+ const weatherRows=[[[17,2,"なし"],[22,3,"なし"],[24,5,"なし"]],[[19,7,"なし"],[20,10,"なし"],[18,10,"あり"]],[[16,10,"あり"],[17,10,"あり"],[18,8,"なし"]]];
+ function starPosition(p){
+  const m=get("sim-star-motion");if(!valid(m,p))return null;
+  const rad=Math.PI/180,lat=35*rad,dec=(p.starType===0?0:80)*rad,H=p.starHour*15*rad;
+  const altitude=Math.asin(Math.max(-1,Math.min(1,Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H))))/rad;
+  const az=(Math.atan2(-Math.sin(H)*Math.cos(dec),Math.sin(dec)*Math.cos(lat)-Math.cos(dec)*Math.sin(lat)*Math.cos(H))/rad+360)%360;
+  const visible=altitude>=-1e-8,atHorizon=Math.abs(altitude)<1e-8;
+  return {altitude:atHorizon?0:altitude,azimuth:az,visible,atHorizon};
+ }
+ function studyValues(m,p){
+  if(!valid(m,p))return null;
+  if(m.id==="sim-breathing")return breathingRows[p.breathSample].slice();
+  if(m.id==="sim-circulation")return circulationRows[p.bloodSite].slice();
+  if(m.id==="sim-mass-volume")return [round(sampleDensities[p.massMaterial]*p.sampleVolume),p.sampleVolume];
+  if(m.id==="sim-star-motion"){const x=starPosition(p),dirs=["北","北東","東","南東","南","南西","西","北西"];return [round(x.altitude),x.visible?dirs[Math.round(x.azimuth/45)%8]:"—",x.atHorizon?"地平線上":x.visible?"地平線より上":"地平線より下"];}
+  if(m.id==="sim-weather-record")return weatherRows[p.weatherDay][[9,12,15].indexOf(p.weatherHour)].slice();
+  return null;
+ }
+ function studyGoals(m,records){
+  const rows=records.filter(p=>valid(m,p)),has=(k,v,extra={})=>rows.some(p=>p[k]===v&&Object.entries(extra).every(([key,value])=>p[key]===value));
+  if(m.id==="sim-breathing")return [[0,1].every(v=>has("breathSample",v))];
+  if(m.id==="sim-circulation")return [[1,2],[4,5],[0,3]].map(group=>group.every(v=>has("bloodSite",v)));
+  if(m.id==="sim-mass-volume")return [[5,10,20].some(sampleVolume=>[0,1].some(sampleShape=>[0,1,2].every(v=>has("massMaterial",v,{sampleVolume,sampleShape})))),rows.some(a=>rows.some(b=>a.massMaterial===b.massMaterial&&a.sampleShape===b.sampleShape&&a.sampleVolume!==b.sampleVolume)),rows.some(a=>rows.some(b=>a.massMaterial===b.massMaterial&&a.sampleVolume===b.sampleVolume&&a.sampleShape!==b.sampleShape))];
+  if(m.id==="sim-star-motion")return [[-6,0,6].every(v=>has("starHour",v,{starType:0})),has("starHour",-12,{starType:0})&&has("starHour",0,{starType:0}),[-12,-6,0,6].every(v=>has("starHour",v,{starType:1}))];
+  if(m.id==="sim-weather-record")return [[9,12,15].every(v=>has("weatherHour",v,{weatherDay:0})),[1,2].every(v=>has("weatherDay",v,{weatherHour:12})),[9,15].every(v=>has("weatherHour",v,{weatherDay:1}))];
+  return [];
+ }
+ function compute(m,p){if(!valid(m,p))return null;if(studyIds.includes(m.id))return studyValues(m,p);if(scienceIds.includes(m.id))return scienceValues(m,p);if(extensionIds.includes(m.id))return extensionValues(m,p);switch(m.id){
  case "sim-pendulum":{const t=pendulumPeriod(p.length);return [round(t),round(t*10)];}
  case "sim-lever":{const v=p.mass*p.distance;return [v,v===2000?"つり合う":v<2000?"左へ傾く":"右へ傾く"];}
  case "sim-mass":return [p.water+p.salt,p.water+p.salt-p.loss,p.loss];
@@ -702,7 +1014,7 @@ const Simulations=(function makeSim(){
  case "sim-ohm":{const current=p.voltage/p.resistance;return [round(current*1000),round(current*1000)/1000];}
  case "sim-buoyancy":return [round(p.volume/1000*9.8),round(p.mass/1000*9.8),p.volume===p.mass?"つり合う":p.volume>p.mass?"上向き":"下向き"];
  default:return null;}}
- function goals(m,records){if(scienceIds.includes(m.id))return scienceGoals(m,records);if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
+ function goals(m,records){if(studyIds.includes(m.id))return studyGoals(m,records);if(scienceIds.includes(m.id))return scienceGoals(m,records);if(extensionIds.includes(m.id))return extensionGoals(m,records);const pairs=records.flatMap((a,i)=>records.slice(i+1).map(b=>[a,b]));const sameExcept=(a,b,k)=>m.params.every(([id])=>id===k||a[id]===b[id]);
  switch(m.id){case "sim-pendulum":return ["length","mass"].map(k=>pairs.some(([a,b])=>a[k]!==b[k]&&sameExcept(a,b,k)));
  case "sim-lever":return [records.filter(p=>p.mass*p.distance===2000).length>=2,pairs.some(([a,b])=>a.mass===b.mass&&a.distance!==b.distance&&((a.mass*a.distance===2000)!==(b.mass*b.distance===2000)))];
  case "sim-mass":return [pairs.some(([a,b])=>sameExcept(a,b,"loss")&&((a.loss===0&&b.loss>0)||(b.loss===0&&a.loss>0)))];
@@ -723,5 +1035,5 @@ const Simulations=(function makeSim(){
  const key=id=>"scidet_simulation_v1:"+id;
  function load(storage,id){const m=get(id);if(!m)return null;const s=create(m);try{const raw=storage.getItem(key(id));if(raw===null)return s;const d=JSON.parse(raw);if(d?.version>1){s.message="新しい版の研究記録を保護しています。";return s;}if(d?.version!==1)return s;if(valid(m,d.params))s.params=Object.fromEntries(m.params.map(([id])=>[id,d.params[id]]));const seen=new Set();for(const p of Array.isArray(d.records)?d.records.slice(0,100):[]){if(!valid(m,p)||seen.has(keyOf(m,p)))continue;seen.add(keyOf(m,p));s.records.push(Object.fromEntries(m.params.map(([id])=>[id,p[id]])));}if(Number.isInteger(d.choice)&&m.options[d.choice]!==undefined)s.choice=d.choice;s.mastered=d.mastered===true&&goals(m,s.records).every(Boolean);return s;}catch{s.message="研究記録を読み込めませんでした。";return s;}}
  function save(storage,s){try{const raw=storage.getItem(key(s.model.id));if(raw!==null)try{if(JSON.parse(raw)?.version>1)return false;}catch{}storage.setItem(key(s.model.id),JSON.stringify({version:1,params:s.params,records:s.records,choice:s.choice,mastered:s.mastered}));return true;}catch{return false;}}
- return {definitions,get,byLab,valid,keyOf,compute,pendulumPeriod,pendulumSample,leverPosition,leverSnap,leverAngle,dissolveCapacity,dissolve,paramLabel,compressionRaw,compressionValues,compressionSnap,pressureLabel,circuitRaw,circuitValues,opticsRaw,opticsValues,opticsRay,lensRaw,lensValues,lensRays,magnetRaw,magnetValues,indicatorRaw,indicatorValues,indicatorEvidence,isPlant,plantObservation,plantValues,plantEvidence,advancePlant,restartPlant,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
+ return {definitions,get,byLab,valid,keyOf,compute,starPosition,pendulumPeriod,pendulumSample,leverPosition,leverSnap,leverAngle,dissolveCapacity,dissolve,paramLabel,compressionRaw,compressionValues,compressionSnap,pressureLabel,circuitRaw,circuitValues,opticsRaw,opticsValues,opticsRay,lensRaw,lensValues,lensRays,magnetRaw,magnetValues,indicatorRaw,indicatorValues,indicatorEvidence,isPlant,plantObservation,plantValues,plantEvidence,advancePlant,restartPlant,goals,create,choose,measure,answer,submit,key,load,save,completed:storage=>definitions.filter(m=>load(storage,m.id)?.mastered).length};
 })();

@@ -8,7 +8,7 @@ test("five new labs: every condition, evidence gate, comparison, isolation and r
  const mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
  for(const id of ["sim-pendulum","sim-permanent-magnet","sim-moon-phase"]){const m=S.get(id),s=S.create(m);S.measure(s);S.save(store,s);}
  const old=[...mem];let count=0,goals=0;
- assert.equal(S.definitions.length,25);
+ assert.equal(S.definitions.length,30);
  for(const id of ids){const m=S.get(id),s=S.create(m),rows=all(m);count+=rows.length;goals+=m.tasks.length;
   S.answer(s,m.correct);assert.equal(S.submit(s),false);
   for(const p of rows){for(const [k,v] of Object.entries(p))assert.ok(S.choose(s,k,v));const r=S.compute(m,p);assert.equal(r.length,m.cols.length);assert.ok(r.every(v=>typeof v==="string"||Number.isFinite(v)));assert.ok(S.measure(s));assert.equal(S.measure(s),false);const html=V.view(s);assert.ok(html.includes("science-extension-model"));assert.ok(html.includes("この条件を記録する"));}
@@ -16,7 +16,7 @@ test("five new labs: every condition, evidence gate, comparison, isolation and r
   mem.set(S.key(id),'{"version":2}');assert.equal(S.save(store,s),false);assert.equal(mem.get(S.key(id)),'{"version":2}');
  }
  assert.equal(count,43);assert.equal(goals,13);for(const [key,val] of old)assert.equal(mem.get(key),val);
- assert.ok(V.list(store,{group:"earth"}).includes("3 / 25 実験を表示"));assert.ok(V.list(store,{group:"living"}).includes("3 / 25 実験を表示"));
+ assert.ok(V.list(store,{group:"earth"}).includes("5 / 30 実験を表示"));assert.ok(V.list(store,{group:"living"}).includes("5 / 30 実験を表示"));
 });
 test("scientific examples and controlled comparisons",()=>{
  const c=(id,p)=>S.compute(S.get(id),p),g=(id,rows)=>S.goals(S.get(id),rows);
