@@ -162,6 +162,8 @@
     if(a==="mode"){openMode(d.mode);return;}
     if(a==="inquiry-hub"){openMode("inquiry-list");return;}
     if(a==="inquiry-open"){const s=Inquiry.load(storage,d.id);if(s){inquiryState=s;openMode("inquiry");}return;}
+    if(a==="inquiry-plan-action"){if(mode==="inquiry"&&inquiryState&&Inquiry.planAction(inquiryState,d.slot,d.id,d.slot==="axis"?null:Number(d.value))){Inquiry.savePlan(storage,inquiryState);renderMode();}return;}
+    if(a==="inquiry-plan-launch"){if(mode==="inquiry"&&inquiryState&&!inquiryState.locked&&!inquiryState.planLocked&&d.id===inquiryState.model.id){const params=Inquiry.planConditions(inquiryState,d.slot),s=params&&Simulations.load(storage,d.id);if(s&&Simulations.applyPreset(s,params)){simulationState=s;crossContext=null;inquiryContext=true;openMode("simulation");}}return;}
     if(a==="inquiry-experiment"){if(mode==="inquiry"&&inquiryState&&d.id===inquiryState.model.id){const s=Simulations.load(storage,d.id);if(s){simulationState=s;crossContext=null;inquiryContext=true;openMode("simulation");}}return;}
     if(a==="inquiry-return"){if(mode==="simulation"&&inquiryContext&&inquiryState&&d.id===inquiryState.model.id)openMode("inquiry");return;}
     if(a==="inquiry-print"){if(mode==="inquiry"&&inquiryState){answers=false;worksheetModel=null;el("worksheetTitle").textContent="自由探究報告書";el("answerToggle").hidden=true;el("printSheet").innerHTML=InquiryViews.report(inquiryState);el("worksheetModal").showModal();}return;}
@@ -293,7 +295,7 @@
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=dashboardMarkup();el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
-  window.addEventListener("storage",e=>{if(typeof e.key!=="string"||!["scidet_simulation_v1:","scidet_cross_v1:","scidet_inquiry_v1:"].some(prefix=>e.key.startsWith(prefix)))return;if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(["records","simulations","cross-list","inquiry-list"].includes(mode))renderMode();});
+  window.addEventListener("storage",e=>{if(typeof e.key!=="string"||!["scidet_simulation_v1:","scidet_cross_v1:","scidet_inquiry_v1:","scidet_inquiry_plan_v1:"].some(prefix=>e.key.startsWith(prefix)))return;if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(["records","simulations","cross-list","inquiry-list"].includes(mode))renderMode();});
   window.addEventListener("storage",e=>{if(e.key===Collection.key||e.key===Collection.backup){favorites=Collection.load(storage).favorites;refreshCollection();}});
   if(progress.issues.length)notice(progress.issues.join(" "));restoreRoute();
 })(UNITS,PACKS);

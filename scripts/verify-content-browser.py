@@ -78,6 +78,27 @@ try:
                         expect(page.locator("#inquiry-question")).to_be_visible()
             page.evaluate("()=>document.body.classList.remove('large-text','high-contrast')")
 
+        # Plan and launch a controlled comparison without recording a result.
+        navigate("#inquiry=sim-dissolve")
+        plan_key = "scidet_inquiry_plan_v1:sim-dissolve"
+        sim_key = "scidet_simulation_v1:sim-dissolve"
+        note_key = "scidet_inquiry_v1:sim-dissolve"
+        old_sim, old_note = get_storage(sim_key), get_storage(note_key)
+        click("inquiry-plan-action",'[data-slot="axis"][data-id="water"]')
+        expect(page.locator(".inquiry-plan-table")).to_be_visible()
+        plan = json.loads(get_storage(plan_key))["plan"]
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            layout("inquiry-plan/"+str(width))
+        click("inquiry-plan-launch",'[data-slot="b"]')
+        expect(page.locator('button[data-action="sim-param"][data-param="water"][data-value="'+str(plan["other"])+'"]')).to_have_attribute("aria-pressed","true")
+        assert get_storage(sim_key) == old_sim and get_storage(note_key) == old_note
+        click("inquiry-return")
+        expect(page.locator(".inquiry-plan-table")).to_be_visible()
+        click("inquiry-print")
+        expect(page.locator("#printSheet")).to_contain_text("実験計画（観察前の条件）")
+        click("worksheet-close")
+
         # All 30 instrument guides render. Exercise all 31 skill tasks using visible controls.
         page.set_viewport_size({"width":390,"height":900})
         navigate("#sim=sim-dissolve")
