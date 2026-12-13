@@ -1,6 +1,6 @@
 # 理科捜査局 / Science Detective Academy
 
-v0.60.0 — 高精細画像の登録・整合性強化（開発候補・本番未反映）
+v0.61.0 — 高精細素材制作・一括登録（開発候補・本番未反映）
 
 公開URL: https://manabitane.jp/detective-science/
 
@@ -354,3 +354,7 @@ v0.60.0 — 高精細画像の登録・整合性強化（開発候補・本番�
 ## v0.60.0 高精細画像の登録品質
 
 静止WebPの構造検証と承認済み画像の誤上書き防止を追加。既存画像の更新には明示的な `--replace` が必要。登録の前後で `npm run check`（登録直後は `npm run build` を先に実行）。実際の画像制作・目視監修は別途必要。詳細: [v0.60.0](docs/v060-visual-integrity.md)。
+
+## v0.61.0 画像制作・一括登録
+
+53件の制作台帳を実教材と照合し、優先器具7点の具体的な制作プロンプトを出力する `npm run visual:plan`、レビュー済み画像を全件事前検証して取り込む `npm run visual:batch` を追加。既定は書込みなし。詳しくは [制作・登録手順](docs/v061-visual-production.md)。画像実制作・監修・登録は未実施。

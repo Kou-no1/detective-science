@@ -8,6 +8,7 @@ on:
       - dev/v058-visual-asset-pipeline-20261213
       - dev/v059-release-content-qa-20261213
       - dev/v060-visual-integrity-20261213
+      - dev/v061-visual-production-20261213
   workflow_dispatch:
 
 permissions:
