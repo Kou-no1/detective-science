@@ -184,6 +184,29 @@ try:
             page.evaluate("document.body.classList.remove('printing')")
         click("worksheet-close")
 
+        # Four classroom stages reuse the two recorded observations without writing.
+        click("sim-project-open",'[data-id="sim-dissolve"]')
+        before_projection = page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")
+        for width in (320, 390, 1440):
+            page.set_viewport_size({"width":width,"height":900})
+            click("sim-project-tab",'[data-id="predict"]')
+            expect(page.locator(".project-prediction")).to_be_visible()
+            expect(page.locator("#simMeasure")).to_have_count(0)
+            layout("project-predict/"+str(width))
+            click("sim-project-tab",'[data-id="discuss"]')
+            expect(page.locator(".project-evidence-table")).to_be_visible()
+            expect(page.locator(".project-evidence-summary")).to_contain_text("変えた条件 1つ")
+            expect(page.locator("#projectExplanation")).to_be_hidden()
+            layout("project-discuss/"+str(width))
+            click("sim-project-reveal")
+            expect(page.locator("#projectExplanation")).to_be_visible()
+        click("sim-project-tab",'[data-id="compare"]')
+        click("sim-project-tab",'[data-id="discuss"]')
+        expect(page.locator("#projectExplanation")).to_be_hidden()
+        click("sim-project-exit")
+        after_projection = page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")
+        assert before_projection == after_projection
+
         # Adult-facing material introductions are separate from free learning.
         navigate()
         click("mode",'[data-mode="teacher"]')

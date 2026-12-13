@@ -13,6 +13,7 @@ on:
       - dev/v063-solution-motion-20261213
       - dev/v064-evidence-writing-20261213
       - dev/v065-material-offers-20261213
+      - dev/v066-classroom-projection-20261213
   workflow_dispatch:
 
 permissions:

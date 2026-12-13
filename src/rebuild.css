@@ -1090,3 +1090,27 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 .large-text .material-offer-card .material-offer-status,.large-text .material-offer-card .material-offer-unavailable,.large-text .material-offer-privacy{font-size:1rem}
 @media(max-width:480px){.material-offer-entry,.material-offer-card{padding:12px}.material-offer-entry .home-btn{width:100%}}
 
+/* Four classroom stages, with a readable evidence board and no automatic answer reveal. */
+.project-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-prediction>h3{font-size:clamp(1.5rem,2.8vw,2.9rem)!important;margin:10px 0 20px!important;line-height:1.45}
+.project-condition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0 20px}
+.project-condition-grid article{border:1px solid #7894a5;border-radius:10px;background:#18313f;padding:12px;min-width:0;overflow-wrap:anywhere}
+.project-condition-grid article strong{display:block;font-size:clamp(1rem,1.8vw,1.6rem)}
+.project-condition-grid article p{margin:5px 0!important;font-size:clamp(.95rem,1.5vw,1.3rem)}
+.project-prediction>.btn-submit{min-height:56px;margin-top:16px;font-size:clamp(1.1rem,1.7vw,1.5rem)}
+.project-evidence,.project-evidence-empty{border:1px solid #7894a5;border-radius:12px;padding:clamp(10px,2vw,22px);margin:16px 0;overflow-wrap:anywhere;background:#102a3c}
+.project-evidence h4{margin:0 0 8px!important;font-size:clamp(1.2rem,2vw,1.9rem)}
+.project-evidence .project-evidence-summary{font-weight:bold;font-size:clamp(1rem,1.8vw,1.6rem);margin:8px 0}
+.project-evidence-table-wrap{width:100%;overflow-x:auto;margin:10px 0;min-width:0}
+.project-evidence-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:clamp(.85rem,1.5vw,1.35rem);line-height:1.5;color:#f4f9fc}
+.project-evidence-table th,.project-evidence-table td{border:1px solid #8198a8;padding:8px 6px;overflow-wrap:anywhere;vertical-align:middle;text-align:center}
+.project-evidence-table th[scope=row]{text-align:left;width:30%}
+.project-evidence-table thead th:last-child{width:17%}
+.project-evidence-table .project-evidence-divider th{background:#29485a;text-align:left}
+.project-evidence-table .project-changed td:last-child{font-weight:bold;color:#ffe2a3}
+.project-evidence>.home-btn,.project-evidence-empty>.home-btn{min-height:48px;margin-top:12px}
+.high-contrast .project-condition-grid article,.high-contrast .project-evidence,.high-contrast .project-evidence-empty,.high-contrast .project-evidence-table .project-evidence-divider th{background:#000;color:#fff;border-color:#fff}
+.high-contrast .project-evidence-table .project-changed td:last-child{color:#fff}
+.large-text .project-evidence-table{font-size:clamp(1rem,1.6vw,1.4rem)}
+@media(max-width:680px){.project-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.project-evidence-table th,.project-evidence-table td{padding:5px 3px}}
+
