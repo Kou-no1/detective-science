@@ -9,14 +9,35 @@ function validateVisual(data){
  }
  return data;
 }
+// Structural validation of static WebP containers. Actual image decoding is also required by browser QA.
 function webpSize(b){
- if(b.length<30||b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Not WebP");
- let p=12;while(p+8<=b.length){const tag=b.toString("ascii",p,p+4),n=b.readUInt32LE(p+4),q=p+8;if(q+n>b.length)throw Error("Truncated WebP");
-  if(tag==="VP8X"&&n>=10)return [1+b.readUIntLE(q+4,3),1+b.readUIntLE(q+7,3)];
-  if(tag==="VP8L"&&n>=5&&b[q]===47){const bits=b.readUInt32LE(q+1);return [1+(bits&16383),1+((bits>>>14)&16383)];}
-  if(tag==="VP8 "&&n>=10&&b[q+3]===157&&b[q+4]===1&&b[q+5]===42)return [b.readUInt16LE(q+6)&16383,b.readUInt16LE(q+8)&16383];
-  p=q+n+(n%2);
- }throw Error("Unsupported WebP header");
+ if(b.length<20||b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP"||b.readUInt32LE(4)!==b.length-8)throw Error("Invalid WebP container");
+ let p=12,canvas=null,frame=null;
+ while(p<b.length){
+  if(p+8>b.length)throw Error("Truncated WebP chunk header");
+  const tag=b.toString("ascii",p,p+4),n=b.readUInt32LE(p+4),q=p+8,end=q+n,next=end+(n%2);
+  if(next>b.length||(n%2&&b[end]!==0))throw Error("Truncated or invalid WebP chunk");
+  if(tag==="ANIM"||tag==="ANMF")throw Error("Animated WebP is not a static reference image");
+  if(tag==="VP8X"){
+   if(p!==12||canvas||n!==10||(b[q]&0xc3)!==0||b[q+1]||b[q+2]||b[q+3])throw Error("Invalid or animated WebP extended header");
+   canvas=[1+b.readUIntLE(q+4,3),1+b.readUIntLE(q+7,3)];
+  }else if(tag==="VP8L"||tag==="VP8 "){
+   if(frame)throw Error("Multiple WebP image payloads");
+   if(tag==="VP8L"){
+    if(n<6||b[q]!==47)throw Error("Invalid WebP lossless frame");
+    const bits=b.readUInt32LE(q+1);if(bits>>>29)throw Error("Unsupported WebP lossless version");
+    frame=[1+(bits&16383),1+((bits>>>14)&16383)];
+   }else{
+    if(n<11||(b[q]&1)!==0||b[q+3]!==157||b[q+4]!==1||b[q+5]!==42)throw Error("Invalid WebP lossy frame");
+    frame=[b.readUInt16LE(q+6)&16383,b.readUInt16LE(q+8)&16383];
+   }
+   if(!frame[0]||!frame[1])throw Error("Invalid WebP frame dimensions");
+  }
+  p=next;
+ }
+ if(!frame)throw Error("Missing WebP image payload");
+ if(canvas&&(canvas[0]!==frame[0]||canvas[1]!==frame[1]))throw Error("WebP canvas and frame dimensions differ");
+ return frame;
 }
 function checkVisualFiles(data,readBytes){
  for(const a of validateVisual(data).assets){const bytes=readBytes("assets/visual/"+a.id+".webp"),dims=webpSize(bytes),digest=require("node:crypto").createHash("sha256").update(bytes).digest("hex");if(bytes.length!==a.bytes||dims[0]!==a.width||dims[1]!==a.height||digest!==a.sha256)throw Error("Visual asset mismatch: "+a.id);}

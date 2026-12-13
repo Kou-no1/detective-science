@@ -9,9 +9,9 @@ function smoke(js,ck){
 }
 test("approved reference art and zoom controls",()=>{verify(S,V,C,A,VA,out.sw,(ok,msg)=>assert.ok(ok,msg));smoke(out.js,(ok,msg)=>assert.ok(ok,msg));});
 test("visual manifest rejects unreviewed, duplicate, oversized and malformed images",()=>{
- const bytes=Buffer.alloc(30);bytes.write("RIFF",0);bytes.writeUInt32LE(22,4);bytes.write("WEBPVP8X",8);bytes.writeUInt32LE(10,16);bytes.writeUIntLE(1535,24,3);bytes.writeUIntLE(1023,27,3);
- const sha256=require("node:crypto").createHash("sha256").update(bytes).digest("hex"),a={kind:"guide",target:"cylinder",id:"visual-guide-cylinder",reviewed:true,alt:"器具",note:"参考画像",genId:"synthetic-test",sha256,bytes:30,width:1536,height:1024},doc=assets=>({schemaVersion:1,assets});
- assert.deepEqual(webpSize(bytes),[1536,1024]);assert.doesNotThrow(()=>checkVisualFiles(doc([a]),()=>bytes));
+ const bytes=Buffer.from("UklGRkwAAABXRUJQVlA4TEAAAAAvr8THAAdQoY50rP8BAUnS//2BEf3P+M9//vOf//znP//5z3/+85///Oc///nPf/7zn//85z//+c9//vOf/28D","base64");
+ const sha256=require("node:crypto").createHash("sha256").update(bytes).digest("hex"),a={kind:"guide",target:"cylinder",id:"visual-guide-cylinder",reviewed:true,alt:"器具",note:"参考画像",genId:"synthetic-test",sha256,bytes:bytes.length,width:1200,height:800},doc=assets=>({schemaVersion:1,assets});
+ assert.deepEqual(webpSize(bytes),[1200,800]);assert.doesNotThrow(()=>checkVisualFiles(doc([a]),()=>bytes));
  for(const bad of [{...a,reviewed:false},{...a,id:"../file"},{...a,width:768},{...a,bytes:1500001},{...a,sha256:"x"}])assert.throws(()=>validateVisual(doc([bad])));
  assert.throws(()=>validateVisual(doc([a,a])));assert.throws(()=>checkVisualFiles(doc([{...a,sha256:"0".repeat(64)}]),()=>bytes));assert.throws(()=>checkVisualFiles(doc([a]),()=>Buffer.alloc(30)));
 });
