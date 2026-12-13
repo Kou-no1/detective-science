@@ -1036,3 +1036,20 @@ body.lab-projection .sim-heading h2{font-size:clamp(1.7rem,3vw,3rem)}body.lab-pr
 .large-text .apparatus-shelf-note,.large-text .apparatus-shelf-note>span,.large-text .apparatus-shelf-card strong,.large-text .apparatus-shelf-card .art-caption{font-size:1rem}
 @media(max-width:420px){.apparatus-shelf-grid{grid-template-columns:1fr}.apparatus-shelf-card img{max-height:140px}}
 
+/* Finite, action-triggered schematic motion; the existing final values never change. */
+.recovery-motion{animation:none}
+.solution-motion-grains{display:none;position:absolute;inset:20% 15% 12%;pointer-events:none}
+.solution-motion-active .solution-stirrer{animation:solution-stir .42s ease-in-out 4 alternate}
+.solution-motion-active .solution-motion-grains{display:block}
+.solution-motion-grains i{position:absolute;left:42%;top:40%;width:6px;height:6px;border-radius:1px;background:#f5f0df;border:1px solid #fff;opacity:0;animation:solution-grain-fade 1.35s ease-out 1 both}
+.solution-motion-grains i:nth-child(2){left:27%;top:55%;animation-delay:.10s}
+.solution-motion-grains i:nth-child(3){left:65%;top:30%;animation-delay:.20s}
+.solution-motion-grains i:nth-child(4){left:55%;top:75%;animation-delay:.3s}
+.solution-motion-active .recovery-after .recovery-solid{transform-origin:bottom;animation:solution-crystal-grow 1.25s ease-out 1 both}
+.solution-motion-active .recovery-motion{animation:recovery-pulse .75s ease-in-out 2 alternate}
+@keyframes solution-stir{from{transform:rotate(8deg)}to{transform:rotate(25deg)}}
+@keyframes solution-grain-fade{0%{opacity:0;transform:translateY(-7px)}15%{opacity:1}100%{opacity:0;transform:translateY(15px)}}
+@keyframes solution-crystal-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+body.reduce-motion .solution-motion-grains{display:none!important}
+@media(prefers-reduced-motion:reduce){.solution-motion-grains{display:none!important}}
+

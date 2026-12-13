@@ -81,9 +81,27 @@ try:
         # All 30 instrument guides render. Exercise all 31 skill tasks using visible controls.
         page.set_viewport_size({"width":390,"height":900})
         navigate("#sim=sim-dissolve")
+        # The shelf and the modal intentionally share the card class. Scope checks to their actual container.
+        shelf = page.locator(".apparatus-shelf")
+        shelf.locator("summary").click()
+        expect(shelf.locator("button[data-guide]")).to_have_count(8)
+        shelf.locator('button[data-guide="cylinder"]').click()
+        expect(page.locator("#guideDetailTitle")).to_have_text("メスシリンダー")
+        click("tool-guide-list")
+        expect(page.locator("#instrumentGuideModal .guide-card")).to_have_count(8)
+        click("tool-guide-close")
+        # Reduced-motion setting leaves the result available without visual motion.
+        click("sim-dissolve")
+        expect(page.locator(".solution-outcome")).not_to_contain_text("混ぜて結果を確かめよう")
+        expect(page.locator(".solution-model")).not_to_have_class(re.compile("solution-motion-active"))
+        page.emulate_media(reduced_motion="no-preference")
+        click("sim-dissolve")
+        expect(page.locator(".solution-model")).to_have_class(re.compile("solution-motion-active"))
+        page.emulate_media(reduced_motion="reduce")
+        navigate("#sim=sim-dissolve")
         click("tool-guide-open",'[data-id="sim-dissolve"]')
         click("tool-guide-all")
-        expect(page.locator(".guide-card")).to_have_count(len(inventory["guides"]))
+        expect(page.locator("#instrumentGuideModal .guide-card")).to_have_count(len(inventory["guides"]))
         for row in inventory["guides"]:
             click("tool-guide-detail",f'[data-id="{row["id"]}"]')
             expect(page.locator("#guideDetailTitle")).to_have_text(row["title"])
