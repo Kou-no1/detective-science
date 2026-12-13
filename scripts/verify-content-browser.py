@@ -159,6 +159,31 @@ try:
         expect(page.locator(".skill-passport-summary")).to_contain_text("31 / 31 題")
         click("tool-guide-close")
 
+        # Print a new evidence-based writing sheet with two synthetic, actually recorded observations.
+        navigate("#sim=sim-dissolve")
+        click("sim-dissolve")
+        click("sim-measure")
+        page.locator('button[data-action="sim-param"][data-param="water"][aria-pressed="false"]:visible').first.click()
+        click("sim-dissolve")
+        click("sim-measure")
+        click("sim-evidence-report")
+        writing = page.locator(".evidence-writing-paper")
+        expect(writing).to_have_count(1)
+        expect(writing).to_contain_text("変えた条件：1つ")
+        expect(writing).to_contain_text("証拠A：記録 1 ／ 証拠B：記録 2")
+        expect(writing.locator(".evidence-writing-prompt")).to_have_count(4)
+        layout("evidence-writing", "#worksheetModal")
+        page.evaluate("document.body.classList.add('printing')")
+        try:
+            data = page.pdf(format="A4",prefer_css_page_size=True,print_background=True)
+            count = len(re.findall(rb"/Type\s*/Page\b",data))
+            assert data.startswith(b"%PDF") and len(data)>1000 and count>=2,(count,len(data))
+            (output/"evidence-writing.pdf").write_bytes(data)
+            report["pdfs"]["evidence-writing"]={"pages":count,"bytes":len(data)}
+        finally:
+            page.evaluate("document.body.classList.remove('printing')")
+        click("worksheet-close")
+
         # Actual A4 PDF render of representative classroom materials, with page counts.
         page.set_viewport_size({"width":1440,"height":900})
         click("mode",'[data-mode="teacher"]')

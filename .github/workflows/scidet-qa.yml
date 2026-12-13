@@ -11,6 +11,7 @@ on:
       - dev/v061-visual-production-20261213
       - dev/v062-apparatus-shelf-20261213
       - dev/v063-solution-motion-20261213
+      - dev/v064-evidence-writing-20261213
   workflow_dispatch:
 
 permissions:

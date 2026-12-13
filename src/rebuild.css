@@ -1053,3 +1053,23 @@ body.lab-projection .sim-heading h2{font-size:clamp(1.7rem,3vw,3rem)}body.lab-pr
 body.reduce-motion .solution-motion-grains{display:none!important}
 @media(prefers-reduced-motion:reduce){.solution-motion-grains{display:none!important}}
 
+/* Evidence-based writing worksheet: actual A/B comparison plus blank student writing areas. */
+.worksheet.evidence-writing-paper{background:#fff;color:#18232d;border:1px solid #aab4bc;line-height:1.5;overflow-wrap:anywhere}
+.evidence-writing-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;color:#18232d;font-size:.78rem;line-height:1.4}
+.evidence-writing-table th,.evidence-writing-table td{border:1px solid #77828c;padding:5px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;background:#fff}
+.evidence-writing-table th[scope=rowgroup]{text-align:left;background:#e8eef1}
+.evidence-writing-table th:first-child{width:32%}.evidence-writing-table thead th:last-child{width:16%}
+.writing-caution{border-left:3px solid #526879;padding:6px 8px;background:#f2f5f7;font-size:.85rem}
+.evidence-writing-prompt{margin:10px 0}.evidence-writing-prompt h2{margin:8px 0 4px!important;font-size:1rem}.evidence-writing-prompt p{margin:4px 0!important;font-size:.87rem}
+@media(max-width:480px){.evidence-writing-table{font-size:10px}.evidence-writing-table th,.evidence-writing-table td{padding:3px 2px}}
+@media print{
+ body.printing .evidence-writing-paper{border:0;padding:0;font-size:10pt;line-height:1.4;break-after:page;page-break-after:always}
+ body.printing .evidence-writing-paper:last-child{break-after:auto;page-break-after:auto}
+ body.printing .evidence-writing-table{font-size:8.5pt}
+ body.printing .evidence-writing-table tr{break-inside:avoid}
+ body.printing .evidence-writing-prompt{break-inside:avoid;margin:2mm 0}
+ body.printing .evidence-writing-prompt h2{font-size:10pt;break-after:avoid}
+ body.printing .evidence-writing-prompt p{font-size:9pt}
+ body.printing .writing-caution{background:#fff!important;color:#000!important}
+}
+
