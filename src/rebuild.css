@@ -1128,3 +1128,17 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 @media(max-width:480px){.inquiry-plan-buttons button{flex:1 1 88px}.inquiry-plan-table th,.inquiry-plan-table td{padding:4px 3px;font-size:.8rem}}
 @media print{body.printing .inquiry-report .inquiry-plan-summary{break-inside:avoid}body.printing .inquiry-report .inquiry-plan-table th,body.printing .inquiry-report .inquiry-plan-table td{background:#fff!important;color:#000!important;border:1px solid #555}}
 
+/* Theme-based, cross-grade discovery. Reuses the existing content links. */
+.learning-map-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0;padding:18px;border:1px solid #7894a5;border-radius:14px;background:#142d40;overflow-wrap:anywhere}
+.learning-map-entry>div{min-width:0;flex:1 1 230px}.learning-map-entry h3,.learning-map-entry p{margin:4px 0}
+.learning-map-entry .home-btn{min-height:48px;white-space:normal}
+.learning-map-themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:9px;margin:16px 0}
+.learning-map-theme{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;min-height:70px;min-width:0;border:1px solid #7894a5;border-radius:10px;background:#173447;color:#f4f9fc;padding:12px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.learning-map-theme span{font-size:.85em}.learning-map-theme[aria-pressed=true]{background:#b1e4e4;color:#132d37;border:2px solid #f5d295;font-weight:bold}
+.learning-map-theme[aria-pressed=true] strong::before{content:"✓ "}
+.learning-map-question{font-weight:bold;font-size:clamp(1.1rem,1.8vw,1.5rem)!important}
+.learning-map-group{margin-top:22px}.learning-map-group h4{margin:0 0 8px}.learning-map-group h4 small{font-weight:normal}
+.high-contrast .learning-map-entry,.high-contrast .learning-map-theme{background:#000;color:#fff;border-color:#fff}
+.high-contrast .learning-map-theme[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:480px){.learning-map-entry{padding:12px}.learning-map-entry .home-btn{width:100%}.learning-map-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-map-theme{padding:9px}}
+

@@ -1,5 +1,6 @@
 // Explicit topic index, not a claim of complete curriculum coverage.
 const LearningLinks=(function(){
+ const themes=[{"id":"matter","title":"物の量・質量と水溶液","question":"形や状態が変わると、物の量や性質はどうなる？","models":["sim-mass","sim-mass-volume","sim-dissolve","sim-crystal-cooling","sim-crystal-evaporation","sim-indicator"]},{"id":"heat-air","title":"温度・空気・水の変化","question":"温める、冷やす、押すと、何が変わり何が変わらない？","models":["sim-air","sim-compression","sim-water-states","sim-metal-heat","sim-water-convection"]},{"id":"force","title":"力・つり合い・運動","question":"力の大きさや位置、物の条件を変えると、運動やつり合いはどう変わる？","models":["sim-pendulum","sim-lever","sim-buoyancy"]},{"id":"light-sound","title":"光と音の伝わり方","question":"光の道すじや音のふるえを、どんな条件で比べられる？","models":["sim-optics","sim-lens","sim-sound"]},{"id":"electric","title":"電気と磁石","question":"電気や磁石の働きは、つなぎ方や材質などでどう変わる？","models":["sim-circuit","sim-ohm","sim-electromagnet","sim-permanent-magnet"]},{"id":"plants","title":"植物の成長と光","question":"植物の発芽・成長・養分づくりに必要な条件は何だろう？","models":["sim-germination","sim-growth","sim-leaf-starch"]},{"id":"oxygen","title":"空気・燃焼・生命の働き","question":"燃焼と呼吸で気体はどう変わり、体内ではどのように運ばれる？","models":["sim-combustion","sim-breathing","sim-circulation"]},{"id":"earth-space","title":"地球の変化と天体","question":"地表や空の変化を、場所や時刻の違いからどう説明できる？","models":["sim-weather-record","sim-river-process","sim-strata","sim-moon-phase","sim-star-motion"]}];
  const unitModels={
  g3_01:["sim-permanent-magnet"],g3_02:["sim-optics"],g3_03:["sim-sound"],g3_06:["sim-growth"],g3_08:["sim-mass-volume"],g3_09:["sim-circuit"],
  g4_01:["sim-compression","sim-air"],g4_03:["sim-circuit"],g4_04:["sim-water-states"],g4_08:["sim-weather-record"],g4_09:["sim-star-motion","sim-moon-phase"],g4_10:["sim-metal-heat","sim-water-convection"],
@@ -49,6 +50,27 @@ const LearningLinks=(function(){
    const cards=groups.map(g=>'<section class="learning-link-group"><h4>'+esc(g.label)+' <small>'+g.items.length+'件</small></h4><div class="learning-link-grid">'+g.items.map(x=>'<button type="button" class="learning-link-card" data-action="learn-link" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.id)+'"><span class="learning-link-type">'+esc(x.sub)+'</span><strong>'+esc(x.title)+'</strong><span aria-hidden="true">→</span></button>').join("")+'</div></section>').join("");
    return '<details class="learning-links"><summary><span>関連する学びへ広げよう</span><small>'+total+'件</small></summary><p>同じ単元・科学のテーマに関係する教材です。発展学年や内容の一部を含みます。別の教材に移動すると未記録の操作や推理の選択は終了します。保存済みの記録は残ります。</p>'+cards+'</details>';
   }
+  function themeGroups(id,solved=new Set()){
+   const t=themes.find(x=>x.id===id);if(!t)return [];
+   const models=t.models,u=unitsFor(models);
+   const items={sim:models,card:cardsFor(u,models).filter(id=>Collection.get(id)?.kind==="knowledge"),case:u.map(unit=>{const rows=byUnit(unit);return (rows.find(c=>!solved.has(c.id))||rows[0])?.id;}).filter(Boolean),cross:crossFor(models),guide:guidesFor(models,u)};
+   return Object.entries(items).map(([kind,ids])=>({kind,label:labels[kind],items:uniq(ids).map(id=>resolve(kind,id)).filter(Boolean)})).filter(g=>g.items.length);
+  }
+  function themeEntry(){return '<section class="learning-map-entry"><div><span class="eyebrow">SCIENCE CONNECTIONS</span><h3>横断学習マップ</h3><p>学年をこえて、科学のテーマから学びを広げよう。</p></div><button type="button" class="home-btn" data-action="mode" data-mode="learning-map">学習マップを開く</button></section>';}
+  function themeView(id,solved=new Set()){
+   const esc=Views.esc,t=themes.find(x=>x.id===id)||themes[0],groups=themeGroups(t.id,solved);
+   const choices=themes.map(x=>'<button type="button" class="learning-map-theme" data-action="learning-theme" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'"><strong>'+esc(x.title)+'</strong><span>'+x.models.length+'実験</span></button>').join("");
+   const body=groups.map(g=>'<section class="learning-map-group"><h4>'+esc(g.label)+' <small>'+g.items.length+'件</small></h4><div class="learning-link-grid">'+g.items.map(x=>'<button type="button" class="learning-link-card" data-action="learn-link" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.id)+'"><span class="learning-link-type">'+esc(x.sub)+'</span><strong>'+esc(x.title)+'</strong><span aria-hidden="true">→</span></button>').join("")+'</div></section>').join("");
+   return '<section class="academy-page learning-map"><div class="academy-heading"><div><span class="eyebrow">SCIENCE CONNECTIONS</span><h2 id="academyTitle" tabindex="-1">横断学習マップ</h2><p>8つのテーマから、実験・図鑑・事件をつなげよう。</p></div><button type="button" class="home-btn academy-home" data-action="home">捜査局本部</button></div><div class="learning-map-themes" role="group" aria-label="科学のテーマ">'+choices+'</div><div class="academy-file learning-map-content"><h3>'+esc(t.title)+'</h3><p class="learning-map-question">'+esc(t.question)+'</p><p>関連単元の事件は各単元から1件（未解決を優先）。総合捜査はこのテーマの実験を含むものを表示します。発展学年や内容の一部を含み、全単元の網羅を示すものではありません。</p>'+body+'</div></section>';
+  }
+  function validateThemes(){
+   const issues=[],ids=themes.flatMap(t=>t.models);
+   if(new Set(themes.map(t=>t.id)).size!==themes.length)issues.push("duplicate theme");
+   for(const id of ids)if(!Simulations.get(id))issues.push("unknown theme model "+id);
+   for(const m of Simulations.definitions)if(ids.filter(id=>id===m.id).length!==1)issues.push("theme coverage "+m.id);
+   for(const t of themes)if(!t.models.length||!themeGroups(t.id).some(g=>g.kind==="card"))issues.push("empty theme "+t.id);
+   return issues;
+  }
   function validate(){
    const issues=[];
    for(const [id,models] of Object.entries(unitModels)){if(!units.has(id))issues.push("unknown unit "+id);for(const m of models)if(!Simulations.get(m))issues.push("unknown model "+m);}
@@ -58,9 +80,9 @@ const LearningLinks=(function(){
    for(const [id,refs] of Object.entries(guideUnits)){if(!SimulationViews.guideGet(id))issues.push("unknown guide "+id);for(const u of refs)if(!units.has(u))issues.push("unknown unit "+u);}
    for(const m of Simulations.definitions)if(!unitsFor([m.id]).length)issues.push("unlinked model "+m.id);
    for(const c of all)if(!Collection.get("knowledge-"+c.unit.id))issues.push("missing unit card "+c.unit.id);
-   return issues;
+   return issues.concat(validateThemes());
   }
-  return {related,panel,resolve,validate,coverage:()=>({cases:all.length,units:units.size,unitsWithExperiments:[...units.keys()].filter(id=>modelsFor([id]).length).length,simulations:Simulations.definitions.length,cards:Collection.cards.length,guides:SimulationViews.guideItems("all").length,cross:CrossMissions.definitions.length})};
+  return {related,panel,resolve,validate,themeGroups,themeView,themeEntry,themes:()=>themes.map(t=>({...t,models:t.models.slice()})),coverage:()=>({cases:all.length,units:units.size,unitsWithExperiments:[...units.keys()].filter(id=>modelsFor([id]).length).length,simulations:Simulations.definitions.length,cards:Collection.cards.length,guides:SimulationViews.guideItems("all").length,cross:CrossMissions.definitions.length})};
  }
  return {create};
 })();

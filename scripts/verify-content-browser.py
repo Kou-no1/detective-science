@@ -228,6 +228,21 @@ try:
         after_projection = page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")
         assert before_projection == after_projection
 
+        # Cross-grade thematic map: real links, session selection, and responsive layout.
+        navigate()
+        click("mode",'[data-mode="learning-map"]')
+        expect(page.locator("#academyTitle")).to_have_text("横断学習マップ")
+        expect(page.locator(".learning-map-theme")).to_have_count(8)
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            for theme in ("matter","electric","earth-space"):
+                click("learning-theme",f'[data-id="{theme}"]')
+                expect(page.locator(f'.learning-map-theme[data-id="{theme}"]')).to_have_attribute("aria-pressed","true")
+                layout("learning-map/"+theme+"/"+str(width))
+        click("learning-theme",'[data-id="electric"]')
+        click("learn-link",'[data-kind="sim"][data-id="sim-circuit"]')
+        expect(page.locator(".sim-workbench")).to_have_attribute("data-sim-model","sim-circuit")
+
         # Adult-facing material introductions are separate from free learning.
         navigate()
         click("mode",'[data-mode="teacher"]')

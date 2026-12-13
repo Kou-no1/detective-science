@@ -1,6 +1,7 @@
 (function app(UNITS,PACKS){
   const el=id=>document.getElementById(id),esc=Views.esc;
   const catalog=Catalog.create(UNITS,PACKS),keys=new Set(catalog.all().map(x=>x.id)),learningLinks=LearningLinks.create(catalog);
+  let learningTheme="matter";
   const storage={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
   const progress=ProgressStore.load(storage,keys),state=Investigation.create(catalog.grades.includes(5)?5:catalog.grades[0]);
   const loaded=Academy.load(storage);let academy=loaded.data,mode="home",missionState=null,labState=null,simulationState=null,fieldState=null,runHints=0,runAttempts=0,runReviewed=false,answers=false,worksheetModel=null,crossState=null,crossContext=null,inquiryState=null,inquiryContext=false,guideScope="all",guideFilter={},guideId=null,guideAnswer=null,skillState=null,projecting=false,projectTab="experiment",projectReveal=false;
@@ -11,7 +12,7 @@
   const defaultFilter=()=>({kind:"all",state:"all",category:"all",grade:"all",image:"all",query:""});let collectionFilter=defaultFilter(),simulationFilter={};
   function collectionResults(){const items=Collection.filter(collectionStatus().items,collectionFilter,favorites);el("collectionResultCount").textContent=items.length+"件のカード";el("collectionResults").innerHTML=CollectionViews.cards(items,favorites);}
   function collectionPage(){el("academyPanel").innerHTML=CollectionViews.page(collectionStatus(),collectionFilter);collectionResults();}
-  const dashboardMarkup=()=>{const desk=LearningDesk.summarize(storage);return AcademyViews.dashboard(stats(),collectionStatus(),desk.groups[0].done,Field.completed(storage),desk);};
+  const dashboardMarkup=()=>{const desk=LearningDesk.summarize(storage);return AcademyViews.dashboard(stats(),collectionStatus(),desk.groups[0].done,Field.completed(storage),desk)+learningLinks.themeEntry();};
   function relatedPanel(kind,id){return learningLinks.panel(kind,id,progress.solved);}
   function guideDetailHTML(g){return SimulationViews.guideDetail(g,guideAnswer,storage)+(g?relatedPanel("guide",g.id):"");}
   function collectionDetail(){const card=collectionStatus().items.find(x=>x.id===collectionId);if(!card){mode="collection";collectionPage();return;}el("academyPanel").innerHTML=CollectionViews.detail(card,favorites)+relatedPanel("card",card.id);}
@@ -69,6 +70,7 @@
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress,LearningDesk.summarize(storage));
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
     else if(mode==="materials")panel.innerHTML=MaterialOffers.view();
+    else if(mode==="learning-map")panel.innerHTML=learningLinks.themeView(learningTheme,progress.solved);
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
@@ -80,7 +82,7 @@
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","materials","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross","inquiry-list","inquiry"].includes(next))return;
+    if(!["missions","labs","mission","lab","records","teacher","materials","learning-map","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross","inquiry-list","inquiry"].includes(next))return;
     Investigation.clear(state);if(next!=="simulation"){clearProjection();crossContext=null;inquiryContext=false;}if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else if(next==="cross"&&crossState)routeCross(crossState.mission.id);else if(next==="inquiry"&&inquiryState)routeInquiry(inquiryState.model.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};
@@ -139,6 +141,7 @@
     const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="learning-theme"){if(mode==="learning-map"&&learningLinks.themes().some(t=>t.id===d.id)){learningTheme=d.id;renderMode();}return;}
     if(a==="learn-link"){
       const modal=el("instrumentGuideModal");
       if(projecting||(modal.open&&skillState)||el("worksheetModal").open||el("shareModal").open)return;
@@ -295,7 +298,7 @@
   window.addEventListener("hashchange",restoreRoute);
   window.addEventListener("storage",e=>{if(e.key===null||[ProgressStore.primary,ProgressStore.backup,"scidet_progress_v1","scidet_solved"].includes(e.key)){const latest=ProgressStore.load(storage,keys);for(const id of latest.solved)progress.solved.add(id);score();renderSidebar();if(mode==="home"){progress.lastCase=latest.lastCase||progress.lastCase;el("academyDashboard").innerHTML=dashboardMarkup();el("unitCards").innerHTML=Views.unitCards(UNITS,state,progress);const resume=catalog.get(progress.lastCase);el("resumeCard").innerHTML=Views.resume(resume);el("resumeCard").hidden=!resume;}if(latest.issues.length)notice(latest.issues.join(" "));refreshCollection();}});
   window.addEventListener("storage",e=>{if(e.key===Academy.key||e.key===Academy.backup){const latest=Academy.load(storage);academy=Academy.merge(academy,latest.data,latest.data.settings);applySettings();if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(mode==="records"||mode==="settings")renderMode();else refreshCollection();}});
-  window.addEventListener("storage",e=>{if(typeof e.key!=="string"||!["scidet_simulation_v1:","scidet_cross_v1:","scidet_inquiry_v1:","scidet_inquiry_plan_v1:"].some(prefix=>e.key.startsWith(prefix)))return;if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(["records","simulations","cross-list","inquiry-list"].includes(mode))renderMode();});
+  window.addEventListener("storage",e=>{if(typeof e.key!=="string"||!["scidet_simulation_v1:","scidet_cross_v1:","scidet_inquiry_v1:","scidet_inquiry_plan_v1:"].some(prefix=>e.key.startsWith(prefix)))return;if(mode==="home")el("academyDashboard").innerHTML=dashboardMarkup();else if(["records","simulations","cross-list","inquiry-list","learning-map"].includes(mode))renderMode();});
   window.addEventListener("storage",e=>{if(e.key===Collection.key||e.key===Collection.backup){favorites=Collection.load(storage).favorites;refreshCollection();}});
   if(progress.issues.length)notice(progress.issues.join(" "));restoreRoute();
 })(UNITS,PACKS);

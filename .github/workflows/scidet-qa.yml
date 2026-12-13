@@ -15,6 +15,7 @@ on:
       - dev/v065-material-offers-20261213
       - dev/v066-classroom-projection-20261213
       - dev/v067-inquiry-planning-20261213
+      - dev/v068-learning-map-20261213
   workflow_dispatch:
 
 permissions:
