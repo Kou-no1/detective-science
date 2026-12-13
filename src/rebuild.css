@@ -1022,3 +1022,17 @@ body.lab-projection .sim-heading h2{font-size:clamp(1.7rem,3vw,3rem)}body.lab-pr
 .art-zoom-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px}.art-zoom-controls button{min-height:44px;min-width:60px}.art-zoom-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}.art-zoom-controls span{font-size:.85em}.art-modal-viewport img{width:var(--art-width,100%);min-width:0;max-width:none;height:auto;object-fit:contain}.art-modal-viewport img[data-zoom="fit"]{width:100%;max-width:100%;min-width:0}.guide-detail .art-preview-detail{max-width:680px;margin:12px auto}.guide-detail .art-preview-detail img{max-height:420px;object-fit:contain}.guide-detail .art-enlarge{margin:8px auto 12px}
 @media(max-width:480px){.art-zoom-controls button{flex:1 1 60px}.art-zoom-controls span{width:100%}}
 
+/* Direct apparatus reference cards on the experiment workbench. */
+.apparatus-shelf-note{margin:0 0 10px;font-size:.9rem;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.apparatus-shelf-note>span{display:block;font-size:.85rem}
+.apparatus-shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;padding-bottom:12px}
+.apparatus-shelf .apparatus-shelf-card{min-width:0;min-height:56px;padding:10px;gap:6px;overflow-wrap:anywhere;white-space:normal}
+.apparatus-shelf-card .art-preview,.apparatus-shelf-card .collection-image{width:100%;max-width:100%;min-width:0}
+.apparatus-shelf-card img{width:100%;height:auto;max-height:150px;object-fit:contain;display:block}
+.apparatus-shelf-card .art-caption{font-size:.75rem;white-space:normal}
+.apparatus-shelf-card strong{font-size:1rem;line-height:1.5}
+.high-contrast .apparatus-shelf-note,.high-contrast .apparatus-shelf-note>span{color:#fff!important}
+.large-text .apparatus-shelf-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.large-text .apparatus-shelf-note,.large-text .apparatus-shelf-note>span,.large-text .apparatus-shelf-card strong,.large-text .apparatus-shelf-card .art-caption{font-size:1rem}
+@media(max-width:420px){.apparatus-shelf-grid{grid-template-columns:1fr}.apparatus-shelf-card img{max-height:140px}}
+
