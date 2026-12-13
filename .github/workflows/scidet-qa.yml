@@ -17,6 +17,7 @@ on:
       - dev/v067-inquiry-planning-20261213
       - dev/v068-learning-map-20261213
       - dev/v069-learning-finder-20261213
+      - dev/v070-release-candidate-20261213
   workflow_dispatch:
 
 permissions:
@@ -63,6 +64,20 @@ jobs:
             "$PY" scripts/verify-content-browser.py --chromium "$(command -v google-chrome)" --output "$RUNNER_TEMP/scidet-content-audit"
           else
             "$PY" scripts/verify-content-browser.py --output "$RUNNER_TEMP/scidet-content-audit"
+          fi
+      - name: Checkout pinned published baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 728f03d0a17a09b4e34b9d8f4cb725e30aca77fd
+          path: qa-baseline
+          persist-credentials: false
+      - name: Real PWA upgrade from v0.50.0
+        run: |
+          PY="$RUNNER_TEMP/scidet-qa/bin/python"
+          if command -v google-chrome >/dev/null 2>&1; then
+            "$PY" scripts/verify-upgrade-browser.py --baseline qa-baseline --chromium "$(command -v google-chrome)" --output "$RUNNER_TEMP/scidet-content-audit"
+          else
+            "$PY" scripts/verify-upgrade-browser.py --baseline qa-baseline --output "$RUNNER_TEMP/scidet-content-audit"
           fi
       - name: Store synthetic QA report and sample PDFs
         if: always()

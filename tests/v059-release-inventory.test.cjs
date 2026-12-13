@@ -8,3 +8,7 @@ test("release inventory agrees with content, skill and asset registries",()=>{
  assert.equal(new Set(a.assets.map(x=>x.path)).size,a.assets.length);
  assert.ok(a.assets.every(x=>x.path.startsWith("./assets/")&&x.width>0&&x.height>0));
 });
+
+test("release inventory covers finder, themes, optional material links and cache version",()=>{
+ const a=inventory();assert.equal(a.finder.total,415);assert.equal(a.themes.length,8);assert.equal(a.themes.reduce((n,t)=>n+t.models,0),32);assert.equal(a.materialOffers.total,3);assert.equal(a.materialOffers.published,0);assert.equal(a.release.version,"0.70.0");assert.match(a.release.cache,/^[a-f0-9]{8}$/);
+});
