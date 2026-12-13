@@ -184,6 +184,19 @@ try:
             page.evaluate("document.body.classList.remove('printing')")
         click("worksheet-close")
 
+        # Adult-facing material introductions are separate from free learning.
+        navigate()
+        click("mode",'[data-mode="teacher"]')
+        page.locator('#academyPanel button[data-mode="materials"]').click()
+        expect(page.locator("#academyTitle")).to_have_text("家庭・授業の補助教材")
+        expect(page.locator(".material-offer-card")).to_have_count(3)
+        expect(page.locator("[data-note-purchase]")).to_have_count(0)
+        for width in (320, 390, 1440):
+            page.set_viewport_size({"width":width,"height":900})
+            layout("materials/"+str(width))
+        click("sim-open",'[data-id="sim-mass"]')
+        expect(page.locator(".sim-workbench")).to_have_attribute("data-sim-model","sim-mass")
+
         # Actual A4 PDF render of representative classroom materials, with page counts.
         page.set_viewport_size({"width":1440,"height":900})
         click("mode",'[data-mode="teacher"]')

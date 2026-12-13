@@ -1,0 +1,12 @@
+const MaterialOffers=(function(){
+ const esc=Views.esc;
+ function validate(){return MATERIAL_OFFERS.products.flatMap(p=>p.related.filter(id=>!Simulations.get(id)).map(id=>p.id+":"+id));}
+ function teacherEntry(){return '<aside class="material-offer-entry"><div><h3>保護者・先生向けの補助教材</h3><p>無料アプリに加え、紙で考えたり復習したりする教材シリーズをご案内します。</p></div><button type="button" class="home-btn" data-action="mode" data-mode="materials">補助教材の紹介を見る</button></aside>';}
+ function cards(doc=MATERIAL_OFFERS){return doc.products.map((p,i)=>{
+  const published=p.status==="published"&&typeof p.noteUrl==="string"&&/^https:\/\/note\.com\/manabitane_jp\/n\/n[a-f0-9]{12}$/.test(p.noteUrl);
+  const related=p.related.map(id=>Simulations.get(id)).filter(Boolean);
+  return '<article class="academy-file material-offer-card" data-offer-id="'+esc(p.id)+'"><span class="eyebrow">科学捜査ファイル '+String(i+1).padStart(2,"0")+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><p class="material-offer-status">'+(published?"noteの販売ページを公開済み":"販売準備中・価格未案内")+'</p><h4>無料の関連実験</h4><div class="material-offer-related">'+related.map(m=>'<button type="button" class="home-btn" data-action="sim-open" data-id="'+esc(m.id)+'">'+esc(m.title)+'</button>').join("")+'</div>'+(published?'<a class="home-btn material-note-link" data-note-purchase="true" href="'+esc(p.noteUrl)+'" target="_blank" rel="noopener noreferrer">保護者・先生：noteで内容と価格を確認する（外部サイト）</a>':'<p class="material-offer-unavailable">現在は購入できません。無料の関連実験は今すぐ利用できます。</p>')+'</article>';
+ }).join("");}
+ function view(){return '<section class="academy-page"><nav class="page-breadcrumb" aria-label="現在の位置"><button type="button" class="breadcrumb-home" data-action="home">捜査局本部</button><span aria-hidden="true">/</span><span aria-current="page">補助教材</span></nav><div class="academy-heading"><div class="page-heading-copy"><span class="eyebrow page-eyebrow">FOR PARENTS &amp; TEACHERS</span><h2 id="academyTitle" tabindex="-1">家庭・授業の補助教材</h2><p>保護者・先生向け ／ まなびたね・理科捜査局</p></div><button type="button" class="home-btn academy-home" data-action="mode" data-mode="teacher">無料の授業教材へ</button></div><section class="academy-file material-offer-intro"><h3>理科捜査ファイルシリーズ</h3><p>実験で見つけた事実をもとに、家庭や授業でも自分の言葉で考えるための補助教材です。</p><p>購入は任意です。無料の事件・実験・図鑑・ワークシートを利用するために、購入や会員登録は必要ありません。販売が始まった教材のみ、noteの記事へのリンクを表示します。</p></section><div class="material-offer-grid">'+cards()+'</div><p class="material-offer-privacy">この紹介ページから、児童の学習記録・氏名・端末内のメモをnoteへ送ることはありません。</p></section>';}
+ return {view,teacherEntry,cards,validate};
+})();

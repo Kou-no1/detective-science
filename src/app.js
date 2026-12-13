@@ -68,6 +68,7 @@
     else if(mode==="lab")panel.innerHTML=AcademyViews.lab(labState);
     else if(mode==="records")panel.innerHTML=AcademyViews.records(stats(),academy,catalog,progress,LearningDesk.summarize(storage));
     else if(mode==="teacher")panel.innerHTML=AcademyViews.teacher(catalog,state.grade);
+    else if(mode==="materials")panel.innerHTML=MaterialOffers.view();
     else if(mode==="settings")panel.innerHTML=AcademyViews.settings(academy);
     else if(mode==="collection")collectionPage();
     else if(mode==="collection-detail")collectionDetail();
@@ -79,7 +80,7 @@
   }
   function openMode(next){
     if(next==="standard"){home();el("standardTitle").focus({preventScroll:true});el("standardTitle").scrollIntoView({block:"start"});return;}
-    if(!["missions","labs","mission","lab","records","teacher","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross","inquiry-list","inquiry"].includes(next))return;
+    if(!["missions","labs","mission","lab","records","teacher","materials","settings","collection","collection-detail","simulations","simulation","field-list","field","cross-list","cross","inquiry-list","inquiry"].includes(next))return;
     Investigation.clear(state);if(next!=="simulation"){clearProjection();crossContext=null;inquiryContext=false;}if(next==="simulation"&&simulationState)routeSimulation(simulationState.model.id);else if(next==="cross"&&crossState)routeCross(crossState.mission.id);else if(next==="inquiry"&&inquiryState)routeInquiry(inquiryState.model.id);else route(null);mode=next;el("welcomeScreen").hidden=true;el("caseScreen").hidden=true;el("academyPanel").hidden=false;syncShell();renderGrade();renderSidebar();renderMode(true);
   }
   const notice=msg=>{el("storageNotice").textContent=msg;el("storageNotice").hidden=!msg;};

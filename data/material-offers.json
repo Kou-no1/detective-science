@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "file-01",
+      "title": "消えた12グラムの謎",
+      "summary": "物の質量や変化を、条件をそろえた観察記録から考える。",
+      "related": [
+        "sim-mass",
+        "sim-dissolve"
+      ],
+      "status": "preparing",
+      "noteUrl": null
+    },
+    {
+      "id": "file-02",
+      "title": "発芽しなかった種子",
+      "summary": "種子の発芽に必要な条件を比べ、証拠から理由を説明する。",
+      "related": [
+        "sim-germination"
+      ],
+      "status": "preparing",
+      "noteUrl": null
+    },
+    {
+      "id": "file-03",
+      "title": "消えた豆電球の光",
+      "summary": "豆電球が光る条件を確かめ、電気の通り道を考える。",
+      "related": [
+        "sim-circuit"
+      ],
+      "status": "preparing",
+      "noteUrl": null
+    }
+  ]
+}
