@@ -243,6 +243,29 @@ try:
         click("learn-link",'[data-kind="sim"][data-id="sim-circuit"]')
         expect(page.locator(".sim-workbench")).to_have_attribute("data-sim-model","sim-circuit")
 
+        # Global finder: live input, actual links, bounded pages and narrow layouts.
+        navigate()
+        click("mode",'[data-mode="finder"]')
+        expect(page.locator("#academyTitle")).to_have_text("教材検索")
+        expect(page.locator(".finder-count")).to_contain_text("415件")
+        expect(page.locator(".finder-result")).to_have_count(18)
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            layout("finder/"+str(width))
+        page.locator("#finderSearch").fill("振り子")
+        expect(page.locator("#finderSearch")).to_be_focused()
+        click("finder-kind",'[data-id="sim"]')
+        expect(page.locator('.finder-result[data-id="sim-pendulum"]')).to_be_visible()
+        click("learn-link",'[data-kind="sim"][data-id="sim-pendulum"]')
+        expect(page.locator(".sim-workbench")).to_have_attribute("data-sim-model","sim-pendulum")
+        click("mode",'[data-mode="finder"]')
+        expect(page.locator("#finderSearch")).to_have_value("振り子")
+        click("finder-reset")
+        click("finder-page",'[data-id="next"]')
+        expect(page.locator(".finder-count")).to_contain_text("19〜36件")
+        page.locator("#finderSearch").fill("不存在xyz000")
+        expect(page.locator(".finder-count")).to_have_text("0件")
+
         # Adult-facing material introductions are separate from free learning.
         navigate()
         click("mode",'[data-mode="teacher"]')

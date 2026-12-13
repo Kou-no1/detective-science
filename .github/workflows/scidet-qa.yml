@@ -16,6 +16,7 @@ on:
       - dev/v066-classroom-projection-20261213
       - dev/v067-inquiry-planning-20261213
       - dev/v068-learning-map-20261213
+      - dev/v069-learning-finder-20261213
   workflow_dispatch:
 
 permissions:

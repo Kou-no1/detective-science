@@ -15,6 +15,9 @@ const LearningLinks=(function(){
  const guideUnits={microscope:["g8_03","g9_06"]};
  const uniq=xs=>[...new Set(xs)],get=(o,k)=>Object.hasOwn(o,k)?o[k]:[];
  const labels={card:"科学捜査図鑑",sim:"体験型実験",guide:"器具・観察資料",cross:"総合科学捜査",case:"関連単元の事件"};
+ const searchKinds=[["all","すべて"],["sim","実験"],["case","通常事件"],["card","図鑑"],["guide","器具・資料"],["cross","総合捜査"]];
+ const pageSize=18;
+ function normalizeSearch(v){return String(v??"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/振り子|振子/g,"ふりこ").replace(/溶け/g,"とけ").replace(/磁石/g,"じしゃく").replace(/梃子/g,"てこ").replace(/明礬/g,"みょうばん").replace(/豆電球/g,"まめ電球").replace(/小学([3-6])年?|小([3-6])年/g,(_,a,b)=>"小"+(a||b)).replace(/中学([1-3])年?|中([1-3])年/g,(_,a,b)=>"中"+(a||b)).trim();}
  function create(catalog){
   const all=catalog.all().filter(c=>c.access==="free"),units=new Map();
   for(const c of all){if(!units.has(c.unit.id))units.set(c.unit.id,[]);units.get(c.unit.id).push(c);}
@@ -50,6 +53,32 @@ const LearningLinks=(function(){
    const cards=groups.map(g=>'<section class="learning-link-group"><h4>'+esc(g.label)+' <small>'+g.items.length+'件</small></h4><div class="learning-link-grid">'+g.items.map(x=>'<button type="button" class="learning-link-card" data-action="learn-link" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.id)+'"><span class="learning-link-type">'+esc(x.sub)+'</span><strong>'+esc(x.title)+'</strong><span aria-hidden="true">→</span></button>').join("")+'</div></section>').join("");
    return '<details class="learning-links"><summary><span>関連する学びへ広げよう</span><small>'+total+'件</small></summary><p>同じ単元・科学のテーマに関係する教材です。発展学年や内容の一部を含みます。別の教材に移動すると未記録の操作や推理の選択は終了します。保存済みの記録は残ります。</p>'+cards+'</details>';
   }
+  // Index only public names, labels, grade hints and keywords. Never index answers or student data.
+  const searchIndex=[
+   ...Simulations.definitions.map(m=>({kind:"sim",id:m.id,extra:[m.grade,...catalog.grades.filter(g=>SimulationViews.forGrade(String(g)).some(x=>x.id===m.id)).map(Views.gradeLabel),...m.params.map(r=>r[1]),...m.cols.map(r=>r[0]),...unitsFor([m.id]).map(u=>byUnit(u)[0]?.unit.unit||"")]})),
+   ...all.map(c=>({kind:"case",id:c.id,extra:[Views.gradeLabel(c.grade),c.unit.unit,c.node.label,...(Collection.get("knowledge-"+c.unit.id)?.keywords||[])]})),
+   ...Collection.cards.map(c=>({kind:"card",id:c.id,extra:[...(c.keywords||[]),...(c.kind==="knowledge"?byUnit(c.ref).slice(0,1).map(x=>Views.gradeLabel(x.grade)):[])]})),
+   ...SimulationViews.guideItems("all").map(g=>({kind:"guide",id:g.id,extra:[g.category,g.purpose]})),
+   ...CrossMissions.definitions.map(m=>({kind:"cross",id:m.id,extra:[m.grade,m.tag,...m.stages.map(st=>st.title)]}))
+  ].map(row=>{const x=resolve(row.kind,row.id);return x?{...x,name:normalizeSearch(x.title),hay:normalizeSearch([x.title,x.sub,searchKinds.find(k=>k[0]===x.kind)?.[1],...row.extra].join(" "))}:null;}).filter(Boolean);
+  function search(query="",kind="all",page=0){
+   const safeKind=searchKinds.some(([id])=>id===kind)?kind:"all",q=normalizeSearch(String(query).slice(0,80)),tokens=q.split(/\s+/).filter(Boolean);
+   const match=searchIndex.filter(x=>tokens.every(t=>x.hay.includes(t))),counts=Object.fromEntries(searchKinds.map(([id])=>[id,match.filter(x=>id==="all"||x.kind===id).length]));
+   const score=x=>q?(x.name===q?100:x.name.includes(q)?50:tokens.reduce((n,t)=>n+(x.name.includes(t)?5:0),0)):0;
+   const found=match.filter(x=>safeKind==="all"||x.kind===safeKind).map((x,i)=>({x,i,score:score(x)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(r=>r.x);
+   const pages=Math.max(1,Math.ceil(found.length/pageSize)),at=Number.isInteger(page)?Math.max(0,Math.min(pages-1,page)):0;
+   return {kind:safeKind,counts,total:found.length,page:at,pages,items:found.slice(at*pageSize,(at+1)*pageSize).map(({kind,id,title,sub})=>({kind,id,title,sub}))};
+  }
+  function finderResults(query="",kind="all",page=0){
+   const esc=Views.esc,r=search(query,kind,page),controls=searchKinds.map(([id,label])=>'<button type="button" class="home-btn finder-kind" data-action="finder-kind" data-id="'+id+'" aria-pressed="'+(r.kind===id)+'">'+esc(label)+' <span>'+r.counts[id]+'</span></button>').join("");
+   const cards=r.items.map(x=>'<button type="button" class="learning-link-card finder-result" data-action="learn-link" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.id)+'"><span class="learning-link-type">'+esc(searchKinds.find(k=>k[0]===x.kind)[1])+' ／ '+esc(x.sub)+'</span><strong>'+esc(x.title)+'</strong><span aria-hidden="true">→</span></button>').join("");
+   return '<div class="finder-kinds" role="group" aria-label="教材の種類">'+controls+'</div><p class="finder-count" role="status">'+r.total+'件'+(r.total?'（'+(r.page*pageSize+1)+'〜'+Math.min((r.page+1)*pageSize,r.total)+'件を表示）':'')+'</p><div class="learning-link-grid">'+(cards||'<p class="finder-empty">見つからなかったよ。短い言葉に変えるか、すべての種類から探してみよう。</p>')+'</div>'+(r.pages>1?'<div class="finder-pages"><button type="button" class="home-btn" data-action="finder-page" data-id="prev"'+(r.page===0?" disabled":"")+'>前のページ</button><span>'+ (r.page+1)+' / '+r.pages+'</span><button type="button" class="home-btn" data-action="finder-page" data-id="next"'+(r.page===r.pages-1?" disabled":"")+'>次のページ</button></div>':"");
+  }
+  function finderEntry(){return '<section class="learning-map-entry finder-entry"><div><span class="eyebrow">FIND YOUR SCIENCE</span><h3>教材を探す</h3><p>'+searchIndex.length+'件の事件・実験・図鑑・器具・総合捜査をキーワードで検索。</p></div><button type="button" class="home-btn" data-action="mode" data-mode="finder">教材検索を開く</button></section>';}
+  function finderView(state={}){
+   const esc=Views.esc,q=String(state.query??"").slice(0,80);
+   return '<section class="academy-page finder-page"><div class="academy-heading"><div><span class="eyebrow">FIND YOUR SCIENCE</span><h2 id="academyTitle" tabindex="-1">教材検索</h2><p>'+searchIndex.length+'件の無料教材・資料を名前やキーワードで探そう。</p></div><button type="button" class="home-btn academy-home" data-action="home">捜査局本部</button></div><div class="academy-file finder-panel"><label for="finderSearch">調べたい言葉を入力</label><div class="finder-input-row"><input type="search" id="finderSearch" maxlength="80" value="'+esc(q)+'" placeholder="例：ふりこ、水溶液、磁石" autocomplete="off"><button type="button" class="home-btn" data-action="finder-reset" data-id="reset">検索をリセット</button></div><p class="finder-help">空白で区切ると両方の言葉を含む教材を探します。検索語は保存・送信しません。</p><div id="finderResults">'+finderResults(q,state.kind,state.page)+'</div></div></section>';
+  }
   function themeGroups(id,solved=new Set()){
    const t=themes.find(x=>x.id===id);if(!t)return [];
    const models=t.models,u=unitsFor(models);
@@ -82,7 +111,7 @@ const LearningLinks=(function(){
    for(const c of all)if(!Collection.get("knowledge-"+c.unit.id))issues.push("missing unit card "+c.unit.id);
    return issues.concat(validateThemes());
   }
-  return {related,panel,resolve,validate,themeGroups,themeView,themeEntry,themes:()=>themes.map(t=>({...t,models:t.models.slice()})),coverage:()=>({cases:all.length,units:units.size,unitsWithExperiments:[...units.keys()].filter(id=>modelsFor([id]).length).length,simulations:Simulations.definitions.length,cards:Collection.cards.length,guides:SimulationViews.guideItems("all").length,cross:CrossMissions.definitions.length})};
+  return {related,panel,resolve,validate,themeGroups,themeView,themeEntry,search,finderView,finderEntry,finderResults,themes:()=>themes.map(t=>({...t,models:t.models.slice()})),coverage:()=>({cases:all.length,units:units.size,unitsWithExperiments:[...units.keys()].filter(id=>modelsFor([id]).length).length,simulations:Simulations.definitions.length,cards:Collection.cards.length,guides:SimulationViews.guideItems("all").length,cross:CrossMissions.definitions.length})};
  }
  return {create};
 })();
