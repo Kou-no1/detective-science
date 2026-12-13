@@ -29,6 +29,28 @@
     document.querySelectorAll(".site-nav [data-mode], .header-utilities [data-mode]").forEach(button=>{const active=button.dataset.mode===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute?.("aria-current");});
     HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});measureHeader();
   }
+  let moonViewer=null,moonToken=0,moonState=null;
+  function updateMoon3d(){
+    const s=moonState;if(!s)return;const angle=s.params.moonAngle,values=Simulations.compute(s.model,s.params);
+    el("moon3dFallback").innerHTML='<div><h4>地球から見える月（2D）</h4><svg viewBox="0 0 100 100" aria-hidden="true">'+SimulationViews.moonPhaseDisc(angle)+'</svg></div><div><p>月の位置：'+angle+'°</p><p>見え方：'+esc(values[0])+'</p><p>明るく見える面積：約 '+esc(values[1])+'%</p><p>太陽との離角：'+esc(values[2])+'°</p></div>';
+    for(const b of el("moon3dAngles").querySelectorAll?.("button")||[])b.setAttribute("aria-pressed",String(Number(b.dataset.id)===angle));
+    moonViewer?.setAngle(angle);
+  }
+  function finishMoon3d(){
+    if(!moonState)return;moonToken++;moonViewer?.dispose();moonViewer=null;const s=moonState;moonState=null;
+    if(mode==="simulation"&&simulationState===s)renderMode();
+  }
+  async function openMoon3d(){
+    const modal=el("moon3dModal"),s=simulationState;
+    if(mode!=="simulation"||s?.model.id!=="sim-moon-phase"||modal.open)return;
+    moonState=s;const token=++moonToken,host=el("moon3dViewport"),controls=el("moon3dCamera"),status=el("moon3dStatus");
+    host.hidden=true;controls.hidden=true;status.textContent="3Dを準備中。下の2D図と数値でも学べます。";
+    el("moon3dAngles").innerHTML=s.model.params[0][3].map(x=>'<button type="button" class="home-btn" data-action="moon3d-angle" data-id="'+x+'" aria-pressed="'+(x===s.params.moonAngle)+'">'+x+'°</button>').join("");
+    updateMoon3d();modal.showModal();el("moon3dTitle")?.focus();
+    const fallback=()=>{if(token!==moonToken)return;moonViewer?.dispose();moonViewer=null;host.hidden=true;controls.hidden=true;status.textContent="3D表示が利用できません。2D図と数値で同じ観察を続けよう。";};
+    try{const mod=await import("./assets/3d/moon-view-v1.mjs");if(token!==moonToken||!modal.open)return;host.hidden=false;moonViewer=mod.mount(host,{angle:s.params.moonAngle,onError:fallback});controls.hidden=false;status.textContent="3D表示中。太陽は黄色、地球は青、月は灰色。矢印は太陽光の方向を示します。";}catch{fallback();}
+  }
+  el("moon3dModal")?.addEventListener?.("close",finishMoon3d);
   let pendulumRun=null;
   function clearPendulum(){if(!pendulumRun)return;const run=pendulumRun;pendulumRun=null;if(run.frame!==null)window.cancelAnimationFrame?.(run.frame);if(run.nodes.measure)run.nodes.measure.disabled=false;}
   function pendulumNodes(){return {rod:el("pendulumRod"),count:el("pendulumCount"),time:el("pendulumTime"),progress:el("pendulumProgress"),status:el("pendulumStatus"),measure:el("simMeasure")};}
@@ -142,6 +164,10 @@
     const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="moon3d-open"){openMoon3d();return;}
+    if(a==="moon3d-close"){const m=el("moon3dModal");if(m.open){m.close();finishMoon3d();}return;}
+    if(a==="moon3d-angle"){if(el("moon3dModal").open&&moonState===simulationState&&/^(0|45|90|135|180|225|270|315)$/.test(d.id)){Simulations.choose(moonState,"moonAngle",Number(d.id));updateMoon3d();}return;}
+    if(a==="moon3d-camera"){if(el("moon3dModal").open&&moonViewer)moonViewer.action(d.id);return;}
     if(a==="finder-kind"||a==="finder-page"||a==="finder-reset"){
       if(mode!=="finder")return;
       if(a==="finder-kind"){const r=learningLinks.search(finderState.query,d.id,0);if(r.kind!==d.id)return;finderState={...finderState,kind:d.id,page:0};}

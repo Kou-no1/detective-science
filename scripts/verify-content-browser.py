@@ -266,6 +266,31 @@ try:
         page.locator("#finderSearch").fill("不存在xyz000")
         expect(page.locator(".finder-count")).to_have_text("0件")
 
+        # Optional 3D moon: distinguish actual WebGL from fallback.
+        navigate("#sim=sim-moon-phase")
+        moon_key = "scidet_simulation_v1:sim-moon-phase"
+        before_moon = get_storage(moon_key)
+        click("moon3d-open")
+        expect(page.locator("#moon3dModal")).to_be_visible()
+        expect(page.locator("#moon3dStatus")).not_to_contain_text("3Dを準備中",timeout=20000)
+        click("moon3d-angle",'[data-id="180"]')
+        expect(page.locator("#moon3dFallback")).to_contain_text("約 100%")
+        report["moon3d_webgl_rendered"] = page.locator("#moon3dCamera").is_visible()
+        if report["moon3d_webgl_rendered"]:
+            expect(page.locator("#moon3dViewport canvas")).to_have_count(1)
+            click("moon3d-camera",'[data-id="earth"]')
+            click("moon3d-camera",'[data-id="reset"]')
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            layout("moon3d/"+str(width),"#moon3dModal")
+        if report["moon3d_webgl_rendered"]:
+            page.locator("#moon3dViewport canvas").evaluate("e=>e.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")
+            expect(page.locator("#moon3dStatus")).to_contain_text("3D表示が利用できません")
+        expect(page.locator("#moon3dFallback")).to_contain_text("約 100%")
+        click("moon3d-close")
+        expect(page.locator('button[data-action="sim-param"][data-param="moonAngle"][data-value="180"]')).to_have_attribute("aria-pressed","true")
+        assert get_storage(moon_key)==before_moon
+
         # Adult-facing material introductions are separate from free learning.
         navigate()
         click("mode",'[data-mode="teacher"]')

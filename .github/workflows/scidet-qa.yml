@@ -18,6 +18,7 @@ on:
       - dev/v068-learning-map-20261213
       - dev/v069-learning-finder-20261213
       - dev/v070-release-candidate-20261213
+      - dev/v071-moon-3d-20261213
   workflow_dispatch:
 
 permissions:

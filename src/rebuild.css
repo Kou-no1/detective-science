@@ -1155,3 +1155,17 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 .high-contrast .finder-input-row input{background:#000;color:#fff;border-color:#fff}.high-contrast .finder-kind[aria-pressed=true]{background:#fff;color:#000}
 @media(max-width:480px){.finder-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-input-row button{width:100%}.finder-panel{padding:12px}}
 
+/* Optional 3D moon viewer: 2D and numeric results always visible. */
+.moon3d-open{display:block;margin:12px auto;min-height:48px;white-space:normal}
+.moon3d-dialog{width:min(94vw,980px);max-width:none;max-height:90vh;overflow:auto;padding:clamp(12px,2vw,24px);overflow-wrap:anywhere}
+.moon3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.moon3d-heading .home-btn{min-height:48px}.moon3d-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.moon3d-buttons button{min-height:44px;flex:1 1 80px;white-space:normal}
+.moon3d-buttons button[aria-pressed=true]{background:#b1e4e4;color:#132d37;border:2px solid #f5d295;font-weight:bold}
+.moon3d-viewport{width:100%;min-width:0;overflow:hidden;background:#071624;border:1px solid #7894a5;border-radius:10px}
+.moon3d-viewport canvas{display:block;width:100%;height:auto;max-height:480px}
+.moon3d-fallback{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px;align-items:center;padding:12px;border:1px solid #7894a5;border-radius:10px}
+.moon3d-fallback svg{display:block;width:min(100%,145px);height:auto;margin:auto}.moon3d-fallback p{margin:5px 0}
+.high-contrast .moon3d-buttons button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:420px){.moon3d-fallback{grid-template-columns:1fr}.moon3d-buttons button{flex-basis:70px}}
+

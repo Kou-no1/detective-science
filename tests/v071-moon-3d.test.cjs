@@ -1,0 +1,15 @@
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),vm=require("node:vm");
+const {build}=require("../scripts/build.cjs"),out=build(true),prefix=out.js.slice(0,out.js.indexOf("(function app(UNITS,PACKS){")),root=path.resolve(__dirname,"..");
+const {S,V}=vm.runInNewContext(prefix+"\nreturn {S:Simulations,V:SimulationViews};\n})();");
+test("vendored Three r180 integrity and local offline files",()=>{
+ const lock=JSON.parse(fs.readFileSync(path.join(root,"assets/3d/vendor-lock.json"),"utf8"));
+ assert.equal(lock.version,"0.180.0");assert.equal(lock.license,"MIT");
+ for(const f of lock.files){const b=fs.readFileSync(path.join(root,f.path)),h=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");assert.equal(h,f.gitBlob);assert.ok(out.sw.includes("./"+f.path));}
+ assert.ok(out.sw.includes("./assets/3d/moon-view-v1.mjs"));assert.ok(out.js.includes('import("./assets/3d/moon-view-v1.mjs")'));
+});
+test("moon geometry agrees with canonical eight phase values",async()=>{
+ const {moonPosition}=await import("../assets/3d/moon-view-v1.mjs");
+ for(const m of S.definitions)assert.equal(V.view(S.create(m)).includes('data-action="moon3d-open"'),m.id==="sim-moon-phase");
+ for(let a=0;a<360;a+=45){const [x,y,z]=moonPosition(a);assert.ok(Math.abs(Math.hypot(x,z)-4)<1e-9);assert.equal(y,0);assert.equal(Math.round((1-x/4)*50),S.compute(S.get("sim-moon-phase"),{moonAngle:a})[1]);}
+ assert.throws(()=>moonPosition(1));assert.throws(()=>moonPosition(360));
+});

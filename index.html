@@ -1861,6 +1861,20 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 .finder-empty{padding:10px 0}.finder-pages{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px}.finder-pages button{min-height:48px}
 .high-contrast .finder-input-row input{background:#000;color:#fff;border-color:#fff}.high-contrast .finder-kind[aria-pressed=true]{background:#fff;color:#000}
 @media(max-width:480px){.finder-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-input-row button{width:100%}.finder-panel{padding:12px}}
+
+/* Optional 3D moon viewer: 2D and numeric results always visible. */
+.moon3d-open{display:block;margin:12px auto;min-height:48px;white-space:normal}
+.moon3d-dialog{width:min(94vw,980px);max-width:none;max-height:90vh;overflow:auto;padding:clamp(12px,2vw,24px);overflow-wrap:anywhere}
+.moon3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.moon3d-heading .home-btn{min-height:48px}.moon3d-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.moon3d-buttons button{min-height:44px;flex:1 1 80px;white-space:normal}
+.moon3d-buttons button[aria-pressed=true]{background:#b1e4e4;color:#132d37;border:2px solid #f5d295;font-weight:bold}
+.moon3d-viewport{width:100%;min-width:0;overflow:hidden;background:#071624;border:1px solid #7894a5;border-radius:10px}
+.moon3d-viewport canvas{display:block;width:100%;height:auto;max-height:480px}
+.moon3d-fallback{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px;align-items:center;padding:12px;border:1px solid #7894a5;border-radius:10px}
+.moon3d-fallback svg{display:block;width:min(100%,145px);height:auto;margin:auto}.moon3d-fallback p{margin:5px 0}
+.high-contrast .moon3d-buttons button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:420px){.moon3d-fallback{grid-template-columns:1fr}.moon3d-buttons button{flex-basis:70px}}
 </style>
 <meta name="theme-color" content="#07121d">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1935,7 +1949,7 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 <footer class="site-footer">
   <div class="footer-brand"><button type="button" class="footer-brand-link" data-action="home">理科捜査局</button><p>「なぜ？」を観察し、証拠から考える。</p></div>
   <div class="footer-actions"><button type="button" class="text-btn" data-action="mode" data-mode="finder">教材検索</button><button type="button" class="text-btn" data-action="mode" data-mode="teacher">授業・教材について</button><button type="button" class="text-btn" data-action="mode" data-mode="materials">保護者・先生向け補助教材</button><button type="button" class="text-btn" data-action="mode" data-mode="settings">表示・動きの設定</button></div>
-  <p class="footer-note">画面内の実験は学習用のモデルです。観察結果を比べ、根拠を言葉にする練習に使えます。<span> ／ v0.70.0</span></p>
+  <p class="footer-note">画面内の実験は学習用のモデルです。観察結果を比べ、根拠を言葉にする練習に使えます。<span> ／ v0.71.0</span></p>
 </footer>
 
 <dialog class="phase-dialog" id="hintModal" aria-labelledby="hintTitle"><h3 id="hintTitle">捜査官からのヒント</h3><p id="hintText"></p><button type="button" class="modal-close" data-action="close-hint">わかった！</button></dialog>
@@ -1943,6 +1957,7 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 <dialog class="phase-dialog worksheet-dialog" id="worksheetModal" aria-labelledby="worksheetTitle"><div class="sheet-controls"><h3 id="worksheetTitle">ワークシート</h3><button type="button" class="home-btn" id="answerToggle" data-action="worksheet-answers" aria-pressed="false">教師用解答：非表示</button><button type="button" class="btn-submit" data-action="worksheet-print">印刷 / PDF保存</button><button type="button" class="home-btn" data-action="worksheet-close">閉じる</button></div><div id="printSheet"></div></dialog>
 <dialog class="phase-dialog art-modal" id="artModal" aria-labelledby="artModalTitle"><div class="art-modal-heading"><h3 id="artModalTitle">画像資料</h3><button type="button" class="home-btn" data-action="art-close">閉じる</button></div><div class="art-zoom-controls" role="group" aria-label="画像の拡大率"><button type="button" class="home-btn" data-action="art-zoom" data-id="fit" aria-pressed="true">全体</button><button type="button" class="home-btn" data-action="art-zoom" data-id="100" aria-pressed="false">100%</button><button type="button" class="home-btn" data-action="art-zoom" data-id="150" aria-pressed="false">150%</button><button type="button" class="home-btn" data-action="art-zoom" data-id="200" aria-pressed="false">200%</button><span id="artDimensions"></span></div><div class="art-modal-viewport" id="artViewport" tabindex="0" aria-label="拡大画像。必要に応じてスクロールできます。"><img id="artModalImage" alt="" decoding="async"></div><p id="artModalCaption"></p><p id="artModalStatus" role="status"></p></dialog>
 <dialog class="phase-dialog instrument-guide-dialog" id="instrumentGuideModal" aria-labelledby="instrumentGuideTitle"><div class="instrument-guide-header"><h3 id="instrumentGuideTitle" tabindex="-1">実験器具図鑑</h3><button type="button" class="home-btn" data-action="tool-guide-close">閉じる</button></div><div id="instrumentGuideBody"></div></dialog>
+<dialog class="phase-dialog moon3d-dialog" id="moon3dModal" aria-labelledby="moon3dTitle"><div class="moon3d-heading"><h3 id="moon3dTitle" tabindex="-1">月の満ち欠け・3D観察</h3><button type="button" class="home-btn" data-action="moon3d-close">閉じる</button></div><p>月を動かして、宇宙から見た配置と地球からの見え方を比べよう。大きさ・距離は実寸比ではなく、日食・月食は省略します。</p><div id="moon3dAngles" class="moon3d-buttons" role="group" aria-label="月の位置"></div><div id="moon3dViewport" class="moon3d-viewport" hidden></div><div id="moon3dCamera" hidden><div class="moon3d-buttons" role="group" aria-label="3D視点"><button type="button" class="home-btn" data-action="moon3d-camera" data-id="orbit">宇宙から</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="top">真上から</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="earth">地球から</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="left">左へ回す</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="right">右へ回す</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="up">上から見る</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="down">横から見る</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="in">拡大</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="out">縮小</button><button type="button" class="home-btn" data-action="moon3d-camera" data-id="reset">視点リセット</button></div></div><p id="moon3dStatus" role="status"></p><div id="moon3dFallback" class="moon3d-fallback"></div><p>ここでは観察記録を追加しません。閉じてから実験台で「この条件を記録する」を押そう。</p></dialog>
 <script>
 (function(){
 "use strict";
@@ -3478,7 +3493,7 @@ const SimulationViews=(function makeViews(){
    diagram='<div class="ext-water-stage" aria-hidden="true"><div class="ext-water-vessel">'+levels.map((n,i)=>'<div class="ext-water-layer heat-'+n+'"><span>'+["上部","中部","下部"][i]+'</span></div>').join("")+(p.heatStep>0&&p.heatLocation===0?'<div class="ext-convection-arrows"><span>↑</span><span>↓</span></div>':'')+'<span class="ext-heat-source '+(p.heatLocation===0?'bottom':'top')+'">'+(p.heatStep===0?'熱源の位置':'温める位置')+'</span></div></div><p class="ext-caption">色は温まり方の目安（青：はじめの温度、橙：温かい）。実際の温度や加熱時間ではないよ。</p>';
   }else if(m.id==="sim-moon-phase"){
    const angle=p.moonAngle*Math.PI/180,moonX=120+80*Math.cos(angle),moonY=120-80*Math.sin(angle),points=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return '<circle cx="'+(120+80*Math.cos(a)).toFixed(2)+'" cy="'+(120-80*Math.sin(a)).toFixed(2)+'" r="5" fill="#69879b"/>';}).join(""),phase=moonPhaseDisc(p.moonAngle);
-   diagram='<div class="ext-moon-stage"><div><h4>宇宙から見た位置（模式図）</h4><svg viewBox="0 0 320 240" aria-hidden="true"><circle cx="120" cy="120" r="80" stroke="#69879b" stroke-dasharray="4 5" fill="none"/>'+points+'<circle cx="120" cy="120" r="19" fill="#3189bd"/><text x="120" y="124" text-anchor="middle" fill="white" font-size="11">地球</text><circle cx="282" cy="120" r="24" fill="#ffcc70"/><text x="282" y="124" text-anchor="middle" fill="#392900" font-size="12">太陽</text><path d="M252 80 H218 M218 80 l8 -5 M218 80 l8 5 M252 160 H218 M218 160 l8 -5 M218 160 l8 5" stroke="#ffcc70" stroke-width="2" fill="none"/><circle cx="'+moonX.toFixed(2)+'" cy="'+moonY.toFixed(2)+'" r="13" fill="#26374c" stroke="#e6d6a7" stroke-width="1.5"/><path d="M'+moonX.toFixed(2)+' '+(moonY-12).toFixed(2)+' a12 12 0 0 1 0 24Z" fill="#f9e8b5"/></svg></div><div><h4>地球から見える月</h4><svg class="ext-moon-disc" viewBox="0 0 100 100" aria-hidden="true">'+phase+'</svg><strong>'+esc(r[0])+'</strong></div></div><p class="ext-caption">軌道面の北側から見た模式図。月の見え方は北を上にした説明用で、実際の空の傾きや日食・月食は再現しないよ。</p>';
+   diagram='<div class="ext-moon-stage"><div><h4>宇宙から見た位置（模式図）</h4><svg viewBox="0 0 320 240" aria-hidden="true"><circle cx="120" cy="120" r="80" stroke="#69879b" stroke-dasharray="4 5" fill="none"/>'+points+'<circle cx="120" cy="120" r="19" fill="#3189bd"/><text x="120" y="124" text-anchor="middle" fill="white" font-size="11">地球</text><circle cx="282" cy="120" r="24" fill="#ffcc70"/><text x="282" y="124" text-anchor="middle" fill="#392900" font-size="12">太陽</text><path d="M252 80 H218 M218 80 l8 -5 M218 80 l8 5 M252 160 H218 M218 160 l8 -5 M218 160 l8 5" stroke="#ffcc70" stroke-width="2" fill="none"/><circle cx="'+moonX.toFixed(2)+'" cy="'+moonY.toFixed(2)+'" r="13" fill="#26374c" stroke="#e6d6a7" stroke-width="1.5"/><path d="M'+moonX.toFixed(2)+' '+(moonY-12).toFixed(2)+' a12 12 0 0 1 0 24Z" fill="#f9e8b5"/></svg></div><div><h4>地球から見える月</h4><svg class="ext-moon-disc" viewBox="0 0 100 100" aria-hidden="true">'+phase+'</svg><strong>'+esc(r[0])+'</strong></div></div><p class="ext-caption">軌道面の北側から見た模式図。月の見え方は北を上にした説明用で、実際の空の傾きや日食・月食は再現しないよ。</p><button type="button" class="home-btn moon3d-open" data-action="moon3d-open" data-id="sim-moon-phase">3Dで月の見え方を確かめる</button>';
   }
   return '<div class="sim-model extension-model">'+diagram+readings(r,m)+'</div>';
  }
@@ -5666,6 +5681,28 @@ const MaterialOffers=(function(){
     document.querySelectorAll(".site-nav [data-mode], .header-utilities [data-mode]").forEach(button=>{const active=button.dataset.mode===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute?.("aria-current");});
     HeroMedia.update({home:mode==="home",reducedMotion:academy.settings.motion});measureHeader();
   }
+  let moonViewer=null,moonToken=0,moonState=null;
+  function updateMoon3d(){
+    const s=moonState;if(!s)return;const angle=s.params.moonAngle,values=Simulations.compute(s.model,s.params);
+    el("moon3dFallback").innerHTML='<div><h4>地球から見える月（2D）</h4><svg viewBox="0 0 100 100" aria-hidden="true">'+SimulationViews.moonPhaseDisc(angle)+'</svg></div><div><p>月の位置：'+angle+'°</p><p>見え方：'+esc(values[0])+'</p><p>明るく見える面積：約 '+esc(values[1])+'%</p><p>太陽との離角：'+esc(values[2])+'°</p></div>';
+    for(const b of el("moon3dAngles").querySelectorAll?.("button")||[])b.setAttribute("aria-pressed",String(Number(b.dataset.id)===angle));
+    moonViewer?.setAngle(angle);
+  }
+  function finishMoon3d(){
+    if(!moonState)return;moonToken++;moonViewer?.dispose();moonViewer=null;const s=moonState;moonState=null;
+    if(mode==="simulation"&&simulationState===s)renderMode();
+  }
+  async function openMoon3d(){
+    const modal=el("moon3dModal"),s=simulationState;
+    if(mode!=="simulation"||s?.model.id!=="sim-moon-phase"||modal.open)return;
+    moonState=s;const token=++moonToken,host=el("moon3dViewport"),controls=el("moon3dCamera"),status=el("moon3dStatus");
+    host.hidden=true;controls.hidden=true;status.textContent="3Dを準備中。下の2D図と数値でも学べます。";
+    el("moon3dAngles").innerHTML=s.model.params[0][3].map(x=>'<button type="button" class="home-btn" data-action="moon3d-angle" data-id="'+x+'" aria-pressed="'+(x===s.params.moonAngle)+'">'+x+'°</button>').join("");
+    updateMoon3d();modal.showModal();el("moon3dTitle")?.focus();
+    const fallback=()=>{if(token!==moonToken)return;moonViewer?.dispose();moonViewer=null;host.hidden=true;controls.hidden=true;status.textContent="3D表示が利用できません。2D図と数値で同じ観察を続けよう。";};
+    try{const mod=await import("./assets/3d/moon-view-v1.mjs");if(token!==moonToken||!modal.open)return;host.hidden=false;moonViewer=mod.mount(host,{angle:s.params.moonAngle,onError:fallback});controls.hidden=false;status.textContent="3D表示中。太陽は黄色、地球は青、月は灰色。矢印は太陽光の方向を示します。";}catch{fallback();}
+  }
+  el("moon3dModal")?.addEventListener?.("close",finishMoon3d);
   let pendulumRun=null;
   function clearPendulum(){if(!pendulumRun)return;const run=pendulumRun;pendulumRun=null;if(run.frame!==null)window.cancelAnimationFrame?.(run.frame);if(run.nodes.measure)run.nodes.measure.disabled=false;}
   function pendulumNodes(){return {rod:el("pendulumRod"),count:el("pendulumCount"),time:el("pendulumTime"),progress:el("pendulumProgress"),status:el("pendulumStatus"),measure:el("simMeasure")};}
@@ -5779,6 +5816,10 @@ const MaterialOffers=(function(){
     const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="moon3d-open"){openMoon3d();return;}
+    if(a==="moon3d-close"){const m=el("moon3dModal");if(m.open){m.close();finishMoon3d();}return;}
+    if(a==="moon3d-angle"){if(el("moon3dModal").open&&moonState===simulationState&&/^(0|45|90|135|180|225|270|315)$/.test(d.id)){Simulations.choose(moonState,"moonAngle",Number(d.id));updateMoon3d();}return;}
+    if(a==="moon3d-camera"){if(el("moon3dModal").open&&moonViewer)moonViewer.action(d.id);return;}
     if(a==="finder-kind"||a==="finder-page"||a==="finder-reset"){
       if(mode!=="finder")return;
       if(a==="finder-kind"){const r=learningLinks.search(finderState.query,d.id,0);if(r.kind!==d.id)return;finderState={...finderState,kind:d.id,page:0};}

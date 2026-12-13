@@ -19,7 +19,7 @@ output = Path(args.output)
 output.mkdir(parents=True, exist_ok=True)
 assert old_root != ROOT and (old_root / "index.html").is_file()
 report = {"baseline": json.loads((old_root/"package.json").read_text())["version"], "candidate": json.loads((ROOT/"package.json").read_text())["version"], "model_definitions_unchanged": 0, "storage_keys_preserved": 0, "cache_upgrade": False, "offline_finder": False, "page_errors": []}
-assert report["baseline"] == "0.50.0" and report["candidate"] == "0.70.0"
+assert report["baseline"] == "0.50.0" and report["candidate"] == "0.71.0"
 def cache_version(root):
     return re.search(r"Generated release: ([a-f0-9]{8})", (root/"sw.js").read_text())[1]
 old_cache, new_cache = cache_version(old_root), cache_version(ROOT)
@@ -109,7 +109,7 @@ try:
         page=fresh_page()
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_function("""async prefix=>{const k=await caches.keys();return !!navigator.serviceWorker.controller&&k.includes(prefix[0])&&!k.includes(prefix[1]);}""",arg=[prefix+new_cache,prefix+old_cache],timeout=45000)
-        expect(page.locator(".footer-note")).to_contain_text("v0.70.0")
+        expect(page.locator(".footer-note")).to_contain_text("v0.71.0")
         assert "qa-unrelated-cache" in page.evaluate("caches.keys()")
         assert snapshot()==before
         report["cache_upgrade"]=True
