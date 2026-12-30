@@ -161,10 +161,25 @@ def run(pw, width, height):
     if args.shots:
         shot("auto")
 
+    # 再設定は実験台だけに反映し、記録・保存済み条件は変更しない。
+    def check_params(params):
+        for key, value in params.items():
+            option = page.locator(f'button[data-action="sim-param"][data-param="{key}"][data-value="{value}"]')
+            expect(option.first).to_have_attribute("aria-pressed", "true")
+
+    last = json.loads(dict(json.loads(saved))["scidet_simulation_v1:" + model])["params"]
+    pair = button("sim-replay-record").evaluate_all("buttons => buttons.map(b => Number(b.dataset.id))")
+    assert len(set(pair)) == 2
+    for index in sorted(pair, key=lambda i: records(model)[i] != last):
+        click("sim-replay-record", f'[data-id="{index}"]')
+        check_params(records(model)[index])
+        assert snapshot() == saved, "再設定だけで保存内容が変わった"
+
     # 再開する: 再読み込み、ブラウザー再起動、オフライン再訪。
     page.reload()
     expect(page.locator(".sim-workbench")).to_be_visible()
     assert snapshot() == saved
+    check_params(last)
     context.close()
     server.shutdown(); server.server_close()  # 配信元も止める
     context, page = launch()
