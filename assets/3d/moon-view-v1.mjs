@@ -17,6 +17,7 @@ export function mount(host,{angle,onError}){
    const w=Math.max(1,Math.min(960,host.clientWidth||320)),h=Math.max(180,Math.min(480,Math.round(w*.56)));
    renderer.setSize(w,h,false);orbitCamera.aspect=earthCamera.aspect=w/h;orbitCamera.zoom=earthCamera.zoom=zoom;
    const fromEarth=view==="earth",top=view==="top";
+   host.classList.toggle("moon-from-earth",fromEarth);
    [earth,sun,orbit,markers].forEach(o=>o.visible=!fromEarth);
    if(top){orbitCamera.position.set(.7,15,0);orbitCamera.up.set(0,0,-1);}
    else{const a=az*Math.PI/180,b=el*Math.PI/180;orbitCamera.position.set(.7+15*Math.cos(b)*Math.sin(a),15*Math.sin(b),15*Math.cos(b)*Math.cos(a));orbitCamera.up.set(0,1,0);}

@@ -1156,6 +1156,17 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 @media(max-width:480px){.finder-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-input-row button{width:100%}.finder-panel{padding:12px}}
 
 /* Optional 3D moon viewer: 2D and numeric results always visible. */
+.moon-earth-view,.moon3d-viewport.moon-from-earth:not([hidden]){display:grid;grid-template-columns:26px minmax(0,1fr) 26px;align-items:center}
+.moon-earth-view{width:min(100%,202px);margin:auto}
+.moon-earth-view svg{grid-area:1/2}
+.moon-from-earth canvas{grid-area:1/1/2/-1}
+#moon3dDirection{display:none}
+.moon-from-earth #moon3dDirection,.moon-sun-direction{display:contents}
+.moon-sun-direction b,.moon-sun-direction span{background:#102338;color:#ffda88;border-radius:8px;text-align:center;pointer-events:none}
+.moon-sun-direction b{grid-area:2/1/3/-1;justify-self:center;margin:5px 0;padding:4px 6px;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.moon-sun-direction span{grid-area:1/3;z-index:1;font-size:22px;font-weight:700;line-height:1.35}
+.moon-sun-direction[data-side=left] span{grid-column:1}
+.high-contrast .moon-sun-direction :is(b,span){background:#000;color:#fff}
 .moon3d-open{display:block;margin:12px auto;min-height:48px;white-space:normal}
 .moon3d-dialog{width:min(94vw,980px);max-width:none;max-height:90vh;overflow:auto;padding:clamp(12px,2vw,24px);overflow-wrap:anywhere}
 .moon3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
