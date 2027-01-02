@@ -19,6 +19,7 @@ on:
       - dev/v069-learning-finder-20261213
       - dev/v070-release-candidate-20261213
       - dev/v071-moon-3d-20261213
+      - test/v071-evidence-regression
   workflow_dispatch:
 
 permissions:
@@ -53,9 +54,11 @@ jobs:
           PY="$RUNNER_TEMP/scidet-qa/bin/python"
           if command -v google-chrome >/dev/null 2>&1; then
             "$PY" scripts/verify-release-browser.py --chromium "$(command -v google-chrome)"
+            "$PY" scripts/verify-evidence-browser.py --chromium "$(command -v google-chrome)"
           else
             "$PY" -m playwright install chromium
             "$PY" scripts/verify-release-browser.py
+            "$PY" scripts/verify-evidence-browser.py
           fi
 
       - name: All-content Chromium and classroom print audit
