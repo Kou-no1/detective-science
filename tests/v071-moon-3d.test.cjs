@@ -25,3 +25,13 @@ test("地球から見た太陽の方向は月の明るい側。新月・満月�
   if(i===0||i===4)assert.ok(hint.includes(i===0?"月と同じ方向":"月と反対の方向"));
  }
 });
+test("3段階ガイドは90・180・270°の順で、記録を増やさず今の角度を示す",()=>{
+ const state=S.create(S.get("sim-moon-phase"));
+ for(const angle of [0,45,90,135,180,225,270,315]){
+  state.params.moonAngle=angle;
+  const html=V.view(state);
+  assert.deepEqual([...html.matchAll(/data-action="moon-guide" data-id="(\d+)" aria-pressed="(true|false)"/g)].map(m=>[Number(m[1]),m[2]==="true"]),[90,180,270].map(a=>[a,a===angle]));
+ }
+ assert.equal(state.records.length,0);
+ for(const m of S.definitions)assert.equal(V.view(S.create(m)).includes('class="moon-guide"'),m.id==="sim-moon-phase");
+});

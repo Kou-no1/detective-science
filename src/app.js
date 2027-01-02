@@ -166,6 +166,7 @@
     const skip=e.target.closest?.("a.skip-link");if(skip?.getAttribute?.("href")==="#mainContent"){e.preventDefault?.();el("mainContent").focus({preventScroll:true});el("mainContent").scrollIntoView({block:"start"});return;}
     const btn=e.target.closest("button[data-action]");if(!btn||btn.disabled)return;
     const d=btn.dataset,a=d.action,item=state.current;
+    if(a==="moon-guide"){if(mode!=="simulation"||simulationState?.model.id!=="sim-moon-phase"||!/^(90|180|270)$/.test(d.id))return;const s=simulationState;Simulations.choose(s,"moonAngle",Number(d.id));if(!Simulations.save(storage,s))notice(s.storageIssue||"研究記録を保存できませんでした。この画面では学習を続けられます。");renderMode();el("academyPanel").querySelector?.('button[data-action="moon-guide"][data-id="'+d.id+'"]')?.focus({preventScroll:true});return;}
     if(a==="moon3d-open"){openMoon3d();return;}
     if(a==="moon3d-close"){const m=el("moon3dModal");if(m.open){m.close();finishMoon3d();}return;}
     if(a==="moon3d-angle"){if(el("moon3dModal").open&&moonState===simulationState&&/^(0|45|90|135|180|225|270|315)$/.test(d.id)){Simulations.choose(moonState,"moonAngle",Number(d.id));updateMoon3d();}return;}
