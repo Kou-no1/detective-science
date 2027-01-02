@@ -1155,6 +1155,12 @@ body.reduce-motion .solution-motion-grains{display:none!important}
 .high-contrast .finder-input-row input{background:#000;color:#fff;border-color:#fff}.high-contrast .finder-kind[aria-pressed=true]{background:#fff;color:#000}
 @media(max-width:480px){.finder-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-input-row button{width:100%}.finder-panel{padding:12px}}
 
+.moon-guide{margin-top:12px;border-top:1px solid #466278;padding-top:10px}
+.moon-guide h4{margin:0 0 8px}
+.moon-guide-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.moon-guide-buttons .sim-option{font:700 .98rem var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.moon-guide p{line-height:1.7;margin:8px 0 0}
+
 /* Optional 3D moon viewer: 2D and numeric results always visible. */
 .moon-earth-view,.moon3d-viewport.moon-from-earth:not([hidden]){display:grid;grid-template-columns:26px minmax(0,1fr) 26px;align-items:center}
 .moon-earth-view{width:min(100%,202px);margin:auto}

@@ -269,6 +269,17 @@ try:
         # Optional 3D moon: distinguish actual WebGL from fallback.
         navigate("#sim=sim-moon-phase")
         moon_key = "scidet_simulation_v1:sim-moon-phase"
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            for angle in (90,180,270):
+                click("moon-guide", f'[data-id="{angle}"]')
+                expect(page.locator(f'button[data-action="moon-guide"][data-id="{angle}"]')).to_have_attribute("aria-pressed","true")
+                expect(page.locator(f'button[data-action="moon-guide"][data-id="{angle}"]')).to_be_focused()
+                expect(page.locator(f'button[data-action="sim-param"][data-param="moonAngle"][data-value="{angle}"]')).to_have_attribute("aria-pressed","true")
+                saved = json.loads(get_storage(moon_key))
+                assert saved["params"]["moonAngle"] == angle and saved["records"] == []
+            layout("moon-guide/"+str(width))
+        page.set_viewport_size({"width":390,"height":900})
         before_moon = get_storage(moon_key)
         click("moon3d-open")
         expect(page.locator("#moon3dModal")).to_be_visible()
