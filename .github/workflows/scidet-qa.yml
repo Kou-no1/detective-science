@@ -19,6 +19,7 @@ on:
       - dev/v069-learning-finder-20261213
       - dev/v070-release-candidate-20261213
       - dev/v071-moon-3d-20261213
+      - feat/v071-moon-sun-direction
       - test/v071-evidence-regression
   workflow_dispatch:
 

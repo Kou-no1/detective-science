@@ -32,7 +32,9 @@
   let moonViewer=null,moonToken=0,moonState=null;
   function updateMoon3d(){
     const s=moonState;if(!s)return;const angle=s.params.moonAngle,values=Simulations.compute(s.model,s.params);
-    el("moon3dFallback").innerHTML='<div><h4>地球から見える月（2D）</h4><svg viewBox="0 0 100 100" aria-hidden="true">'+SimulationViews.moonPhaseDisc(angle)+'</svg></div><div><p>月の位置：'+angle+'°</p><p>見え方：'+esc(values[0])+'</p><p>明るく見える面積：約 '+esc(values[1])+'%</p><p>太陽との離角：'+esc(values[2])+'°</p></div>';
+    const direction=SimulationViews.moonSunDirection(angle);
+    el("moon3dDirection").innerHTML=direction;
+    el("moon3dFallback").innerHTML='<div><h4>地球から見える月（2D）</h4><div class="moon-earth-view"><svg viewBox="0 0 100 100" aria-hidden="true">'+SimulationViews.moonPhaseDisc(angle)+'</svg>'+direction+'</div></div><div><p>月の位置：'+angle+'°</p><p>見え方：'+esc(values[0])+'</p><p>明るく見える面積：約 '+esc(values[1])+'%</p><p>太陽との離角：'+esc(values[2])+'°</p></div>';
     for(const b of el("moon3dAngles").querySelectorAll?.("button")||[])b.setAttribute("aria-pressed",String(Number(b.dataset.id)===angle));
     moonViewer?.setAngle(angle);
   }
@@ -48,7 +50,7 @@
     el("moon3dAngles").innerHTML=s.model.params[0][3].map(x=>'<button type="button" class="home-btn" data-action="moon3d-angle" data-id="'+x+'" aria-pressed="'+(x===s.params.moonAngle)+'">'+x+'°</button>').join("");
     updateMoon3d();modal.showModal();el("moon3dTitle")?.focus();
     const fallback=()=>{if(token!==moonToken)return;moonViewer?.dispose();moonViewer=null;host.hidden=true;controls.hidden=true;status.textContent="3D表示が利用できません。2D図と数値で同じ観察を続けよう。";};
-    try{const mod=await import("./assets/3d/moon-view-v1.mjs");if(token!==moonToken||!modal.open)return;host.hidden=false;moonViewer=mod.mount(host,{angle:s.params.moonAngle,onError:fallback});controls.hidden=false;status.textContent="3D表示中。太陽は黄色、地球は青、月は灰色。矢印は太陽光の方向を示します。";}catch{fallback();}
+    try{const mod=await import("./assets/3d/moon-view-v1.mjs");if(token!==moonToken||!modal.open)return;host.hidden=false;moonViewer=mod.mount(host,{angle:s.params.moonAngle,onError:fallback});controls.hidden=false;status.textContent="3D表示中。太陽は黄色、地球は青、月は灰色。宇宙から見た矢印は光が進む向き、地球から見た矢印は太陽のある方向です。";}catch{fallback();}
   }
   el("moon3dModal")?.addEventListener?.("close",finishMoon3d);
   let pendulumRun=null;

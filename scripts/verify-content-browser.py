@@ -278,8 +278,39 @@ try:
         report["moon3d_webgl_rendered"] = page.locator("#moon3dCamera").is_visible()
         if report["moon3d_webgl_rendered"]:
             expect(page.locator("#moon3dViewport canvas")).to_have_count(1)
+            expect(page.locator("#moon3dDirection b")).to_be_hidden()
             click("moon3d-camera",'[data-id="earth"]')
+
+        def check_sun(container, side):
+            hint = container.locator(f'.moon-sun-direction[data-side="{side}"]')
+            expect(hint.locator("b")).to_be_visible()
+            arrow = hint.locator("span")
+            if side in ("same", "opposite"):
+                expect(arrow).to_have_count(0)
+                return
+            expect(arrow).to_have_text("←" if side == "left" else "→")
+            rect = arrow.bounding_box()
+            disc = container.locator("canvas, svg").first.bounding_box()
+            center = disc["x"] + disc["width"] / 2
+            assert abs(rect["y"] + rect["height"]/2 - disc["y"] - disc["height"]/2) < 2
+            radius = disc["width"] / 2 if container.locator("svg").count() else disc["height"] * .28
+            if side == "left":
+                assert rect["x"] + rect["width"] <= center - radius + 1
+            else:
+                assert rect["x"] >= center + radius - 1
+
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            for i, side in enumerate(("same","right","right","right","opposite","left","left","left")):
+                click("moon3d-angle", f'[data-id="{i*45}"]')
+                check_sun(page.locator("#moon3dFallback .moon-earth-view"), side)
+                if report["moon3d_webgl_rendered"]:
+                    check_sun(page.locator("#moon3dViewport"), side)
+            layout("moon-sun/"+str(width), "#moon3dModal")
+        click("moon3d-angle",'[data-id="180"]')
+        if report["moon3d_webgl_rendered"]:
             click("moon3d-camera",'[data-id="reset"]')
+            expect(page.locator("#moon3dDirection b")).to_be_hidden()
         for width in (320,390,1440):
             page.set_viewport_size({"width":width,"height":900})
             layout("moon3d/"+str(width),"#moon3dModal")
@@ -287,6 +318,7 @@ try:
             page.locator("#moon3dViewport canvas").evaluate("e=>e.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")
             expect(page.locator("#moon3dStatus")).to_contain_text("3D表示が利用できません")
         expect(page.locator("#moon3dFallback")).to_contain_text("約 100%")
+        check_sun(page.locator("#moon3dFallback .moon-earth-view"), "opposite")
         click("moon3d-close")
         expect(page.locator('button[data-action="sim-param"][data-param="moonAngle"][data-value="180"]')).to_have_attribute("aria-pressed","true")
         assert get_storage(moon_key)==before_moon

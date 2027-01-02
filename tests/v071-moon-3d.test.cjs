@@ -13,3 +13,15 @@ test("moon geometry agrees with canonical eight phase values",async()=>{
  for(let a=0;a<360;a+=45){const [x,y,z]=moonPosition(a);assert.ok(Math.abs(Math.hypot(x,z)-4)<1e-9);assert.equal(y,0);assert.equal(Math.round((1-x/4)*50),S.compute(S.get("sim-moon-phase"),{moonAngle:a})[1]);}
  assert.throws(()=>moonPosition(1));assert.throws(()=>moonPosition(360));
 });
+test("地球から見た太陽の方向は月の明るい側。新月・満月は左右を示さない",()=>{
+ const state=S.create(S.get("sim-moon-phase"));
+ for(const [i,side] of ["same","right","right","right","opposite","left","left","left"].entries()){
+  state.params.moonAngle=i*45;
+  const hint=V.moonSunDirection(i*45);
+  assert.ok(V.view(state).includes(hint));
+  assert.ok(hint.includes('data-side="'+side+'"'));
+  assert.equal(hint.includes("→"),side==="right");
+  assert.equal(hint.includes("←"),side==="left");
+  if(i===0||i===4)assert.ok(hint.includes(i===0?"月と同じ方向":"月と反対の方向"));
+ }
+});
